@@ -43,7 +43,7 @@ def as_moved(elements):
 def main():
     records = run_gap()
     commit = subprocess.run(['git', 'rev-parse', 'HEAD'], capture_output=True, text=True, cwd=HERE).stdout.strip()
-    dirty = bool(subprocess.run(['git', 'status', '--porcelain'], capture_output=True, text=True, cwd=HERE).stdout.strip())
+    dirty = bool(subprocess.run(['git', 'status', '--porcelain', '--untracked-files=no'], capture_output=True, text=True, cwd=HERE).stdout.strip())
     payload = {
         'commit': commit,
         'dirty': dirty,
