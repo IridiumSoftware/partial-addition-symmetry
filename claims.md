@@ -30,8 +30,8 @@ Status: `ok` = check exists and passes; `TODO` = check still to do before sharin
 | C13 | Primes, triangular numbers, primes − 1, squares: G_E trivial | LITERATURE via transfer | Examples | Squares rests on Park's statement for completely multiplicative nonnegative functions: confirm in primary source (Chung) | TODO |
 | C14 | {1} ∪ {p_k q_k} construction: G_E has factor (Z/2)^ℕ | PROOF (case check sketched) | Profinite factor | Write the case check out in full; `pairs.py` (4 terms) | TODO write out |
 | C15 | E = {5, 6, 7}: H_E = {id, (5 7)(11 13)} | COMPUTED + hand proof | Diagonal symmetry | `test_C15_diagonal_swap_567` | ok |
-| C16 | {21, 55} gives D4; {3, 7, 19} gives S3 acting on two triples | COMPUTED | Diagonal symmetry | `test_C16_isomorphism_types` | ok |
-| C17 | Z/3, Z/4, Z/5 occur exactly (directed 3-, 4-, 5-cycles) | COMPUTED | Chiral sets | `test_C17_cyclic` | ok + TODO independent check (GAP/nauty) |
+| C16 | {21, 55} gives D4; {3, 7, 19} gives S3 acting on two triples | COMPUTED | Diagonal symmetry | `test_C16_isomorphism_types`; independent GAP recomputation `test_C16_C17_gap_cross_check` (slow; `scripts/gap/cross_check.g`) | ok (GAP 4.16.1: IdGroup [8,3] on {3,5,7,11}; [6,1] faithful on {3,7,19} and {5,11,13}) |
+| C17 | Z/3, Z/4, Z/5 occur exactly (directed 3-, 4-, 5-cycles) | COMPUTED | Chiral sets | `test_C17_cyclic`; independent GAP recomputation `test_C16_C17_gap_cross_check` (slow; `scripts/gap/cross_check.g`) | ok (GAP 4.16.1: IdGroup [3,1], [4,1], [5,1]; same elements as the Python solver) |
 | C18 | Frucht-type: every finite group occurs as H_E | CONJECTURE | Q3 | — | open |
 | C19 | Bases theorem: E in a f.g. monoid ⇒ infinitely many free primes | PROOF (Chebotarev) | Finitely generated sets | `test_C19_bases_prediction`; reviewer read of the density argument | ok + TODO review |
 | C20 | Corollary: G_E trivial ⇒ infinitely many primes divide elements of E | PROOF | C19 | Reviewer read | TODO review |

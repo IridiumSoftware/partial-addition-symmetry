@@ -10,6 +10,7 @@ from refine import solve
 from pinned import pinned_primes
 from fastH import H_elements, order
 import brute
+import gap_cross_check
 
 
 def orders(G):
@@ -54,6 +55,28 @@ def test_C16_isomorphism_types():
 def test_C17_cyclic(E, n):
     G = solve(E)['H']
     assert len(G) == n and n in {order(g) for g in G}
+
+
+@pytest.mark.slow
+@pytest.mark.skipif(not gap_cross_check.gap_available(), reason='gap not on PATH')
+def test_C16_C17_gap_cross_check():
+    # Independent recomputation in GAP (scripts/gap/cross_check.g): same elements
+    # as the Python solver, and the claimed isomorphism types via IdGroup.
+    gap = gap_cross_check.run_gap()
+    assert set(gap) == {tuple(sorted(E)) for E in KNOWN}
+    for E, r in gap.items():
+        py = [{p: q for p, q in g.items() if p != q} for g in solve(E)['H']]
+        assert gap_cross_check.as_moved(r['elements']) == {frozenset(g.items()) for g in py}, E
+    # C16: {21, 55} is dihedral of order 8 on {3, 5, 7, 11}
+    assert gap[(21, 55)]['id'] == [8, 3] and gap[(21, 55)]['orbits'] == [[3, 5, 7, 11]]
+    # C16: {3, 7, 19} is S3, acting faithfully on both triples
+    r = gap[(3, 7, 19)]
+    assert r['id'] == [6, 1] and r['orbits'] == [[3, 7, 19], [5, 11, 13]]
+    assert r['orbit_actions'] == ['S3', 'S3']
+    # C17: exactly Z/3, Z/4, Z/5
+    assert gap[(99, 147, 847)]['id'] == [3, 1]
+    assert gap[(147, 207, 2527, 10051)]['id'] == [4, 1]
+    assert gap[(639, 13467, 1850047, 4920547, 36500719)]['id'] == [5, 1]
 
 
 # --- Independent implementations agree (V&V of the solver itself) -----------
