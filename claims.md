@@ -1,0 +1,45 @@
+# Claim ledger
+
+Every statement the note makes, with its tier and the check behind it. This file is the ground truth for what is claimed; the note only presents it.
+
+Tiers:
+
+- **PROOF**: short proof written in the note. Still needs an independent read before sharing.
+- **COMPUTED**: exact computation about a finite set or a finite range. Reproduced by the named test.
+- **EVIDENCE**: numerics that support a statement about infinite sets. Never stronger than that.
+- **LITERATURE**: imported from a cited source. Check the primary source, not a summary.
+- **CONJECTURE**: open.
+- **ANALOGY**: interpretive; no claim of mathematical correspondence beyond what is stated.
+
+Status: `ok` = check exists and passes; `TODO` = check still to do before sharing.
+
+| ID | Claim | Tier | Where / depends on | Check | Status |
+| --- | --- | --- | --- | --- | --- |
+| C1 | Aut(ℕ⁺, ·) ≅ Sym(P) | LITERATURE (standard) | Setup | Textbook fact; cite | TODO cite |
+| C2 | Lemma 1: G_E = {φ ∈ S_E : φ(E) = E} for every E; G_∅ = Sym(P) | PROOF | Setup | Reviewer read | TODO review |
+| C3 | Lemma 2: G_E is closed in Sym(P) | PROOF | Setup | Reviewer read | TODO review |
+| C4 | Lemma 3: every φ ∈ S_E fixes 2 (E nonempty) | PROOF | First observations | `test_C4_two_always_fixed` | ok + TODO review |
+| C5 | Lemma 4: G_E = H_E × Sym(P ∖ P(E)) | PROOF | First observations | Reviewer read | TODO review |
+| C6 | G_{1..N} = Sym(primes > 2N) | PROOF | Lemma 4 | `test_C6_initial_segments` | ok |
+| C7 | Lemma 5: pinned E gives ∏ Sym(profile classes) | PROOF | First observations | Reviewer read | TODO review |
+| C8 | Non-monotone: (3 5) ∈ G_{3,5} ∖ G_{3} | PROOF + COMPUTED | First observations | `test_..._group_orders` | ok |
+| C9 | Transfer: AU set E ⇒ G_F trivial for F ⊇ E | PROOF | First observations | Reviewer read | TODO review |
+| C10 | Powers of 2: G_E = Sym(Q′), Q′ = odd p with ord_p(2) odd | PROOF (uses LTE) | Examples | `test_C10_...`; LTE numerics in `check.py` | ok + TODO review |
+| C11 | Fibonacci numbers: G_E trivial | PROOF (uses Lengyel's valuation formula) | Examples | `test_C11_F31_example`; `check.py` (p < 3000) | TODO: verify Lengyel formula in primary source |
+| C12 | Odd primes: G_E trivial | PROOF from LITERATURE (Chen–Chen) | Examples | Re-read Chen–Chen Theorem 1 class conditions | TODO |
+| C13 | Primes, triangular numbers, primes − 1, squares: G_E trivial | LITERATURE via transfer | Examples | Squares rests on Park's statement for completely multiplicative nonnegative functions: confirm in primary source (Chung) | TODO |
+| C14 | {1} ∪ {p_k q_k} construction: G_E has factor (Z/2)^ℕ | PROOF (case check sketched) | Profinite factor | Write the case check out in full; `pairs.py` (4 terms) | TODO write out |
+| C15 | E = {5, 6, 7}: H_E = {id, (5 7)(11 13)} | COMPUTED + hand proof | Diagonal symmetry | `test_C15_diagonal_swap_567` | ok |
+| C16 | {21, 55} gives D4; {3, 7, 19} gives S3 acting on two triples | COMPUTED | Diagonal symmetry | `test_C16_isomorphism_types` | ok |
+| C17 | Z/3, Z/4, Z/5 occur exactly (directed 3-, 4-, 5-cycles) | COMPUTED | Chiral sets | `test_C17_cyclic` | ok + TODO independent check (GAP/nauty) |
+| C18 | Frucht-type: every finite group occurs as H_E | CONJECTURE | Q3 | — | open |
+| C19 | Bases theorem: E in a f.g. monoid ⇒ infinitely many free primes | PROOF (Chebotarev) | Finitely generated sets | `test_C19_bases_prediction`; reviewer read of the density argument | ok + TODO review |
+| C20 | Corollary: G_E trivial ⇒ infinitely many primes divide elements of E | PROOF | C19 | Reviewer read | TODO review |
+| C21 | Free shares below 10⁶: 0.292 (base 2), ≈1/3 (3, 5, 6, 10), 0.130, 0.063, 0.031 | COMPUTED; compare LITERATURE (Hasse 7/24; Pappalardi) | Finitely generated sets | `test_C21_density_base2_near_hasse` (slow); compare others with Pappalardi's formulas | ok (base 2) + TODO |
+| C22 | Fibonacci and Lucas numbers reach every prime below 20,000 | COMPUTED | Q1 | `exp_bases.py` | TODO: add test |
+| C23 | Collapse within reach is immediate: primes ≤ N (N ≤ 10⁴), squares (N ≤ 10⁵) | COMPUTED (finite) / CONJECTURE (general) | Q5 | `exp_rate.py`, `exp_chart.py` | TODO: add regression test at small N |
+| C24 | Random sets: Σ p_n = ∞ ⇒ G_E trivial a.s. | CONJECTURE; EVIDENCE (30 samples per rate) | Q8 | `exp_rate.py` (seed 12345) | open |
+| C25 | Rigidity does not imply defining + (Maurin's structure) | PROOF from LITERATURE | Logic thread | Re-read Maurin abstract and theorem | TODO |
+| C26 | Bases theorem's divisibility step is classical (Moree–Sury, Pappalardi) | LITERATURE | Prior work | Check the cited statements | TODO |
+| C27 | Physics, chemistry, sampling and closure connections | ANALOGY (tiers as labelled in the note) | Implications | — | n/a |
+| C28 | Novelty of G_E and of the bases-theorem consequence | LITERATURE search (focused, not exhaustive) | Related work | MathSciNet / zbMATH search | TODO before sharing |

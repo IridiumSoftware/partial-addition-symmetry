@@ -1,0 +1,1 @@
+Put the research note here: in the Claude doc "Partial Addition and Multiplicative Symmetry", use the Export menu, choose Markdown, and save it as `note/partial-addition-symmetry.md`. Commit it, and re-export after each edit session so git tracks changes to the note.
