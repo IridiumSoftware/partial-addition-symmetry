@@ -2,3 +2,4 @@ __pycache__/
 .pytest_cache/
 .venv/
 CLAUDE.local.md
+.paper-index.json
