@@ -3,7 +3,7 @@
     "Stop": [
       {
         "hooks": [
-          { "type": "command", "command": "python -m pytest -q -x -m \"not slow\" 1>&2 || exit 2" }
+          { "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/.venv/bin/python -m pytest -q -x -m \"not slow\" 1>&2 || exit 2" }
         ]
       }
     ]
