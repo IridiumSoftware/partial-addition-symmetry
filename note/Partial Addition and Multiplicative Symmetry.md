@@ -1,0 +1,221 @@
+# Partial Addition and Multiplicative Symmetry
+
+Dec 3, 2026 · @Aaron
+
+## Summary
+
+Allowing addition only on a subset E of the positive integers gives a closed group G\_E of prime permutations. It sits between Sym(ℕ), with no addition, and the trivial group, with full addition. Sets already known as "additive uniqueness sets" give a trivial G\_E.
+
+The open territory is what G\_E looks like when E is weaker, and how it relates to decidability. Elementary examples below show G\_E can be trivial. It can contain a full copy of Sym(ℕ) even when E is exponentially sparse (the powers of 2). And it can have an infinite profinite factor, (Z/2)^ℕ. Any E inside a finitely generated multiplicative monoid keeps a copy of Sym(ℕ), so rigidity needs infinitely many primes.
+
+Three structural points come out. The automorphism version is strictly more rigid than additive uniqueness: odd primes and Fibonacci numbers fail as uniqueness sets, yet both give a trivial G\_E. The map E ↦ G\_E is not monotone. And rigidity and decidability come apart: multiplication plus the order on primes is rigid, yet its theory is decidable (Maurin 1997).
+
+## Motivation
+
+This note tracks two thresholds: where symmetry dies, and where decidability dies. They do not line up, and the gap between them gives a new handle on where arithmetic goes wild.
+
+**The core puzzle.** Each operation alone is simple. Addition on ℕ has no symmetry, and multiplication has Sym(P), an uncountable group. Together they are rigid. Partial addition fills in the region between, which the literature search behind this note did not find mapped. That region is where the hard prime problems live: Goldbach's conjecture already enters Chen–Chen's proof, and twin primes enter Question 5.
+
+**A finer invariant.** Additive uniqueness asks a yes-or-no question: is the identity the only solution? G\_E is a group, so it records how much freedom survives, not just whether any does. It also sees structure that size misses. Up to 10¹² there are 58 Fibonacci numbers and 40 powers of 2, and both counts grow like a constant times log x. Yet one set leaves no symmetry, and the other leaves a full copy of Sym(ℕ).
+
+**A handle on wildness.** Defining addition forces rigidity, but rigidity does not force defining addition. Maurin's structure (ℕ, ·, <\_P) is rigid, yet its theory is decidable; Robinson's (ℕ, ·, S) is rigid and undecidable. G\_E measures the first threshold exactly. The family (ℕ, ·, R\_E) is therefore a laboratory for asking where the second threshold falls, and why the two come apart.
+
+## Setup
+
+The objects are the groups G\_E, defined as automorphism groups so that they are genuinely groups. Write ℕ⁺ for the positive integers and P for the primes.
+
+Every permutation σ of P extends to a unique completely multiplicative bijection φ\_σ of ℕ⁺, and every automorphism of (ℕ⁺, ·) arises this way. So Aut(ℕ⁺, ·) ≅ Sym(P), with the topology of pointwise convergence. For E ⊆ ℕ⁺, the partial addition table on E is the ternary relation
+
+```latex
+R_E = \{\, (a,\, b,\, a+b) \;:\; a, b \in E \,\}
+```
+
+Define G\_E = Aut(ℕ⁺, ·, R\_E), viewed as a subgroup of Sym(P). Also write S\_E for the set of automorphisms φ satisfying φ(a+b) = φ(a) + φ(b) for all a, b ∈ E.
+
+**Lemma 1 (characterization).** For every E, φ ∈ G\_E if and only if φ(E) = E and φ is additive on E. So G\_E = {φ ∈ S\_E : φ(E) = E}; in particular G\_∅ = Sym(P).
+
+*Proof.* E is the set of first coordinates of R\_E, so an automorphism preserves E, and it is additive on E by definition. Conversely, if φ(E) = E and φ is additive on E, write a = φ(a′), b = φ(b′); then φ(a′ + b′) = a + b, so φ⁻¹ is additive on E too. ∎
+
+**Lemma 2.** G\_E is a closed subgroup of Sym(P).
+
+*Proof.* φ\_σ(n) depends only on σ at the primes dividing n. Each condition in Lemma 1 therefore involves finitely many values of σ or σ⁻¹, so G\_E is an intersection of clopen sets. ∎
+
+**Why the relation, not the equation.** The number-theory literature uses the functional equation alone, without φ(E) = E. The sets S\_E need not be closed under composition, so they are not groups in general. They still matter here because G\_F ⊆ S\_E whenever E ⊆ F.
+
+## First observations
+
+These are elementary, and the literature search behind this note did not turn them up. Each was sanity-checked by computer on small primes.
+
+**Lemma 3 (2 is always pinned).** If E is nonempty, every φ ∈ S\_E fixes 2.
+
+*Proof.* Take a ∈ E. Then φ(2)φ(a) = φ(2a) = φ(a + a) = 2φ(a), and φ(a) ≠ 0. ∎
+
+**Lemma 4 (free primes split off).** Let D = E ∪ (E + E), and let P(E) be the primes dividing some element of D. Then G\_E = H\_E × Sym(P ∖ P(E)), where H\_E is the part of G\_E fixing P ∖ P(E) pointwise.
+
+*Proof.* Each φ ∈ G\_E maps D onto D, so σ preserves P(E). Any σ fixing P(E) pointwise fixes D pointwise, so it lies in G\_E. Splitting each σ ∈ G\_E into its two halves gives the product. ∎
+
+So any finite E leaves infinitely many primes free, and G\_E contains a copy of Sym(ℕ). That is why bounded addition goes nowhere. For example, G\_{1,…,N} is exactly Sym(primes > 2N), because additivity forces φ(n) = n for every n ≤ 2N.
+
+**Lemma 5 (pinned sets give Young subgroups).** Call E *pinned* if every φ ∈ G\_E fixes E pointwise, not merely maps E onto itself. Give each prime p its valuation profile (v\_p(d)) for d ∈ D. If E is pinned, G\_E is the product of Sym(C) over the classes C of primes with equal profiles.
+
+*Proof.* If φ ∈ G\_E fixes E pointwise, it fixes E + E too, since φ(a + b) = φ(a) + φ(b) = a + b. And φ\_σ fixes d exactly when v\_σ(p)(d) = v\_p(d) for every p, so σ preserves every profile. Conversely, a σ that preserves every profile fixes D pointwise, so it maps E onto E and is additive on E. ∎
+
+For pinned E this gives a clean trichotomy. G\_E is trivial when profiles separate all primes. It is profinite when every class is finite. Otherwise it contains Sym(C) for an infinite class C.
+
+**Non-monotonicity.** E ↦ G\_E is not order-reversing. For E = {3}, Lemma 1 forces φ(3) = 3, and the only sum, 6 = 3 + 3, adds nothing beyond Lemma 3; so G\_{3} = Sym(P ∖ {2, 3}). For E = {3, 5}, φ may fix or swap 3 and 5, and the sums 6, 8 and 10 add nothing more, since the swap fixes 8 = 3 + 5. So (3 5) lies in G\_{3,5} but not in G\_{3}, although {3} ⊆ {3, 5}. It does lie in S\_{3}, which drops the condition φ(E) = E; Question 4 is about that gap. On pinned sets, E ↦ G\_E is order-reversing.
+
+**Diagonal symmetry.** Pinned sets give products of symmetric groups, but other sets need not. Take E = {5, 6, 7}. φ must map 6 into E, so it fixes 3. Swapping 5 and 7 is allowed, but it swaps the sums 11 = 5 + 6 and 13 = 6 + 7, so 11 and 13 must swap too. The constrained part is {id, (5 7)(11 13)}: one diagonal swap, not a product of symmetric groups.
+
+An exact computer search over small finite sets found more of these. E = {21, 55} gives the dihedral group of order 8 on {3, 5, 7, 11}. E = {3, 7, 19} gives S₃ acting on two triples at once, {3, 7, 19} and {5, 11, 13}, through the sums 10, 22 and 26.
+
+**Chiral sets and cyclic groups.** Odd order does occur. Read rᵢrⱼ² as an arrow from rᵢ to rⱼ. Then E = {147, 847, 99} = {3·7², 7·11², 11·3²} is a directed triangle on 3, 7 and 11, whose only symmetries are its rotations. A swap such as 3 ↔ 7 sends 147 to 3²·7 = 63, which is not in E.
+
+The sums are 246 = 2·3·41, 994 = 2·7·71 and 946 = 2·11·43. So the rotation 3→7→11 extends by 41→71→43. Each sum has exactly one private prime, which pins it, so the constrained part is exactly Z/3. Other triples work the same way, such as (3, 7, 19) and (3, 11, 19).
+
+A directed 4-cycle gives Z/4 the same way. For 3→7→19→23→3, E = {147, 2527, 10051, 207}. Every pairwise sum has exactly one prime outside the cycle and 2, and the constrained part is exactly Z/4, checked by computer. A directed 5-cycle gives Z/5: for 3→67→271→367→71→3, E = {13467, 4920547, 36500719, 1850047, 639}.
+
+The encoding also explains the earlier examples: {21, 55} = {3·7, 5·11} is two undirected edges, whose symmetry group has order 8. It suggests a Frucht-type statement: every finite group is the constrained part of some finite E.
+
+The obstacle is a kernel effect. When two elements share no prime, their sum usually has several private primes, and two with equal exponents can be swapped freely. Unfiltered tests of directed 4- and 6-cycles gave Z/2 × Z/2 and S₃, not Z/4 and Z/6. The fix is a shape condition. Each sum of neighbouring arrows should be 2^e × (their shared prime) × one new prime, and each other sum 2^f × one new prime, with e and f constant around the cycle. Every 5-cycle found with this shape gave exactly Z/5.
+
+**Finitely generated sets never become rigid.** Let S be the multiplicative monoid generated by positive integers b₁, …, b\_k, and let E ⊆ S be nonempty. If p is an odd prime dividing no b\_i, and every b\_i has odd order mod p, then p divides no element of D.
+
+*Proof.* Elements of S are units mod p. If p divided x + y with x, y ∈ S, then −1 ≡ y/x would lie in the subgroup generated by the b\_i. That subgroup has odd order, but −1 has order 2. ∎
+
+Such primes are plentiful. Every prime p ≡ 3 mod 4 at which each b\_i is a quadratic residue qualifies, since each order then divides the odd number (p − 1)/2. Chebotarev's theorem gives these primes positive density, because Q(√b₁, …, √b\_k) is real and so does not contain i. By Lemma 4, G\_E contains a copy of Sym(ℕ).
+
+**Corollary.** If G\_E is trivial, infinitely many primes divide elements of E. Powers of any integer, and sets like {2^a 3^b}, can never be rigid.
+
+A computer check matched the predicted free primes exactly, for every prime below 3000 and eight base sets. Below 10⁶, the share of primes left free is 0.292 for powers of 2, close to Hasse's density 7/24, and about 1/3 for powers of 3, 5, 6 or 10. For the bases {2, 3}, {2, 3, 5} and {2, 3, 5, 7} it is 0.130, 0.063 and 0.031. Each extra base roughly halves the free share but never removes it.
+
+**Prior work.** The divisibility step is classical in spirit. A prime p not dividing ab divides some a^k + b^k exactly when a/b has even order mod p, and Moree and Sury (2007) compute densities of such primes. Pappalardi (2015) computes, for any finitely generated group of rationals, the density of primes at which the reduction's order is divisible by a given m; m = 2 gives the complement of the free share here. What appears new is the consequence for G\_E.
+
+**Transfer.** If E is an additive uniqueness set for some class of functions containing every φ\_σ, then G\_F is trivial for every F ⊇ E, because G\_F ⊆ S\_E = {id}.
+
+### Examples
+
+| E | G\_E | Reason |
+| --- | --- | --- |
+| {3, 5} | Z/2 × Sym(P ∖ {2, 3, 5}) | Lemma 4; the swap fixes 8 = 3 + 5 |
+| {1, …, N} | Sym(primes > 2N) | Lemma 4 |
+| Powers of 2 | Sym(Q′), Q′ = odd primes p with ord\_p(2) odd | Lemma 5 plus lifting the exponent (below) |
+| Fibonacci numbers | Trivial | Lemma 5 plus lifting the exponent (below) |
+| Odd primes | Trivial | Chen–Chen: the only other solution, g₂, is not injective |
+| Primes; triangular numbers; primes − 1 | Trivial | Transfer from Spiro; Chung–Phong; Park |
+| Squares | Trivial | Transfer: an AU set for completely multiplicative nonnegative functions (as stated by Park) |
+| {1} ∪ {p\_k q\_k} (constructed) | Has a factor (Z/2)^ℕ | Lemma 5 (below) |
+
+**Powers of 2.** φ fixes 2, hence every 2^k, so it must fix every 2^c + 1. Odd primes with ord\_p(2) odd never divide 2^c + 1, so they are free; they include every prime ≡ 7 mod 8. If ord\_p(2) = 2c, any prime with the same profile has the same order.
+
+Lifting the exponent says that for an odd prime r dividing 2^c + 1 and odd k, v\_r(2^(ck) + 1) = v\_r(2^c + 1) + v\_r(k). Taking k = p raises the valuation for p but not for any other r. So σ(p) = p, and G\_E = Sym(Q′). The set is exponentially sparse, yet G\_E contains a copy of Sym(ℕ).
+
+**Fibonacci numbers.** φ(1) = 1, and F\_(n+1) = F\_n + F\_(n−1) gives φ(F\_n) = F\_n by induction. Every prime divides some Fibonacci number, so no prime is free. Primes in one class share a rank of apparition z.
+
+For odd p ≠ 5, v\_p(F\_(zk)) = v\_p(F\_z) + v\_p(k), so k = p separates p from any other prime of rank z. Hence G\_E is trivial. Park's counterexample to additive uniqueness uses F\_31 = 557 · 2417, two primes of rank 31. Complete multiplicativity rules that out: v\_557(F\_(31·557)) = 2 but v\_2417(F\_(31·557)) = 1.
+
+Both sets grow exponentially, yet one is far from rigid and the other is fully rigid. The difference is covering: every prime divides some Fibonacci number, but not every prime divides some 2^c + 1.
+
+**A profinite factor.** Choose distinct odd primes p\_n, q\_n inductively, by Dirichlet's theorem and the Chinese remainder theorem:
+
+- p\_n ≡ q\_n ≡ 1 mod every earlier p\_k and q\_k;
+- p\_n and q\_n divide no element of D for the earlier terms, and no earlier m\_k + 1;
+- p\_n ≡ 1 and q\_n ≡ 2^n − 1 mod 2^(n+1), so m\_n = p\_n q\_n has v\_2(m\_n + 1) = n.
+
+Let E = {1} ∪ {m\_n}. Take φ ∈ G\_E. By Lemma 1, φ maps E onto E, and φ(1) = 1, so φ(m\_n) = m\_j for some j. Since φ fixes 2, it preserves v\_2, so j = v\_2(m\_j + 1) = v\_2(φ(m\_n + 1)) = v\_2(m\_n + 1) = n. So E is pinned. A case check shows p\_k and q\_k divide only m\_k and 2m\_k in D, each once. So {p\_k, q\_k} is a profile class, and G\_E has the direct factor ∏ Sym{p\_k, q\_k} ≅ (Z/2)^ℕ.
+
+The other classes are not controlled. In a computed four-term truncation, extra non-singleton classes appear among the primes of the sums. Whether some E makes G\_E itself infinite and profinite is Question 2.
+
+## Related work
+
+The closest literature is on additive uniqueness (AU) sets. It asks a yes-or-no question about functional equations; no paper found studies the group that survives.
+
+| Work | Set E | Result |
+| --- | --- | --- |
+| [Spiro 1992](<https://doi.org/10.1016/0022-314X(92)90022-H>) | Primes | AU for multiplicative f with f(p₀) ≠ 0 at some prime; she coined the term and posed the open questions |
+| [Chung–Phong 1999](https://ar5iv.labs.arxiv.org/html/1710.04798) (via Park) | Triangular, tetrahedral numbers | AU for all multiplicative functions |
+| [Chen–Chen 2010](https://publi.math.unideb.hu/paper/1460/download/10_5486_PMD_2010_4417.pdf) | Odd primes | Exactly two solutions, n ↦ n and g₂ (1 on odd n, 2 on even n); answers two of Spiro's questions negatively |
+| [Park 2016](https://arxiv.org/pdf/1612.00897) | Squares | Not AU for sums of two (Chung); AU for sums of k ≥ 3 |
+| [Park 2020](https://arxiv.org/abs/1708.03037) | Primes − 1 | AU for all multiplicative functions, at the density of the primes |
+| [Park 2026](https://arxiv.org/abs/2609.08137) | Fibonacci numbers | Not AU, even with positive integer values; answers another Spiro question |
+
+There are many further variants: shifted equations f(p + q + n₀), k-fold sums, and pentagonal and hexagonal numbers. Kátai's older notion of [sets of uniqueness](https://rd.springer.com/chapter/10.1007/978-3-0348-7023-8_11) is the analogue for additive functions.
+
+Three differences make G\_E a new object rather than a repackaging. The AU literature allows any multiplicative function, not only bijective, completely multiplicative ones. It drops the condition φ(E) = E, so its solution sets are not groups. And it asks only whether the identity is unique. The transfer lemma is the bridge: every AU result gives a trivial G\_E, but not conversely (odd primes, Fibonacci numbers).
+
+**Noncommutative geometry.** Two of Connes's constructions start, as this note does, from the multiplicative structure of the integers. Bost and Connes (1995) built a quantum statistical system whose partition function is the Riemann zeta function. At inverse temperature 1 it has a phase transition that spontaneously breaks a symmetry group isomorphic to the Galois group of the maximal abelian extension of Q. Connes and Consani's arithmetic site (2014) is a topos dual to the multiplicative monoid of positive integers, with the tropical semiring as its structure sheaf; its points recover the adele class space behind their approach to the Riemann hypothesis.
+
+The symmetries there are not the Sym(P) studied here, so the link is thematic: each asks what remains of multiplicative symmetry once additive structure comes back. A partial addition table is an elementary, exactly computable version of that question, and a natural point of contact with both programmes.
+
+## The logic thread
+
+Rigidity is a weaker threshold than defining addition, and known results already separate the two. Any expansion of (ℕ, ·) that defines + is rigid, because Aut(ℕ, +, ·) is trivial. The converse fails.
+
+| Structure | Automorphisms | Defines +? | Theory | Source |
+| --- | --- | --- | --- | --- |
+| (ℕ, ·), Skolem arithmetic | Sym(P) | No | Decidable | [Skolem; Mostowski 1952](https://en.wikipedia.org/wiki/Skolem_arithmetic) |
+| (ℕ, ·, <\_P), order on primes only | Trivial | No | Decidable | [Maurin 1997](https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/theory-of-integer-multiplication-with-order-restricted-to-primes-is-decidable/44FF4D5D1B5A054B18123DAB8EB06961) |
+| (ℕ, ·, <\_Π), order on prime powers | Trivial | Yes | Undecidable | [Bès–Richard 1998](https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/undecidable-extensions-of-skolem-arithmetic/652C70229877D78E1ABE445B4491D912) |
+| (ℕ, ·, S) or (ℕ, ·, <) | Trivial | Yes | Undecidable | Robinson 1949 |
+
+Maurin's structure is rigid, since an order-automorphism of the primes is the identity. It cannot define +, because its theory is decidable and arithmetic's is not. So a trivial G\_E is necessary for (ℕ, ·, R\_E) to define addition, but not sufficient. Bès and Richard also show that coprimality plus the order on primes and their squares is already undecidable.
+
+The mirror image is addition plus a little multiplicative information. [Bateman, Jockusch and Woods (1993)](https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/decidability-and-undecidability-of-theories-with-a-predicate-for-the-primes/58C09C04699689A1CFA6FB750600F298) showed that (ℕ, +, P) defines multiplication, assuming Dickson's conjecture. A [November 2026 preprint by Nieuwveld](https://arxiv.org/abs/2611.32977) proves its theory undecidable unconditionally, without defining multiplication. The structure (ℕ, ·, R\_P) studied here is the dual: all of multiplication, plus addition on primes only.
+
+Julia Robinson asked whether successor and coprimality define all of arithmetic. That question led to the [Erdős–Woods conjecture](https://arxiv.org/pdf/math/0312440): there is a k such that n is determined by the radicals of n, n + 1, …, n + k. Woods also proved [Th(ℕ, S, ⊥) undecidable](https://www.lacl.fr/cegielski/papers/Cegielski_R_2013.pdf). It is the same theme as G\_E in another form: how much additive information pins down multiplicative structure.
+
+## Open questions
+
+1. **Triviality criterion.** Call E covering if every prime divides some element of D. By Lemma 4, a trivial G\_E leaves at most one prime uncovered. For pinned E, does covering force G\_E to be trivial? Every set inside a finitely generated monoid fails covering (above). Fibonacci and Lucas numbers satisfy it for every prime below 20,000, checked by computer. For Lucas-type sets (other Lucas sequences, powers of an integer b), lifting the exponent suggests covering is the whole story. Is there a pinned, covering E with a non-singleton profile class?
+2. **The profinite regime.** Is there an E with G\_E infinite and profinite, for instance G\_E ≅ (Z/2)^ℕ exactly? The construction above gives (Z/2)^ℕ as a factor, but leaves the other classes uncontrolled.
+3. **A Galois-style dictionary.** Which closed subgroups of Sym(P) occur as G\_E? Every G\_E is closed (Lemma 2) and fixes 2 (Lemma 3), and pinned sets give products of symmetric groups (Lemma 5). Every closed subgroup of Sym(P) is the automorphism group of some structure, so the question is whether partial addition tables are enough. Test cases: every partition of P ∖ {2}, and (Z/2)^ℕ alone. Finite sets already give groups that are not products of symmetric groups (Diagonal symmetry, above). Cyclic groups of order 3, 4 and 5 do occur (Chiral sets and cyclic groups, above). Does every finite group occur, as a Frucht-type theorem would say? Guaranteeing sums with one private prime each may need prime-value hypotheses in the style of Schinzel's Hypothesis H. A true dictionary also needs a correspondence. The relation "φ is additive on the pair (a, b)" gives a Galois connection between sets of pairs and sets of automorphisms. Which of its closed sets are groups, and do they match the realizable G\_E?
+4. **Group versus equation.** Always G\_E ⊆ S\_E ∩ Aut, and the two can differ: for E = {3}, the right side is the stabilizer of 2, while G\_E also fixes 3. Is there an E with G\_E trivial but S\_E ∩ Aut nontrivial?
+5. **Rate of collapse.** Let ρ\_E(N) count the primes fixed by all of G\_(E ∩ \[1, N\]). Computation says that, within reach, collapse is immediate. For the primes up to N, every prime dividing some element of D was pinned at every N tested, up to 10⁴. The only prime above N in reach is a twin, such as 31 = 29 + 2 at N = 30. Squares behaved the same up to 10⁵. Sparse sets keep a few unpinned primes at the frontier: 29 and 113 from 2¹⁴ + 1 = 5·29·113 for powers of 2, and four primes for Fibonacci numbers at 10⁵. So the rate is governed by reach. Can immediate collapse be proved for primes and squares, and how fast does reach grow for sparse sets?
+6. **Definability and decidability.** For E = primes, Fibonacci numbers, or powers of 2, is Th(ℕ, ·, R\_E) decidable? Does it define +? A rigid but decidable case would be a Maurin-type phenomenon inside this family.
+7. **Variants.** Asymmetric partial addition R\_(A,B) = {(a, b, a + b) : a ∈ A, b ∈ B}; successor is R\_(ℕ,{1}), which already defines + (Robinson). k-fold sums, matching k-additive uniqueness. Other unique-factorization monoids, such as the Gaussian integers or F\_q\[t\], where units add symmetry.
+8. **Random sets.** Put each n in E independently with probability p\_n. If Σ p\_n is finite, E is finite almost surely, and G\_E contains Sym(ℕ) by Lemma 4. Conjecture: if Σ p\_n diverges, G\_E is trivial almost surely. That includes p\_n = 1/n, which gives about log x members up to x, as thin as the Fibonacci numbers. Heuristic: each prime r should divide infinitely many sums a + b, roughly a fraction 1/r of them, and two primes should almost never share a profile. Both steps still need proof, since small elements of E can create early coincidences. The hardest step is pinning: ruling out symmetries that move E itself. Evidence from 30 random sets per rate, truncated at N = 10² to 10⁶: the share of the 25 primes below 100 that get pinned stays at 0.07 for p\_n = 1/n², where E is finite. For p\_n = 1/n it climbs 0.35, 0.54, 0.65, 0.75, 0.80, and for p\_n = n^(−0.75) it reaches 1.00 by N = 10⁵. If the conjecture holds, the threshold is simply finite versus infinite, and infinite sets that keep symmetry, like the powers of 2, need arithmetic structure. A finer version compares the rate ρ\_E(N) of Question 5 for random E with the primes and the Fibonacci numbers. Questions 3 and 8 fit together: Question 8 asks what a typical set does, and Question 3 classifies the structured sets that escape it.
+9. **Construction history and rigidity.** Assembly theory (Sharma, Cronin and colleagues, 2023) scores an object by the fewest joining steps needed to build it, reusing parts already built. For integers built by addition, this is the shortest addition chain. The powers of 2 and the Fibonacci numbers up to N each cost a constant times log N steps, yet one keeps Sym(ℕ) and the other is rigid, so plain assembly cost does not track G\_E. A refinement that separates mixing steps, a + b with a ≠ b, from doubling steps, a + a, might. One half already follows from the bases theorem: a set built only by doubling from finitely many seeds lies in a finitely generated monoid, so it can never be rigid. Does enough mixing force rigidity, and does a mixing index predict ρ\_E(N)? Arithmetic is the cheap test bed. If the pattern holds, the chemical version would compare joining a fragment to a copy of itself with joining distinct fragments, and ask whether mixing predicts which atoms end up inequivalent. Assembly theory's claims about selection are disputed; Abrahão and colleagues argue it reduces to Lempel–Ziv-type compression. This question uses only its combinatorics.
+
+## Implications
+
+Beyond number theory, the note offers an exactly computable model of one phenomenon: a large symmetry broken by a coupling that is only partly switched on. Each connection below is labelled by how firm it is.
+
+**Physics: degeneracy** *(precise correspondence).* Profile classes behave like degenerate levels. Each d ∈ D acts as an observable with value v\_p(d) on the prime p. For pinned E, G\_E is trivial exactly when these observables separate all primes, like a complete set of commuting observables. The Fibonacci argument is a perturbation lifting a degeneracy: 557 and 2417 agree until F\_(31·557) splits them. Primes the powers of 2 never reach act like a decoupled sector that keeps its full symmetry.
+
+**Physics: diagonal breaking** *(precise correspondence).* In E = {5, 6, 7}, swapping 5 and 7 forces 11 and 13 to swap. This is breaking to a diagonal subgroup, the pattern of chiral symmetry breaking, where SU(N) × SU(N) breaks to the diagonal SU(N). A coupling between two sectors locks their symmetries together.
+
+**Physics: realizability as an isotropy question** *(precise correspondence).* In Landau theory and Higgs model-building, a given representation can break a symmetry only to its isotropy subgroups, and not every subgroup qualifies. Question 3 asks the same of partial addition tables. So far Z/3, Z/4 and Z/5 occur; a Frucht-type theorem would mean partial addition tables can produce every finite breaking pattern, unlike a single fixed representation.
+
+**Chemistry: equivalent atoms and canonical labelling** *(precise correspondence).* Profile classes are what the Morgan algorithm, or colour refinement, computes for atoms in a molecular graph. For pinned E the refinement is exact, with classes equal to orbits; for other sets it is not, as the diagonal and dihedral examples show. For finite E, H\_E is the automorphism group, restricted to the primes, of a coloured graph: primes and elements of D as vertices, exponent-labelled edges, the addition triples, and E marked. Tools such as nauty or bliss could therefore push the Question 3 search far past brute force.
+
+**Measurement and sampling: identifiability and aliasing** *(strong analogy).* Lay out primes against elements of D, filled with valuations. For pinned E, G\_E is trivial exactly when all rows differ: a separating design, as in group testing and identifying codes. The powers of 2 are a structured design with a blind spot. Primes where 2 has odd order sit in its null space, much as regular sampling aliases some frequencies. Question 8 is the compressed-sensing lesson in arithmetic form: random designs identify generically, while structured ones can alias. That is why density does not decide the outcome.
+
+**Logic, statistics and learning: identifiable versus tractable** *(precise in logic; analogy beyond).* Maurin's structure tells every element apart, yet its theory is decidable and cannot define addition. Statistics shows the same split: a model can be identifiable while estimation stays intractable. Likewise, removing parameter symmetries in a neural network does not make training easy. So "where arithmetic goes wild" concerns expressive power, meaning the ability to define addition, not symmetry. The family (ℕ, ·, R\_E) is a place to measure that gap.
+
+**Closure and structure** *(speculative).* Closing multiplication under a little addition forces rigidity. What survives is built from products of symmetric groups and diagonal pieces, the same building blocks as gauge groups and their breaking patterns. Whether the resemblance is more than structural is open. The rigorous anchor is Question 3: which breaking patterns can partial couplings produce, and which can never occur? There is precedent for tying Rosen's closure to ring structure: Letelier and colleagues (2006) built an algebraic (M,R) system on Z₁₂, where distributivity and invertible elements supply the replacement map, though they do not study symmetry. In category theory, distributivity is Beck's distributive law, which makes the ring monad the composite of the monoid and abelian-group monads. That gives a precise language for closing multiplication under addition.
+
+## References
+
+- Abrahão, F. S., Hernández-Orozco, S., Kiani, N. A., Tegnér, J., Zenil, H. (2024). [Assembly theory is an approximation to algorithmic complexity based on LZ compression that does not explain selection or evolution](https://arxiv.org/abs/2403.06629). arXiv:2403.06629.
+- Bateman, P. T., Jockusch, C. G., Woods, A. R. (1993). [Decidability and undecidability of theories with a predicate for the primes](https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/decidability-and-undecidability-of-theories-with-a-predicate-for-the-primes/58C09C04699689A1CFA6FB750600F298). *J. Symbolic Logic* 58, 672–687.
+- Beck, J. (1969). Distributive laws. In *Seminar on Triples and Categorical Homology Theory*, Lecture Notes in Mathematics 80, Springer. See [nLab: distributive law](https://ncatlab.org/nlab/show/distributive+law).
+- Bès, A., Richard, D. (1998). [Undecidable extensions of Skolem arithmetic](https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/undecidable-extensions-of-skolem-arithmetic/652C70229877D78E1ABE445B4491D912). *J. Symbolic Logic* 63(2), 379–401.
+- Bost, J.-B., Connes, A. (1995). [Hecke algebras, type III factors and phase transitions with spontaneous symmetry breaking in number theory](https://portal.mardi4nfdi.de/wiki/Publication:1906920). *Selecta Mathematica (N.S.)* 1, 411–457.
+- Cegielski, P., Richard, D. (2013). [Notes on Alan Woods's results on successor and coprimality](https://www.lacl.fr/cegielski/papers/Cegielski_R_2013.pdf) (PDF).
+- Chen, K.-K., Chen, Y.-G. (2010). [On f(p) + f(q) = f(p + q) for all odd primes p and q](https://publi.math.unideb.hu/paper/1460/download/10_5486_PMD_2010_4417.pdf). *Publ. Math. Debrecen* 76(4), 425–430.
+- Chung, P. V., Phong, B. M. (1999). Additive uniqueness sets for multiplicative functions. *Publ. Math. Debrecen* 55, 237–243.
+- Connes, A., Consani, C. (2014). [The arithmetic site](https://arxiv.org/abs/1405.4527). *C. R. Math. Acad. Sci. Paris* 352, 971–975.
+- Kátai, I. (2000). [Continuous homomorphisms as arithmetical functions, and sets of uniqueness](https://rd.springer.com/chapter/10.1007/978-3-0348-7023-8_11). In *Number Theory*, Birkhäuser.
+- Lengyel, T. (1995). The order of the Fibonacci and Lucas numbers. *Fibonacci Quarterly* 33, 234–239. (The valuation formula used above.)
+- Letelier, J.-C., Soto-Andrade, J., Guíñez Abarzúa, F., Cornish-Bowden, A., Cárdenas, M. L. (2006). [Organizational invariance and metabolic closure: analysis in terms of (M,R) systems](https://pleiad.cl/_media/bic2007/papers/jtb_closurerosen.pdf). *J. Theoretical Biology* 238, 949–961.
+- Maurin, F. (1997). [The theory of integer multiplication with order restricted to primes is decidable](https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/theory-of-integer-multiplication-with-order-restricted-to-primes-is-decidable/44FF4D5D1B5A054B18123DAB8EB06961). *J. Symbolic Logic* 62(1), 123–130.
+- Moree, P., Sury, B. (2007). [Primes in a prescribed arithmetic progression dividing the sequence a^k + b^k](https://arxiv.org/abs/math/0703925). arXiv:math/0703925.
+- Nieuwveld, J. (2026). [On Presburger arithmetic expanded with prime numbers](https://arxiv.org/abs/2611.32977). arXiv:2611.32977 (preprint).
+- Pappalardi, F. (2015). [Divisibility of reduction in groups of rational numbers](https://www.ams.org/mcom/2015-84-291/S0025-5718-2014-02872-X/). *Math. Comp.* 84, 385–407.
+- Park, P.-S. (2016). [k-additive uniqueness of the set of squares for multiplicative functions](https://arxiv.org/abs/1612.00897). arXiv:1612.00897.
+- Park, P.-S. (2017). [k-additive uniqueness of triangular numbers](https://ar5iv.labs.arxiv.org/html/1710.04798). arXiv:1710.04798.
+- Park, P.-S. (2020). [Additive uniqueness of PRIMES − 1 for multiplicative functions](https://arxiv.org/abs/1708.03037). *Int. J. Number Theory*.
+- Park, P.-S. (2026). [The Fibonacci numbers are not an additive uniqueness set for multiplicative functions](https://arxiv.org/abs/2609.08137). arXiv:2609.08137 (preprint).
+- Robinson, J. (1949). Definability and decision problems in arithmetic. *J. Symbolic Logic* 14, 98–114.
+- Sharma, A., Czégel, D., Lachmann, M., Kempes, C. P., Walker, S. I., Cronin, L. (2023). [Assembly theory explains and quantifies selection and evolution](https://pmc.ncbi.nlm.nih.gov/articles/PMC10567559). *Nature*.
+- Spiro, C. A. (1992). Additive uniqueness sets for arithmetic functions. *J. Number Theory* 42, 232–246.
+- Waldschmidt, M. [Open Diophantine problems](https://arxiv.org/abs/math/0312440). arXiv:math/0312440.
