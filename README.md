@@ -11,6 +11,8 @@ Which symmetries of (ℕ⁺, ·) survive when addition is allowed only on a set 
 | `scripts/` | Solvers and experiment scripts; see `scripts/README.md` |
 | `tests/test_claims.py` | Checks for the COMPUTED claims, named by claim ID |
 | `results/` | Experiment outputs (generated, never hand-edited) |
+| `reviews/` | Claim review records, one file per review session |
+| `.github/workflows/` | CI: full test suite, GAP included |
 | `.claude/` | Claude Code settings: a Stop hook that runs the fast tests, and a read-only claim reviewer |
 
 ## Setup
@@ -20,6 +22,8 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python -m pytest -q
 ```
+
+The GAP cross-check (`test_C16_C17_gap_cross_check`) needs `gap` on PATH, with the smallgrp package for `IdGroup`. Without it the test is skipped, not failed. Install it with `brew install gap` on macOS or `sudo apt-get install gap` on Ubuntu. CI (`.github/workflows/tests.yml`) installs GAP and runs the full suite on every push and pull request.
 
 ## Before sharing with colleagues
 
