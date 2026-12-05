@@ -7,6 +7,7 @@ Requires Python 3 with `sympy` and `numpy` (`counts.py` optionally uses `primeco
 | `check.py` | Brute-force G_E for tiny sets; powers of 2 free class (primes 7 mod 8); lifting-the-exponent separation for powers of 2 and Fibonacci numbers (primes < 3000); F_31 = 557 * 2417 valuations |
 | `pairs.py` | Builds the first four terms of the {1} U {p_k q_k} construction and lists non-singleton profile classes |
 | `brute.py` | Brute-force reference implementation of H_E (functions only); used by the tests to cross-check the faster solvers |
+| `wide.py` | Search that lets each prime map to any prime up to a bound, not only to primes in P(E) (functions only). Exhaustive for G_E with bound max D. A truncated search of S_E without φ(E) = E. Used by the tests to check Lemmas 3–5 without assuming Lemma 4 |
 | `realize.py` | Exact constrained group H_E for finite E by brute force; search for groups that are not products of symmetric groups |
 | `fastH.py` | Faster exact H_E: guess the action on primes of E, then force the rest by matching factorizations of sums |
 | `z3.py` | Chiral sets {r1 r2^2, r2 r3^2, r3 r1^2} giving exactly Z/3 |

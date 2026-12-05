@@ -1,7 +1,8 @@
 """Checks for the COMPUTED claims in claims.md. Claim IDs are in each test name.
 Fast suite: python -m pytest -q -m "not slow"   Full: python -m pytest -q"""
 import random
-from collections import Counter
+from collections import Counter, defaultdict
+from math import factorial, prod
 
 import pytest
 from sympy import factorint, n_order, primerange
@@ -10,6 +11,7 @@ from refine import solve
 from pinned import pinned_primes
 from fastH import H_elements, order
 import brute
+import wide
 import gap_cross_check
 
 
@@ -104,11 +106,69 @@ def test_pinned_finder_matches_enumeration():
 # --- C4: Lemma 3, 2 is fixed by every element for nonempty E -----------------
 
 def test_C4_two_always_fixed():
+    # Sanity check on G_E, a subset of S_E: every element fixes 2.
     rng = random.Random(11)
     for _ in range(80):
         E = rng.sample(range(1, 120), rng.randint(1, 4))
-        for g in solve(E)['H']:
+        r = solve(E)
+        assert not r['capped'], E
+        for g in r['H']:
             assert g.get(2, 2) == 2
+
+
+def test_C4_two_fixed_in_S_E_truncated():
+    # The claim is about S_E (no phi(E) = E condition). Search S_E with every
+    # prime of D free to map to any prime up to 2 * max(D): all fix 2.
+    rng = random.Random(41)
+    for _ in range(30):
+        E = tuple(sorted(rng.sample(range(1, 20), rng.randint(1, 3))))
+        D = set(E) | {a + b for a in E for b in E}
+        P, sols = wide.search(E, 2 * max(D), invariant=False)
+        assert sols, E
+        assert all(g[2] == 2 for g in sols), E
+
+
+# --- C5, C7: Lemmas 4 and 5 checked without assuming Lemma 4 -----------------
+
+def _wide_G(E):
+    D = set(E) | {a + b for a in E for b in E}
+    return D, *wide.search(E, max(D))          # exhaustive for G_E (see wide.py)
+
+
+def test_C5_free_primes_split_off_exhaustive():
+    # Images range over all primes <= max(D), not just P(E). Lemma 4 says the
+    # images stay in P(E); the solvers, which assume it, must find the same set.
+    rng = random.Random(5)
+    for _ in range(60):
+        E = tuple(sorted(rng.sample(range(1, 45), rng.randint(1, 3))))
+        D, P, sols = _wide_G(E)
+        assert all(set(g.values()) == set(P) for g in sols), E
+        Pb, ref = brute.H(set(E))
+        assert {frozenset(g.items()) for g in sols} == {frozenset(g.items()) for g in ref}, E
+
+
+def test_C7_pinned_sets_give_young_subgroups():
+    # For E pinned (every element of G_E fixes E pointwise), G_E on P(E) is
+    # the product of Sym(C) over classes of primes with equal valuation profiles.
+    rng = random.Random(17)
+    checked = 0
+    for _ in range(80):
+        E = tuple(sorted(rng.sample(range(1, 45), rng.randint(1, 3))))
+        D, P, sols = _wide_G(E)
+        def phi(g, n):
+            r = 1
+            for p, e in factorint(n).items():
+                r *= g[p] ** e
+            return r
+        if not all(phi(g, a) == a for g in sols for a in E):
+            continue
+        checked += 1
+        Ds = sorted(D)
+        prof = {p: tuple(factorint(d).get(p, 0) for d in Ds) for p in P}
+        classes = Counter(prof.values())
+        assert len(sols) == prod(factorial(k) for k in classes.values()), E
+        assert all(prof[g[p]] == prof[p] for g in sols for p in P), E
+    assert checked >= 20
 
 
 # --- C6: G_{1..N} fixes every prime <= 2N (constrained part trivial) ---------
@@ -141,9 +201,10 @@ def free_pred(p, B):
     return all(n_order(b, p) % 2 == 1 for b in B)
 
 
-@pytest.mark.parametrize('B', [(2,), (3,), (6,), (2, 3), (2, 3, 5)])
+# Same primes and base sets as the note's computer check (scripts/exp_bases.py).
+@pytest.mark.parametrize('B', [(2,), (3,), (5,), (6,), (10,), (2, 3), (2, 3, 5), (2, 3, 5, 7)])
 def test_C19_bases_prediction(B):
-    for p in primerange(2, 1500):
+    for p in primerange(2, 3000):
         assert free_pred(p, B) != covered_brute(p, B), (B, p)
 
 
@@ -170,6 +231,45 @@ def vp_fib(p, n, k=6):
 def test_C11_F31_example():
     assert factorint(fib_mod(31, 10 ** 12)) == {557: 1, 2417: 1}
     assert vp_fib(557, 31 * 557) == 2 and vp_fib(2417, 31 * 557) == 1
+
+
+def v_2m_plus_1(r, m, k=8):
+    x, j = (pow(2, m, r ** k) + 1) % r ** k, 0
+    while x % r == 0 and j < k:
+        x //= r; j += 1
+    return j
+
+
+def test_C10_free_iff_odd_order_and_profile_support():
+    # An odd prime p divides some 2^m + 1 exactly when ord_p(2) is even, and
+    # then (ord = 2c) exactly for m an odd multiple of c.
+    for p in primerange(3, 3000):
+        o = n_order(2, p)
+        hits = [m for m in range(1, 2 * o + 1) if pow(2, m, p) == p - 1]
+        if o % 2:
+            assert not hits, p
+        else:
+            c = o // 2
+            assert hits == [c, 3 * c], p
+
+
+def test_C10_lte_separates_primes_of_equal_order():
+    # Lifting the exponent with k = p: v_p(2^(cp) + 1) rises by 1, while
+    # v_r(2^(cp) + 1) is unchanged for every other prime r with ord_r(2) = 2c.
+    by_c = defaultdict(list)
+    for p in primerange(3, 5000):
+        o = n_order(2, p)
+        if o % 2 == 0:
+            by_c[o // 2].append(p)
+    pairs = 0
+    for c, ps in by_c.items():
+        for p in ps:
+            assert v_2m_plus_1(p, c * p) == v_2m_plus_1(p, c) + 1, p
+            for r in ps:
+                if r != p:
+                    pairs += 1
+                    assert v_2m_plus_1(r, c * p) == v_2m_plus_1(r, c), (p, r)
+    assert pairs > 0
 
 
 def test_C10_primes_7_mod_8_never_divide_2c_plus_1():
