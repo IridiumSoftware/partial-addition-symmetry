@@ -97,3 +97,15 @@ Not checked in this session. The fact has a two-line proof: an automorphism of (
 2. **References.** Change Park (2017) to: Park, P.-S. (2017). Multiplicative functions which are additive on triangular numbers. arXiv:1710.04798.
 3. **Related work, Park 2016 row.** Change the result to: "Not AU for sums of two over all multiplicative functions (Chung); AU for sums of two over completely multiplicative nonnegative functions; AU for sums of k ≥ 3".
 4. **Setup (C1), optional.** Add the two-line proof, or a textbook citation.
+
+## C1 proof review (after the move to PROOF)
+
+A fresh-context, read-only review ran with the claim-reviewer instructions (general-purpose agent, as on 2026-12-04). It reviewed C1 against the note at `448f6e1`, Setup section, line 27. It was checked by hand against the note.
+
+- **Verdict: sound.** φ_σ is well defined by unique factorization. An automorphism fixes 1 and preserves irreducibility, since irreducibility is defined from · alone, so it maps the primes onto the primes. Unique factorization then determines it from those images. Nothing depends on E or on the prime 2.
+- **Steps left implicit, none affecting correctness:**
+  - φ and φ⁻¹ preserve irreducibility;
+  - φ_σ has inverse φ_{σ⁻¹};
+  - φ_σ φ_τ = φ_{στ}.
+- **Optional note edit.** After "determined by those images", add: "(irreducibility is defined from · alone, so φ and φ⁻¹ preserve it; φ_σ has inverse φ_{σ⁻¹}, and φ_σ φ_τ = φ_{στ})". Not applied.
+- **Tier.** PROOF is honest. Ledger: reviewed; human read pending.

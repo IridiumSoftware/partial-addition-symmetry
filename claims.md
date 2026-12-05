@@ -15,7 +15,7 @@ Status: `ok` = check exists and passes; `TODO` = check still to do before sharin
 
 | ID | Claim | Tier | Where / depends on | Check | Status |
 | --- | --- | --- | --- | --- | --- |
-| C1 | Aut(ℕ⁺, ·) ≅ Sym(P) | PROOF | Setup | Reviewer read | TODO review |
+| C1 | Aut(ℕ⁺, ·) ≅ Sym(P) | PROOF | Setup | Reviewer read | reviewed (claim-reviewer, 2026-12-05); human read pending |
 | C2 | Lemma 1: G_E = {φ ∈ S_E : φ(E) = E} for every E; G_∅ = Sym(P) | PROOF | Setup | Reviewer read | reviewed (claim-reviewer, 2026-12-04); human read pending |
 | C3 | Lemma 2: G_E is closed in Sym(P) | PROOF | Setup | Reviewer read | reviewed (claim-reviewer, 2026-12-04); human read pending |
 | C4 | Lemma 3: every φ ∈ S_E fixes 2 (E nonempty) | PROOF | First observations | `test_C4_two_always_fixed` | ok; reviewed (claim-reviewer, 2026-12-04); human read pending |
