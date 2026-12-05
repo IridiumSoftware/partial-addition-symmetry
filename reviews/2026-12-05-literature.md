@@ -1,0 +1,99 @@
+# Literature check, 2026-12-05
+
+Scope: the LITERATURE rows of `claims.md` (C1, C11, C12, C13, C21). Each source was read at the URL given, or as text extracted locally from the PDF downloaded from that URL. "Primary" means the cited paper itself. "Secondary" means a later paper or survey that describes it.
+
+## Summary
+
+| ID | What was checked | Source read | Result |
+| --- | --- | --- | --- |
+| C1 | Aut(ℕ⁺, ·) ≅ Sym(P) | none | Not checked: no citation found yet |
+| C11 | Lengyel's valuation formula | Primary | Confirmed; one small gap in the note |
+| C12 | Chen–Chen, odd primes | Primary | Confirmed |
+| C13 | Primes − 1 | Primary (Park 2020) | Confirmed |
+| C13 | Primes (Spiro 1992) | Secondary (Chen–Chen; Park 2020) | Consistent; primary not read |
+| C13 | Triangular numbers (Chung–Phong 1999) | Secondary (Park 2017) | Consistent; primary not read |
+| C13 | Squares (Chung 1996) | Secondary (Park 2016) | Consistent, and a two-term result; primary not read |
+| C21 | Base 2: 7/24 | Secondary (Moree survey, citing Hasse 1966) | Confirmed |
+| C21 | Base 10: 1/3 | Secondary (Moree survey) | Confirmed |
+| C21 | Bases 3, 5, 6 and several generators | Own field-degree count; Pappalardi not reached | Numerics match the count; literature comparison still open |
+
+## C11: Lengyel (1995)
+
+Source: [Fibonacci Quarterly 33(3), 234–239](https://www.fq.math.ca/Scanned/33-3/lengyel.pdf). This is a scan, and the text was extracted with `pdftotext`. The display formulas came out partly garbled, so the statement below was read from the garbled formula together with the proof text.
+
+- **§3, Theorem (p. 236).** For p ≠ 2, 5: v_p(F_n) = v_p(n) + e(p) if n(p) divides n, and 0 otherwise. Here n(p) is the rank of apparition and e(p) = v_p(F_{n(p)}). The proof ends with v_p(F_{c·n(p)·p^a}) = e(p) + a for p not dividing c.
+- **Lemma 1 (p. 235).** v_5(F_n) = v_5(n).
+- **Comparison with the note.** The note's formula v_p(F_(zk)) = v_p(F_z) + v_p(k) for odd p ≠ 5 agrees, since p does not divide z(p).
+- **Small gap in the note (Fibonacci paragraph).** The separation argument covers only odd p ≠ 5. It never says that 2 and 5 are each alone in their rank class (rank 3 with F_3 = 2, and rank 5 with F_5 = 5).
+- **Advice.** A human should glance at the scanned p. 236 to confirm the formula, because of the garbled extraction.
+
+## C12: Chen and Chen (2010)
+
+Source: [Publ. Math. Debrecen 76(4), 425–430](https://publi.math.unideb.hu/paper/1460/download/10_5486_PMD_2010_4417.pdf), read in full.
+
+- **Theorem 1 (p. 426), verbatim.** "Let f be a multiplicative function such that there exists an odd prime p0 at which f does not vanish. If f(p) + f(q) = f(p + q) for all odd primes p, q, then either f = g1 or f = g2."
+- **Definitions (p. 425).** g1(n) = n; g2(n) = 1 for odd n and g2(n) = 2 for even n.
+- **Why this gives a trivial G_E for the odd primes:**
+  - every φ_σ is multiplicative and nonzero at every prime;
+  - p = q is not excluded;
+  - g2 is not a φ_σ, since g2(3) = 1 is not a prime.
+- **Comparison with the note.** The note's table row and its related-work row match this.
+
+## C13: transfer rows
+
+The binary equation is f(a + b) = f(a) + f(b) for a, b ∈ E. The 2026-12-05 Transfer wording requires a result about exactly this equation.
+
+- **Primes − 1** ([Park, arXiv:1708.03037](https://arxiv.org/abs/1708.03037)). The abstract says a multiplicative f with f(a + b) = f(a) + f(b) for a, b ∈ PRIMES − 1 is the identity. That is a two-term result for all multiplicative functions, so it transfers.
+- **Primes** (Spiro, J. Number Theory 42 (1992), 232–246).
+  - Chen–Chen (p. 425) and Park 2020 (introduction) give the same statement: the primes are an AU set for {f multiplicative, f(p0) ≠ 0 for some prime p0}.
+  - Every φ_σ is in that class, so it transfers.
+  - Spiro's paper itself was not read.
+- **Triangular numbers** (Chung and Phong, Publ. Math. Debrecen 55 (1999), 237–243).
+  - [Park, arXiv:1710.04798](https://arxiv.org/abs/1710.04798) says Chung and Phong showed that the positive triangular and tetrahedral numbers are AU sets for multiplicative functions (k = 2). Park's own result extends this to k ≥ 3.
+  - The primary source was not read.
+  - The note gives this paper's title as "k-additive uniqueness of triangular numbers". arXiv lists it as "Multiplicative functions which are additive on triangular numbers".
+- **Squares** (Chung, Math. Slovaca 46 (1996), 165–171).
+  - [Park, arXiv:1612.00897](https://arxiv.org/abs/1612.00897), introduction: "Chung classified all multiplicative functions which are 2-additive on positive squares." Park then says that for completely multiplicative nonnegative functions, the positive squares are a 2-additive uniqueness set, but not for all multiplicative functions.
+  - Every φ_σ is completely multiplicative and nonnegative, so the two-term result transfers.
+  - Chung's paper itself was not read.
+
+**Correction to `reviews/2026-12-04.md`.** Its C9 note says the squares row "rests on Park 2016, which gives AU only for k ≥ 3". That is true for all multiplicative functions, but the row uses the narrower completely multiplicative, nonnegative class. For that class Park states a two-term result. So the squares row is consistent with the new Transfer wording, pending Chung's paper.
+
+## C21: free shares
+
+Sources:
+- [Moree, "Artin's primitive root conjecture – a survey", arXiv:math/0412262](https://arxiv.org/abs/math/0412262), §9.2 and §9.4.3;
+- Pappalardi (Math. Comp. 84 (2015)), not reached: the AMS page returned 403 and no arXiv copy was found.
+
+What the survey gives:
+- **g = 2.** §9.2 computes the density of primes with odd ord_p(2) from field degrees: (1/2 − 1/4) + (1/8 − 1/8) + Σ_{j≥3} (4/4^j − 2/4^j) = 7/24. It credits Hasse (1966) with the Dirichlet-density version. §9.4.3 gives 17/24 for the even-order primes.
+  - The survey labels 7/24 as the density of prime divisors of {2^k + 1}. By its own equivalence, those are the even-order primes. Its sum is the odd-order density, which is what the note uses.
+- **g = 10.** "the primes p such that the period of the decimal expansion of 1/p is even have density 2/3". So the odd-order share is 1/3.
+
+Extending the survey's method:
+- The same field-degree count works for any multiplicatively independent positive generators. The only entanglement is √2 ∈ Q(ζ_8).
+- Generators without 2 give 1/(2^(k+1) − 1).
+- Generators including 2 give 2^−(k+1) + 2x³/(1 − x), with x = 2^−(k+1).
+- This is my own derivation, not checked against Pappalardi.
+
+| Base set | Share below 10⁶ | Field-degree count |
+| --- | --- | --- |
+| {2} | 0.2923 | 7/24 = 0.2917 |
+| {3} | 0.3338 | 1/3 |
+| {5} | 0.3338 | 1/3 |
+| {6} | 0.3333 | 1/3 |
+| {10} | 0.3334 | 1/3 |
+| {2, 3} | 0.1298 | 0.1295 |
+| {2, 3, 5} | 0.0634 | 0.0630 |
+| {2, 3, 5, 7} | 0.0314 | 0.0313 |
+
+## C1
+
+Not checked in this session. The fact has a two-line proof: an automorphism of (ℕ⁺, ·) fixes 1, maps irreducibles (the primes) onto primes, and is determined by those images. A citation or that proof in the note would close the row.
+
+## Proposed note edits
+
+1. **Fibonacci paragraph.** After "Hence G_E is trivial", add: "The primes 2 and 5 are alone in their rank classes, since F_3 = 2 and F_5 = 5."
+2. **References.** Change Park (2017) to: Park, P.-S. (2017). Multiplicative functions which are additive on triangular numbers. arXiv:1710.04798.
+3. **Related work, Park 2016 row.** Change the result to: "Not AU for sums of two over all multiplicative functions (Chung); AU for sums of two over completely multiplicative nonnegative functions; AU for sums of k ≥ 3".
+4. **Setup (C1), optional.** Add the two-line proof, or a textbook citation.
