@@ -24,7 +24,7 @@ This note tracks two thresholds: where symmetry dies, and where decidability die
 
 The objects are the groups G\_E, defined as automorphism groups so that they are genuinely groups. Write ℕ⁺ for the positive integers and P for the primes.
 
-Every permutation σ of P extends to a unique completely multiplicative bijection φ\_σ of ℕ⁺, and every automorphism of (ℕ⁺, ·) arises this way. So Aut(ℕ⁺, ·) ≅ Sym(P), with the topology of pointwise convergence. For E ⊆ ℕ⁺, the partial addition table on E is the ternary relation
+Every permutation σ of P extends to a unique completely multiplicative bijection φ\_σ of ℕ⁺, and every automorphism of (ℕ⁺, ·) arises this way: an automorphism fixes 1, maps the irreducible elements, which are exactly the primes, onto the primes, and is determined by those images. So Aut(ℕ⁺, ·) ≅ Sym(P), with the topology of pointwise convergence. For E ⊆ ℕ⁺, the partial addition table on E is the ternary relation
 
 ```latex
 R_E = \{\, (a,\, b,\, a+b) \;:\; a, b \in E \,\}
@@ -113,7 +113,7 @@ Lifting the exponent says that for an odd prime r dividing 2^c + 1 and odd k, v\
 
 **Fibonacci numbers.** φ(1) = 1, and F\_(n+1) = F\_n + F\_(n−1) gives φ(F\_n) = F\_n by induction. Every prime divides some Fibonacci number, so no prime is free. Primes in one class share a rank of apparition z.
 
-For odd p ≠ 5, v\_p(F\_(zk)) = v\_p(F\_z) + v\_p(k), so k = p separates p from any other prime of rank z. Hence G\_E is trivial. Park's counterexample to additive uniqueness uses F\_31 = 557 · 2417, two primes of rank 31. Complete multiplicativity rules that out: v\_557(F\_(31·557)) = 2 but v\_2417(F\_(31·557)) = 1.
+For odd p ≠ 5, v\_p(F\_(zk)) = v\_p(F\_z) + v\_p(k), so k = p separates p from any other prime of rank z. The primes 2 and 5 are alone in their rank classes, since F\_3 = 2 and F\_5 = 5. Hence G\_E is trivial. Park's counterexample to additive uniqueness uses F\_31 = 557 · 2417, two primes of rank 31. Complete multiplicativity rules that out: v\_557(F\_(31·557)) = 2 but v\_2417(F\_(31·557)) = 1.
 
 Both sets grow exponentially, yet one is far from rigid and the other is fully rigid. The difference is covering: every prime divides some Fibonacci number, but not every prime divides some 2^c + 1.
 
@@ -156,7 +156,7 @@ The closest literature is on additive uniqueness (AU) sets. It asks a yes-or-no 
 | [Spiro 1992](<https://doi.org/10.1016/0022-314X(92)90022-H>) | Primes | AU for multiplicative f with f(p₀) ≠ 0 at some prime; she coined the term and posed the open questions |
 | [Chung–Phong 1999](https://ar5iv.labs.arxiv.org/html/1710.04798) (via Park) | Triangular, tetrahedral numbers | AU for all multiplicative functions |
 | [Chen–Chen 2010](https://publi.math.unideb.hu/paper/1460/download/10_5486_PMD_2010_4417.pdf) | Odd primes | Exactly two solutions, n ↦ n and g₂ (1 on odd n, 2 on even n); answers two of Spiro's questions negatively |
-| [Park 2016](https://arxiv.org/pdf/1612.00897) | Squares | Not AU for sums of two (Chung); AU for sums of k ≥ 3 |
+| [Park 2016](https://arxiv.org/pdf/1612.00897) | Squares | Not AU for sums of two over all multiplicative functions (Chung); AU for sums of two over completely multiplicative nonnegative functions; AU for sums of k ≥ 3 |
 | [Park 2020](https://arxiv.org/abs/1708.03037) | Primes − 1 | AU for all multiplicative functions, at the density of the primes |
 | [Park 2026](https://arxiv.org/abs/2609.08137) | Fibonacci numbers | Not AU, even with positive integer values; answers another Spiro question |
 
@@ -234,7 +234,7 @@ Beyond number theory, the note offers an exactly computable model of one phenome
 - Nieuwveld, J. (2026). [On Presburger arithmetic expanded with prime numbers](https://arxiv.org/abs/2611.32977). arXiv:2611.32977 (preprint).
 - Pappalardi, F. (2015). [Divisibility of reduction in groups of rational numbers](https://www.ams.org/mcom/2015-84-291/S0025-5718-2014-02872-X/). *Math. Comp.* 84, 385–407.
 - Park, P.-S. (2016). [k-additive uniqueness of the set of squares for multiplicative functions](https://arxiv.org/abs/1612.00897). arXiv:1612.00897.
-- Park, P.-S. (2017). [k-additive uniqueness of triangular numbers](https://ar5iv.labs.arxiv.org/html/1710.04798). arXiv:1710.04798.
+- Park, P.-S. (2017). [Multiplicative functions which are additive on triangular numbers](https://ar5iv.labs.arxiv.org/html/1710.04798). arXiv:1710.04798.
 - Park, P.-S. (2020). [Additive uniqueness of PRIMES − 1 for multiplicative functions](https://arxiv.org/abs/1708.03037). *Int. J. Number Theory*.
 - Park, P.-S. (2026). [The Fibonacci numbers are not an additive uniqueness set for multiplicative functions](https://arxiv.org/abs/2609.08137). arXiv:2609.08137 (preprint).
 - Robinson, J. (1949). Definability and decision problems in arithmetic. *J. Symbolic Logic* 14, 98–114.

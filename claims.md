@@ -15,7 +15,7 @@ Status: `ok` = check exists and passes; `TODO` = check still to do before sharin
 
 | ID | Claim | Tier | Where / depends on | Check | Status |
 | --- | --- | --- | --- | --- | --- |
-| C1 | Aut(ℕ⁺, ·) ≅ Sym(P) | LITERATURE (standard) | Setup | Textbook fact; cite | TODO cite |
+| C1 | Aut(ℕ⁺, ·) ≅ Sym(P) | LITERATURE (standard) | Setup | Textbook fact; cite | TODO cite (two-line proof now in the note; tier unchanged) |
 | C2 | Lemma 1: G_E = {φ ∈ S_E : φ(E) = E} for every E; G_∅ = Sym(P) | PROOF | Setup | Reviewer read | reviewed (claim-reviewer, 2026-12-04); human read pending |
 | C3 | Lemma 2: G_E is closed in Sym(P) | PROOF | Setup | Reviewer read | reviewed (claim-reviewer, 2026-12-04); human read pending |
 | C4 | Lemma 3: every φ ∈ S_E fixes 2 (E nonempty) | PROOF | First observations | `test_C4_two_always_fixed` | ok; reviewed (claim-reviewer, 2026-12-04); human read pending |
@@ -25,7 +25,7 @@ Status: `ok` = check exists and passes; `TODO` = check still to do before sharin
 | C8 | Non-monotone: (3 5) ∈ G_{3,5} ∖ G_{3} | PROOF + COMPUTED | First observations | `test_..._group_orders` | ok |
 | C9 | Transfer: AU set E ⇒ G_F trivial for F ⊇ E | PROOF | First observations | Reviewer read | reviewed (claim-reviewer 2026-12-04 found gaps; fixes re-read 2026-12-05); human read pending |
 | C10 | Powers of 2: G_E = Sym(Q′), Q′ = odd p with ord_p(2) odd | PROOF (uses LTE) | Examples | `test_C10_...`; LTE numerics in `check.py` | ok; reviewed (claim-reviewer 2026-12-04 found gaps; fixes re-read 2026-12-05); human read pending |
-| C11 | Fibonacci numbers: G_E trivial | PROOF (uses Lengyel's valuation formula) | Examples | `test_C11_F31_example`; `check.py` (p < 3000) | ok: Lengyel §3 Theorem (p. 236) confirmed in primary source; note misses ranks of 2 and 5 (see reviews/2026-12-05-literature.md) |
+| C11 | Fibonacci numbers: G_E trivial | PROOF (uses Lengyel's valuation formula) | Examples | `test_C11_F31_example`; `check.py` (p < 3000) | ok: Lengyel §3 Theorem (p. 236) confirmed in primary source; ranks of 2 and 5 now covered in the note (see reviews/2026-12-05-literature.md) |
 | C12 | Odd primes: G_E trivial | PROOF from LITERATURE (Chen–Chen) | Examples | Re-read Chen–Chen Theorem 1 class conditions | ok: Theorem 1 confirmed in primary source (see reviews/2026-12-05-literature.md) |
 | C13 | Primes, triangular numbers, primes − 1, squares: G_E trivial | LITERATURE via transfer | Examples | Squares rests on Park's statement for completely multiplicative nonnegative functions: confirm in primary source (Chung) | partial: primes − 1 confirmed in primary (Park 2020); primes, triangular, squares consistent with secondary statements only. TODO: Spiro 1992, Chung–Phong 1999, Chung 1996 (see reviews/2026-12-05-literature.md) |
 | C14 | {1} ∪ {p_k q_k} construction: G_E has factor (Z/2)^ℕ | PROOF (case check written out) | Profinite factor | Case check in the note; `pairs.py` (4 terms) | reviewed (claim-reviewer 2026-12-04 found gaps; fixes re-read 2026-12-05); human read pending |
