@@ -16,12 +16,12 @@ Status: `ok` = check exists and passes; `TODO` = check still to do before sharin
 | ID | Claim | Tier | Where / depends on | Check | Status |
 | --- | --- | --- | --- | --- | --- |
 | C1 | Aut(ℕ⁺, ·) ≅ Sym(P) | LITERATURE (standard) | Setup | Textbook fact; cite | TODO cite |
-| C2 | Lemma 1: G_E = {φ ∈ S_E : φ(E) = E} for every E; G_∅ = Sym(P) | PROOF | Setup | Reviewer read | TODO review |
-| C3 | Lemma 2: G_E is closed in Sym(P) | PROOF | Setup | Reviewer read | TODO review |
-| C4 | Lemma 3: every φ ∈ S_E fixes 2 (E nonempty) | PROOF | First observations | `test_C4_two_always_fixed` | ok + TODO review |
-| C5 | Lemma 4: G_E = H_E × Sym(P ∖ P(E)) | PROOF | First observations | Reviewer read | TODO review |
+| C2 | Lemma 1: G_E = {φ ∈ S_E : φ(E) = E} for every E; G_∅ = Sym(P) | PROOF | Setup | Reviewer read | reviewed (claim-reviewer, 2026-12-04); human read pending |
+| C3 | Lemma 2: G_E is closed in Sym(P) | PROOF | Setup | Reviewer read | reviewed (claim-reviewer, 2026-12-04); human read pending |
+| C4 | Lemma 3: every φ ∈ S_E fixes 2 (E nonempty) | PROOF | First observations | `test_C4_two_always_fixed` | ok; reviewed (claim-reviewer, 2026-12-04); human read pending |
+| C5 | Lemma 4: G_E = H_E × Sym(P ∖ P(E)) | PROOF | First observations | Reviewer read | reviewed (claim-reviewer, 2026-12-04); human read pending |
 | C6 | G_{1..N} = Sym(primes > 2N) | PROOF | Lemma 4 | `test_C6_initial_segments` | ok |
-| C7 | Lemma 5: pinned E gives ∏ Sym(profile classes) | PROOF | First observations | Reviewer read | TODO review |
+| C7 | Lemma 5: pinned E gives ∏ Sym(profile classes) | PROOF | First observations | Reviewer read | reviewed (claim-reviewer, 2026-12-04); human read pending |
 | C8 | Non-monotone: (3 5) ∈ G_{3,5} ∖ G_{3} | PROOF + COMPUTED | First observations | `test_..._group_orders` | ok |
 | C9 | Transfer: AU set E ⇒ G_F trivial for F ⊇ E | PROOF | First observations | Reviewer read | TODO review |
 | C10 | Powers of 2: G_E = Sym(Q′), Q′ = odd p with ord_p(2) odd | PROOF (uses LTE) | Examples | `test_C10_...`; LTE numerics in `check.py` | ok + TODO review |
@@ -33,7 +33,7 @@ Status: `ok` = check exists and passes; `TODO` = check still to do before sharin
 | C16 | {21, 55} gives D4; {3, 7, 19} gives S3 acting on two triples | COMPUTED | Diagonal symmetry | `test_C16_isomorphism_types`; independent GAP recomputation `test_C16_C17_gap_cross_check` (slow; `scripts/gap/cross_check.g`) | ok (GAP 4.16.1: IdGroup [8,3] on {3,5,7,11}; [6,1] faithful on {3,7,19} and {5,11,13}) |
 | C17 | Z/3, Z/4, Z/5 occur exactly (directed 3-, 4-, 5-cycles) | COMPUTED | Chiral sets | `test_C17_cyclic`; independent GAP recomputation `test_C16_C17_gap_cross_check` (slow; `scripts/gap/cross_check.g`) | ok (GAP 4.16.1: IdGroup [3,1], [4,1], [5,1]; same elements as the Python solver) |
 | C18 | Frucht-type: every finite group occurs as H_E | CONJECTURE | Q3 | — | open |
-| C19 | Bases theorem: E in a f.g. monoid ⇒ infinitely many free primes | PROOF (Chebotarev) | Finitely generated sets | `test_C19_bases_prediction`; reviewer read of the density argument | ok + TODO review |
+| C19 | Bases theorem: E in a f.g. monoid ⇒ infinitely many free primes | PROOF (Chebotarev) | Finitely generated sets | `test_C19_bases_prediction`; reviewer read of the density argument | ok; reviewed (claim-reviewer, 2026-12-04); human read pending |
 | C20 | Corollary: G_E trivial ⇒ infinitely many primes divide elements of E | PROOF | C19 | Reviewer read | TODO review |
 | C21 | Free shares below 10⁶: 0.292 (base 2), ≈1/3 (3, 5, 6, 10), 0.130, 0.063, 0.031 | COMPUTED; compare LITERATURE (Hasse 7/24; Pappalardi) | Finitely generated sets | `test_C21_density_base2_near_hasse` (slow); compare others with Pappalardi's formulas | ok (base 2) + TODO |
 | C22 | Fibonacci and Lucas numbers reach every prime below 20,000 | COMPUTED | Q1 | `exp_bases.py` | TODO: add test |
