@@ -215,6 +215,20 @@ Beyond number theory, the note offers an exactly computable model of one phenome
 
 **Closure and structure** *(speculative).* Closing multiplication under a little addition forces rigidity. What survives is built from products of symmetric groups and diagonal pieces, the same building blocks as gauge groups and their breaking patterns. Whether the resemblance is more than structural is open. The rigorous anchor is Question 3: which breaking patterns can partial couplings produce, and which can never occur? There is precedent for tying Rosen's closure to ring structure: Letelier and colleagues (2006) built an algebraic (M,R) system on Z₁₂, where distributivity and invertible elements supply the replacement map, though they do not study symmetry. In category theory, distributivity is Beck's distributive law, which makes the ring monad the composite of the monoid and abelian-group monads. That gives a precise language for closing multiplication under addition.
 
+## Open checks
+
+As of 5 December 2026, seven checks behind statements in this note are still open. The claim ledger (`claims.md` in the repository) tracks each one. Every proof in the note has had an independent fresh-context review; a human read of each is still pending.
+
+| Statement | Where | What is still open |
+| --- | --- | --- |
+| Primes, triangular numbers and squares give a trivial G\_E | Examples (transfer rows) | Spiro (1992), Chung–Phong (1999) and Chung (1996) checked only through later papers' statements of them, not in the originals |
+| Free-prime shares for several bases | Finitely generated sets | Values match a field-degree count; not yet compared with Pappalardi's (2015) formulas |
+| Fibonacci and Lucas numbers reach every prime below 20,000 | Question 1 | Computed; regression test still to add |
+| Collapse within reach is immediate for primes and squares | Question 5 | Computed; regression test at small N still to add |
+| Maurin's structure is rigid but cannot define + | The logic thread | Maurin's abstract and theorem to re-read |
+| The bases theorem's divisibility step is classical | Prior work | Moree–Sury and Pappalardi statements to check |
+| G\_E and the bases-theorem consequence are new | Related work | MathSciNet / zbMATH prior-art search not yet done |
+
 ## References
 
 - Abrahão, F. S., Hernández-Orozco, S., Kiani, N. A., Tegnér, J., Zenil, H. (2024). [Assembly theory is an approximation to algorithmic complexity based on LZ compression that does not explain selection or evolution](https://arxiv.org/abs/2403.06629). arXiv:2403.06629.
