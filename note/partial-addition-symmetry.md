@@ -104,7 +104,7 @@ A computer check matched the predicted free primes exactly, for every prime belo
 | Fibonacci numbers | Trivial | Lemma 5 plus lifting the exponent (below) |
 | Odd primes | Trivial | Chen–Chen Theorem 1 (below) |
 | Primes; triangular numbers; primes − 1 | Trivial | Transfer from Spiro; Chung–Phong; Park |
-| Squares | Trivial | Transfer: Chung (1996), Corollary: a completely multiplicative solution has f(q) = ±q for q ≡ 3 mod 4, so the only nonnegative one is the identity |
+| Squares | Trivial | Transfer: Chung (1996), Corollary: a completely multiplicative solution has f(q) = ±q for q ≡ 3 mod 4, so the only nonnegative one is the identity; also proved below (Squares up to N) |
 | {1} ∪ {p\_k q\_k} (constructed) | Has a factor (Z/2)^ℕ | Lemma 5 (below) |
 
 **Powers of 2.** Whether or not 1 ∈ E, the odd parts of D are the same. φ fixes 2, hence every 2^k, so E is pinned and Lemma 5 applies; φ must fix every 2^c + 1. An odd prime p divides some 2^c + 1 exactly when ord\_p(2) is even: if 2^c ≡ −1 then the order is even, and if ord\_p(2) = 2c then 2^c ≡ −1. So the free primes are exactly Q′. Q′ is infinite: for p ≡ 7 mod 8, 2 is a quadratic residue, so ord\_p(2) divides the odd number (p − 1)/2, and Dirichlet gives infinitely many such p. If ord\_p(2) = 2c, then v\_p(2^m + 1) > 0 exactly when m is an odd multiple of c, so the profile of p determines c.
@@ -143,7 +143,7 @@ Hence φ fixes every n ≤ K, and by additivity every element of D.
 
 Now let q > K be a prime dividing an element of D. It divides no element of E, so q ∣ a² + b² with a, b ≤ K, and q ∤ ab. So −1 is a square mod q. Since q > K ≥ 1, either q = 2, which φ fixes, or q ≡ 1 mod 4. In the second case, q = x² + y² with x, y ≥ 1 by Fermat's two-square theorem. If q = a² + b², then q ∈ D. Otherwise q ≤ (a² + b²)/2 ≤ K², so x, y < √q ≤ K, and again q ∈ D. Either way φ(q) = q. ∎
 
-Letting K grow, the full set of squares has trivial G\_E, without using Chung's theorem.
+Let F be the set of all squares. For every K, G\_F ⊆ S\_E (Setup), so G\_F fixes every prime p ≤ K. So G\_F is trivial, without using Chung's theorem.
 
 **A profinite factor.** Choose distinct odd primes p\_n, q\_n inductively, by Dirichlet's theorem and the Chinese remainder theorem:
 
