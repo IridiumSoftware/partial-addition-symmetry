@@ -115,15 +115,15 @@ Lifting the exponent says that for an odd prime r dividing 2^c + 1 and odd k, v\
 
 For p ≠ 2, 5, Lengyel's theorem (§3, p. 236) gives v\_p(F\_n) = v\_p(n) + v\_p(F\_z) whenever z ∣ n. Taking n = z forces v\_p(z) = 0, so v\_p(F\_(zk)) = v\_p(F\_z) + v\_p(k), and k = p separates p from any other prime of rank z. The primes 2 and 5 are alone in their rank classes, since F\_3 = 2 and F\_5 = 5. Hence G\_E is trivial. Park's counterexample to additive uniqueness uses F\_31 = 557 · 2417, two primes of rank 31. Complete multiplicativity rules that out: v\_557(F\_(31·557)) = 2 but v\_2417(F\_(31·557)) = 1.
 
-**Lucas numbers.** Let E = {L\_n : n ≥ 0} = {2, 1, 3, 4, 7, 11, …}. φ(1) = 1, φ(2) = 2 by Lemma 3, and L\_(n+1) = L\_n + L\_(n−1) gives φ(L\_n) = L\_n by induction, so E is pinned. The identity L\_(n+1) + L\_(n−1) = 5F\_n puts 5F\_n in D for every n ≥ 1. Every prime divides some Fibonacci number, so no prime is free. For p ≠ 5, v\_p(5F\_n) = v\_p(F\_n), so primes in one class share a rank of apparition, and the Fibonacci argument separates them, applied to the elements 5F\_(zk) of D. The primes 2 and 5 are alone in their rank classes, as before. Hence G\_E is trivial.
+**Lucas numbers.** Let E = {L\_n : n ≥ 0} = {2, 1, 3, 4, 7, 11, …}. φ(1) = 1, φ(2) = 2 by Lemma 3, and L\_(n+1) = L\_n + L\_(n−1) gives φ(L\_n) = L\_n by induction, so E is pinned. The identity L\_(n+1) + L\_(n−1) = 5F\_n puts 5F\_n in D for every n ≥ 1. Every prime divides some Fibonacci number, so no prime is free. The prime 5 is alone in its class, since 5 = L\_0 + L\_2 ∈ D. For p ≠ 5, v\_p(5F\_n) = v\_p(F\_n), so primes in one class share a rank of apparition, and the Fibonacci argument separates them, applied to the elements 5F\_(zk) of D. The prime 2 is alone in its rank class, since F\_3 = 2. Hence G\_E is trivial.
 
-Both sets grow exponentially, yet one is far from rigid and the other is fully rigid. The difference is covering: every prime divides some Fibonacci number, but not every prime divides some 2^c + 1.
+The powers of 2 and the Fibonacci numbers both grow exponentially, yet one is far from rigid and the other is fully rigid. The difference is covering: every prime divides some Fibonacci number, but not every prime divides some 2^c + 1.
 
 **Odd primes.** By Lemma 1, G\_E ⊆ S\_E. Each φ ∈ S\_E is multiplicative, has φ(3) = σ(3) ≠ 0, and satisfies φ(p) + φ(q) = φ(p + q) for all odd primes p, q. Chen–Chen's Theorem 1 covers exactly the multiplicative f that do not vanish at some odd prime, so φ ∈ {g₁, g₂}, where g₁(n) = n and g₂(n) is 1 for odd n and 2 for even n. Since g₂(1) = g₂(3) = 1, g₂ is not injective, so φ = g₁ = id. The hypothesis matters: f(1) = 1, f(n) = 0 for n > 1 also solves the equation.
 
 **Primes up to N: collapse is immediate.** Let E be the set of primes up to N. Every prime dividing an element of D is fixed by every φ ∈ G\_E; for N ≥ 5, by every φ ∈ S\_E.
 
-*Proof.* Write φ(p) = σ(p). By Lemma 3, σ(2) = 2.
+*Proof.* Write φ(p) = σ(p). By Lemma 3, σ(2) = 2 when N ≥ 2.
 
 Suppose N ≥ 5. Since 5 = 2 + 3 and 7 = 2 + 5 with 2, 3, 5 ∈ E, φ(5) = σ(3) + 2 and φ(7) = σ(5) + 2 = σ(3) + 4. So σ(3), σ(3) + 2 and σ(3) + 4 are all prime. One of them is divisible by 3, hence equal to 3, and since σ(3) ≥ 2 this forces σ(3) = 3.
 
@@ -131,7 +131,7 @@ Now let 5 ≤ p ≤ N be prime, and assume σ fixes every smaller prime. Write p
 
 Let q > N be a prime dividing a + b, with a, b ∈ E. If a + b is even, q divides (a + b)/2 ≤ N, which is impossible. So one summand is 2, and q divides p′ + 2 ≤ N + 2 < 2q. Hence q = p′ + 2, and σ(q) = σ(p′) + 2 = q.
 
-For N < 5 and φ ∈ G\_E: E ⊆ {2, 3}, φ(E) = E, and σ fixes 2, so it fixes 3. The only other prime in reach is 5 = 2 + 3, and σ(5) = σ(2) + σ(3) = 5. ∎
+For N < 2, D is empty. For N = 2, D = {2, 4} and only 2 is in reach. For N = 3 or 4 and φ ∈ G\_E, E = {2, 3}; φ(E) = E and σ fixes 2, so it fixes 3. The only other prime in reach is 5 = 2 + 3, and σ(5) = σ(2) + σ(3) = 5. ∎
 
 The bound N ≥ 5 is needed for S\_E. For E = {2, 3}, σ(3) = 5, σ(5) = 7 is additive on every pair.
 
@@ -207,7 +207,7 @@ Julia Robinson asked whether successor and coprimality define all of arithmetic.
 
 ## Open questions
 
-1. **Triviality criterion.** Call E covering if every prime divides some element of D. By Lemma 4, a trivial G\_E leaves at most one prime uncovered. For pinned E, does covering force G\_E to be trivial? Every set inside a finitely generated monoid fails covering (above). Fibonacci and Lucas numbers satisfy it for every prime below 20,000, checked by computer. For Lucas-type sets (other Lucas sequences, powers of an integer b), lifting the exponent suggests covering is the whole story. Is there a pinned, covering E with a non-singleton profile class?
+1. **Triviality criterion.** Call E covering if every prime divides some element of D. By Lemma 4, a trivial G\_E leaves at most one prime uncovered. For pinned E, does covering force G\_E to be trivial? Every set inside a finitely generated monoid fails covering (above). The Fibonacci and Lucas numbers satisfy it (Examples). For Lucas-type sets (other Lucas sequences, powers of an integer b), lifting the exponent suggests covering is the whole story. Is there a pinned, covering E with a non-singleton profile class?
 2. **The profinite regime.** Is there an E with G\_E infinite and profinite, for instance G\_E ≅ (Z/2)^ℕ exactly? The construction above gives (Z/2)^ℕ as a factor, but leaves the other classes uncontrolled.
 3. **A Galois-style dictionary.** Which closed subgroups of Sym(P) occur as G\_E? Every G\_E is closed (Lemma 2) and fixes 2 (Lemma 3), and pinned sets give products of symmetric groups (Lemma 5). Every closed subgroup of Sym(P) is the automorphism group of some structure, so the question is whether partial addition tables are enough. Test cases: every partition of P ∖ {2}, and (Z/2)^ℕ alone. Finite sets already give groups that are not products of symmetric groups (Diagonal symmetry, above). Cyclic groups of order 3, 4 and 5 do occur (Chiral sets and cyclic groups, above). Does every finite group occur, as a Frucht-type theorem would say? Frucht-type theorems for general semigroups and semirings are classical (Goralčík–Koubek 1985; Sichler–Trnková 1992); the question here is which groups occur inside Sym(P) as some G\_E. Guaranteeing sums with one private prime each may need prime-value hypotheses in the style of Schinzel's Hypothesis H. A true dictionary also needs a correspondence. The relation "φ is additive on the pair (a, b)" gives a Galois connection between sets of pairs and sets of automorphisms. Which of its closed sets are groups, and do they match the realizable G\_E?
 4. **Group versus equation.** Always G\_E ⊆ S\_E ∩ Aut, and the two can differ: for E = {3}, the right side is the stabilizer of 2, while G\_E also fixes 3. Is there an E with G\_E trivial but S\_E ∩ Aut nontrivial?
@@ -237,7 +237,7 @@ Beyond number theory, the note offers an exactly computable model of one phenome
 
 ## Open checks
 
-As of 5 December 2026, one check behind statements in this note is still open. The claim ledger (`claims.md` in the repository) tracks it. Every proof in the note has had an independent fresh-context review; a human read of each is still pending.
+As of 6 December 2026, one check behind statements in this note is still open. The claim ledger (`claims.md` in the repository) tracks it. Every proof in the note has had an independent fresh-context review; a human read of each is still pending.
 
 | Statement | Where | What is still open |
 | --- | --- | --- |

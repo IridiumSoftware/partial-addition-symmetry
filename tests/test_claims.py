@@ -356,7 +356,7 @@ def test_C30_lucas_identity_and_pinning():
 
 # --- C23: collapse within reach is immediate (Q5), regression at small N ----
 
-@pytest.mark.parametrize('N', [10, 30, 100, 300, 1000])
+@pytest.mark.parametrize('N', [2, 3, 4, 10, 30, 100, 300, 1000])
 def test_C23_primes_every_prime_in_reach_is_pinned(N):
     E = list(primerange(2, N + 1))
     pin, P = pinned_primes(E)
