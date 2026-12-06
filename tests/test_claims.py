@@ -339,6 +339,21 @@ def test_C22_fibonacci_lucas_reach_every_prime_below_20000():
         assert miss == [], name
 
 
+# --- C30: Lucas numbers ------------------------------------------------------
+
+def test_C30_lucas_identity_and_pinning():
+    F, L = [0, 1], [2, 1]
+    for _ in range(80):
+        F.append(F[-1] + F[-2]); L.append(L[-1] + L[-2])
+    # L_(n+1) + L_(n-1) = 5 F_n puts 5 F_n in D (the covering step).
+    assert all(L[n + 1] + L[n - 1] == 5 * F[n] for n in range(1, 80))
+    # Truncations pin every prime in reach.
+    for N in (100, 1000, 10 ** 4):
+        E = sorted({x for x in L if x <= N})
+        pin, P = pinned_primes(E)
+        assert set(pin) == set(P), N
+
+
 # --- C23: collapse within reach is immediate (Q5), regression at small N ----
 
 @pytest.mark.parametrize('N', [10, 30, 100, 300, 1000])
@@ -348,6 +363,22 @@ def test_C23_primes_every_prime_in_reach_is_pinned(N):
     assert set(pin) == set(P), N
     # Primes in reach above N are p + 2 for a prime p <= N (a sum q = p + 2).
     assert all(q - 2 in E for q in P if q > N), N
+
+
+@pytest.mark.parametrize('N', [5, 7, 11, 13])
+def test_C29_primes_collapse_in_S_E(N):
+    # Truncated S_E (no phi(E) = E condition, images up to 2 max D): only the
+    # identity survives on the primes in reach, as the proof predicts for N >= 5.
+    E = list(primerange(2, N + 1))
+    D = set(E) | {a + b for a in E for b in E}
+    P, sols = wide.search(E, 2 * max(D), invariant=False)
+    assert len(sols) == 1 and all(sols[0][p] == p for p in P), N
+
+
+def test_C29_bound_N_ge_5_needed_for_S_E():
+    # For E = {2, 3}, sigma(3) = 5, sigma(5) = 7 is additive on every pair.
+    P, sols = wide.search([2, 3], 20, invariant=False)
+    assert {3: 5, 5: 7} in [{p: s[p] for p in (3, 5)} for s in sols]
 
 
 @pytest.mark.parametrize('N', [100, 1000, 10 ** 4])
