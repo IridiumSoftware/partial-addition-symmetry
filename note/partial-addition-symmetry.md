@@ -219,13 +219,11 @@ Beyond number theory, the note offers an exactly computable model of one phenome
 
 ## Open checks
 
-As of 5 December 2026, six checks behind statements in this note are still open. The claim ledger (`claims.md` in the repository) tracks each one. Every proof in the note has had an independent fresh-context review; a human read of each is still pending.
+As of 5 December 2026, four checks behind statements in this note are still open. The claim ledger (`claims.md` in the repository) tracks each one. Every proof in the note has had an independent fresh-context review; a human read of each is still pending.
 
 | Statement | Where | What is still open |
 | --- | --- | --- |
 | Free-prime shares for several bases | Finitely generated sets | Values match a field-degree count; not yet compared with Pappalardi's (2015) formulas |
-| Fibonacci and Lucas numbers reach every prime below 20,000 | Question 1 | Computed; regression test still to add |
-| Collapse within reach is immediate for primes and squares | Question 5 | Computed; regression test at small N still to add |
 | Maurin's structure is rigid but cannot define + | The logic thread | Maurin's abstract and theorem to re-read |
 | The bases theorem's divisibility step is classical | Prior work | Moree–Sury and Pappalardi statements to check |
 | G\_E and the bases-theorem consequence are new | Related work | MathSciNet / zbMATH prior-art search not yet done |

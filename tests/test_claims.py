@@ -2,7 +2,7 @@
 Fast suite: python -m pytest -q -m "not slow"   Full: python -m pytest -q"""
 import random
 from collections import Counter, defaultdict
-from math import factorial, prod
+from math import factorial, isqrt, prod
 
 import pytest
 from sympy import factorint, n_order, primerange
@@ -306,6 +306,55 @@ def test_C10_primes_7_mod_8_never_divide_2c_plus_1():
     for p in primerange(3, 20000):
         if p % 8 == 7:
             assert n_order(2, p) % 2 == 1
+
+
+# --- C22: Fibonacci and Lucas numbers reach every prime (Q1) ----------------
+
+def lucas_residues(p, a0, a1):
+    seen, R = set(), set()
+    a, b = a0 % p, a1 % p
+    while (a, b) not in seen:
+        seen.add((a, b)); R.add(a); a, b = b, (a + b) % p
+    return R
+
+
+def reaches(p, a0, a1):
+    # p divides some element of D = E u (E + E) for E = {a0, a1, a0 + a1, ...}
+    R = lucas_residues(p, a0, a1)
+    return 0 in R or any((-r) % p in R for r in R)
+
+
+SEQS = {'Fibonacci': (1, 2), 'Lucas': (2, 1)}
+
+
+def test_C22_fibonacci_lucas_reach_small():
+    for a0, a1 in SEQS.values():
+        assert all(reaches(p, a0, a1) for p in primerange(2, 2000))
+
+
+@pytest.mark.slow
+def test_C22_fibonacci_lucas_reach_every_prime_below_20000():
+    for name, (a0, a1) in SEQS.items():
+        miss = [p for p in primerange(2, 20000) if not reaches(p, a0, a1)]
+        assert miss == [], name
+
+
+# --- C23: collapse within reach is immediate (Q5), regression at small N ----
+
+@pytest.mark.parametrize('N', [10, 30, 100, 300, 1000])
+def test_C23_primes_every_prime_in_reach_is_pinned(N):
+    E = list(primerange(2, N + 1))
+    pin, P = pinned_primes(E)
+    assert set(pin) == set(P), N
+    # Primes in reach above N are p + 2 for a prime p <= N (a sum q = p + 2).
+    assert all(q - 2 in E for q in P if q > N), N
+
+
+@pytest.mark.parametrize('N', [100, 1000, 10 ** 4])
+def test_C23_squares_every_prime_in_reach_is_pinned(N):
+    E = [k * k for k in range(1, isqrt(N) + 1)]
+    pin, P = pinned_primes(E)
+    assert set(pin) == set(P), N
 
 
 # --- C21: densities (slow) ---------------------------------------------------
