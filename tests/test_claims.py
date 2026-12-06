@@ -2,10 +2,11 @@
 Fast suite: python -m pytest -q -m "not slow"   Full: python -m pytest -q"""
 import random
 from collections import Counter, defaultdict
+from itertools import combinations, combinations_with_replacement, permutations
 from math import factorial, isqrt, prod
 
 import pytest
-from sympy import factorint, n_order, primerange
+from sympy import factorint, isprime, n_order, primerange
 
 from refine import solve
 from pinned import pinned_primes
@@ -386,6 +387,57 @@ def test_C23_squares_every_prime_in_reach_is_pinned(N):
     E = [k * k for k in range(1, isqrt(N) + 1)]
     pin, P = pinned_primes(E)
     assert set(pin) == set(P), N
+
+
+# --- C18: every finite group occurs (E in an arithmetic progression of primes)
+
+AP_A, AP_D = 43142746595714191, 23681770 * 223092870    # 26 primes in progression
+
+
+def sum_automorphisms(S):
+    """A(S): permutations of S preserving every coincidence s + t = u + v, both
+    ways. Brute force, independent of the solvers."""
+    S = sorted(S)
+    sums = defaultdict(list)
+    for s, t in combinations_with_replacement(S, 2):
+        sums[s + t].append((s, t))
+    out = []
+    for image in permutations(S):
+        m = dict(zip(S, image))
+        images = [{m[s] + m[t] for s, t in pairs} for pairs in sums.values()]
+        if all(len(i) == 1 for i in images) and len(set.union(*images)) == len(sums):
+            out.append(m)
+    return out
+
+
+def test_C18_step1_H_E_is_sum_automorphisms():
+    assert all(isprime(AP_A + AP_D * m) for m in range(26))
+    rng = random.Random(2026)
+    sizes = set()
+    for _ in range(100):
+        S = sorted(rng.sample(range(0, 26, 2), rng.randint(2, 6)))
+        q = {s: AP_A + AP_D * s for s in S}
+        r = solve(list(q.values()))
+        assert not r['capped']
+        expected = {tuple(q[m[s]] for s in S) for m in sum_automorphisms(S)}
+        assert {tuple(h.get(q[s], q[s]) for s in S) for h in r['H']} == expected, S
+        assert len(r['H']) == len(expected), S
+        sizes.add(len(expected))
+    assert len(sizes) >= 4
+
+
+def test_C18_step2_graph_encoding():
+    # Every labelled graph on n <= 4 vertices with at most 7 vertices + edges.
+    for n in range(1, 5):
+        pairs = list(combinations(range(n), 2))
+        for k in range(min(len(pairs), 7 - n) + 1):
+            for edges in combinations(pairs, k):
+                S = [4 * 9 ** v for v in range(n)] + [2 * 9 ** u + 2 * 9 ** v for u, v in edges]
+                es = {frozenset(e) for e in edges}
+                aut = {p for p in permutations(range(n))
+                       if all(frozenset((p[u], p[v])) in es for u, v in edges)}
+                got = [tuple(m[4 * 9 ** v] for v in range(n)) for m in sum_automorphisms(S)]
+                assert sorted(got) == sorted(tuple(4 * 9 ** p[v] for v in range(n)) for p in aut)
 
 
 # --- C31: squares up to N collapse immediately -------------------------------
