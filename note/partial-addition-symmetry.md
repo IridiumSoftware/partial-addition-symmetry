@@ -90,7 +90,7 @@ Such primes are plentiful. Every prime p ≡ 3 mod 4 at which each b\_i is a qua
 
 A computer check matched the predicted free primes exactly, for every prime below 3000 and eight base sets. Below 10⁶, the share of primes left free is 0.292 for powers of 2, close to Hasse's density 7/24, and about 1/3 for powers of 3, 5, 6 or 10. For the bases {2, 3}, {2, 3, 5} and {2, 3, 5, 7} it is 0.130, 0.063 and 0.031. Each extra base roughly halves the free share but never removes it. For prime bases these shares match the densities given by Pappalardi's (2015) formula: 7/24 for powers of 2, 1/3 for powers of 3 or 5, and 29/224 ≈ 0.129, 121/1920 ≈ 0.063 and 497/15872 ≈ 0.031 for the three base sets.
 
-**Prior work.** The divisibility step is classical in spirit. A prime p not dividing ab divides some a^k + b^k exactly when a/b has even order mod p, and Moree and Sury (2007) compute densities of such primes. Pappalardi (2015) computes, for any finitely generated group of rationals, the density of primes at which the reduction's order is divisible by a given m; m = 2 gives the complement of the free share here. What appears new is the consequence for G\_E.
+**Prior work.** The divisibility step is classical in spirit. A prime p not dividing ab divides some a^k + b^k exactly when a/b has even order mod p, and Moree and Sury (2007) compute densities of such primes. Pappalardi (2015) computes, for any finitely generated group of rationals, the density of primes at which the reduction's order is divisible by a given m; m = 2 gives the complement of the free share here. The qualitative part, that infinitely many primes divide no element of D, is also a special case of a known local-global principle: if −1 lay in the reduction of ⟨b₁, …, b\_k⟩ modulo almost every prime, it would lie in ⟨b₁, …, b\_k⟩ itself (Schinzel's theorem on detecting linear dependence in the multiplicative group; see Perucca 2010, Theorem 9 in the arXiv numbering). The argument above is direct and also gives the explicit criterion and a positive density. What appears new is the consequence for G\_E.
 
 **Transfer.** Call E an additive uniqueness (AU) set for a class 𝓕 of functions if the identity is the only f ∈ 𝓕 with f(a + b) = f(a) + f(b) for all a, b ∈ E. If E is AU for a class containing every φ\_σ, then G\_F is trivial for every F ⊇ E, because G\_F ⊆ S\_F ⊆ S\_E = {id}. Only two-term results transfer this way. A k-additive uniqueness result for k ≥ 3 says nothing about R\_E, which records only two-term sums.
 
@@ -225,7 +225,7 @@ As of 5 December 2026, one check behind statements in this note is still open. T
 
 | Statement | Where | What is still open |
 | --- | --- | --- |
-| G\_E and the bases-theorem consequence are new | Related work | zbMATH searched (no prior study found); MathSciNet not searched; support-problem papers (Corrales-Rodrigáñez–Schoof 1997, Perucca 2010) to check for the bases-theorem consequence |
+| G\_E and the bases-theorem consequence are new | Related work | zbMATH searched (no prior study found); support-problem papers checked; MathSciNet not searched |
 
 ## References
 
@@ -255,6 +255,7 @@ As of 5 December 2026, one check behind statements in this note is still open. T
 - Park, P.-S. (2017). [Multiplicative functions which are additive on triangular numbers](https://ar5iv.labs.arxiv.org/html/1710.04798). arXiv:1710.04798.
 - Park, P.-S. (2020). [Additive uniqueness of PRIMES − 1 for multiplicative functions](https://arxiv.org/abs/1708.03037). *Int. J. Number Theory*.
 - Park, P.-S. (2026). [The Fibonacci numbers are not an additive uniqueness set for multiplicative functions](https://arxiv.org/abs/2609.08137). arXiv:2609.08137 (preprint).
+- Perucca, A. (2010). On the problem of detecting linear dependence for products of abelian varieties and tori. *Acta Arith.* 142(2), 119–128. https://doi.org/10.4064/aa142-2-2; [arXiv:0811.1495](https://arxiv.org/abs/0811.1495).
 - Robinson, J. (1949). Definability and decision problems in arithmetic. *J. Symbolic Logic* 14, 98–114.
 - Sharma, A., Czégel, D., Lachmann, M., Kempes, C. P., Walker, S. I., Cronin, L. (2023). [Assembly theory explains and quantifies selection and evolution](https://pmc.ncbi.nlm.nih.gov/articles/PMC10567559). *Nature*.
 - Sichler, J., Trnková, V. (1992). Automorphisms of semirings and of their reducts. *Period. Math. Hungar.* 24. https://doi.org/10.1007/BF02330876
