@@ -388,6 +388,29 @@ def test_C23_squares_every_prime_in_reach_is_pinned(N):
     assert set(pin) == set(P), N
 
 
+# --- C31: squares up to N collapse immediately -------------------------------
+
+@pytest.mark.parametrize('K', range(1, 8))
+def test_C31_squares_collapse_in_S_E(K):
+    # Truncated S_E: no phi(E) = E condition, images up to 2 max D = 4 K^2.
+    P, sols = wide.search([k * k for k in range(1, K + 1)], 4 * K * K, invariant=False)
+    assert len(sols) == 1 and all(sols[0][p] == p for p in P)
+
+
+def test_C31_induction_identity():
+    for p in primerange(3, 10 ** 4):
+        x, y = (p + 1) // 2, (p - 1) // 2
+        assert 1 <= y < x < p and p * p + 1 == 2 * (x * x + y * y)
+
+
+def test_C31_primes_in_reach_above_K_lie_in_D():
+    for K in range(1, 41):
+        sq = [k * k for k in range(1, K + 1)]
+        sums = {a + b for a in sq for b in sq}
+        reach = {p for d in sums | set(sq) for p in wide.fac(d)}
+        assert all(q in sums for q in reach if q > K), K
+
+
 # --- C21: densities (slow) ---------------------------------------------------
 
 @pytest.mark.slow
