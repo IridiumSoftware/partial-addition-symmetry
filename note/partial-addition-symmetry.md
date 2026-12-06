@@ -266,7 +266,7 @@ As of 6 December 2026, two checks behind statements in this note are still open.
 | Statement | Where | What is still open |
 | --- | --- | --- |
 | G\_E and the bases-theorem consequence are new | Related work | zbMATH searched (no prior study found); support-problem papers checked; MathSciNet not searched |
-| The theorem that every finite group occurs is new | First observations (Theorem) | Searched zbMATH, arXiv and the web (not found); MathSciNet and Konyagin–Lev (2000) not checked |
+| The theorem that every finite group occurs is new | First observations (Theorem) | Searched zbMATH, arXiv and the web (not found); MathSciNet not checked |
 
 ## References
 
