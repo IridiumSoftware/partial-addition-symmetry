@@ -18,7 +18,7 @@ This note tracks two thresholds: where symmetry dies, and where decidability die
 
 **A finer invariant.** Additive uniqueness asks a yes-or-no question: is the identity the only solution? G\_E is a group, so it records how much freedom survives, not just whether any does. It also sees structure that size misses. Up to 10¹² there are 58 Fibonacci numbers and 40 powers of 2, and both counts grow like a constant times log x. Yet one set leaves no symmetry, and the other leaves a full copy of Sym(ℕ).
 
-**A handle on wildness.** Defining addition forces rigidity, but rigidity does not force defining addition. Maurin's structure (ℕ, ·, <\_P) is rigid, yet its theory is decidable; Robinson's (ℕ, ·, S) is rigid and undecidable. G\_E measures the first threshold exactly. The family (ℕ, ·, R\_E) is therefore a laboratory for asking where the second threshold falls, and why the two come apart.
+**A handle on wildness.** Defining addition forces rigidity, but rigidity does not force defining addition. Maurin's structure (ℕ⁺, ·, <\_P) is rigid, yet its theory is decidable; Robinson's (ℕ, ·, S) is rigid and undecidable. G\_E measures the first threshold exactly. The family (ℕ, ·, R\_E) is therefore a laboratory for asking where the second threshold falls, and why the two come apart.
 
 ## Setup
 
@@ -88,7 +88,7 @@ Such primes are plentiful. Every prime p ≡ 3 mod 4 at which each b\_i is a qua
 
 *Proof.* If E = ∅, G\_E = Sym(P). Otherwise, if only finitely many primes divide elements of E, E lies in the monoid they generate, and the bases theorem with Lemma 4 gives G\_E ⊇ Sym(ℕ). ∎
 
-A computer check matched the predicted free primes exactly, for every prime below 3000 and eight base sets. Below 10⁶, the share of primes left free is 0.292 for powers of 2, close to Hasse's density 7/24, and about 1/3 for powers of 3, 5, 6 or 10. For the bases {2, 3}, {2, 3, 5} and {2, 3, 5, 7} it is 0.130, 0.063 and 0.031. Each extra base roughly halves the free share but never removes it.
+A computer check matched the predicted free primes exactly, for every prime below 3000 and eight base sets. Below 10⁶, the share of primes left free is 0.292 for powers of 2, close to Hasse's density 7/24, and about 1/3 for powers of 3, 5, 6 or 10. For the bases {2, 3}, {2, 3, 5} and {2, 3, 5, 7} it is 0.130, 0.063 and 0.031. Each extra base roughly halves the free share but never removes it. For prime bases these shares match the densities given by Pappalardi's (2015) formula: 7/24 for powers of 2, 1/3 for powers of 3 or 5, and 29/224 ≈ 0.129, 121/1920 ≈ 0.063 and 497/15872 ≈ 0.031 for the three base sets.
 
 **Prior work.** The divisibility step is classical in spirit. A prime p not dividing ab divides some a^k + b^k exactly when a/b has even order mod p, and Moree and Sury (2007) compute densities of such primes. Pappalardi (2015) computes, for any finitely generated group of rationals, the density of primes at which the reduction's order is divisible by a given m; m = 2 gives the complement of the free share here. What appears new is the consequence for G\_E.
 
@@ -177,7 +177,7 @@ Rigidity is a weaker threshold than defining addition, and known results already
 | Structure | Automorphisms | Defines +? | Theory | Source |
 | --- | --- | --- | --- | --- |
 | (ℕ, ·), Skolem arithmetic | Sym(P) | No | Decidable | [Skolem; Mostowski 1952](https://en.wikipedia.org/wiki/Skolem_arithmetic) |
-| (ℕ, ·, <\_P), order on primes only | Trivial | No | Decidable | [Maurin 1997](https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/theory-of-integer-multiplication-with-order-restricted-to-primes-is-decidable/44FF4D5D1B5A054B18123DAB8EB06961) |
+| (ℕ⁺, ·, <\_P), order on primes only | Trivial | No | Decidable | [Maurin 1997](https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/theory-of-integer-multiplication-with-order-restricted-to-primes-is-decidable/44FF4D5D1B5A054B18123DAB8EB06961) |
 | (ℕ, ·, <\_Π), order on prime powers | Trivial | Yes | Undecidable | [Bès–Richard 1998](https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/undecidable-extensions-of-skolem-arithmetic/652C70229877D78E1ABE445B4491D912) |
 | (ℕ, ·, S) or (ℕ, ·, <) | Trivial | Yes | Undecidable | Robinson 1949 |
 
@@ -219,13 +219,10 @@ Beyond number theory, the note offers an exactly computable model of one phenome
 
 ## Open checks
 
-As of 5 December 2026, four checks behind statements in this note are still open. The claim ledger (`claims.md` in the repository) tracks each one. Every proof in the note has had an independent fresh-context review; a human read of each is still pending.
+As of 5 December 2026, one check behind statements in this note is still open. The claim ledger (`claims.md` in the repository) tracks it. Every proof in the note has had an independent fresh-context review; a human read of each is still pending.
 
 | Statement | Where | What is still open |
 | --- | --- | --- |
-| Free-prime shares for several bases | Finitely generated sets | Values match a field-degree count; not yet compared with Pappalardi's (2015) formulas |
-| Maurin's structure is rigid but cannot define + | The logic thread | Maurin's abstract and theorem to re-read |
-| The bases theorem's divisibility step is classical | Prior work | Moree–Sury and Pappalardi statements to check |
 | G\_E and the bases-theorem consequence are new | Related work | MathSciNet / zbMATH prior-art search not yet done |
 
 ## References
@@ -243,8 +240,8 @@ As of 5 December 2026, four checks behind statements in this note are still open
 - Kátai, I. (2000). [Continuous homomorphisms as arithmetical functions, and sets of uniqueness](https://rd.springer.com/chapter/10.1007/978-3-0348-7023-8_11). In *Number Theory*, Birkhäuser.
 - Lengyel, T. (1995). The order of the Fibonacci and Lucas numbers. *Fibonacci Quarterly* 33, 234–239. (The valuation formula used above.)
 - Letelier, J.-C., Soto-Andrade, J., Guíñez Abarzúa, F., Cornish-Bowden, A., Cárdenas, M. L. (2006). [Organizational invariance and metabolic closure: analysis in terms of (M,R) systems](https://pleiad.cl/_media/bic2007/papers/jtb_closurerosen.pdf). *J. Theoretical Biology* 238, 949–961.
-- Maurin, F. (1997). [The theory of integer multiplication with order restricted to primes is decidable](https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/theory-of-integer-multiplication-with-order-restricted-to-primes-is-decidable/44FF4D5D1B5A054B18123DAB8EB06961). *J. Symbolic Logic* 62(1), 123–130.
-- Moree, P., Sury, B. (2007). [Primes in a prescribed arithmetic progression dividing the sequence a^k + b^k](https://arxiv.org/abs/math/0703925). arXiv:math/0703925.
+- Maurin, F. (1997). [The theory of integer multiplication with order restricted to primes is decidable](https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/theory-of-integer-multiplication-with-order-restricted-to-primes-is-decidable/44FF4D5D1B5A054B18123DAB8EB06961). *J. Symbolic Logic* 62(1), 123–130. https://doi.org/10.2307/2275735
+- Moree, P., Sury, B. (2007). [Primes in a prescribed arithmetic progression dividing the sequence a^k + b^k](https://arxiv.org/abs/math/0703925). *Int. J. Number Theory* 5 (2009), 641–665; arXiv:math/0703925.
 - Nieuwveld, J. (2026). [On Presburger arithmetic expanded with prime numbers](https://arxiv.org/abs/2611.32977). arXiv:2611.32977 (preprint).
 - Pappalardi, F. (2015). [Divisibility of reduction in groups of rational numbers](https://www.ams.org/mcom/2015-84-291/S0025-5718-2014-02872-X/). *Math. Comp.* 84, 385–407.
 - Park, P.-S. (2016). [k-additive uniqueness of the set of squares for multiplicative functions](https://arxiv.org/abs/1612.00897). arXiv:1612.00897.
