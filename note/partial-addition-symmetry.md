@@ -44,7 +44,7 @@ Define G\_E = Aut(ℕ⁺, ·, R\_E), viewed as a subgroup of Sym(P). Also write 
 
 ## First observations
 
-These are elementary, and the literature search behind this note did not turn them up. Each was sanity-checked by computer on small primes.
+Most of these are elementary, and the literature search behind this note did not turn them up. The exception is the theorem on finite groups, which uses Green–Tao and whose novelty has not been searched. Most were sanity-checked by computer on small cases.
 
 **Lemma 3 (2 is always pinned).** If E is nonempty, every φ ∈ S\_E fixes 2.
 
@@ -86,7 +86,7 @@ For a finite set S of integers, let A(S) be the group of permutations π of S su
 
 Let φ ∈ H\_E. It permutes E, so φ(q\_s) = q\_π(s) for a permutation π of S. It fixes 2, so additivity gives φ(q\_((s+t)/2)) = q\_((π(s)+π(t))/2). Since φ is a well-defined bijection, π ∈ A(S). This formula also shows that π determines φ. Conversely, for π ∈ A(S) the same formula defines a permutation of the q\_((s+t)/2). Fixing every other prime, it maps E onto E and is additive on E. So H\_E ≅ A(S).
 
-*Step 2: A(S) can be Aut of any finite graph.* Let X be a finite graph on vertices 1, …, n, with n ≥ 1. Let S consist of 4·9^v for each vertex v, and 2·9^u + 2·9^v for each edge uv. Sums of two elements have base-9 digits at most 8, so no carries occur, and coincidences can be read digit by digit. Every π ∈ A(S) preserves the relation "z is the midpoint of two distinct elements x, y of S". Each edge element is the midpoint of its two vertex elements, and of no other pair: the digits of x and y must vanish outside u and v, leaving only three candidates in S. A vertex element is never such a midpoint, since 8·9^v = x + y forces x = y. So π permutes the vertex elements and preserves edges, and it is determined by the vertices. Conversely, every automorphism of X permutes the digit positions and lies in A(S). So A(S) ≅ Aut(X).
+*Step 2: A(S) can be Aut of any finite graph.* Let X be a finite simple graph on vertices 1, …, n, with n ≥ 1. Let S consist of 4·9^v for each vertex v, and 2·9^u + 2·9^v for each edge uv. Sums of two elements have base-9 digits at most 8, so no carries occur, and coincidences can be read digit by digit. Every π ∈ A(S) preserves the relation "z is the midpoint of two distinct elements x, y of S". Each edge element is the midpoint of its two vertex elements, and of no other pair: the digits of x and y must vanish outside u and v, leaving only three candidates in S. A vertex element is never such a midpoint, since 8·9^v = x + y forces x = y. So π permutes the vertex elements and preserves edges, and it is determined by the vertices. Conversely, every automorphism of X permutes the digit positions and lies in A(S). So A(S) ≅ Aut(X).
 
 *Step 3.* By Frucht (1939), every finite group is Aut(X) for some finite graph X. ∎
 
@@ -247,7 +247,7 @@ Beyond number theory, the note offers an exactly computable model of one phenome
 
 **Physics: diagonal breaking** *(precise correspondence).* In E = {5, 6, 7}, swapping 5 and 7 forces 11 and 13 to swap. This is breaking to a diagonal subgroup, the pattern of chiral symmetry breaking, where SU(N) × SU(N) breaks to the diagonal SU(N). A coupling between two sectors locks their symmetries together.
 
-**Physics: realizability as an isotropy question** *(precise correspondence).* In Landau theory and Higgs model-building, a given representation can break a symmetry only to its isotropy subgroups, and not every subgroup qualifies. Question 3 asks the same of partial addition tables. Every finite group occurs as a constrained part H\_E (Theorem, above), so as abstract groups, partial addition tables can produce every finite breaking pattern, unlike a single fixed representation.
+**Physics: realizability as an isotropy question** *(precise correspondence).* In Landau theory and Higgs model-building, a given representation can break a symmetry only to its isotropy subgroups, and not every subgroup qualifies. Question 3 asks the same of partial addition tables. Every finite group occurs, as an abstract group, as a constrained part H\_E (Theorem, above). For such a finite E the full residual group is H\_E × Sym(ℕ); whether every finite group is a whole G\_E is open (Question 3).
 
 **Chemistry: equivalent atoms and canonical labelling** *(precise correspondence).* Profile classes are what the Morgan algorithm, or colour refinement, computes for atoms in a molecular graph. For pinned E the refinement is exact, with classes equal to orbits; for other sets it is not, as the diagonal and dihedral examples show. For finite E, H\_E is the automorphism group, restricted to the primes, of a coloured graph: primes and elements of D as vertices, exponent-labelled edges, the addition triples, and E marked. Tools such as nauty or bliss could therefore push the Question 3 search far past brute force.
 
@@ -255,15 +255,16 @@ Beyond number theory, the note offers an exactly computable model of one phenome
 
 **Logic, statistics and learning: identifiable versus tractable** *(precise in logic; analogy beyond).* Maurin's structure tells every element apart, yet its theory is decidable and cannot define addition. Statistics shows the same split: a model can be identifiable while estimation stays intractable. Likewise, removing parameter symmetries in a neural network does not make training easy. So "where arithmetic goes wild" concerns expressive power, meaning the ability to define addition, not symmetry. The family (ℕ, ·, R\_E) is a place to measure that gap.
 
-**Closure and structure** *(speculative).* Closing multiplication under a little addition forces rigidity. What survives is built from products of symmetric groups and diagonal pieces, the same building blocks as gauge groups and their breaking patterns. Whether the resemblance is more than structural is open. The rigorous anchor is Question 3: which breaking patterns can partial couplings produce, and which can never occur? There is precedent for tying Rosen's closure to ring structure: Letelier and colleagues (2006) built an algebraic (M,R) system on Z₁₂, where distributivity and invertible elements supply the replacement map, though they do not study symmetry. In category theory, distributivity is Beck's distributive law, which makes the ring monad the composite of the monoid and abelian-group monads. That gives a precise language for closing multiplication under addition.
+**Closure and structure** *(speculative).* Closing multiplication under a little addition forces rigidity. What survives can be a product of symmetric groups or a diagonal piece, as in gauge groups and their breaking patterns, but the constrained part can be any finite group (Theorem, above). Whether the resemblance is more than structural is open. The rigorous anchor is Question 3: which closed subgroups of Sym(P) occur as G\_E, and which never do? There is precedent for tying Rosen's closure to ring structure: Letelier and colleagues (2006) built an algebraic (M,R) system on Z₁₂, where distributivity and invertible elements supply the replacement map, though they do not study symmetry. In category theory, distributivity is Beck's distributive law, which makes the ring monad the composite of the monoid and abelian-group monads. That gives a precise language for closing multiplication under addition.
 
 ## Open checks
 
-As of 6 December 2026, one check behind statements in this note is still open. The claim ledger (`claims.md` in the repository) tracks it. Every proof in the note has had an independent fresh-context review; a human read of each is still pending.
+As of 6 December 2026, two checks behind statements in this note are still open. The claim ledger (`claims.md` in the repository) tracks them. Every proof in the note has had an independent fresh-context review; a human read of each is still pending.
 
 | Statement | Where | What is still open |
 | --- | --- | --- |
 | G\_E and the bases-theorem consequence are new | Related work | zbMATH searched (no prior study found); support-problem papers checked; MathSciNet not searched |
+| The theorem that every finite group occurs is new | First observations (Theorem) | Novelty not searched; Steps 2 and 3 may be known for Freiman automorphisms |
 
 ## References
 
