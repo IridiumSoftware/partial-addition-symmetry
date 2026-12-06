@@ -137,3 +137,7 @@ C13 is now confirmed in all four primary sources. Pappalardi (C21, C26) is still
 2. **Examples table, Squares row, Reason.** Replace "(as stated by Park)" with a direct citation: "Transfer: Chung (1996), Corollary: a completely multiplicative solution has f(q) = ±q for q ≡ 3 mod 4, so the only nonnegative one is the identity".
 3. **Related work, Chung–Phong row.** Drop "(via Park)" and point the link at the paper itself. The PDF's file name suggests DOI 10.5486/PMD.1999.1950; that DOI has not been checked to resolve.
 4. **References.** Add Chung, P. V. (1996). Multiplicative functions satisfying the equation f(m² + n²) = f(m²) + f(n²). *Math. Slovaca* 46, 165–171. The note cites it but has no entry for it.
+
+## Lengyel p. 236, human check (2026-12-05)
+
+The author checked the scanned p. 236 and confirmed the §3 Theorem as recorded above: for p ≠ 2, 5, v_p(F_n) = v_p(n) + e(p) when n(p) ∣ n, and 0 otherwise. This closes the request, made in the C11 section above, for a human look at the scanned page.

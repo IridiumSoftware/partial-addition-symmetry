@@ -102,7 +102,7 @@ A computer check matched the predicted free primes exactly, for every prime belo
 | {1, …, N} | Sym(primes > 2N) | Lemma 4 |
 | Powers of 2 | Sym(Q′), Q′ = odd primes p with ord\_p(2) odd | Lemma 5 plus lifting the exponent (below) |
 | Fibonacci numbers | Trivial | Lemma 5 plus lifting the exponent (below) |
-| Odd primes | Trivial | Chen–Chen: the only other solution, g₂, is not injective |
+| Odd primes | Trivial | Chen–Chen Theorem 1 (below) |
 | Primes; triangular numbers; primes − 1 | Trivial | Transfer from Spiro; Chung–Phong; Park |
 | Squares | Trivial | Transfer: Chung (1996), Corollary: a completely multiplicative solution has f(q) = ±q for q ≡ 3 mod 4, so the only nonnegative one is the identity |
 | {1} ∪ {p\_k q\_k} (constructed) | Has a factor (Z/2)^ℕ | Lemma 5 (below) |
@@ -111,11 +111,13 @@ A computer check matched the predicted free primes exactly, for every prime belo
 
 Lifting the exponent says that for an odd prime r dividing 2^c + 1 and odd k, v\_r(2^(ck) + 1) = v\_r(2^c + 1) + v\_r(k). Taking k = p raises the valuation for p but not for any other prime r with ord\_r(2) = 2c. So σ(p) = p, and G\_E = Sym(Q′). The set is exponentially sparse, yet G\_E contains a copy of Sym(ℕ).
 
-**Fibonacci numbers.** φ(1) = 1, and F\_(n+1) = F\_n + F\_(n−1) gives φ(F\_n) = F\_n by induction. Every prime divides some Fibonacci number, so no prime is free. Primes in one class share a rank of apparition z.
+**Fibonacci numbers.** φ(1) = 1, and F\_(n+1) = F\_n + F\_(n−1) gives φ(F\_n) = F\_n by induction. Every prime divides some Fibonacci number (2 ∣ F\_3, 5 ∣ F\_5, and p ∣ F\_(p − (5/p)) otherwise), so no prime is free. Primes in one class share a rank of apparition z.
 
-For odd p ≠ 5, v\_p(F\_(zk)) = v\_p(F\_z) + v\_p(k), so k = p separates p from any other prime of rank z. The primes 2 and 5 are alone in their rank classes, since F\_3 = 2 and F\_5 = 5. Hence G\_E is trivial. Park's counterexample to additive uniqueness uses F\_31 = 557 · 2417, two primes of rank 31. Complete multiplicativity rules that out: v\_557(F\_(31·557)) = 2 but v\_2417(F\_(31·557)) = 1.
+For p ≠ 2, 5, Lengyel's theorem (§3, p. 236) gives v\_p(F\_n) = v\_p(n) + v\_p(F\_z) whenever z ∣ n. Taking n = z forces v\_p(z) = 0, so v\_p(F\_(zk)) = v\_p(F\_z) + v\_p(k), and k = p separates p from any other prime of rank z. The primes 2 and 5 are alone in their rank classes, since F\_3 = 2 and F\_5 = 5. Hence G\_E is trivial. Park's counterexample to additive uniqueness uses F\_31 = 557 · 2417, two primes of rank 31. Complete multiplicativity rules that out: v\_557(F\_(31·557)) = 2 but v\_2417(F\_(31·557)) = 1.
 
 Both sets grow exponentially, yet one is far from rigid and the other is fully rigid. The difference is covering: every prime divides some Fibonacci number, but not every prime divides some 2^c + 1.
+
+**Odd primes.** By Lemma 1, G\_E ⊆ S\_E. Each φ ∈ S\_E is multiplicative, has φ(3) = σ(3) ≠ 0, and satisfies φ(p) + φ(q) = φ(p + q) for all odd primes p, q. Chen–Chen's Theorem 1 covers exactly the multiplicative f that do not vanish at some odd prime, so φ ∈ {g₁, g₂}, where g₁(n) = n and g₂(n) is 1 for odd n and 2 for even n. Since g₂(1) = g₂(3) = 1, g₂ is not injective, so φ = g₁ = id. The hypothesis matters: f(1) = 1, f(n) = 0 for n > 1 also solves the equation.
 
 **A profinite factor.** Choose distinct odd primes p\_n, q\_n inductively, by Dirichlet's theorem and the Chinese remainder theorem:
 
@@ -155,7 +157,7 @@ The closest literature is on additive uniqueness (AU) sets. It asks a yes-or-no 
 | --- | --- | --- |
 | [Spiro 1992](<https://doi.org/10.1016/0022-314X(92)90022-H>) | Primes | AU for multiplicative f with f(p₀) ≠ 0 at some prime; she coined the term and posed the open questions |
 | [Chung–Phong 1999](https://doi.org/10.5486/PMD.1999.1950) | Triangular, tetrahedral numbers | AU for all multiplicative functions |
-| [Chen–Chen 2010](https://publi.math.unideb.hu/paper/1460/download/10_5486_PMD_2010_4417.pdf) | Odd primes | Exactly two solutions, n ↦ n and g₂ (1 on odd n, 2 on even n); answers two of Spiro's questions negatively |
+| [Chen–Chen 2010](https://publi.math.unideb.hu/paper/1460/download/10_5486_PMD_2010_4417.pdf) | Odd primes | For multiplicative f not vanishing at some odd prime: exactly two solutions, n ↦ n and g₂ (1 on odd n, 2 on even n); answers two of Spiro's questions negatively |
 | [Park 2016](https://arxiv.org/pdf/1612.00897) | Squares | Not AU for sums of two over all multiplicative functions (Chung); AU for sums of two over completely multiplicative nonnegative functions; AU for sums of k ≥ 3 |
 | [Park 2020](https://arxiv.org/abs/1708.03037) | Primes − 1 | AU for all multiplicative functions, at the density of the primes |
 | [Park 2026](https://arxiv.org/abs/2609.08137) | Fibonacci numbers | Not AU, even with positive integer values; answers another Spiro question |

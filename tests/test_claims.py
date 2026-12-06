@@ -228,6 +228,36 @@ def vp_fib(p, n, k=6):
     return j
 
 
+def fib_rank(p):
+    a, b, n = 0, 1, 0          # (F_n, F_(n+1)) mod p
+    while True:
+        a, b, n = b, (a + b) % p, n + 1
+        if a == 0:
+            return n
+
+
+def test_C11_rank_separation():
+    # Facts the Fibonacci proof uses, for primes below 3000: every prime has a
+    # rank z (divides some F_n); 2 and 5 are alone in their rank classes; and
+    # for odd p != 5, k = p raises v_p(F_(zk)) by 1 but leaves v_r unchanged
+    # for every other prime r of the same rank.
+    by_z = defaultdict(list)
+    for p in primerange(2, 3000):
+        by_z[fib_rank(p)].append(p)
+    assert by_z[3] == [2] and by_z[5] == [5]
+    pairs = 0
+    for z, ps in by_z.items():
+        for p in ps:
+            if p in (2, 5):
+                continue
+            assert vp_fib(p, z * p) == vp_fib(p, z) + 1, p
+            for r in ps:
+                if r != p:
+                    pairs += 1
+                    assert vp_fib(r, z * p) == vp_fib(r, z), (p, r)
+    assert pairs > 0
+
+
 def test_C11_F31_example():
     assert factorint(fib_mod(31, 10 ** 12)) == {557: 1, 2417: 1}
     assert vp_fib(557, 31 * 557) == 2 and vp_fib(2417, 31 * 557) == 1
