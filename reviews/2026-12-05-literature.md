@@ -141,3 +141,20 @@ C13 is now confirmed in all four primary sources. Pappalardi (C21, C26) is still
 ## Lengyel p. 236, human check (2026-12-05)
 
 The author checked the scanned p. 236 and confirmed the §3 Theorem as recorded above: for p ≠ 2, 5, v_p(F_n) = v_p(n) + e(p) when n(p) ∣ n, and 0 otherwise. This closes the request, made in the C11 section above, for a human look at the scanned page.
+
+## C25: Maurin (1997), 2026-12-05
+
+Source: the publisher's page (Cambridge Core, *J. Symbolic Logic* 62(1), March 1997, 123–130, DOI 10.2307/2275735). Only the abstract is visible there. The full text is paywalled and was not read.
+
+What the abstract says:
+- The structure is "the positive integers equipped with multiplication", with "the usual order restricted to the prime numbers" added to the language.
+- Its first-order theory "remains decidable".
+- The complexity is a tower of exponentials of height O(n).
+
+What the note uses (lines 21, 180, 184, 216), and where each part comes from:
+- **Decidable.** Matches the abstract.
+- **Rigid.** This is the note's own argument, not Maurin's. The primes are definable from ·, so an automorphism permutes them while preserving <_P. The primes have order type ω, so the only order-preserving bijection of them is the identity, and multiplicativity then fixes every element.
+- **Cannot define +.** Also the note's own argument, from a standard fact: Th(ℕ⁺, +, ·) is undecidable. If + were definable, that theory would reduce to Maurin's decidable one.
+- **Universe.** The note writes (ℕ, ·, <_P), but Maurin's universe is ℕ⁺, the same as the note's own G_E. This is only notation, but the note could write ℕ⁺ to match.
+
+Verdict: the abstract states everything the note takes from Maurin. The theorem statement in the full text was not seen. The Bès–Richard sentence at line 184 is a separate citation and was not checked here.
