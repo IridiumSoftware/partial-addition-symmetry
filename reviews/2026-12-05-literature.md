@@ -109,3 +109,31 @@ A fresh-context, read-only review ran with the claim-reviewer instructions (gene
   - φ_σ φ_τ = φ_{στ}.
 - **Optional note edit.** After "determined by those images", add: "(irreducibility is defined from · alone, so φ and φ⁻¹ preserve it; φ_σ has inverse φ_{σ⁻¹}, and φ_σ φ_τ = φ_{στ})". Not applied.
 - **Tier.** PROOF is honest. Ledger: reviewed; human read pending.
+
+## C13 primary sources (supplied by the author, 2026-12-05)
+
+Read as text extracted with `pdftotext` from PDFs the author downloaded. The PDFs themselves are not committed.
+
+- **Spiro, J. Number Theory 42 (1992), 232–246.**
+  - Theorem 1, p. 233: "Let f(n) be a multiplicative function such that there exists a prime p0 at which f does not vanish. If f(p)+f(q)=f(p+q) for all primes p, q, then f(n) = n for all n."
+  - The definition of an additive uniqueness set (p. 232) is the two-term equation with m, n ∈ E.
+  - Every φ_σ is multiplicative and nonzero at every prime, so the transfer applies. **Confirmed.**
+- **Chung and Phong, Publ. Math. Debrecen 55 (1999), 237–243.**
+  - Theorem 1, p. 238: if f ∈ M (complex-valued multiplicative, f(1) = 1) satisfies f(t_n + t_m) = f(t_n) + f(t_m) for all n, m, then f(n) = n, where t_n = n(n+1)/2.
+  - Theorem 2 gives the same for the tetrahedral numbers.
+  - Every φ_σ is in M, so the transfer applies. **Confirmed.**
+- **Chung, Math. Slovaca 46 (1996), 165–171.**
+  - Corollary, p. 166: a completely multiplicative f ≢ 0 satisfies f(m² + n²) = f(m²) + f(n²) for all positive m, n if and only if f(2) = 2, f(p) = p for every prime p ≡ 1 (mod 4), and f(q) = q or f(q) = −q for every prime q ≡ 3 (mod 4).
+  - So the squares are **not** an AU set for all completely multiplicative functions: the sign at primes q ≡ 3 (mod 4) is free. Requiring nonnegative values forces f = id, which is Park's statement.
+  - Every φ_σ is completely multiplicative with positive values, so φ_σ additive on the squares forces σ = id. **Confirmed.**
+  - Chung's Theorem, same page, gives a second family of multiplicative solutions (E′-1 to E′-3). That is why the squares are not an AU set for all multiplicative functions, as the note's related-work table says.
+- **Park 2020** (primes − 1): confirmed earlier today.
+
+C13 is now confirmed in all four primary sources. Pappalardi (C21, C26) is still unread.
+
+### Proposed note edits
+
+1. **Open checks.** Delete the row "Primes, triangular numbers and squares give a trivial G_E". Change "seven checks" to "six checks".
+2. **Examples table, Squares row, Reason.** Replace "(as stated by Park)" with a direct citation: "Transfer: Chung (1996), Corollary: a completely multiplicative solution has f(q) = ±q for q ≡ 3 mod 4, so the only nonnegative one is the identity".
+3. **Related work, Chung–Phong row.** Drop "(via Park)" and point the link at the paper itself. The PDF's file name suggests DOI 10.5486/PMD.1999.1950; that DOI has not been checked to resolve.
+4. **References.** Add Chung, P. V. (1996). Multiplicative functions satisfying the equation f(m² + n²) = f(m²) + f(n²). *Math. Slovaca* 46, 165–171. The note cites it but has no entry for it.
