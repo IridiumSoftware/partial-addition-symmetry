@@ -44,7 +44,7 @@ Define G\_E = Aut(ℕ⁺, ·, R\_E), viewed as a subgroup of Sym(P). Also write 
 
 ## First observations
 
-Most of these are elementary, and the literature search behind this note did not turn them up. The exception is the theorem on finite groups, which uses Green–Tao and builds on known constructions (see there). Most were sanity-checked by computer on small cases.
+Most of these are elementary, and the literature search behind this note did not turn them up. The exceptions are the two theorems on finite groups, which use deep results on primes and build on known constructions (see there). Most were sanity-checked by computer on small cases.
 
 **Lemma 3 (2 is always pinned).** If E is nonempty, every φ ∈ S\_E fixes 2.
 
@@ -91,6 +91,70 @@ Let φ ∈ H\_E. It permutes E, so φ(q\_s) = q\_π(s) for a permutation π of S
 *Step 3.* By Frucht (1939), every finite group is Aut(X) for some finite graph X. ∎
 
 **Prior work on the theorem.** The graph encoding in Step 2 is close to one of Doignon (2016), who shows that every finite group is the automorphism group of a polytope with vertices 0, e\_v and e\_u + e\_v. A(S) is the group of Freiman automorphisms of S of order 2. Balog showed that for every m there are m primes whose pairwise averages are all prime (cited in Green and Tao 2008); when those averages are distinct from each other and from the m primes, such a set has H\_E ≅ S\_m. We have not found in the literature that every finite group occurs as A(S), but given Frucht's theorem the proof is short and the result may be folklore, so we do not claim it as new. We have also not found the theorem for H\_E.
+
+**Theorem (every finite group is a whole G\_E).** For every finite group Γ there is an infinite set E with G\_E ≅ Γ.
+
+The proof uses three results as black boxes.
+
+- *Frucht (1939).* Γ ≅ Aut(X) for a finite simple graph X, on vertices 1, …, m with m ≥ 1.
+- *Maynard (2016), Theorem 3.4.* For each m there is a k such that, for any admissible set of k linear forms a\_i n + b\_i (a\_i ≥ 1, b\_i ≥ 0), infinitely many n make at least m of the forms prime. (The theorem counts n in \[x, x + y\]; fix the forms, take y = x and let x → ∞.)
+- *Green and Tao (2010), Corollary 1.9.* Integer affine-linear forms, no two affinely dependent, with no local obstruction, are simultaneously prime at infinitely many integer points of an open convex cone on which their linear parts can all be positive. It is stated there conditionally on two conjectures, GI(s) and MN(s), since proved by Green, Tao and Ziegler (2012) and by Green and Tao (2012).
+
+*Idea.* E = {e\_1, …, e\_m} ∪ {f\_1, f\_2, …}. The e\_i are primes that Γ permutes. The f\_n are composite and fixed, and they reach every prime. Each mixed sum is f\_n + e\_i = d·r\_(n,i), with d fixed and r\_(n,i) a new prime, so φ can permute the r\_(n,i) along with the e\_i. Asking for m such primes in a fixed pattern, infinitely often, is a demand of the kind made in Dickson's conjecture. Maynard's theorem meets it, but does not let us choose the pattern.
+
+*Step 1: a pattern that survives every congruence.* Let k be as in Maynard's theorem, with k ≥ m, and let T = {2·k!·4^j : 1 ≤ j ≤ k}. The sums t + t′ with t ≤ t′ in T are distinct, so no t ∈ T is the midpoint of two other elements of T.
+
+A *state* is a pair (u, W) with W ≥ 1, u ≥ 0 and gcd(u + t, W) = 1 for all t ∈ T. It *extends* (u₀, W₀) if W₀ ∣ W and u ≡ u₀ mod W₀. An m-subset I of T is *dead* at (u, W) if only finitely many g ≡ u mod W have g + t prime for all t ∈ I, and *alive* otherwise. A dead set stays dead at every extension. There are finitely many m-subsets, so some state (u, W) has the most dead ones. Fix it. Every extension of it has the same dead sets.
+
+Some m-subset I is alive at (u, W). The forms Wn + u + t, for t ∈ T, are admissible: at p ∣ W none vanishes, and at p ∤ W they have at most k roots mod p, and only one if p ≤ k, since then p ∣ t. Maynard gives infinitely many n with at least m of them prime, and some m-subset recurs. So:
+
+(∗) For every extension (u′, W′) of (u, W), there are infinitely many g ≡ u′ mod W′ with g + t prime for all t ∈ I.
+
+Write I = {t\_1, …, t\_m}.
+
+*Step 2: the primes e\_i.* Choose B such that W ∣ B, every prime p ≤ 4k² + max T divides B, and the valuations v\_p(B), for p ∣ B, are distinct and at least 2. Let X₀ consist of the (t\_i + t\_j)/2 for i ≤ j, all positive integers. Apply Green and Tao to the forms z and a + Bxz (x ∈ X₀) in the variables (a, z), on the cone 0 < a < z. No two are affinely dependent. There is no local obstruction: for p ∣ B take a = z = 1; for p ∤ B take z = 1 and let a avoid |X₀| ≤ m² < p residues. So there are solutions with z > B. Fix one, and put
+
+- d = Bz, so the primes dividing d have distinct valuations in d;
+- q\_x = a + dx for integers x ≥ 0, prime when x ∈ X₀;
+- e\_i = q\_(t\_i), and q\_ij = q\_((t\_i + t\_j)/2) for i < j.
+
+The e\_i and q\_ij are distinct primes. They exceed z, so they do not divide d. Also e\_i + e\_j = 2q\_ij.
+
+*Dictionary.* For g large put f = dg − a. Then f + q\_t = d(g + t) for t ∈ T. Let p ∤ d be prime, so p > 4k² + max T and p ∤ W. Call a residue c mod p *allowed* if c ≢ −q\_t for all t ∈ T. Prescribing f mod a power of p, with an allowed residue mod p, amounts to prescribing g there with g + t ≢ 0 mod p for all t ∈ T. So finitely many such prescriptions, together with g ≡ u mod W, form an extension of (u, W), and (∗) applies. At most k residues mod p are not allowed. The residue 0 is allowed if p divides no q\_t with t ∈ T. It is also allowed at p = q\_ij: q\_t − q\_ij = d(t − (t\_i + t\_j)/2) is not divisible by p, since p ∤ d and 0 < |t − (t\_i + t\_j)/2| < p.
+
+*Step 3: the elements f\_n.* Choose f\_n = d·g\_n − a inductively by (∗), with r\_(n,i) = g\_n + t\_i prime. The *marked* primes are the e\_i, the q\_ij and the r\_(n,i). List all ordered pairs of distinct primes as (p\_j, p′\_j), j ≥ 1. At stage n impose the following, at primes not dividing d.
+
+- (a) *Tag.* For a new prime s\_n, unmarked so far, different from every other prime used at this stage, and dividing no q\_t with t ∈ T: s\_n^(b\_n) ∣ f\_n, where b\_1 = 2, and 2^(b\_n) > f\_(n−1) for n ≥ 2.
+- (b) *Old marked primes.* For each p among the e\_i and q\_ij, fix once an allowed c\_p ≢ 0, and impose f\_n ≡ c\_p mod p. For each p = r\_(l,i) with l < n, fix once an allowed c\_p that is not 0, e\_i, −f\_1, …, −f\_(l−1) mod p, and impose f\_n ≡ c\_p mod p.
+- (c) *Edges.* One exception to (b): for n = 1 and each edge ij of X, q\_ij divides f\_1 exactly once.
+- (d) *Separation.* For n = 2j or 2j + 1, let (p, p′) = (p\_j, p′\_j). If neither divides d or is marked before stage 2j, impose f\_(2j) ≡ c and f\_(2j+1) ≡ −c mod p, with c and −c allowed, and f\_(2j) ≡ f\_(2j+1) ≡ c′ mod p′, with c′ ≢ 0 allowed.
+- (e) *Size.* g\_n is so large that each r\_(n,i) exceeds 2f\_1, …, 2f\_(n−1), d, every 2e\_j, k + n + 2, every prime named in (a)–(d) at stages up to n, and every r\_(l,j) with l < n. Also f\_n > f\_(n−1), and f\_n exceeds every e\_j.
+
+The choices in (b) and (d) exist: p > 4k² leaves enough residues, and for p = r\_(l,i) the bound k + l + 2 in (e) does. Let E = {e\_i} ∪ {f\_n}. Then D consists of the e\_i, 2e\_i, 2q\_ij, f\_n, 2f\_n, d·r\_(n,i), and f\_l + f\_n for l < n.
+
+*Claim.* No marked prime divides any f\_n or f\_l + f\_n with l ≤ n, except that q\_ij divides f\_1 and 2f\_1 exactly once for each edge ij.
+
+*Proof of the claim.* Marked primes are odd, since 2 ∣ d and they do not divide d. Let p be an e\_i or q\_ij. Each f\_n is ≡ c\_p mod p, apart from f\_1 at edges, which is ≡ 0. So f\_l + f\_n is ≡ 2c\_p or c\_p, except for 2f\_1 at edges. Now let p = r\_(l,i). For n > l, f\_n ≡ c\_p. For n < l, 0 < f\_n < p. And f\_l = d·r\_(l,i) − e\_i ≡ −e\_i. All are nonzero mod p. For sums of two:
+
+- both indices > l: 2c\_p ≢ 0;
+- both < l: the sum is at most 2f\_(l−1) < p, by (e);
+- one > l and one n < l: c\_p + f\_n ≢ 0, by the choice of c\_p;
+- one > l and one = l: c\_p − e\_i ≢ 0;
+- one n < l and one = l: f\_n − e\_i is nonzero, since f\_n > e\_i, and smaller than p;
+- both = l: −2e\_i ≢ 0, since 0 < 2e\_i < p.
+
+*Step 4: Aut(X) acts.* For π ∈ Aut(X), let φ come from the prime permutation sending e\_i to e\_π(i), q\_ij to q\_π(i)π(j) and r\_(n,i) to r\_(n,π(i)), and fixing every other prime. By the claim, and since π preserves edges, φ fixes every f\_n and every f\_l + f\_n. It also fixes 2 and d. So it maps E onto E, and it is additive on E: φ(e\_i + e\_j) = 2q\_π(i)π(j) = e\_π(i) + e\_π(j), and likewise for i = j; φ(f\_n + e\_i) = d·r\_(n,π(i)) = f\_n + e\_π(i); and φ(f\_l + f\_n) = f\_l + f\_n. So Aut(X) embeds in G\_E.
+
+*Step 5: nothing else acts.* Let φ ∈ G\_E, with prime permutation σ.
+
+- *φ fixes each f\_n.* φ maps primes to primes and composites to composites. The f\_n are composite by (a), so φ permutes the f\_n, and it permutes the e\_i, say φ(e\_i) = e\_π(i). φ preserves the largest exponent in a factorization. That exponent is at least b\_n for f\_n, and at most log₂ f\_(n−1) < b\_n for f\_(n−1). So it increases strictly with n, and φ(f\_n) = f\_n.
+- *φ fixes d and its prime factors, and acts on the r\_(n,i) by π.* Applying φ to f\_n + e\_i gives φ(d)·σ(r\_(n,i)) = f\_n + e\_π(i) = d·r\_(n,π(i)). For n large, r\_(n,π(i)) does not divide φ(d), so σ(r\_(n,i)) = r\_(n,π(i)) and φ(d) = d. Then σ(r\_(n,i)) = r\_(n,π(i)) for all n. The primes dividing d have distinct valuations in d, so σ fixes each.
+- *π ∈ Aut(X).* φ fixes 2 by Lemma 3, so e\_i + e\_j = 2q\_ij gives σ(q\_ij) = q\_π(i)π(j). By the claim, q\_ij ∣ f\_1 exactly when ij is an edge, and φ(f\_1) = f\_1.
+- *π determines φ.* Composing with the inverse of the automorphism from Step 4, assume π = id. Then σ fixes every marked prime and every prime dividing d. Let p be any other prime, and suppose p′ = σ(p) ≠ p. Then p′ is also unmarked and does not divide d. Say (p, p′) = (p\_j, p′\_j). By (d), p divides f\_(2j) + f\_(2j+1), while f\_(2j) + f\_(2j+1) ≡ 2c′ ≢ 0 mod p′. But φ fixes f\_(2j) + f\_(2j+1), so p and p′ have the same valuation there, a contradiction.
+
+So G\_E ≅ Aut(X) ≅ Γ. ∎
+
+E must be infinite here, by Lemma 4. Every nontrivial element of this G\_E moves infinitely many primes, the r\_(n,i).
 
 **Finitely generated sets never become rigid.** Let S be the multiplicative monoid generated by positive integers b₁, …, b\_k, and let E ⊆ S be nonempty. If p is an odd prime dividing no b\_i, and every b\_i has odd order mod p, then p divides no element of D.
 
@@ -233,7 +297,7 @@ Julia Robinson asked whether successor and coprimality define all of arithmetic.
 
 1. **Triviality criterion.** Call E covering if every prime divides some element of D. By Lemma 4, a trivial G\_E leaves at most one prime uncovered. For pinned E, does covering force G\_E to be trivial? Every set inside a finitely generated monoid fails covering (above). The Fibonacci and Lucas numbers satisfy it (Examples). For Lucas-type sets (other Lucas sequences, powers of an integer b), lifting the exponent suggests covering is the whole story. Is there a pinned, covering E with a non-singleton profile class?
 2. **The profinite regime.** Is there an E with G\_E infinite and profinite, for instance G\_E ≅ (Z/2)^ℕ exactly? The construction above gives (Z/2)^ℕ as a factor, but leaves the other classes uncontrolled.
-3. **A Galois-style dictionary.** Which closed subgroups of Sym(P) occur as G\_E? Every G\_E is closed (Lemma 2) and fixes 2 (Lemma 3), and pinned sets give products of symmetric groups (Lemma 5). Every closed subgroup of Sym(P) is the automorphism group of some structure, so the question is whether partial addition tables are enough. Test cases: every partition of P ∖ {2}, and (Z/2)^ℕ alone. Finite sets already give groups that are not products of symmetric groups (Diagonal symmetry, above). Every finite group occurs as the constrained part H\_E of some finite E (Theorem, above). Frucht-type theorems for general semigroups and semirings are classical (Goralčík–Koubek 1985; Sichler–Trnková 1992); the theorem here realizes each finite group inside Sym(P) by a partial addition table. For infinite E, is every finite group the whole of some G\_E? A true dictionary also needs a correspondence. The relation "φ is additive on the pair (a, b)" gives a Galois connection between sets of pairs and sets of automorphisms. Which of its closed sets are groups, and do they match the realizable G\_E?
+3. **A Galois-style dictionary.** Which closed subgroups of Sym(P) occur as G\_E? Every G\_E is closed (Lemma 2) and fixes 2 (Lemma 3), and pinned sets give products of symmetric groups (Lemma 5). Every closed subgroup of Sym(P) is the automorphism group of some structure, so the question is whether partial addition tables are enough. Test cases: every partition of P ∖ {2}, and (Z/2)^ℕ alone. Finite sets already give groups that are not products of symmetric groups (Diagonal symmetry, above). Every finite group occurs as the constrained part H\_E of some finite E (Theorem, above). Frucht-type theorems for general semigroups and semirings are classical (Goralčík–Koubek 1985; Sichler–Trnková 1992); the theorem here realizes each finite group inside Sym(P) by a partial addition table. Every finite group is also the whole of some G\_E, for infinite E (Theorem, above). Which infinite closed subgroups occur? A true dictionary also needs a correspondence. The relation "φ is additive on the pair (a, b)" gives a Galois connection between sets of pairs and sets of automorphisms. Which of its closed sets are groups, and do they match the realizable G\_E?
 4. **Group versus equation.** Always G\_E ⊆ S\_E ∩ Aut, and the two can differ: for E = {3}, the right side is the stabilizer of 2, while G\_E also fixes 3. Is there an E with G\_E trivial but S\_E ∩ Aut nontrivial?
 5. **Rate of collapse.** Let ρ\_E(N) count the primes fixed by all of G\_(E ∩ \[1, N\]). Computation says that, within reach, collapse is immediate. For the primes up to N, every prime dividing some element of D was pinned at every N tested, up to 10⁴. The only prime above N in reach is a twin, such as 31 = 29 + 2 at N = 30. Squares behaved the same up to 10⁵. Sparse sets keep a few unpinned primes at the frontier: 29 and 113 from 2¹⁴ + 1 = 5·29·113 for powers of 2, and four primes for Fibonacci numbers at 10⁵. So the rate is governed by reach. For the primes and the squares it is now a theorem (Examples). How fast does reach grow for sparse sets?
 6. **Definability and decidability.** For E = primes, Fibonacci numbers, or powers of 2, is Th(ℕ, ·, R\_E) decidable? Does it define +? A rigid but decidable case would be a Maurin-type phenomenon inside this family.
@@ -249,7 +313,7 @@ Beyond number theory, the note offers an exactly computable model of one phenome
 
 **Physics: diagonal breaking** *(precise correspondence).* In E = {5, 6, 7}, swapping 5 and 7 forces 11 and 13 to swap. This is breaking to a diagonal subgroup, the pattern of chiral symmetry breaking, where SU(N) × SU(N) breaks to the diagonal SU(N). A coupling between two sectors locks their symmetries together.
 
-**Physics: realizability as an isotropy question** *(precise correspondence).* In Landau theory and Higgs model-building, a given representation can break a symmetry only to its isotropy subgroups, and not every subgroup qualifies. Question 3 asks the same of partial addition tables. Every finite group occurs, as an abstract group, as a constrained part H\_E (Theorem, above). For such a finite E the full residual group is H\_E × Sym(ℕ); whether every finite group is a whole G\_E is open (Question 3).
+**Physics: realizability as an isotropy question** *(precise correspondence).* In Landau theory and Higgs model-building, a given representation can break a symmetry only to its isotropy subgroups, and not every subgroup qualifies. Question 3 asks the same of partial addition tables. Every finite group occurs, as an abstract group, as a constrained part H\_E (Theorem, above). For such a finite E the full residual group is H\_E × Sym(ℕ); for a suitable infinite E, it is exactly the given finite group (Theorem, above).
 
 **Chemistry: equivalent atoms and canonical labelling** *(precise correspondence).* Profile classes are what the Morgan algorithm, or colour refinement, computes for atoms in a molecular graph. For pinned E the refinement is exact, with classes equal to orbits; for other sets it is not, as the diagonal and dihedral examples show. For finite E, H\_E is the automorphism group, restricted to the primes, of a coloured graph: primes and elements of D as vertices, exponent-labelled edges, the addition triples, and E marked. Tools such as nauty or bliss could therefore push the Question 3 search far past brute force.
 
@@ -261,12 +325,13 @@ Beyond number theory, the note offers an exactly computable model of one phenome
 
 ## Open checks
 
-As of 6 December 2026, two checks behind statements in this note are still open. The claim ledger (`claims.md` in the repository) tracks them. Every proof in the note has had an independent fresh-context review; a human read of each is still pending.
+As of 7 December 2026, three checks behind statements in this note are still open. The claim ledger (`claims.md` in the repository) tracks them. Every proof in the note has had an independent fresh-context review; a human read of each is still pending.
 
 | Statement | Where | What is still open |
 | --- | --- | --- |
 | G\_E and the bases-theorem consequence are new | Related work | zbMATH searched (no prior study found); support-problem papers checked; MathSciNet not searched |
 | The theorem that every finite group occurs is new | First observations (Theorem) | Searched zbMATH, arXiv and the web (not found); MathSciNet not checked |
+| The theorem that every finite group is a whole G\_E is new | First observations (second Theorem) | No literature search done yet |
 
 ## References
 
@@ -287,11 +352,15 @@ As of 6 December 2026, two checks behind statements in this note are still open.
 - Frucht, R. (1939). Herstellung von Graphen mit vorgegebener abstrakter Gruppe. *Compositio Math.* 6, 239–250.
 - Goralčík, P., Koubek, V. (1985). Minimal group-universal varieties of semigroups. *Algebra Universalis* 21. https://doi.org/10.1007/BF01187561
 - Green, B., Tao, T. (2008). The primes contain arbitrarily long arithmetic progressions. *Ann. of Math.* 167(2), 481–547. https://doi.org/10.4007/annals.2008.167.481
+- Green, B., Tao, T. (2010). Linear equations in primes. *Ann. of Math.* 171(3), 1753–1850. https://doi.org/10.4007/annals.2010.171.1753
+- Green, B., Tao, T. (2012). The Möbius function is strongly orthogonal to nilsequences. *Ann. of Math.* 175(2), 541–566. https://doi.org/10.4007/annals.2012.175.2.3
+- Green, B., Tao, T., Ziegler, T. (2012). An inverse theorem for the Gowers U^(s+1)\[N\]-norm. *Ann. of Math.* 176(2), 1231–1372. https://doi.org/10.4007/annals.2012.176.2.11
 - Hasse, H. (1966). Über die Dichte der Primzahlen p, für die eine vorgegebene ganzrationale Zahl a ≠ 0 von gerader bzw. ungerader Ordnung mod p ist. *Math. Ann.* 166(1), 19–23. https://doi.org/10.1007/BF01361432
 - Kátai, I. (2000). [Continuous homomorphisms as arithmetical functions, and sets of uniqueness](https://rd.springer.com/chapter/10.1007/978-3-0348-7023-8_11). In *Number Theory*, Birkhäuser.
 - Lengyel, T. (1995). The order of the Fibonacci and Lucas numbers. *Fibonacci Quarterly* 33, 234–239. (The valuation formula used above.)
 - Letelier, J.-C., Soto-Andrade, J., Guíñez Abarzúa, F., Cornish-Bowden, A., Cárdenas, M. L. (2006). [Organizational invariance and metabolic closure: analysis in terms of (M,R) systems](https://pleiad.cl/_media/bic2007/papers/jtb_closurerosen.pdf). *J. Theoretical Biology* 238, 949–961.
 - Maurin, F. (1997). [The theory of integer multiplication with order restricted to primes is decidable](https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/theory-of-integer-multiplication-with-order-restricted-to-primes-is-decidable/44FF4D5D1B5A054B18123DAB8EB06961). *J. Symbolic Logic* 62(1), 123–130. https://doi.org/10.2307/2275735
+- Maynard, J. (2016). Dense clusters of primes in subsets. *Compositio Math.* 152(7), 1517–1554. https://doi.org/10.1112/S0010437X16007296
 - Meng, Y. (2026). [Rigidity and homeomorphism groups of arithmetic progression topologies](https://arxiv.org/abs/2611.37289). arXiv:2611.37289.
 - Moree, P., Sury, B. (2007). [Primes in a prescribed arithmetic progression dividing the sequence a^k + b^k](https://arxiv.org/abs/math/0703925). *Int. J. Number Theory* 5 (2009), 641–665; arXiv:math/0703925.
 - Nieuwveld, J. (2026). [On Presburger arithmetic expanded with prime numbers](https://arxiv.org/abs/2611.32977). arXiv:2611.32977 (preprint).

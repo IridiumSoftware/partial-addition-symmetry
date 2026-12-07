@@ -1,4 +1,4 @@
-# C32 (draft; reviewed 2026-12-06, corrections applied 2026-12-07): every finite group is a whole G_E
+# C32 (draft; reviewed 2026-12-06, corrections applied 2026-12-07; the note now holds the proof): every finite group is a whole G_E
 
 **Theorem.** For every finite group Γ there is an infinite set E with G_E ≅ Γ.
 
