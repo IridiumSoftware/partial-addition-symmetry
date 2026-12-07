@@ -180,3 +180,7 @@ C25 closed in the note on the strength of the abstract (author's decision, 2026-
 - **Comparison.** The note's sentence on Moree–Sury (Prior work) matches. The note's reference now also gives the journal details.
 
 Both Open checks rows (free shares; divisibility step classical) were removed from the note. One open check remains: the MathSciNet / zbMATH prior-art search (C28).
+
+## C21: Hasse (1966), 2026-12-06
+
+The reference is Hasse, *Math. Ann.* 166(1) (1966), 19–23, DOI 10.1007/BF01361432, confirmed in Crossref. The original was not read: no accessible copy was found. The density 7/24 rests on Moree's survey and Pappalardi (2015), which agree with each other and with the computation. So the v0.4-review, v0.5-review and v0.6-review checklists overstate step 5: Hasse was not checked in the primary source.
