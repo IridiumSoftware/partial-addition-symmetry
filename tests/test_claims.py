@@ -10,7 +10,7 @@ from sympy import factorint, isprime, n_order, primerange
 
 from refine import solve
 from pinned import pinned_primes
-from fastH import H_elements, order
+from fastH import H_elements, extend, fac, order
 import brute
 import wide
 import gap_cross_check
@@ -525,3 +525,48 @@ def test_C21_density_base2_near_hasse():
     ps = list(primerange(3, 10 ** 6))
     share = sum(1 for p in ps if free_pred(p, (2,))) / len(ps)
     assert abs(share - 7 / 24) < 0.003
+
+
+# --- C32: finite stages of the construction for a whole G_E ------------------
+
+def _extends(E, image):
+    """Does the map E -> image extend to a prime permutation additive on E?
+    Exact search, with no assumption about which primes are marked."""
+    m = dict(zip(E, image))
+    cons = [(a, m[a]) for a in E]
+    cons += [(a + b, m[a] + m[b]) for a, b in combinations_with_replacement(E, 2)]
+    P = {p for x, _ in cons for p in fac(x)}
+    if {p for _, y in cons for p in fac(y)} != P:
+        return False
+
+    class Found(Exception):
+        pass
+
+    class Stop(list):
+        def append(self, _):
+            raise Found
+
+    cons.sort(key=lambda c: len(fac(c[0])))
+    try:
+        extend({}, cons, set(), sorted(P), Stop())
+    except Found:
+        return True
+    return False
+
+
+@pytest.mark.parametrize('edges, e, F', [
+    ([], [3160300067, 10954508867], [7836178753122733, 8853000840892333]),
+    ([], [1206353311, 4047250111, 15410837311], [22978334379089, 2691266032673489]),
+    ([(0, 1)], [1206353311, 4047250111, 15410837311],
+     [2975971875644291529898289, 978880448746289]),
+    ([(0, 1), (1, 2)], [1206353311, 4047250111, 15410837311],
+     [119680427806953398255432536726647089, 1843812312749489]),
+])
+def test_C32_finite_stages(edges, e, F):
+    # Two f's, held fixed (the tags that pin them are too large to compute with).
+    n = len(e)
+    es = {frozenset(x) for x in edges}
+    aut = {p for p in permutations(range(n))
+           if {frozenset((p[u], p[v])) for u, v in edges} == es}
+    got = {p for p in permutations(range(n)) if _extends(e + F, [e[i] for i in p] + F)}
+    assert got == aut
