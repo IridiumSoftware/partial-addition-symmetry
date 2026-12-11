@@ -432,12 +432,14 @@ def test_C18_step2_graph_encoding():
         pairs = list(combinations(range(n), 2))
         for k in range(min(len(pairs), 7 - n) + 1):
             for edges in combinations(pairs, k):
-                S = [4 * 9 ** v for v in range(n)] + [2 * 9 ** u + 2 * 9 ** v for u, v in edges]
+                # Base 5: vertex 2*5^v, edge 5^u + 5^v (all even, no carries in sums).
+                S = [2 * 5 ** v for v in range(n)] + [5 ** u + 5 ** v for u, v in edges]
+                assert all(s % 2 == 0 for s in S)
                 es = {frozenset(e) for e in edges}
                 aut = {p for p in permutations(range(n))
                        if all(frozenset((p[u], p[v])) in es for u, v in edges)}
-                got = [tuple(m[4 * 9 ** v] for v in range(n)) for m in sum_automorphisms(S)]
-                assert sorted(got) == sorted(tuple(4 * 9 ** p[v] for v in range(n)) for p in aut)
+                got = [tuple(m[2 * 5 ** v] for v in range(n)) for m in sum_automorphisms(S)]
+                assert sorted(got) == sorted(tuple(2 * 5 ** p[v] for v in range(n)) for p in aut)
 
 
 # --- C31: squares up to N collapse immediately -------------------------------
