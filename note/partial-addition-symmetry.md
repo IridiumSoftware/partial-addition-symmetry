@@ -331,7 +331,7 @@ As of 7 December 2026, three checks behind statements in this note are still ope
 
 | Statement | Where | What is still open |
 | --- | --- | --- |
-| G\_E and the bases-theorem consequence are new | Related work | zbMATH searched (no prior study found); support-problem papers checked; MathSciNet not searched |
+| G\_E is new, and so is reading the bases theorem as a statement about G\_E; the arithmetic behind it is known | Related work | zbMATH searched (no prior study found); support-problem papers checked; MathSciNet not searched |
 | The theorem that every finite group occurs is new | First observations (Theorem) | Searched zbMATH, arXiv and the web (not found); MathSciNet not checked |
 | The theorem that every finite group is a whole G\_E is new | First observations (second Theorem) | Searched zbMATH, arXiv and the web (not found); MathSciNet not checked |
 
