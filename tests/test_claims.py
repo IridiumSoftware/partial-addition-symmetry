@@ -442,6 +442,29 @@ def test_C18_step2_graph_encoding():
                 assert sorted(got) == sorted(tuple(2 * 5 ** p[v] for v in range(n)) for p in aut)
 
 
+
+# --- C33: explicit prime certificates for small groups -----------------------
+
+@pytest.mark.parametrize('E,expected', [
+    # D4: 4-cycle of sums 4*prime (v2 = 2), diagonals 2*prime
+    ((13, 31, 61, 103), Counter({1: 1, 2: 5, 4: 2})),
+    # Z/3: 1021 fixed, 101 -> 953 -> 269 -> 101
+    ((101, 269, 953, 1021), Counter({1: 1, 3: 2})),
+    # Z/4: 73 -> 113 -> 677 -> 157 -> 73
+    ((73, 113, 157, 677), Counter({1: 1, 2: 1, 4: 2})),
+    # Z/6 (brute-force cross-check takes ~4 min)
+    pytest.param((293, 1433, 1481, 2053, 2081), Counter({1: 1, 2: 1, 3: 2, 6: 2}),
+                 marks=pytest.mark.slow),
+])
+def test_C33_prime_certificates(E, expected):
+    assert all(isprime(p) for p in E)
+    G = solve(E)['H']
+    assert Counter(order(g) for g in G) == expected
+    # independent brute-force reference gives the same elements
+    _, B = brute.H(E)
+    norm = lambda gs: {frozenset((p, q) for p, q in g.items() if p != q) for g in gs}
+    assert norm(B) == norm(G)
+
 # --- C31: squares up to N collapse immediately -------------------------------
 
 @pytest.mark.parametrize('K', range(1, 8))
