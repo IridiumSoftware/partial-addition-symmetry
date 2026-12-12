@@ -465,6 +465,29 @@ def test_C33_prime_certificates(E, expected):
     norm = lambda gs: {frozenset((p, q) for p, q in g.items() if p != q) for g in gs}
     assert norm(B) == norm(G)
 
+# --- C34: Z/5 prime certificate by construction ------------------------------
+
+@pytest.mark.slow  # brute-force cross-check takes ~4.5 min
+def test_C34_z5_prime_certificate():
+    # 5-cycle 283 -> 1051 -> 619 -> 1663 -> 751 -> 283
+    C = (283, 1051, 619, 1663, 751)
+    assert all(isprime(p) for p in C) and len({p % 4 for p in C}) == 1
+    # designed shape (search order 283, 619, 751, 1051, 1663): p_i + p_{i+1} = 2*l_i*x_i, p_i + p_{i+2} = 2*l_i*y_i;
+    # all sums 2*(two distinct primes); 15 odd primes in all, 5 of them each shared by one side and one chord
+    sums = [C[i] + C[(i + d) % 5] for d in (1, 2) for i in range(5)]
+    odd = []
+    for s in sums:
+        f = factorint(s)
+        assert f[2] == 1 and len(f) == 3 and all(e == 1 for e in f.values())
+        odd += [q for q in f if q != 2]
+    assert len(set(odd)) == 15 and not set(odd) & set(C)
+    G = solve(C)['H']
+    assert Counter(order(g) for g in G) == Counter({1: 1, 5: 4})
+    assert any(all(g[C[i]] == C[(i + 1) % 5] for i in range(5)) for g in G)
+    _, B = brute.H(C)
+    norm = lambda gs: {frozenset((p, q) for p, q in g.items() if p != q) for g in gs}
+    assert norm(B) == norm(G)
+
 # --- C31: squares up to N collapse immediately -------------------------------
 
 @pytest.mark.parametrize('K', range(1, 8))

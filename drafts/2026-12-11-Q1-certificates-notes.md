@@ -56,3 +56,15 @@ whether in E or E+E), a necessary condition; the exact filter is unchanged. Resu
 Z/4 [4,1], Z/6 [6,2] (7 min); Z/3 and Z/6 elements identical to refine.solve.
 Caveat on Z/6: its Z/2 is the private-pair swap 17 <-> 23 (293 + 2053 = 2*3*17*23), fixing E; the Z/3 rotates
 1433 -> 2081 -> 1481. So it is a genuine H_E = Z/6, but a cheap one. A Z/6 acting faithfully on E would be nicer.
+
+## Session 3 (2026-12-12): Z/5 by construction
+Why random search fails (my argument, unreviewed): if sigma rotates p0..p4, a fixed odd prime l divides p+q iff
+q = -p mod l, a bipartite pattern; 2 gives cliques (v2 = 1) vs bipartite (v2 >= 2). sigma-invariant graphs on
+5 points (C5, pentagram, K5) all have odd cycles, so all p_i lie in one class mod 4, every sum is 2*(odd), and
+every odd prime in those sums moves in a 5-cycle. Also A(S) = Z/p is impossible for odd prime p (circulant
+relations need Phi_p | c, which forces equal coefficients), so the prime-average route cannot give Z/5.
+Design (drafts/q1-scratch/z5_construct.py): side q_i + q_{i+1} = 2*l_i*x_i, chord q_i + q_{i+2} = 2*l_i*y_i,
+15 odd primes distinct. Chiral by construction. N = 3000, 90 s: 17 candidates, all H_E = Z/5 (refine.solve).
+Smallest max: {283, 619, 751, 1051, 1663} (design order as listed; e.g. 283+619 = 2*11*41, 283+751 = 2*11*47);
+the generator's cycle is 283 -> 1051 -> 619 -> 1663 -> 751; brute.H agrees; GAP [5,1].
+Recorded as C34.
