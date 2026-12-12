@@ -33,12 +33,7 @@ to be prime at once. Which theorem gives that, and does it need Green–Tao?
 
 ## Still open
 
-- Citation. Green–Tao 2010 Cor 1.9 at s = 1 is a clean, unconditional citation, but it is a theorem of the
-  Green–Tao paper (their transference machinery plus the classical GI(1), MN(1)). For a proof that cites only
-  classical work we need a circle-method theorem covering general complexity-1 systems with coefficients and
-  congruence conditions. Balog 1992 is the reference Green–Tao give, but it is paywalled: only §1 was readable
-  ("Almost no other general result has appeared so far, due probably to the fact that such a theorem is clumsy
-  to state"). Whether its theorem covers our system, or only Balog's midpoint system, is unverified.
+- (Resolved below: Balog 1992 read in full.)
 - Henriot, On systems of complexity one in the primes (arXiv 1403.7040): "Systems of complexity at most one may
   be analyzed by methods of classical Fourier analysis", but its theorem is a density (Roth-type) result in
   dense subsets of the primes, not a count; not needed here.
@@ -46,3 +41,39 @@ to be prime at once. Which theorem gives that, and does it need Green–Tao?
 
 Sources: arxiv.org/abs/math/0606088 (full text read); cambridge.org Mathematika 39 (1992) 367–378 page (§1 only);
 arxiv.org/abs/1403.7040 (introduction read).
+
+## Balog 1992 read (scanned copy with OCR layer, user's download; not committed)
+
+A. Balog, Linear equations in primes, Mathematika 39 (1992) 367–378.
+
+- Scope (§2): homogeneous systems Ap = 0, A ∈ Z^{k×n}, unknowns p1, …, pn positive primes. Local conditions:
+  "(C1) Ax = 0 has a solution x = (x1,…,xn) in real numbers with x1 > 0,…,xn > 0. (C2) Ax = 0 (mod p^a)
+  has a solution x in integers with p ∤ x1,…,xn for all prime powers p^a."
+- Structure condition: A "admissible" (defined inductively through block forms (2), (3) whose blocks have
+  full rank / strong full rank, up to rational row operations and column interchanges).
+- THEOREM: "If A = (aij) ∈ Z^{k×n} is an admissible matrix satisfying the local solvability conditions (C1) and
+  (C2) then the number of solutions of (1) in positive primes pi ⩽ X, i = 1,…,n, is ≫ X^{n−k}/(log X)^n
+  whenever X > X0(A). The implied constant depends on A." [(4) read from the scan as this lower bound.]
+- Corollary 3: for every m ⩾ 2 there are distinct primes p1 < … < pm with every (pi + pj)/2 prime; the matrix
+  (rows pi + pj − 2qij = 0) "is obviously admissible".
+- Method: Hardy–Littlewood circle method plus the prime k-tuples conjecture on average (Balog 1990, a
+  Bombieri–Vinogradov-type result). No Green–Tao input (the paper predates it).
+
+## Consequence
+
+Our system is homogeneous: p_g + p_h − 2 D_gh c_gh = 0 for every pair {g, h}, unknowns p_g and c_gh all prime.
+Its matrix is Corollary 3's matrix with the column of c_gh multiplied by D_gh. Multiplying columns by nonzero
+constants multiplies every minor by a nonzero constant, so full rank and strong full rank, and hence
+admissibility, are unchanged (to be written out carefully).
+- No congruence conditions need imposing: if c_gh is a prime larger than every auxiliary prime, then
+  p_g + p_h = 2 D_gh c_gh has exactly the designed factorization (v2 = 1, exact aux exponents, one private
+  prime). Every sum outside the stars is 2 c_gh.
+- (C1): x_g = 1, c_gh = 1/D_gh. (C2): mod 2^a take every x_g = 1; mod an aux prime ℓ^a use the star residues
+  (center r, leaves −r with exact valuations i, all other elements one residue t ∉ {0, ±r}, possible for
+  ℓ ⩾ 5); mod any other p^a take every x_g = 1. All c_gh are then units.
+- Distinctness (p_g distinct, c_gh distinct and different from the p_g and the aux primes) must be shown to
+  cost only lower-order terms. Balog gets distinct primes in Corollary 3; check how, and adapt.
+
+So the existence step of the Cayley-star route follows from Balog 1992's Theorem, with no Green–Tao.
+Remaining for a proof: (i) the combinatorial lemma (the design's symmetry group is exactly Γ, profiles
+distinct, small groups); (ii) admissibility under column scaling, written out; (iii) distinctness.
