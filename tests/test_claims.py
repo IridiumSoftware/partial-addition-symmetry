@@ -12,6 +12,7 @@ from refine import solve
 from pinned import pinned_primes
 from fastH import H_elements, extend, fac, order
 import brute
+import images
 import wide
 import gap_cross_check
 
@@ -489,6 +490,48 @@ def test_C34_z5_prime_certificate():
     _, B = brute.H(C)
     norm = lambda gs: {frozenset((p, q) for p, q in g.items() if p != q) for g in gs}
     assert norm(B) == norm(G)
+
+# --- C35: A5 prime certificate by construction ------------------------------
+
+A5_CERT = (290759666074276174283792341737892724288909653,
+           808236296552674905360578854128396602196729997,
+           1081149025818908335002220333587526417255928617,
+           1542130429328513025881786787847585599877479733,
+           1896826763190068095379402200483474939025867029)
+
+@pytest.mark.parametrize('E', [(3, 5), (3, 7, 19), (13, 31, 61, 103), (101, 269, 953, 1021),
+                               (73, 113, 157, 677), (283, 619, 751, 1051, 1663)])
+def test_C35_images_agrees_with_refine(E):
+    # the image method (scripts/images.py) reproduces refine.solve on the small certificates
+    _, G = images.H(E)
+    norm = lambda gs: {frozenset((p, q) for p, q in g.items() if p != q) for g in gs}
+    assert norm(G) == norm(solve(E)['H'])
+
+def test_C35_a5_prime_certificate():
+    E = A5_CERT
+    assert all(isprime(p) for p in E) and len({p % 12 for p in E}) == 1
+    # designed shape: each sum = 2 * (3 aux primes) * (3 aux primes)^2 * (one private prime),
+    # aux primes 5..59, each dividing exactly 4 sums (twice to exponent 1, twice to exponent 2)
+    aux_count = Counter()
+    privates = []
+    for a, b in combinations(E, 2):
+        f = factorint(a + b)
+        assert f[2] == 1 and len(f) == 8
+        small = {q: e for q, e in f.items() if 2 < q < 60}
+        assert sorted(small.values()) == [1, 1, 1, 2, 2, 2]
+        aux_count.update((q, e) for q, e in small.items())
+        (c, e), = [(q, e) for q, e in f.items() if q > 60]
+        assert e == 1
+        privates.append(c)
+    assert len(set(privates)) == 10
+    assert set(aux_count.values()) == {2} and len({q for q, _ in aux_count}) == 15
+    P, G = images.H(E)
+    assert Counter(order(g) for g in G) == Counter({1: 1, 2: 15, 3: 20, 5: 24})
+    idx = {p: i for i, p in enumerate(sorted(E))}
+    acts = {tuple(idx[g[p]] for p in sorted(E)) for g in G}
+    even = {p for p in permutations(range(5))
+            if sum(1 for i in range(5) for j in range(i + 1, 5) if p[i] > p[j]) % 2 == 0}
+    assert acts == even
 
 # --- C31: squares up to N collapse immediately -------------------------------
 

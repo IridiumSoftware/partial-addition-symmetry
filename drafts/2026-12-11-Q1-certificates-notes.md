@@ -68,3 +68,16 @@ Design (drafts/q1-scratch/z5_construct.py): side q_i + q_{i+1} = 2*l_i*x_i, chor
 Smallest max: {283, 619, 751, 1051, 1663} (design order as listed; e.g. 283+619 = 2*11*41, 283+751 = 2*11*47);
 the generator's cycle is 283 -> 1051 -> 619 -> 1663 -> 751; brute.H agrees; GAP [5,1].
 Recorded as C34.
+
+## Session 4 (2026-12-12): Z/2, S3, A5
+- Z/2 = {3, 5} (3 + 5 = 8), added to C33; S3 = {3, 7, 19} was already C16.
+- A5 by construction (drafts/q1-scratch/a5_construct.py), recorded as C35. Why this design (my argument,
+  unreviewed): A5 must act on E (H_E with E fixed is a product of symmetric groups), so on 5 points. A single
+  prime's divisibility pattern on E is a union of complete bipartite graphs, and each has a transposition
+  among its automorphisms, so plain gadgets give S5-invariant families. With exponents 1 and 2 on a 4-cycle
+  (opposite edges same exponent) the automorphism group is V4, inside A5: its A5-orbit (15 gadgets) is half
+  of its S5-orbit. Each sum is then 2 * three aux primes * three aux primes squared * a cofactor, and the
+  cofactors must be prime: a 5-partite clique search over primes in the CRT classes (M has 43 digits).
+- refine.solve and gap_he2.g stall (15 aux primes in one refinement class). New exact checker
+  scripts/images.py: since 2 is fixed, phi is determined by phi on E, and image sums are tested by trial
+  division over P. Same method in GAP: scripts/gap/images.g. Both: |H_E| = 60, A5 ([60,5]), 0.2 s / 55 ms.
