@@ -48,3 +48,11 @@ Random search over small primes found, each confirmed by refine.solve and brute.
 - Z/6: {293, 1433, 1481, 2053, 2081}. Not yet analysed by hand; no GAP run.
 - Z/5: none among 4.5 million random sets of 5-6 primes < 3000. Needs a designed search
   (e.g. hub + oriented 5-cycle as in the Z/3 example, with the 5 chords rotation-invariant).
+
+## GAP check done (2026-12-11, late)
+The original cross_check.g stalls on Z/3 (set-of-sets stabilizer in Sym(15)). drafts/q1-scratch/gap_he2.g first
+restricts to permutations preserving each prime's signature (which elements of D it divides, with what exponent,
+whether in E or E+E), a necessary condition; the exact filter is unchanged. Results: D4 [8,3], Z/3 [3,1] (10 ms),
+Z/4 [4,1], Z/6 [6,2] (7 min); Z/3 and Z/6 elements identical to refine.solve.
+Caveat on Z/6: its Z/2 is the private-pair swap 17 <-> 23 (293 + 2053 = 2*3*17*23), fixing E; the Z/3 rotates
+1433 -> 2081 -> 1481. So it is a genuine H_E = Z/6, but a cheap one. A Z/6 acting faithfully on E would be nicer.
