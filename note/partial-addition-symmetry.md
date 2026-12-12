@@ -92,6 +92,29 @@ Let φ ∈ H\_E. It permutes E, so φ(q\_s) = q\_π(s) for a permutation π of S
 
 **Prior work on the theorem.** The graph encoding in Step 2 is close to one of Doignon (2016), who shows that every finite group is the automorphism group of a polytope with vertices 0, e\_v and e\_u + e\_v. A(S) is the group of Freiman automorphisms of S of order 2. Balog showed that for every m there are m primes whose pairwise averages are all prime (cited in Green and Tao 2008); when those averages are distinct from each other and from the m primes, such a set has H\_E ≅ S\_m. We have not found in the literature that every finite group occurs as A(S), but given Frucht's theorem the proof is short and the result may be folklore, so we do not claim it as new. We have also not found the theorem for H\_E.
 
+**Explicit certificates.** The theorem uses Green and Tao, but for small groups a computer finds explicit sets of primes. Each H\_E below was computed exactly and checked independently (claims C16, C33–C35).
+
+| Γ | E with H\_E ≅ Γ |
+| --- | --- |
+| Z/2 | {3, 5} |
+| Z/3 | {101, 269, 953, 1021} |
+| Z/4 | {73, 113, 157, 677} |
+| Z/5 | {283, 619, 751, 1051, 1663} |
+| Z/6 | {293, 1433, 1481, 2053, 2081} |
+| S₃ | {3, 7, 19} |
+| D₄ | {13, 31, 61, 103} |
+| A₅ | five primes of up to 46 digits, listed below |
+
+For Z/6, the element of order 2 fixes E: it swaps 17 and 23, the two primes that divide only 293 + 2053 = 2·3·17·23.
+
+Random search finds D₄, Z/3, Z/4 and Z/6, but not Z/5. Suppose φ rotates five elements of E and fixes a prime ℓ. Then ℓ divides p + q only when q ≡ −p mod ℓ, so the pairs whose sum ℓ divides form a bipartite graph. But every rotation-invariant graph on five points has an odd cycle. So all five elements lie in one class mod 4, and every odd prime dividing their sums is moved by φ. The Z/5 set is built to fit: listed in order p₀, …, p₄, every sum is 2 times two primes, and pᵢ + pᵢ₊₁ shares exactly one prime with pᵢ + pᵢ₊₂. That pattern survives the rotation but not the reflection.
+
+A₅ must act on five elements of E, and the same constraint means a single prime's divisibility pattern always has an odd symmetry. Exponents break this. A prime that divides two opposite sums of a 4-cycle once, and the other two twice, has only the Klein four-group as symmetries, and all of those are even. Take one such prime from 5 to 59 for each of the 15 patterns in one A₅-orbit, and require each sum's remaining factor to be prime. That gives H\_E ≅ A₅ for
+
+E = {290759666074276174283792341737892724288909653, 808236296552674905360578854128396602196729997, 1081149025818908335002220333587526417255928617, 1542130429328513025881786787847585599877479733, 1896826763190068095379402200483474939025867029}.
+
+The usual solvers do not finish on this set. Since φ fixes 2, it is determined by where it sends E, and enumerating those images gives exactly 60 elements, in Python and separately in GAP.
+
 **Theorem (every finite group is a whole G\_E).** For every finite group Γ there is an infinite set E with G\_E ≅ Γ.
 
 The proof uses three results as black boxes.
