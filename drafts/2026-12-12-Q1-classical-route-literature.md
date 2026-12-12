@@ -53,7 +53,7 @@ A. Balog, Linear equations in primes, Mathematika 39 (1992) 367–378.
   full rank / strong full rank, up to rational row operations and column interchanges).
 - THEOREM: "If A = (aij) ∈ Z^{k×n} is an admissible matrix satisfying the local solvability conditions (C1) and
   (C2) then the number of solutions of (1) in positive primes pi ⩽ X, i = 1,…,n, is ≫ X^{n−k}/(log X)^n
-  whenever X > X0(A). The implied constant depends on A." [(4) read from the scan as this lower bound.]
+  whenever X > X0(A). The implied constant depends on A." [(4) OCR-damaged; the user checked it by eye against the scan on 2026-12-12: this lower bound.]
 - Corollary 3: for every m ⩾ 2 there are distinct primes p1 < … < pm with every (pi + pj)/2 prime; the matrix
   (rows pi + pj − 2qij = 0) "is obviously admissible".
 - Method: Hardy–Littlewood circle method plus the prime k-tuples conjecture on average (Balog 1990, a

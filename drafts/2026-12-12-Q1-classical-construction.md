@@ -97,7 +97,8 @@ H_E ≅ Γ. ∎
 
 ## What to check in review
 
-1. Balog's Theorem as read from the scan: the statement, the lower bound (4) (read as ≫ X^{n−k}/(log X)^n),
+1. Balog's Theorem as read from the scan: the statement, the lower bound (4) (≫ X^{n−k}/(log X)^n; the user
+   checked this by eye against the scan on 2026-12-12),
    that (C2) is for all prime powers, and that "positive primes p_i ⩽ X" bounds every unknown.
 2. That Corollary 3's matrix is admissible in Balog's sense (he says "obviously"); our scaling argument rests
    on it.
