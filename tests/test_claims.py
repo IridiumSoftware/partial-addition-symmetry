@@ -663,3 +663,47 @@ def test_C32_finite_stages(edges, e, F):
            if {frozenset((p[u], p[v])) for u, v in edges} == es}
     got = {p for p in permutations(range(n)) if _extends(e + F, [e[i] for i in p] + F)}
     assert got == aut
+
+
+# C36: Cayley-star construction (drafts/2026-12-12-Q1-classical-construction.md)
+
+def _star():
+    import importlib, os, sys
+    d = os.path.join(os.path.dirname(__file__), '..', 'drafts', 'q1-scratch')
+    if d not in sys.path:
+        sys.path.insert(0, d)
+    return importlib.import_module('star_construct')
+
+
+def test_C36_star_design_symbolic():
+    """Combinatorial lemma: the labelled Cayley-star design's symmetry group, found by brute force
+    over all n! permutations, is exactly the left-regular representation (all groups of order 3..8)."""
+    sc = _star()
+    for name, T in sc.GROUPS.items():
+        size, is_left = sc.symbolic(T)
+        assert size == len(T) and is_left, name
+
+
+STAR_CERTS = {
+    'Z3': (32164377478001, 136252719920129, 202848083553149),
+    'Z4': (353652843141022927501, 1500724777794483943129, 2233329190849877543149, 2112711409706069075749),
+    'V4': (353754687914948822501, 1499025497632712250629, 2232358880882490783149, 2116584362866502933249),
+}
+
+
+@pytest.mark.parametrize('name', sorted(STAR_CERTS))
+def test_C36_star_prime_certificates(name):
+    """Star certificates: designed shape (p_u + p_v = 2 D_uv c, c prime), then H_E exactly the
+    left-regular group by the exact image method."""
+    sc = _star()
+    T, E = sc.GROUPS[name], list(STAR_CERTS[name])
+    n = len(T)
+    ls = [5, 7, 11, 13, 17, 19, 23, 29][:n]
+    assert all(isprime(p) for p in E)
+    for u in range(n):
+        for v in range(u + 1, n):
+            q, r = divmod(E[u] + E[v], 2 * sc.D(T, ls, u, v))
+            assert r == 0 and isprime(q) and q > max(ls)
+    P, phis = images.H(E)
+    perms = {tuple(E.index(f[p]) for p in E) for f in phis}
+    assert perms == {tuple(T[h][v] for v in range(n)) for h in range(n)}
