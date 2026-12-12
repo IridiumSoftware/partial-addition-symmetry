@@ -446,6 +446,8 @@ def test_C18_step2_graph_encoding():
 # --- C33: explicit prime certificates for small groups -----------------------
 
 @pytest.mark.parametrize('E,expected', [
+    # Z/2: 3 + 5 = 8, swap 3 <-> 5
+    ((3, 5), Counter({1: 1, 2: 1})),
     # D4: 4-cycle of sums 4*prime (v2 = 2), diagonals 2*prime
     ((13, 31, 61, 103), Counter({1: 1, 2: 5, 4: 2})),
     # Z/3: 1021 fixed, 101 -> 953 -> 269 -> 101

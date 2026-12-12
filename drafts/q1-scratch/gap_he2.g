@@ -45,7 +45,7 @@ Report2 := function(E)
         ", \"elements\": ", List(r.Hlist, g -> Filtered(List([1 .. Length(r.P)], i -> [r.P[i], r.P[i^g]]), x -> x[1] <> x[2])),
         ", \"gap_version\": \"", GAPInfo.Version, "\", \"ms\": ", Runtime() - t, "}\n");
 end;
-for Eset in [[13, 31, 61, 103], [101, 269, 953, 1021], [73, 113, 157, 677], [293, 1433, 1481, 2053, 2081], [283, 619, 751, 1051, 1663]] do
+for Eset in [[3, 5], [13, 31, 61, 103], [101, 269, 953, 1021], [73, 113, 157, 677], [293, 1433, 1481, 2053, 2081], [283, 619, 751, 1051, 1663]] do
   Report2(Eset);
 od;
 QUIT;
