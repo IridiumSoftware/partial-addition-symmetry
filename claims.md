@@ -15,13 +15,13 @@ Status: `ok` = check exists and passes; `TODO` = check still to do before sharin
 
 | ID | Claim | Tier | Where / depends on | Check | Status |
 | --- | --- | --- | --- | --- | --- |
-| C1 | Aut(ℕ⁺, ·) ≅ Sym(P) | PROOF | Setup | Reviewer read | reviewed (claim-reviewer, 2026-12-05); human read pending |
-| C2 | Lemma 1: G_E = {φ ∈ S_E : φ(E) = E} for every E; G_∅ = Sym(P) | PROOF | Setup | Reviewer read | reviewed (claim-reviewer, 2026-12-04); human read pending |
-| C3 | Lemma 2: G_E is closed in Sym(P) | PROOF | Setup | Reviewer read | reviewed (claim-reviewer, 2026-12-04); human read pending |
-| C4 | Lemma 3: every φ ∈ S_E fixes 2 (E nonempty) | PROOF | First observations | `test_C4_two_always_fixed` (G_E); `test_C4_two_fixed_in_S_E_truncated` (S_E, images up to 2·max D) | ok; reviewed (claim-reviewer, 2026-12-04); human read pending |
-| C5 | Lemma 4: G_E = H_E × Sym(P ∖ P(E)) | PROOF | First observations | Reviewer read; `test_C5_free_primes_split_off_exhaustive` (finite E, images not restricted to P(E)) | ok; reviewed (claim-reviewer, 2026-12-04); human read pending |
+| C1 | Aut(ℕ⁺, ·) ≅ Sym(P) | PROOF | Setup | Reviewer read; Lean: `permEquiv` (`lean/`) | reviewed (claim-reviewer, 2026-12-05); Lean-checked 2026-12-12; human read pending |
+| C2 | Lemma 1: G_E = {φ ∈ S_E : φ(E) = E} for every E; G_∅ = Sym(P) | PROOF | Setup | Reviewer read; Lean: `mem_G_iff`, `G_empty` (`lean/`) | reviewed (claim-reviewer, 2026-12-04); Lean-checked 2026-12-12; human read pending |
+| C3 | Lemma 2: G_E is closed in Sym(P) | PROOF | Setup | Reviewer read; Lean: `isClosed_G` (`lean/`) | reviewed (claim-reviewer, 2026-12-04); Lean-checked 2026-12-12; human read pending |
+| C4 | Lemma 3: every φ ∈ S_E fixes 2 (E nonempty) | PROOF | First observations | `test_C4_two_always_fixed` (G_E); `test_C4_two_fixed_in_S_E_truncated` (S_E, images up to 2·max D); Lean: `fix_two` (`lean/`) | ok; reviewed (claim-reviewer, 2026-12-04); Lean-checked 2026-12-12; human read pending |
+| C5 | Lemma 4: G_E = H_E × Sym(P ∖ P(E)) | PROOF | First observations | Reviewer read; `test_C5_free_primes_split_off_exhaustive` (finite E, images not restricted to P(E)); Lean: `splitFree` (`lean/`) | ok; reviewed (claim-reviewer, 2026-12-04); Lean-checked 2026-12-12; human read pending |
 | C6 | G_{1..N} = Sym(primes > 2N) | PROOF | Lemma 4 | `test_C6_initial_segments` | ok |
-| C7 | Lemma 5: pinned E gives ∏ Sym(profile classes) | PROOF | First observations | Reviewer read; `test_C7_pinned_sets_give_young_subgroups` (finite E) | ok; reviewed (claim-reviewer, 2026-12-04); human read pending |
+| C7 | Lemma 5: pinned E gives ∏ Sym(profile classes) | PROOF | First observations | Reviewer read; `test_C7_pinned_sets_give_young_subgroups` (finite E); Lean: `pinned_iff` (`lean/`) | ok; reviewed (claim-reviewer, 2026-12-04); Lean-checked 2026-12-12; human read pending |
 | C8 | Non-monotone: (3 5) ∈ G_{3,5} ∖ G_{3} | PROOF + COMPUTED | First observations | `test_C8_C15_C16_C17_group_orders` | ok |
 | C9 | Transfer: AU set E for a class containing every φ_σ ⇒ G_F trivial for F ⊇ E | PROOF | First observations | Reviewer read | reviewed (claim-reviewer 2026-12-04 found gaps; fixes re-read 2026-12-05); human read pending |
 | C10 | Powers of 2: G_E = Sym(Q′), Q′ = odd p with ord_p(2) odd | PROOF (uses LTE) | Examples | `test_C10_free_iff_odd_order_and_profile_support`, `test_C10_lte_separates_primes_of_equal_order` (p < 3000 / 5000); `test_C10_primes_7_mod_8_never_divide_2c_plus_1` | ok; reviewed (claim-reviewer 2026-12-04 found gaps; fixes re-read 2026-12-05); human read pending |
