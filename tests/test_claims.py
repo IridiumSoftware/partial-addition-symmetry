@@ -783,3 +783,23 @@ def test_C40_check_catches_broken_rule_C(monkeypatch):
     monkeypatch.setattr(profinite, 'crt', bad_crt)
     failures = profinite.check(*profinite.build(15))
     assert any(b[0] == 'class' for b in failures)
+
+
+# --- C41: finite products S_{c_1} x ... x S_{c_K} (corollary of C40, c_k = 1 for k > K) ---
+
+def test_C41_finite_products():
+    # Truncation E_N only. K = 3 with sizes 2, 3, 2, then singletons.
+    import profinite
+    N, sizes = 31, [2, 3, 2]
+    K = len(sizes)
+    E, classes, pairs, des = profinite.build(N, lambda n: sizes[n - 1] if n <= K else 1)
+    assert profinite.check(E, classes, pairs, des) == []
+    assert [len(C) for C in classes[1:]] == sizes + [1] * (N - K)
+    # Group designated primes by their profile on D(E_N): the classes of size >= 2
+    # are exactly C_1, ..., C_K.
+    D = sorted(profinite.D_of(E))
+    groups = defaultdict(set)
+    for p in des:
+        groups[tuple(profinite.v(p, d) for d in D)].add(p)
+    big = sorted(sorted(g) for g in groups.values() if len(g) >= 2)
+    assert big == sorted(sorted(C) for C in classes[1:K + 1])
