@@ -1,0 +1,70 @@
+# Question 2: an E with G_E ≅ (Z/2)^ℕ exactly (discovery notes, 2026-12-13)
+
+Claim C40 (CONJECTURE until reviewed). Finite-stage check: `scripts/profinite.py`, `test_C40_finite_stages`.
+
+## Claim
+
+There is an infinite set E with G_E = ∏_{k≥1} Sym{p_k, q_k} ≅ (Z/2)^ℕ, for suitable distinct odd primes p_k, q_k. More generally, for any sizes c_1, c_2, … ≥ 1 there is an E with G_E ≅ ∏_k S_{c_k} (as a closed subgroup of Sym(P), the product of Sym(C_k) over disjoint finite sets of primes C_k with |C_k| = c_k). In particular G_E can be infinite and profinite, which answers Question 2.
+
+The proof is elementary: Chinese remainder theorem plus the infinitude of primes. Unlike the whole-group theorem (C32), G_E here fixes E pointwise, so the elements f_n can be arbitrary integers in residue classes; nothing needs to be prime.
+
+## Idea
+
+Combine the profinite-factor construction (C14) with the separation step (d) of the whole-group theorem (C32). E = {1} ∪ {f_n}. The 2-adic tag v_2(f_n + 1) = n pins E (as in C14), so Lemma 5 reduces G_E to profile classes. Each f_n carries a fresh set C_n of primes, all to the first power, and those primes are kept out of every other element of D. Interleaved stages separate every other pair of primes by a sum f_{2j} + f_{2j+1}.
+
+## Construction
+
+Fix an enumeration {r_j, r′_j}, j ≥ 1, of all unordered pairs of distinct odd primes (e.g. by max, then min). Write D_{<n} = D({1, f_1, …, f_{n−1}}) and Δ_{<n} = C_1 ∪ … ∪ C_{n−1} (the *designated* primes so far).
+
+At stage n ≥ 1:
+
+1. *Fresh primes.* Choose C_n, a set of c_n odd primes, none dividing an element of D_{<n}, none in Δ_{<n}, none in any pair {r_j, r′_j} with j ≤ n. Possible: each excluded set is finite.
+2. *The element f_n.* Choose a positive integer f_n with
+   - (A) f_n ≡ 2^n − 1 mod 2^{n+1};
+   - (B) f_n ≡ ∏C_n mod (∏C_n)²;
+   - (C) f_n ≡ 1 mod p, for every p ∈ Δ_{<n};
+   - (S) if n ∈ {2j, 2j + 1} with j ≥ 1, the separation condition for the pair {r, r′} = {r_j, r′_j}, decided by which of r, r′ lie in Δ_{<2j}:
+     - both: no condition;
+     - exactly one, say r′ ∈ Δ_{<2j}: f_{2j} ≡ 1 and f_{2j+1} ≡ −1 mod r;
+     - neither: f_{2j} ≡ 1, f_{2j+1} ≡ −1 mod r, and f_{2j} ≡ f_{2j+1} ≡ 1 mod r′.
+
+The moduli in (A)–(S) are pairwise coprime: 2^{n+1} is the only even one; C_n, Δ_{<n} are disjoint by step 1; the primes in (S) belong to pair j ≤ n, so they are not in C_n (step 1) and, by the case split, a prime constrained in (S) is not in Δ_{<2j}; it is not in C_{2j} or C_{2j+1} either, since those avoid pairs with index ≤ 2j. So CRT gives f_n.
+
+Two facts used below:
+
+- (F1) A prime in pair j that is not in Δ_{<2j} is never designated: C_n for n ≥ 2j avoids pair j, and C_n for n < 2j lies in Δ_{<2j}.
+- (F2) The f_n are distinct (by (A)), odd, and none equals 1 (by (B)). So E = {1} ∪ {f_n} and
+
+  D = {1, 2} ∪ {f_n, 2f_n, f_n + 1 : n ≥ 1} ∪ {f_l + f_n : l < n}.
+
+## Proof
+
+**E is pinned.** Let φ ∈ G_E. φ(1) = 1, and φ maps E onto E (Lemma 1), so φ(f_n) = f_j for some j. φ fixes 2 (Lemma 3), so it preserves v_2. Then j = v_2(f_j + 1) = v_2(φ(f_n + 1)) = v_2(f_n + 1) = n. So by Lemma 5, G_E = ∏ Sym(K) over the profile classes K.
+
+**Each C_k lies in one class: valuation 1 at f_k and 2f_k, and 0 elsewhere.** Let p ∈ C_k. Then p is odd. Go through D:
+
+- 1, 2: p odd.
+- f_n, 2f_n: for n < k, these lie in D_{<k}, which p avoids. For n = k, valuation 1 by (B). For n > k, f_n ≡ 1 mod p by (C).
+- f_n + 1: for n < k, in D_{<k}. For n = k, ≡ 1. For n > k, ≡ 2.
+- f_l + f_n, l < n: if n < k, in D_{<k}. If n = k, ≡ f_l mod p, and p ∤ f_l ∈ D_{<k}. If l < k < n, ≡ f_l + 1, and f_l + 1 ∈ D_{<k}. If l = k < n, ≡ 1. If k < l, ≡ 2.
+
+**Every other pair of primes is separated.** 
+
+- 2 versus an odd prime: 2 ∈ D, divisible by 2 only.
+- p ∈ C_k versus p′ ∈ C_l with k ≠ l: by the previous paragraph p divides f_k and p′ does not.
+- Any other pair of odd primes is {r_j, r′_j} for some j, with at most one of them in Δ_{<2j}, by the case just treated (if both were in Δ_{<2j} they would be in some C_k, C_l, both designated). By (F1) the other is never designated. Let s = f_{2j} + f_{2j+1} ∈ D.
+  - Exactly one designated, r′ ∈ C_k: r ∣ s by (S). r′ has valuation 0 at s: s = f_l + f_n with l < n, and the case list above shows, by congruences, that no prime of C_k divides such a sum.
+  - Neither designated: r ∣ s, while s ≡ 2 mod r′ and r′ is odd.
+
+So the profile classes are {2}, the sets C_k, and singletons. (At most one prime can have the zero profile, by the separation; that is consistent with Lemma 4.) Lemma 5 gives G_E = ∏_k Sym(C_k). With c_k = 2 for all k this is (Z/2)^ℕ, infinite and profinite. ∎
+
+## Remarks
+
+- **Finite products.** Stop designating after stage K (take C_n = ∅ for n > K, dropping (B)) and the same proof gives G_E = ∏_{k≤K} Sym(C_k), with an infinite E. So every finite product of symmetric groups is a whole G_E, by an elementary proof. (Every finite group is a whole G_E by C32, which needs Maynard and Green–Tao; for Young-type groups this route avoids both.) Check the case list before claiming this: with (B) dropped, step 1 and (C) still make sense, and the separation argument is unchanged.
+- **Adding a Sym(ℕ) factor** (open). Can the construction also leave an infinite set of free primes, giving ∏ Sym(C_k) × Sym(ℕ)? The free primes would have to divide no element of D, which the CRT choices above do not control.
+- **Question 3.** (Z/2)^ℕ is now realized as an abstract topological group. As a permutation group, the pairs C_k here are chosen freshly, not prescribed. Can a prescribed partition of P ∖ {2} into finite classes be realized? The obstruction is step 1: a prescribed class may divide an earlier element of D. Ordering stages so each prescribed class is handled before any element it divides is the natural attempt.
+- **Relation to C14.** C14 used p_n q_n = m_n as the whole element, which needs Dirichlet's theorem and leaves the classes of other primes in m_i + m_j uncontrolled. Here f_n has extra prime factors, but every pair of them is separated later.
+
+## Computation
+
+`scripts/profinite.py` builds stages 1…N and checks, on the truncation E_N = {1, f_1, …, f_N}: v_2(f_n + 1) = n; each p ∈ C_k has valuation 1 at f_k and 2f_k and 0 at every other element of D(E_N); each processed pair (j ≤ (N − 1)/2) has distinct profiles unless it lies in one C_k. Passes for N = 41 (c = 2) and N = 31 (c = 1, 2, 3 cycling), with all three cases of (S) exercised. A control that breaks (C) is caught. This tests the case analysis, not the infinite statement.

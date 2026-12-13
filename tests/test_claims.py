@@ -752,3 +752,33 @@ def test_C39_never_reached_primes_below_2e6():
     # (the count a separate session reported; see the C39 row).
     from sympy import n_order
     assert [(q, n_order(2, q)) for q in f if n_order(2, q) > 10_000] == [(1761601, 11010)]
+
+
+# --- C40: G_E = prod Sym(C_k) exactly, e.g. (Z/2)^N (drafts/2026-12-13-Q2-profinite.md) ---
+
+@pytest.mark.parametrize('N, sizes', [
+    (41, lambda n: 2),          # (Z/2)^N case
+    (31, lambda n: n % 3 + 1),  # classes of size 1, 2, 3
+])
+def test_C40_finite_stages(N, sizes):
+    # Truncation E_N only: pinning tags, each C_k private to f_k and 2 f_k,
+    # and every processed pair separated unless it lies in one C_k.
+    import profinite
+    E, classes, pairs, des = profinite.build(N, sizes)
+    assert profinite.check(E, classes, pairs, des) == []
+    # all three cases of the separation step occur
+    kinds = {sum(x in des for x in pairs[j]) for j in range(1, (N - 1) // 2 + 1)}
+    assert kinds == {0, 1, 2}
+
+
+def test_C40_check_catches_broken_rule_C(monkeypatch):
+    # Control: if f_n is made divisible by earlier designated primes, the check fails.
+    import profinite
+    des = profinite.build(15)[3]
+    orig = profinite.crt
+
+    def bad_crt(mods, res):
+        return orig(mods, [0 if (r == 1 and m in des) else r for m, r in zip(mods, res)])
+
+    monkeypatch.setattr(profinite, 'crt', bad_crt)
+    assert profinite.check(*profinite.build(15)) != []
