@@ -17,7 +17,7 @@ truncation E_N = {1, f_1, ..., f_N}: they test the case analysis, not the
 infinite statement.
 """
 from itertools import count
-from math import prod
+from math import gcd, prod
 
 from sympy import isprime, nextprime
 from sympy.ntheory.modular import crt
@@ -46,10 +46,12 @@ def build(N, size=lambda n: 2):
     classes = [None]          # classes[n] = C_n
     designated = set()
     sep = {}                  # stage -> list of (prime, residue)
+    undesignated = {}         # j -> primes of pair j outside Delta_{<2j}
     for n in range(1, N + 1):
         if n % 2 == 0:
             r, r2 = pairs[n // 2]
             a, b = r in designated, r2 in designated
+            undesignated[n // 2] = [x for x in (r, r2) if x not in designated]
             if a and b:
                 pass
             elif a or b:
@@ -74,11 +76,17 @@ def build(N, size=lambda n: 2):
             mods.append(p); res.append(1)
         for p, c in sep.get(n, []):
             mods.append(p); res.append(c % p)
+        # sympy's crt silently accepts non-coprime moduli with compatible residues
+        assert all(gcd(a, b) == 1 for i, a in enumerate(mods) for b in mods[i + 1:]), (n, mods)
         f, M = crt(mods, res)
         f = int(f) or int(M)
+        assert f > 1, n
         designated |= set(C)
         classes.append(C)
         E.append(f)
+    # (F1): a prime of pair j outside Delta_{<2j} is never designated later
+    for j, xs in undesignated.items():
+        assert not designated & set(xs), (j, xs)
     return E, classes, pairs, designated
 
 

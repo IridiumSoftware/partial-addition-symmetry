@@ -781,4 +781,5 @@ def test_C40_check_catches_broken_rule_C(monkeypatch):
         return orig(mods, [0 if (r == 1 and m in des) else r for m, r in zip(mods, res)])
 
     monkeypatch.setattr(profinite, 'crt', bad_crt)
-    assert profinite.check(*profinite.build(15)) != []
+    failures = profinite.check(*profinite.build(15))
+    assert any(b[0] == 'class' for b in failures)
