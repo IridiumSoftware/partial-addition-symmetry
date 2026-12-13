@@ -90,9 +90,25 @@ Let φ ∈ H\_E. It permutes E, so φ(q\_s) = q\_π(s) for a permutation π of S
 
 *Step 3.* By Frucht (1939), every finite group is Aut(X) for some finite graph X. ∎
 
-**Prior work on the theorem.** The graph encoding in Step 2 is close to one of Doignon (2016), who shows that every finite group is the automorphism group of a polytope with vertices 0, e\_v and e\_u + e\_v. A(S) is the group of Freiman automorphisms of S of order 2. Balog showed that for every m there are m primes whose pairwise averages are all prime (cited in Green and Tao 2008); when those averages are distinct from each other and from the m primes, such a set has H\_E ≅ S\_m. We have not found in the literature that every finite group occurs as A(S), but given Frucht's theorem the proof is short and the result may be folklore, so we do not claim it as new. We have also not found the theorem for H\_E.
+**A second proof, without Green and Tao.** Step 1 needs a long progression of primes, which is where Green and Tao enter. A different construction needs only primes that satisfy a system of linear equations of complexity 1, the case the circle method handles (Green and Tao 2010, §1). For |Γ| = 1 or 2 take E = {3} or {3, 5} (Explicit certificates, below); let Γ have order n ≥ 3. Fix a bijection i from Γ ∖ {1} to {1, …, n − 1}, and distinct primes ℓ\_g ≥ 5, one for each g ∈ Γ. For u ≠ v put D\_uv = ℓ\_u^i(u⁻¹v) · ℓ\_v^i(v⁻¹u). Suppose there are primes p\_g and c\_uv with
 
-**Explicit certificates.** The theorem uses Green and Tao, but for small groups a computer finds explicit sets of primes. Each H\_E below was computed exactly and checked independently (claims C16, C33–C35).
+p\_u + p\_v = 2 · D\_uv · c\_uv for all u ≠ v,
+
+all distinct from each other, from 2 and from the ℓ\_g. So ℓ\_g divides exactly the sums involving p\_g, and its exponent in p\_g + p\_h records g⁻¹h. Then E = {p\_g : g ∈ Γ} has H\_E ≅ Γ.
+
+Let φ ∈ H\_E. By Lemma 1, φ(p\_g) = p\_π(g) for a permutation π of Γ, and by Lemma 3 φ fixes 2. Since φ maps D onto itself and preserves exponents, it preserves the number of elements of D that a prime divides. Outside 2 and E, each ℓ\_g divides n − 1 ≥ 2 elements and each c\_uv divides one, so φ permutes the ℓ\_g. The ℓ's dividing p\_u + p\_v are ℓ\_u and ℓ\_v, so φ(ℓ\_u) is ℓ\_π(u) or ℓ\_π(v); since n ≥ 3, two choices of v give φ(ℓ\_u) = ℓ\_π(u). Comparing the exponent of ℓ\_π(u) in φ(p\_u + p\_v) = p\_π(u) + p\_π(v) gives i(u⁻¹v) = i(π(u)⁻¹π(v)). So u⁻¹v = π(u)⁻¹π(v) for all u ≠ v, and taking u = 1 gives π(v) = hv with h = π(1). This h determines φ, since φ(c\_uv) must be c\_(hu,hv), and composition multiplies the h's. So φ ↦ h is an injective homomorphism. Conversely, for each h ∈ Γ, consider the permutation p\_g ↦ p\_hg, ℓ\_g ↦ ℓ\_hg, c\_uv ↦ c\_(hu,hv), fixing every other prime. It maps p\_u + p\_v to p\_hu + p\_hv, because (hu)⁻¹(hv) = u⁻¹v, so it lies in H\_E by Lemma 1.
+
+The primes exist. The equations form a homogeneous linear system in N = n + n(n − 1)/2 prime unknowns. Balog (1992, Theorem) shows that such a system has ≫ X^n/(log X)^N solutions in primes up to X, provided three conditions hold:
+
+- **Admissible matrix.** In the column and row order of Balog's Corollary 3 (the case D\_uv = 1: primes whose pairwise averages are prime), the matrix already has his block form. Each diagonal block \[1 | −2·diag(D\_uv)\] has all maximal minors nonzero, and each off-diagonal block is square with determinant ± a product of the −2D\_uv.
+- **Solvable in positive reals:** take p\_g = 1, c\_uv = 1/D\_uv.
+- **Solvable modulo every prime power q^a, with every unknown prime to q.** If q is not an ℓ, take every p\_g ≡ 1. If q = ℓ\_g₀, take p\_g₀ ≡ 1 and p\_v ≡ −1 + q^i(g₀⁻¹v). Then p\_g₀ + p\_v has exactly the q-valuation of D\_g₀v, every other sum is ≡ −2, and in each case c\_uv can be solved for as a unit.
+
+Solutions in which two unknowns coincide, or one equals 2 or some ℓ\_g, satisfy an extra nonzero linear equation in the p\_g. There are O(X^(n−1)) of them, so suitable primes exist. Balog's proof uses the circle method and an average form of the prime k-tuples conjecture; Green and Tao do not enter.
+
+**Prior work on the theorem.** The graph encoding in Step 2 is close to one of Doignon (2016), who shows that every finite group is the automorphism group of a polytope with vertices 0, e\_v and e\_u + e\_v. A(S) is the group of Freiman automorphisms of S of order 2. Balog (1992, Corollary 3) showed that for every m there are m primes whose pairwise averages are all prime; when those averages are distinct from each other and from the m primes, such a set has H\_E ≅ S\_m. We have not found in the literature that every finite group occurs as A(S), but given Frucht's theorem the proof is short and the result may be folklore, so we do not claim it as new. We have also not found the theorem for H\_E.
+
+**Explicit certificates.** For small groups a computer finds explicit sets of primes. Each H\_E below was computed exactly and checked independently (claims C16, C33–C36).
 
 | Γ | E with H\_E ≅ Γ |
 | --- | --- |
@@ -114,6 +130,8 @@ A₅ must act on five elements of E, and the same constraint means a single prim
 E = {290759666074276174283792341737892724288909653, 808236296552674905360578854128396602196729997, 1081149025818908335002220333587526417255928617, 1542130429328513025881786787847585599877479733, 1896826763190068095379402200483474939025867029}.
 
 The usual solvers do not finish on this set. Since φ fixes 2, it is determined by where it sends E, and enumerating those images gives exactly 60 elements, in Python and separately in GAP.
+
+The construction of the second proof also gives explicit sets: {32164377478001, 136252719920129, 202848083553149} has H\_E ≅ Z/3, and sets of 22 digits give Z/4 and V₄.
 
 **Theorem (every finite group is a whole G\_E).** For every finite group Γ there is an infinite set E with G\_E ≅ Γ.
 
@@ -361,6 +379,7 @@ As of 7 December 2026, three checks behind statements in this note are still ope
 ## References
 
 - Abrahão, F. S., Hernández-Orozco, S., Kiani, N. A., Tegnér, J., Zenil, H. (2024). [Assembly theory is an approximation to algorithmic complexity based on LZ compression that does not explain selection or evolution](https://arxiv.org/abs/2403.06629). arXiv:2403.06629.
+- Balog, A. (1992). Linear equations in primes. *Mathematika* 39(2), 367–378. https://doi.org/10.1112/S0025579300015096
 - Banakh, T., Spirito, D., Turek, S. (2021). The Golomb space is topologically rigid. *Comment. Math. Univ. Carolin.* 62(3). https://doi.org/10.14712/1213-7243.2021.023
 - Banakh, T., Stelmakh, Ya., Turek, S. (2021). The Kirch space is topologically rigid. *Topology Appl.* 304, 107782. https://doi.org/10.1016/j.topol.2021.107782
 - Banks, W. D., Freiberg, T., Turnage-Butterbaugh, C. L. (2015). Consecutive primes in tuples. *Acta Arith.* 167(3), 261–266. https://doi.org/10.4064/aa167-3-4
