@@ -708,3 +708,38 @@ def test_C36_star_prime_certificates(name):
     assert len(phis) == n          # no extra elements hidden by projecting to E
     perms = {tuple(E.index(f[p]) for p in E) for f in phis}
     assert perms == {tuple(T[h][v] for v in range(n)) for h in range(n)}
+
+
+# --- C37-C39: even perfect numbers ---------------------------------------------
+
+def test_C37_five_and_thirteen_never_reached():
+    import perfect
+    for q, want in ((5, {1, 3}), (13, {1, 2, 3, 6, 8})):
+        m, R = perfect.residues_all_exponents(q)
+        assert R == want and perfect.unreachable(R, q)
+        # direct: N_p mod q over all primes p < 2000 stays inside R
+        assert {perfect.N(p, q) for p in primerange(2, 2000)} <= R
+    # and over the known even perfect numbers, exactly
+    for p in perfect.KNOWN[:12]:
+        n = 2 ** (p - 1) * (2 ** p - 1)
+        assert n % 5 and n % 13
+        for p2 in perfect.KNOWN[:12]:
+            s = n + 2 ** (p2 - 1) * (2 ** p2 - 1)
+            assert s % 5 and s % 13
+
+
+def test_C38_known_perfect_numbers_small_primes():
+    import perfect
+    assert len(perfect.KNOWN) == 52
+    reached, never, notyet, classes = perfect.known_part(B=20000, K=6)
+    assert (reached, never, notyet) == (471, 77, 1713)
+    assert sorted(len(c) for c in classes) == [2] * 25 + [3]
+    assert [1511, 2711, 6691] in classes
+
+
+@pytest.mark.slow
+def test_C39_never_reached_primes_below_2e6():
+    import perfect
+    f = perfect.free_forever(B=2_000_000, M=20000)
+    assert len(f) == 632
+    assert f[:10] == [5, 13, 43, 73, 151, 233, 241, 257, 281, 331]
