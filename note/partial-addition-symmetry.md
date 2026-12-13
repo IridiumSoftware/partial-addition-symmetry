@@ -6,7 +6,7 @@ Dec 3, 2026 · @Aaron
 
 Allowing addition only on a subset E of the positive integers gives a closed group G\_E of prime permutations. It sits between Sym(ℕ), with no addition, and the trivial group, with full addition. Sets already known as "additive uniqueness sets" give a trivial G\_E.
 
-The open territory is what G\_E looks like when E is weaker, and how it relates to decidability. Elementary examples below show G\_E can be trivial. It can contain a full copy of Sym(ℕ) even when E is exponentially sparse (the powers of 2). And it can have an infinite profinite factor, (Z/2)^ℕ. Beyond the elementary examples, every finite group is G\_E for some infinite E, up to isomorphism. Any E inside a finitely generated multiplicative monoid keeps a copy of Sym(ℕ), so rigidity needs infinitely many primes.
+The open territory is what G\_E looks like when E is weaker, and how it relates to decidability. Elementary examples below show G\_E can be trivial. It can contain a full copy of Sym(ℕ) even when E is exponentially sparse (the powers of 2). And it can be infinite and profinite, for instance exactly (Z/2)^ℕ, by an elementary construction. Beyond the elementary examples, every finite group is G\_E for some infinite E, up to isomorphism. Any E inside a finitely generated multiplicative monoid keeps a copy of Sym(ℕ), so rigidity needs infinitely many primes.
 
 Three structural points come out. The automorphism version is strictly more rigid than additive uniqueness: odd primes and Fibonacci numbers fail as uniqueness sets, yet both give a trivial G\_E. The map E ↦ G\_E is not monotone. And rigidity and decidability come apart: multiplication plus the order on primes is rigid, yet its theory is decidable (Maurin 1997).
 
@@ -228,6 +228,7 @@ A computer check matched the predicted free primes exactly, for every prime belo
 | Primes; triangular numbers; primes − 1 | Trivial | Transfer from Spiro; Chung–Phong; Park |
 | Squares | Trivial | Transfer: Chung (1996), Corollary: a completely multiplicative solution has f(q) = ±q for q ≡ 3 mod 4, so the only nonnegative one is the identity; also proved below (Squares up to N) |
 | {1} ∪ {p\_k q\_k} (constructed) | Has a factor (Z/2)^ℕ | Lemma 5 (below) |
+| {1} ∪ {f\_n} (constructed) | Exactly ∏\_k Sym(C\_k), e.g. (Z/2)^ℕ: infinite and profinite | Lemma 5 plus separation stages (below) |
 
 **Powers of 2.** Whether or not 1 ∈ E, the odd parts of D are the same. φ fixes 2, hence every 2^k, so E is pinned and Lemma 5 applies; φ must fix every 2^c + 1. An odd prime p divides some 2^c + 1 exactly when ord\_p(2) is even: if 2^c ≡ −1 then the order is even, and if ord\_p(2) = 2c then 2^c ≡ −1. So the free primes are exactly Q′. Q′ is infinite: for p ≡ 7 mod 8, 2 is a quadratic residue, so ord\_p(2) divides the odd number (p − 1)/2, and Dirichlet gives infinitely many such p. If ord\_p(2) = 2c, then v\_p(2^m + 1) > 0 exactly when m is an odd multiple of c, so the profile of p determines c.
 
@@ -310,7 +311,45 @@ Let E = {1} ∪ {m\_n}. Take φ ∈ G\_E. By Lemma 1, φ maps E onto E, and φ(1
 
 So p\_k and q\_k have the same profile: valuation 1 at m\_k and 2m\_k, and 0 elsewhere. Any prime with that profile divides m\_k = p\_k q\_k, so {p\_k, q\_k} is exactly one profile class. E is pinned, so Lemma 5 gives the direct factor ∏\_k Sym{p\_k, q\_k} ≅ (Z/2)^ℕ.
 
-The other classes are not controlled. In a computed four-term truncation, extra non-singleton classes appear among the primes of the sums. Whether some E makes G\_E itself infinite and profinite is Question 2.
+The other classes are not controlled. In a computed four-term truncation, extra non-singleton classes appear among the primes of the sums. Separation stages, as in step (d) of the whole-group theorem, control them all.
+
+**Theorem (G\_E can be infinite and profinite).** For any sizes c\_1, c\_2, … ≥ 1 there are an infinite set E and disjoint sets C\_k of c\_k odd primes with G\_E = ∏\_k Sym(C\_k), fixing every other prime. With every c\_k = 2, G\_E ≅ (Z/2)^ℕ.
+
+The proof uses only the Chinese remainder theorem and the infinitude of primes. Here G\_E fixes E pointwise, so the f\_n below need not be prime; their extra prime factors are separated later.
+
+*Construction.* Fix an enumeration {r\_j, r′\_j}, j ≥ 1, of the unordered pairs of distinct odd primes. Write D\_(<n) = D({1, f\_1, …, f\_(n−1)}) and Δ\_(<n) = C\_1 ∪ … ∪ C\_(n−1), the primes *designated* so far. At stage n ≥ 1:
+
+1. Choose a set C\_n of c\_n odd primes, none dividing an element of D\_(<n), none in Δ\_(<n), and none in a pair {r\_j, r′\_j} with j ≤ n.
+2. Choose an integer f\_n > 1 with
+    - (A) f\_n ≡ 2^n − 1 mod 2^(n+1);
+    - (B) f\_n ≡ ∏C\_n mod (∏C\_n)²;
+    - (C) f\_n ≡ 1 mod p for every p ∈ Δ\_(<n);
+    - (S) if n ∈ {2j, 2j + 1} with j ≥ 1, a condition for the pair {r, r′} = {r\_j, r′\_j}, set by which of r, r′ lie in Δ\_(<2j). If both, none. If only r′, f\_(2j) ≡ 1 and f\_(2j+1) ≡ −1 mod r. If neither, the same at r, and f\_(2j) ≡ f\_(2j+1) ≡ 1 mod r′.
+
+The moduli are pairwise coprime. 2^(n+1) is the only even one, and C\_n and Δ\_(<n) are disjoint by step 1. A prime constrained in (S) lies in pair j ≤ n, so it is not in C\_n (step 1). By the case split it is not in Δ\_(<2j), and it is not in C\_(2j) or C\_(2j+1), which avoid pairs with index ≤ 2j. So the Chinese remainder theorem gives a residue class, and it contains infinitely many f\_n > 1. Let E = {1} ∪ {f\_n}.
+
+Two facts are used below. (F1) A prime of pair j that is not in Δ\_(<2j) is never designated, since C\_n avoids pair j for n ≥ 2j. (F2) By (A), the f\_n are odd and distinct, and none is 1, so D = {1, 2} ∪ {f\_n, 2f\_n, f\_n + 1 : n ≥ 1} ∪ {f\_l + f\_n : l < n}.
+
+*E is pinned.* Let φ ∈ G\_E. Then φ(1) = 1 and φ(E) = E (Lemma 1). φ is injective, so φ(f\_n) = f\_j for some j. φ fixes 2 (Lemma 3), so it preserves v\_2, and φ(f\_n + 1) = f\_j + 1. So j = v\_2(f\_j + 1) = v\_2(f\_n + 1) = n. By Lemma 5, G\_E is the product of Sym(K) over the profile classes K.
+
+*Each C\_k lies in one class.* Let p ∈ C\_k. By step 1, p divides no element of D\_(<k), which contains 1 and 2. The rest of D, mod p:
+
+- f\_k and 2f\_k: valuation 1, by (B).
+- f\_n and 2f\_n, n > k: f\_n ≡ 1, by (C).
+- f\_n + 1: ≡ 1 for n = k, and ≡ 2 for n > k.
+- f\_l + f\_n, l < n, n ≥ k: if n = k, ≡ f\_l, and f\_l ∈ D\_(<k). If l < k < n, ≡ f\_l + 1 ∈ D\_(<k). If l = k, ≡ 1. If l > k, ≡ 2.
+
+So every prime of C\_k has valuation 1 at f\_k and 2f\_k, and 0 elsewhere.
+
+*Every other pair of primes is separated.*
+
+- 2 and an odd prime: 2 ∈ D.
+- p ∈ C\_k and p′ ∈ C\_l with k ≠ l: p divides f\_k, and p′ does not.
+- Any other pair of odd primes is {r\_j, r′\_j} for some j. By step 1 and (F1), a prime of the pair is designated exactly when it lies in Δ\_(<2j). At most one of the two is designated, since both would be one of the cases above. Let s = f\_(2j) + f\_(2j+1) ∈ D. If only r′ is designated, r ∣ s by (S), while r′ ∤ s by the case list above. If neither is, r ∣ s by (S), while s ≡ 2 mod r′.
+
+So the profile classes are {2}, the sets C\_k, and singletons, and Lemma 5 gives G\_E = ∏\_k Sym(C\_k). The C\_k are finite and disjoint, so Sym(P) induces the product topology on this subgroup. So G\_E ≅ ∏\_k S\_(c\_k) is compact and totally disconnected, hence profinite. It is infinite when infinitely many c\_k ≥ 2. ∎
+
+The construction realizes a specific closed subgroup of Sym(P), with the classes C\_k chosen fresh at each stage. A computed check of the case analysis on truncations of up to 41 terms passes. It tests the case list, not the infinite statement.
 
 ## Related work
 
@@ -355,8 +394,8 @@ Julia Robinson asked whether successor and coprimality define all of arithmetic.
 ## Open questions
 
 1. **Triviality criterion.** Call E covering if every prime divides some element of D. By Lemma 4, a trivial G\_E leaves at most one prime uncovered. For pinned E, does covering force G\_E to be trivial? Every set inside a finitely generated monoid fails covering (above). The Fibonacci and Lucas numbers satisfy it (Examples). For Lucas-type sets (other Lucas sequences, powers of an integer b), lifting the exponent suggests covering is the whole story. Is there a pinned, covering E with a non-singleton profile class?
-2. **The profinite regime.** Is there an E with G\_E infinite and profinite, for instance G\_E ≅ (Z/2)^ℕ exactly? The construction above gives (Z/2)^ℕ as a factor, but leaves the other classes uncontrolled.
-3. **A Galois-style dictionary.** Which closed subgroups of Sym(P) occur as G\_E? Every G\_E is closed (Lemma 2) and, for nonempty E, fixes 2 (Lemma 3), and pinned sets give products of symmetric groups (Lemma 5). Every closed subgroup of Sym(P) is the automorphism group of some structure, so the question is whether partial addition tables are enough. Test cases: every partition of P ∖ {2}, and (Z/2)^ℕ alone. Finite sets already give groups that are not products of symmetric groups (Diagonal symmetry, above). Every finite group occurs as the constrained part H\_E of some finite E (Theorem, above). Frucht-type theorems for general semigroups and semirings are classical (Goralčík–Koubek 1985; Sichler–Trnková 1992); the theorem here realizes each finite group inside Sym(P) by a partial addition table. Every finite group is also the whole of some G\_E, for infinite E (Theorem, above). So every finite group occurs up to isomorphism. Which finite subgroups of Sym(P) occur, as permutation groups, and which infinite closed ones? A true dictionary also needs a correspondence. The relation "φ is additive on the pair (a, b)" gives a Galois connection between sets of pairs and sets of automorphisms. Which of its closed sets are groups, and do they match the realizable G\_E?
+2. **The profinite regime.** Answered: for any sizes c\_k there is an E with G\_E = ∏\_k Sym(C\_k) exactly, so G\_E ≅ (Z/2)^ℕ occurs (Theorem, A profinite factor). Still open: can such an E also leave infinitely many primes free, giving ∏\_k Sym(C\_k) × Sym(ℕ)? The free primes would have to divide no element of D, which the congruence choices there do not control.
+3. **A Galois-style dictionary.** Which closed subgroups of Sym(P) occur as G\_E? Every G\_E is closed (Lemma 2) and, for nonempty E, fixes 2 (Lemma 3), and pinned sets give products of symmetric groups (Lemma 5). Every closed subgroup of Sym(P) is the automorphism group of some structure, so the question is whether partial addition tables are enough. (Z/2)^ℕ alone occurs, on pairs of primes the construction chooses (Theorem, A profinite factor). The test case is every partition of P ∖ {2}, with the classes prescribed in advance. For finite classes, the obstruction is that a prescribed class may divide an earlier element of D. Finite sets already give groups that are not products of symmetric groups (Diagonal symmetry, above). Every finite group occurs as the constrained part H\_E of some finite E (Theorem, above). Frucht-type theorems for general semigroups and semirings are classical (Goralčík–Koubek 1985; Sichler–Trnková 1992); the theorem here realizes each finite group inside Sym(P) by a partial addition table. Every finite group is also the whole of some G\_E, for infinite E (Theorem, above). So every finite group occurs up to isomorphism. Which finite subgroups of Sym(P) occur, as permutation groups, and which infinite closed ones? A true dictionary also needs a correspondence. The relation "φ is additive on the pair (a, b)" gives a Galois connection between sets of pairs and sets of automorphisms. Which of its closed sets are groups, and do they match the realizable G\_E?
 4. **Group versus equation.** Always G\_E ⊆ S\_E ∩ Aut, and the two can differ: for E = {3}, the right side is the stabilizer of 2, while G\_E also fixes 3. Is there an E with G\_E trivial but S\_E ∩ Aut nontrivial?
 5. **Rate of collapse.** Let ρ\_E(N) count the primes fixed by all of G\_(E ∩ \[1, N\]). Computation says that, within reach, collapse is immediate. For the primes up to N, every prime dividing some element of D was pinned at every N tested, up to 10⁴. The only prime above N in reach is a twin, such as 31 = 29 + 2 at N = 30. Squares behaved the same up to 10⁵. Sparse sets keep a few unpinned primes at the frontier: 29 and 113 from 2¹⁴ + 1 = 5·29·113 for powers of 2, and four primes for Fibonacci numbers at 10⁵. So the rate is governed by reach. For the primes and the squares it is now a theorem (Examples). How fast does reach grow for sparse sets?
 6. **Definability and decidability.** For E = primes, Fibonacci numbers, or powers of 2, is Th(ℕ, ·, R\_E) decidable? Does it define +? A rigid but decidable case would be a Maurin-type phenomenon inside this family.

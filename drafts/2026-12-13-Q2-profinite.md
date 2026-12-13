@@ -1,6 +1,6 @@
 # Question 2: an E with G_E ≅ (Z/2)^ℕ exactly (discovery notes, 2026-12-13)
 
-Claim C40 (CONJECTURE). Finite-stage check: `scripts/profinite.py`, `test_C40_finite_stages`. Reviewed: reviews/2026-12-13-proof-C40.md (gaps 1–10 fixed below).
+Claim C40 (PROOF; integrated into the note, First observations, A profinite factor). Finite-stage check: `scripts/profinite.py`, `test_C40_finite_stages`. Reviewed: reviews/2026-12-13-proof-C40.md (gaps 1–10 fixed below).
 
 ## Claim
 
