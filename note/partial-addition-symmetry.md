@@ -223,6 +223,7 @@ A computer check matched the predicted free primes exactly, for every prime belo
 | {1, …, N} | Sym(primes > 2N) | Lemma 4 |
 | Powers of 2 | Sym(Q′), Q′ = odd primes p with ord\_p(2) odd | Lemma 5 plus lifting the exponent (below) |
 | Fibonacci numbers | Trivial | Lemma 5 plus lifting the exponent (below) |
+| Even perfect numbers (any nonempty set) | Product of Sym(C) over profile classes; contains (5 13), so ≠ 1 | Euclid–Euler, Lemmas 4 and 5 (below) |
 | Odd primes | Trivial | Chen–Chen Theorem 1 (below) |
 | Primes; triangular numbers; primes − 1 | Trivial | Transfer from Spiro; Chung–Phong; Park |
 | Squares | Trivial | Transfer: Chung (1996), Corollary: a completely multiplicative solution has f(q) = ±q for q ≡ 3 mod 4, so the only nonnegative one is the identity; also proved below (Squares up to N) |
@@ -239,6 +240,21 @@ For p ≠ 2, 5, Lengyel's theorem (§3, p. 236) gives v\_p(F\_n) = v\_p(n) + v\_
 **Lucas numbers.** Let E = {L\_n : n ≥ 0} = {2, 1, 3, 4, 7, 11, …}. φ(1) = 1, φ(2) = 2 by Lemma 3, and L\_(n+1) = L\_n + L\_(n−1) gives φ(L\_n) = L\_n by induction, so E is pinned. The identity L\_(n+1) + L\_(n−1) = 5F\_n puts 5F\_n in D for every n ≥ 1. Every prime divides some Fibonacci number, so no prime is free. The prime 5 is alone in its class, since 5 = L\_0 + L\_2 ∈ D. For p ≠ 5, v\_p(5F\_n) = v\_p(F\_n), so primes in one class share a rank of apparition, and the Fibonacci argument separates them, applied to the elements 5F\_(zk) of D. The prime 2 is alone in its rank class, since F\_3 = 2. Hence G\_E is trivial.
 
 The powers of 2 and the Fibonacci numbers both grow exponentially, yet one is far from rigid and the other is fully rigid. The difference is covering: every prime divides some Fibonacci number, but not every prime divides some 2^c + 1.
+
+**Even perfect numbers.** Let E be a nonempty set of even perfect numbers. By the Euclid–Euler theorem, each element is N\_p = 2^(p−1)(2^p − 1) with 2^p − 1 prime. Then p is prime: if p = ab with 1 < a, b, then 2^a − 1 divides 2^p − 1. We show that 5 and 13 lie outside P(E). So (5 13) ∈ G\_E by Lemma 4, and G\_E ≠ 1. Nothing here concerns odd perfect numbers.
+
+*Proof.* Let q be an odd prime and m = ord\_q(2). For p ≥ 2 the exponents p − 1 and p are nonnegative, and 2^k mod q depends only on k mod m. So N\_p mod q depends only on p mod m. Every prime p either divides m or lies in a class r mod m with gcd(r, m) = 1.
+
+- *q = 5, m = 4.* p = 2 gives 6 ≡ 1. p ≡ 1 mod 4 gives 1 · 1 = 1. p ≡ 3 mod 4 gives 4 · 7 = 28 ≡ 3. So every N\_p mod 5 lies in R₅ = {1, 3}. The sums 2, 4 and 6 ≡ 1 are nonzero.
+- *q = 13, m = 12.* p = 2 gives 6, and p = 3 gives 28 ≡ 2. The classes 1, 5, 7 and 11 mod 12 give 1 · 1 = 1, 3 · 5 ≡ 2, 12 · 10 ≡ 3 and 10 · 6 ≡ 8. So R₁₃ = {1, 2, 3, 6, 8}, and −R₁₃ = {5, 7, 10, 11, 12} does not meet it.
+
+In both cases 0 ∉ R and R ∩ (−R) = ∅. So q divides no element of E and no sum a + b with a, b ∈ E, the case a = b included. ∎
+
+The proof uses only that p is prime, not which primes are Mersenne exponents. It does need p prime: the composite exponent p = 4 gives 120 ≡ 0 mod 5.
+
+E is pinned. Every φ ∈ G\_E fixes 2 (Lemma 3), so it preserves 2-adic valuations. Distinct elements of E have distinct valuations v\_2(N\_p) = p − 1. Since φ(E) = E (Lemma 1), φ fixes each element of E. So Lemma 5 applies: G\_E is the product of Sym(C) over the profile classes, and 5 and 13 lie in the class of primes that divide no element of D.
+
+For the 52 known even perfect numbers, a computation over the primes 3 ≤ q ≤ 20000 finds 471 primes in P(E). Among these, the profile classes with more than one element are 25 pairs and one triple, {1511, 2711, 6691}. A class may also contain primes above 20000, so these are only the parts of the classes below 20000. Still, H\_E contains a subgroup isomorphic to (Z/2)^25 × S₃.
 
 **Odd primes.** By Lemma 1, G\_E ⊆ S\_E. Each φ ∈ S\_E is multiplicative, has φ(3) = σ(3) ≠ 0, and satisfies φ(p) + φ(q) = φ(p + q) for all odd primes p, q. Chen–Chen's Theorem 1 covers exactly the multiplicative f that do not vanish at some odd prime, so φ ∈ {g₁, g₂}, where g₁(n) = n and g₂(n) is 1 for odd n and 2 for even n. Since g₂(1) = g₂(3) = 1, g₂ is not injective, so φ = g₁ = id. The hypothesis matters: f(1) = 1, f(n) = 0 for n > 1 also solves the equation.
 
