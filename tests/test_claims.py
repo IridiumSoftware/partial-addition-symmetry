@@ -719,7 +719,12 @@ def test_C37_five_and_thirteen_never_reached():
         assert R == want and perfect.unreachable(R, q)
         # direct: N_p mod q over all primes p < 2000 stays inside R
         assert {perfect.N(p, q) for p in primerange(2, 2000)} <= R
-    # and over the known even perfect numbers, exactly
+    # all 52 known even perfect numbers, modular
+    for q in (5, 13):
+        res = [perfect.N(p, q) for p in perfect.KNOWN]
+        assert all(r != 0 for r in res)
+        assert all((a + b) % q for a in res for b in res)
+    # the first 12 exactly, as an independent check of perfect.N
     for p in perfect.KNOWN[:12]:
         n = 2 ** (p - 1) * (2 ** p - 1)
         assert n % 5 and n % 13

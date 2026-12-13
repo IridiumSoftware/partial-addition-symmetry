@@ -1,6 +1,6 @@
 # Even perfect numbers (discovery notes, 2026-12-12)
 
-Source: work done in a separate session, checked again here with `scripts/perfect.py`. Claims C37–C39.
+Source: work done in a separate session, checked again here with `scripts/perfect.py`. Claims C37–C39. Reviewed: reviews/2026-12-12-proof-C37.md (gaps 1–4 fixed below).
 
 Only *even* perfect numbers N_p = 2^(p−1)(2^p − 1), p a Mersenne exponent, are covered. Nothing here says anything about odd perfect numbers, none of which is known.
 
@@ -8,7 +8,9 @@ Only *even* perfect numbers N_p = 2^(p−1)(2^p − 1), p a Mersenne exponent, a
 
 **Claim.** Let E be a nonempty set of even perfect numbers. Then 5 and 13 lie outside P(E). So the transposition (5 13) is in G_E, by Lemma 4, and G_E is not trivial.
 
-**Proof (draft).** For an odd prime q, N_p mod q depends only on p mod ord_q(2).
+**Proof (draft).** By the Euclid–Euler theorem, every even perfect number is N_p = 2^(p−1)(2^p − 1) with 2^p − 1 prime. Then p is prime, because if p = ab with 1 < a, b, then 2^a − 1 divides 2^p − 1. Primality of p matters: p = 4 gives 120 ≡ 0 mod 5.
+
+Let q be an odd prime and m = ord_q(2). For p ≥ 2 the exponents p − 1 and p are nonnegative, and 2^k mod q depends only on k mod m. So N_p mod q depends only on p mod m. Every prime p either divides m or lies in a class r mod m with gcd(r, m) = 1.
 
 - **q = 5, with ord = 4.**
   - p = 2 gives 6 ≡ 1.
@@ -32,7 +34,7 @@ The elements of E have distinct 2-adic valuations (p − 1). Every φ ∈ S_E fi
 
 Let m = ord_q(2). The set R below contains every residue N_p mod q that could occur:
 
-- N_r mod q for every r in [1, m] with gcd(r, m) = 1. By Dirichlet, primes exist in each such class; we do not ask whether they are Mersenne exponents.
+- N_r mod q for every r in [1, m] with gcd(r, m) = 1. Every prime p ∤ m lies in one of these classes. Including all of them needs no knowledge of which primes are Mersenne exponents. Dirichlet's theorem is not used: R only has to be a superset.
 - N_p mod q for each prime p | m that is a known Mersenne exponent. The script only consults the list for p ≤ 20000, where it is complete.
 
 q is *never reached* if 0 ∉ R and R ∩ (−R) = ∅. Then q divides no element of D for any set E of even perfect numbers.
