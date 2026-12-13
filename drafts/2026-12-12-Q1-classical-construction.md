@@ -71,12 +71,21 @@ p_u + p_v − 2 D_uv c_uv = 0. This is a homogeneous system Ap = 0, A ∈ Z^{k×
 **Balog's Theorem** (§2): if A is admissible and satisfies (C1) and (C2), the number of solutions in positive
 primes ⩽ X is ≫ X^{N−k}/(log X)^N for X > X₀(A). Here N − k = n.
 
-- *Admissible.* Balog's Corollary 3 uses the matrix A₀ with rows p_u + p_v − 2 q_uv ("obviously admissible").
-  Our A = A₀ Λ with Λ diagonal, entries 1 (p-columns) and D_uv (c-columns). If A₀ = T M P with T an invertible
-  rational matrix, P a column permutation and M of Balog's form (3), then A = T (M Λ′) P with Λ′ = P Λ P⁻¹
-  diagonal. Right multiplication by a nonsingular diagonal matrix keeps the zero blocks of (3) zero, keeps the
-  rank of every block, and multiplies every minor by a nonzero constant, so it keeps "full rank" and "strong
-  full rank". So M Λ′ has form (3) and A is admissible.
+- *Admissible.* A is itself of Balog's form (3), with no row operations or column interchanges. Order Γ as
+  g_1, …, g_n (write a for g_a) and the columns as p_1, p_2, c_12 | p_3, c_13, c_23 | … | p_n, c_1n, …, c_{n−1,n}
+  (Balog's own layout, p. 370); put the rows in groups i = 1, …, n − 1, group i being the rows (a, i + 1),
+  a ⩽ i. So k_i = i and s = n − 1.
+  - D_i (group i rows; columns p_{i+1}, c_{1,i+1}, …, c_{i,i+1}) is [1 | −2 diag(D_{a,i+1})]. Dropping the
+    first column leaves a nonsingular diagonal matrix; dropping c_{a,i+1} leaves a matrix of determinant
+    ±∏_{b≠a}(−2 D_{b,i+1}) ≠ 0. So D_i has strong full rank.
+  - Zero blocks: row (a, i + 1) involves only p_a, p_{i+1}, c_{a,i+1}, all at or to the left of D_i.
+  - A_i (rows (a, b) with b ⩽ i + 1; columns p_1, …, p_i and c_ab with b ⩽ i) is square, i(i+1)/2 by
+    i(i+1)/2 (Balog's inequality n ⩾ k + k_i + s − i + 1 holds with equality). Ordering its rows old pairs
+    then new, A_i = [[*, −2Δ], [I_i, 0]] with Δ diagonal and nonsingular, so det A_i = ±det(−2Δ) ≠ 0: full rank.
+  So A has form (3) and is admissible. (Checked with exact arithmetic for n = 2, …, 6 with random odd D_uv:
+  reviews/2026-12-12-proof-C36.md, appendix.) Equivalently: Balog's Corollary 3 matrix A₀ (all D_uv = 1) is
+  of form (3) by the same check, and right multiplication by a nonsingular diagonal matrix keeps every zero
+  block zero and every minor nonzero.
 - *(C1)* p_g = 1, c_uv = 1/D_uv is a positive real solution.
 - *(C2)* For every prime power q^a we need an integer solution with all coordinates prime to q.
   - q = 2: x_g = 1, and y_uv odd with D_uv y_uv ≡ 1 mod 2^{a−1} (D_uv is odd).

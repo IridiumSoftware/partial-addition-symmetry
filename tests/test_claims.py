@@ -705,5 +705,6 @@ def test_C36_star_prime_certificates(name):
             q, r = divmod(E[u] + E[v], 2 * sc.D(T, ls, u, v))
             assert r == 0 and isprime(q) and q > max(ls)
     P, phis = images.H(E)
+    assert len(phis) == n          # no extra elements hidden by projecting to E
     perms = {tuple(E.index(f[p]) for p in E) for f in phis}
     assert perms == {tuple(T[h][v] for v in range(n)) for h in range(n)}
