@@ -60,4 +60,9 @@ There are 632 primes q < 2·10⁶ with ord_q(2) ≤ 20000 that pass the test. Th
 - counting every prime p | m gives 580;
 - counting only r coprime to m gives 646.
 
-The cause is unknown without the other session's script.
+The cause cannot be confirmed without the other session's script. The likely one is a cutoff ord_q(2) ≤ 10⁴ instead of ≤ 20000 (checked 2026-12-13):
+
+- exactly one of the 632 primes, q = 1761601, has order above 10⁴ (ord = 11010), and the next largest order is 9060, so any cutoff from 9060 to 11009 gives 631;
+- the only other single change that gives 631 is counting one non-exponent prime as a Mersenne exponent: 30 candidates (23, 41, 43, 47, …, 2687), each dividing ord_q(2) for some q in range.
+
+632 is the count for the parameters as stated (q < 2·10⁶, ord_q(2) ≤ 20000). `test_C39_never_reached_primes_below_2e6` asserts the 1761601 fact.

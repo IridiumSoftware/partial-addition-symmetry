@@ -30,8 +30,10 @@ def N(p, mod):
 
 def residues_all_exponents(q):
     """A superset of {N_p mod q : p a Mersenne exponent}, using only that N_p mod q depends on p mod m,
-    m = ord_q(2). A prime p coprime to m may be any residue class (Dirichlet), so all are included;
-    a prime p dividing m is included only if it is a Mersenne exponent."""
+    m = ord_q(2). Every prime p not dividing m lies in some class r mod m with gcd(r, m) = 1, and all
+    such classes are included, which needs no knowledge of which primes are Mersenne exponents (R only
+    has to be a superset; Dirichlet's theorem is not used). A prime p dividing m is included only if it
+    is a Mersenne exponent."""
     m = n_order(2, q)
     R = {N(r, q) for r in range(1, m + 1) if gcd(r, m) == 1}
     R |= {N(p, q) for p in primefactors(m) if is_mersenne_exponent(p)}

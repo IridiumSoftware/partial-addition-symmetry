@@ -748,3 +748,7 @@ def test_C39_never_reached_primes_below_2e6():
     f = perfect.free_forever(B=2_000_000, M=20000)
     assert len(f) == 632
     assert f[:10] == [5, 13, 43, 73, 151, 233, 241, 257, 281, 331]
+    # Exactly one passing prime has ord_q(2) > 10^4, so the cutoff M = 10^4 gives 631
+    # (the count a separate session reported; see the C39 row).
+    from sympy import n_order
+    assert [(q, n_order(2, q)) for q in f if n_order(2, q) > 10_000] == [(1761601, 11010)]
