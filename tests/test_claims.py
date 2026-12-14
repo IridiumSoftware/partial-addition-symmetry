@@ -817,3 +817,20 @@ def test_C41_finite_products():
     processed = set(pairs[1:(N - 1) // 2 + 1])
     assert {(3, 17), (5, 17), (7, 17), (11, 17), (13, 17)} <= processed
     assert profinite.check(E, classes, pairs, des) == []
+
+
+# --- C42: the C40 set is pinned and covering, yet G_E is nontrivial (Open question 1) ---
+
+def test_C42_covering():
+    # Tests the truncation E_N, not the infinite statement: covering of the odd
+    # primes in processed pairs, and a non-singleton class, in E_31 with c = 2.
+    import profinite
+    N = 31
+    E, classes, pairs, des = profinite.build(N, lambda n: 2)
+    assert profinite.check(E, classes, pairs, des) == []
+    D = profinite.D_of(E)
+    assert 2 in D
+    odd = {x for pr in pairs[1:(N - 1) // 2 + 1] for x in pr}
+    uncovered = sorted(p for p in odd if not any(d % p == 0 for d in D))
+    assert uncovered == []
+    assert any(len(C) >= 2 for C in classes[1:])
