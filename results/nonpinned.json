@@ -1,0 +1,2072 @@
+{
+ "commit": "5439a8bab5b9bd83d32b06cc72dfa6d64f5c9433",
+ "dirty": false,
+ "script": "scripts/nonpinned.py",
+ "seed": 20261214,
+ "parameters": {
+  "all 2- and 3-subsets of [1, 60] and of the odd primes below 100": true,
+  "random 4-subsets of [1, 60]": 20000,
+  "random 4-subsets of the odd primes below 100": 3000,
+  "random 5-subsets of [1, 100] (draws, before dedup)": 5000,
+  "random 5-subsets of the odd primes below 200 (draws, before dedup)": 3000,
+  "graph probe": "E = {p_u p_v : uv edge}, 8 random prime labellings per graph, primes 3..59"
+ },
+ "table": [
+  {
+   "E": [
+    3,
+    5
+   ],
+   "order": 2,
+   "type": "Z/2",
+   "image_on_E_order": 2,
+   "kernel_order": 1,
+   "young": true,
+   "profile_eq_orbits": false,
+   "refinement_eq_orbits": true,
+   "moved_outside_E": [],
+   "Ya": true,
+   "Yb": true,
+   "Yc": true,
+   "E_orbits": [
+    [
+     3,
+     5
+    ]
+   ],
+   "orbits": [
+    [
+     3,
+     5
+    ]
+   ],
+   "profile_classes": [],
+   "refinement_classes": [
+    [
+     3,
+     5
+    ]
+   ],
+   "brute_agrees": true
+  },
+  {
+   "E": [
+    5,
+    6,
+    7
+   ],
+   "order": 2,
+   "type": "Z/2",
+   "image_on_E_order": 2,
+   "kernel_order": 1,
+   "young": false,
+   "profile_eq_orbits": false,
+   "refinement_eq_orbits": true,
+   "moved_outside_E": [
+    11,
+    13
+   ],
+   "Ya": true,
+   "Yb": true,
+   "Yc": false,
+   "E_orbits": [
+    [
+     5,
+     7
+    ]
+   ],
+   "orbits": [
+    [
+     5,
+     7
+    ],
+    [
+     11,
+     13
+    ]
+   ],
+   "profile_classes": [],
+   "refinement_classes": [
+    [
+     5,
+     7
+    ],
+    [
+     11,
+     13
+    ]
+   ],
+   "brute_agrees": true
+  },
+  {
+   "E": [
+    21,
+    55
+   ],
+   "order": 8,
+   "type": "D4",
+   "image_on_E_order": 2,
+   "kernel_order": 4,
+   "young": false,
+   "profile_eq_orbits": false,
+   "refinement_eq_orbits": true,
+   "moved_outside_E": [],
+   "Ya": true,
+   "Yb": false,
+   "Yc": true,
+   "E_orbits": [
+    [
+     21,
+     55
+    ]
+   ],
+   "orbits": [
+    [
+     3,
+     5,
+     7,
+     11
+    ]
+   ],
+   "profile_classes": [
+    [
+     3,
+     7
+    ],
+    [
+     5,
+     11
+    ]
+   ],
+   "refinement_classes": [
+    [
+     3,
+     5,
+     7,
+     11
+    ]
+   ],
+   "brute_agrees": true
+  },
+  {
+   "E": [
+    3,
+    7,
+    19
+   ],
+   "order": 6,
+   "type": "S3",
+   "image_on_E_order": 6,
+   "kernel_order": 1,
+   "young": false,
+   "profile_eq_orbits": false,
+   "refinement_eq_orbits": true,
+   "moved_outside_E": [
+    5,
+    11,
+    13
+   ],
+   "Ya": true,
+   "Yb": true,
+   "Yc": false,
+   "E_orbits": [
+    [
+     3,
+     7,
+     19
+    ]
+   ],
+   "orbits": [
+    [
+     3,
+     7,
+     19
+    ],
+    [
+     5,
+     11,
+     13
+    ]
+   ],
+   "profile_classes": [],
+   "refinement_classes": [
+    [
+     3,
+     7,
+     19
+    ],
+    [
+     5,
+     11,
+     13
+    ]
+   ],
+   "brute_agrees": true
+  },
+  {
+   "E": [
+    99,
+    147,
+    847
+   ],
+   "order": 3,
+   "type": "Z/3",
+   "image_on_E_order": 3,
+   "kernel_order": 1,
+   "young": false,
+   "profile_eq_orbits": false,
+   "refinement_eq_orbits": true,
+   "moved_outside_E": [
+    41,
+    43,
+    71
+   ],
+   "Ya": false,
+   "Yb": false,
+   "Yc": false,
+   "E_orbits": [
+    [
+     99,
+     147,
+     847
+    ]
+   ],
+   "orbits": [
+    [
+     3,
+     7,
+     11
+    ],
+    [
+     41,
+     43,
+     71
+    ]
+   ],
+   "profile_classes": [],
+   "refinement_classes": [
+    [
+     3,
+     7,
+     11
+    ],
+    [
+     41,
+     43,
+     71
+    ]
+   ],
+   "brute_agrees": true
+  },
+  {
+   "E": [
+    147,
+    207,
+    2527,
+    10051
+   ],
+   "order": 4,
+   "type": "Z/4",
+   "image_on_E_order": 4,
+   "kernel_order": 1,
+   "young": false,
+   "profile_eq_orbits": false,
+   "refinement_eq_orbits": true,
+   "moved_outside_E": [
+    59,
+    191,
+    223,
+    331,
+    1367,
+    5099
+   ],
+   "Ya": false,
+   "Yb": false,
+   "Yc": false,
+   "E_orbits": [
+    [
+     147,
+     207,
+     2527,
+     10051
+    ]
+   ],
+   "orbits": [
+    [
+     3,
+     7,
+     19,
+     23
+    ],
+    [
+     59,
+     191,
+     223,
+     331
+    ],
+    [
+     1367,
+     5099
+    ]
+   ],
+   "profile_classes": [],
+   "refinement_classes": [
+    [
+     3,
+     7,
+     19,
+     23
+    ],
+    [
+     59,
+     191,
+     223,
+     331
+    ],
+    [
+     1367,
+     5099
+    ]
+   ],
+   "brute_agrees": true
+  },
+  {
+   "E": [
+    101,
+    269,
+    953,
+    1021
+   ],
+   "order": 3,
+   "type": "Z/3",
+   "image_on_E_order": 3,
+   "kernel_order": 1,
+   "young": false,
+   "profile_eq_orbits": false,
+   "refinement_eq_orbits": true,
+   "moved_outside_E": [
+    5,
+    7,
+    11,
+    13,
+    17,
+    31,
+    37,
+    43,
+    47
+   ],
+   "Ya": false,
+   "Yb": true,
+   "Yc": false,
+   "E_orbits": [
+    [
+     101,
+     269,
+     953
+    ]
+   ],
+   "orbits": [
+    [
+     5,
+     17,
+     47
+    ],
+    [
+     7,
+     11,
+     43
+    ],
+    [
+     13,
+     31,
+     37
+    ],
+    [
+     101,
+     269,
+     953
+    ]
+   ],
+   "profile_classes": [],
+   "refinement_classes": [
+    [
+     5,
+     17,
+     47
+    ],
+    [
+     7,
+     11,
+     43
+    ],
+    [
+     13,
+     31,
+     37
+    ],
+    [
+     101,
+     269,
+     953
+    ]
+   ],
+   "brute_agrees": true
+  },
+  {
+   "E": [
+    13,
+    31,
+    61,
+    103
+   ],
+   "order": 8,
+   "type": "D4",
+   "image_on_E_order": 8,
+   "kernel_order": 1,
+   "young": false,
+   "profile_eq_orbits": false,
+   "refinement_eq_orbits": true,
+   "moved_outside_E": [
+    11,
+    23,
+    29,
+    37,
+    41,
+    67
+   ],
+   "Ya": false,
+   "Yb": true,
+   "Yc": false,
+   "E_orbits": [
+    [
+     13,
+     31,
+     61,
+     103
+    ]
+   ],
+   "orbits": [
+    [
+     11,
+     23,
+     29,
+     41
+    ],
+    [
+     13,
+     31,
+     61,
+     103
+    ],
+    [
+     37,
+     67
+    ]
+   ],
+   "profile_classes": [],
+   "refinement_classes": [
+    [
+     11,
+     23,
+     29,
+     41
+    ],
+    [
+     13,
+     31,
+     61,
+     103
+    ],
+    [
+     37,
+     67
+    ]
+   ],
+   "brute_agrees": true
+  },
+  {
+   "E": [
+    293,
+    1433,
+    1481,
+    2053,
+    2081
+   ],
+   "order": 6,
+   "type": "Z/6",
+   "image_on_E_order": 3,
+   "kernel_order": 2,
+   "young": false,
+   "profile_eq_orbits": false,
+   "refinement_eq_orbits": true,
+   "moved_outside_E": [
+    7,
+    13,
+    17,
+    19,
+    23,
+    31,
+    47,
+    53,
+    83,
+    137,
+    251,
+    863,
+    887,
+    1187
+   ],
+   "Ya": false,
+   "Yb": true,
+   "Yc": false,
+   "E_orbits": [
+    [
+     1433,
+     1481,
+     2081
+    ]
+   ],
+   "orbits": [
+    [
+     7,
+     13,
+     31
+    ],
+    [
+     17,
+     23
+    ],
+    [
+     19,
+     53,
+     83
+    ],
+    [
+     47,
+     137,
+     251
+    ],
+    [
+     863,
+     887,
+     1187
+    ],
+    [
+     1433,
+     1481,
+     2081
+    ]
+   ],
+   "profile_classes": [
+    [
+     17,
+     23
+    ]
+   ],
+   "refinement_classes": [
+    [
+     7,
+     13,
+     31
+    ],
+    [
+     17,
+     23
+    ],
+    [
+     19,
+     53,
+     83
+    ],
+    [
+     47,
+     137,
+     251
+    ],
+    [
+     863,
+     887,
+     1187
+    ],
+    [
+     1433,
+     1481,
+     2081
+    ]
+   ],
+   "brute_agrees": true
+  },
+  {
+   "E": [
+    1,
+    6,
+    10
+   ],
+   "order": 2,
+   "type": "Z/2",
+   "image_on_E_order": 2,
+   "kernel_order": 1,
+   "young": false,
+   "profile_eq_orbits": false,
+   "refinement_eq_orbits": true,
+   "moved_outside_E": [
+    7,
+    11
+   ],
+   "Ya": true,
+   "Yb": true,
+   "Yc": false,
+   "E_orbits": [
+    [
+     6,
+     10
+    ]
+   ],
+   "orbits": [
+    [
+     3,
+     5
+    ],
+    [
+     7,
+     11
+    ]
+   ],
+   "profile_classes": [],
+   "refinement_classes": [
+    [
+     3,
+     5
+    ],
+    [
+     7,
+     11
+    ]
+   ],
+   "brute_agrees": true
+  },
+  {
+   "E": [
+    2,
+    3,
+    11
+   ],
+   "order": 2,
+   "type": "Z/2",
+   "image_on_E_order": 2,
+   "kernel_order": 1,
+   "young": false,
+   "profile_eq_orbits": false,
+   "refinement_eq_orbits": true,
+   "moved_outside_E": [
+    5,
+    13
+   ],
+   "Ya": true,
+   "Yb": true,
+   "Yc": false,
+   "E_orbits": [
+    [
+     3,
+     11
+    ]
+   ],
+   "orbits": [
+    [
+     3,
+     11
+    ],
+    [
+     5,
+     13
+    ]
+   ],
+   "profile_classes": [],
+   "refinement_classes": [
+    [
+     3,
+     11
+    ],
+    [
+     5,
+     13
+    ]
+   ],
+   "brute_agrees": true
+  },
+  {
+   "E": [
+    13,
+    17
+   ],
+   "order": 4,
+   "type": "(Z/2)^2",
+   "image_on_E_order": 2,
+   "kernel_order": 2,
+   "young": true,
+   "profile_eq_orbits": false,
+   "refinement_eq_orbits": true,
+   "moved_outside_E": [
+    3,
+    5
+   ],
+   "Ya": true,
+   "Yb": true,
+   "Yc": true,
+   "E_orbits": [
+    [
+     13,
+     17
+    ]
+   ],
+   "orbits": [
+    [
+     3,
+     5
+    ],
+    [
+     13,
+     17
+    ]
+   ],
+   "profile_classes": [
+    [
+     3,
+     5
+    ]
+   ],
+   "refinement_classes": [
+    [
+     3,
+     5
+    ],
+    [
+     13,
+     17
+    ]
+   ],
+   "brute_agrees": true
+  },
+  {
+   "E": [
+    26,
+    34
+   ],
+   "order": 4,
+   "type": "(Z/2)^2",
+   "image_on_E_order": 2,
+   "kernel_order": 2,
+   "young": true,
+   "profile_eq_orbits": false,
+   "refinement_eq_orbits": true,
+   "moved_outside_E": [
+    3,
+    5
+   ],
+   "Ya": true,
+   "Yb": true,
+   "Yc": true,
+   "E_orbits": [
+    [
+     26,
+     34
+    ]
+   ],
+   "orbits": [
+    [
+     3,
+     5
+    ],
+    [
+     13,
+     17
+    ]
+   ],
+   "profile_classes": [
+    [
+     3,
+     5
+    ]
+   ],
+   "refinement_classes": [
+    [
+     3,
+     5
+    ],
+    [
+     13,
+     17
+    ]
+   ],
+   "brute_agrees": true
+  },
+  {
+   "E": [
+    33,
+    35
+   ],
+   "order": 8,
+   "type": "D4",
+   "image_on_E_order": 2,
+   "kernel_order": 4,
+   "young": false,
+   "profile_eq_orbits": false,
+   "refinement_eq_orbits": true,
+   "moved_outside_E": [],
+   "Ya": true,
+   "Yb": false,
+   "Yc": true,
+   "E_orbits": [
+    [
+     33,
+     35
+    ]
+   ],
+   "orbits": [
+    [
+     3,
+     5,
+     7,
+     11
+    ]
+   ],
+   "profile_classes": [
+    [
+     3,
+     11
+    ],
+    [
+     5,
+     7
+    ]
+   ],
+   "refinement_classes": [
+    [
+     3,
+     5,
+     7,
+     11
+    ]
+   ],
+   "brute_agrees": true
+  },
+  {
+   "E": [
+    29,
+    33,
+    41
+   ],
+   "order": 8,
+   "type": "(Z/2)^3",
+   "image_on_E_order": 2,
+   "kernel_order": 4,
+   "young": false,
+   "profile_eq_orbits": false,
+   "refinement_eq_orbits": true,
+   "moved_outside_E": [
+    5,
+    7,
+    31,
+    37
+   ],
+   "Ya": true,
+   "Yb": true,
+   "Yc": false,
+   "E_orbits": [
+    [
+     29,
+     41
+    ]
+   ],
+   "orbits": [
+    [
+     3,
+     11
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     29,
+     41
+    ],
+    [
+     31,
+     37
+    ]
+   ],
+   "profile_classes": [
+    [
+     3,
+     11
+    ],
+    [
+     5,
+     7
+    ]
+   ],
+   "refinement_classes": [
+    [
+     3,
+     11
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     29,
+     41
+    ],
+    [
+     31,
+     37
+    ]
+   ],
+   "brute_agrees": true
+  },
+  {
+   "E": [
+    6,
+    14,
+    38
+   ],
+   "order": 6,
+   "type": "S3",
+   "image_on_E_order": 6,
+   "kernel_order": 1,
+   "young": false,
+   "profile_eq_orbits": false,
+   "refinement_eq_orbits": true,
+   "moved_outside_E": [
+    5,
+    11,
+    13
+   ],
+   "Ya": true,
+   "Yb": true,
+   "Yc": false,
+   "E_orbits": [
+    [
+     6,
+     14,
+     38
+    ]
+   ],
+   "orbits": [
+    [
+     3,
+     7,
+     19
+    ],
+    [
+     5,
+     11,
+     13
+    ]
+   ],
+   "profile_classes": [],
+   "refinement_classes": [
+    [
+     3,
+     7,
+     19
+    ],
+    [
+     5,
+     11,
+     13
+    ]
+   ],
+   "brute_agrees": true
+  },
+  {
+   "E": [
+    3,
+    11,
+    23,
+    71
+   ],
+   "order": 24,
+   "type": "S4",
+   "image_on_E_order": 24,
+   "kernel_order": 1,
+   "young": false,
+   "profile_eq_orbits": false,
+   "refinement_eq_orbits": true,
+   "moved_outside_E": [
+    7,
+    13,
+    17,
+    37,
+    41,
+    47
+   ],
+   "Ya": true,
+   "Yb": true,
+   "Yc": false,
+   "E_orbits": [
+    [
+     3,
+     11,
+     23,
+     71
+    ]
+   ],
+   "orbits": [
+    [
+     3,
+     11,
+     23,
+     71
+    ],
+    [
+     7,
+     13,
+     17,
+     37,
+     41,
+     47
+    ]
+   ],
+   "profile_classes": [],
+   "refinement_classes": [
+    [
+     3,
+     11,
+     23,
+     71
+    ],
+    [
+     7,
+     13,
+     17,
+     37,
+     41,
+     47
+    ]
+   ],
+   "brute_agrees": true
+  },
+  {
+   "E": [
+    17,
+    29,
+    48
+   ],
+   "order": 8,
+   "type": "D4",
+   "image_on_E_order": 2,
+   "kernel_order": 4,
+   "young": false,
+   "profile_eq_orbits": false,
+   "refinement_eq_orbits": true,
+   "moved_outside_E": [
+    5,
+    7,
+    11,
+    13
+   ],
+   "Ya": true,
+   "Yb": true,
+   "Yc": false,
+   "E_orbits": [
+    [
+     17,
+     29
+    ]
+   ],
+   "orbits": [
+    [
+     5,
+     7,
+     11,
+     13
+    ],
+    [
+     17,
+     29
+    ]
+   ],
+   "profile_classes": [
+    [
+     5,
+     13
+    ],
+    [
+     7,
+     11
+    ]
+   ],
+   "refinement_classes": [
+    [
+     5,
+     7,
+     11,
+     13
+    ],
+    [
+     17,
+     29
+    ]
+   ],
+   "brute_agrees": true
+  },
+  {
+   "E": [
+    9,
+    15,
+    25
+   ],
+   "order": 2,
+   "type": "Z/2",
+   "image_on_E_order": 2,
+   "kernel_order": 1,
+   "young": true,
+   "profile_eq_orbits": false,
+   "refinement_eq_orbits": true,
+   "moved_outside_E": [],
+   "Ya": true,
+   "Yb": true,
+   "Yc": true,
+   "E_orbits": [
+    [
+     9,
+     25
+    ]
+   ],
+   "orbits": [
+    [
+     3,
+     5
+    ]
+   ],
+   "profile_classes": [],
+   "refinement_classes": [
+    [
+     3,
+     5
+    ]
+   ],
+   "brute_agrees": true
+  }
+ ],
+ "stats": {
+  "total": 68579,
+  "pinned": 65659,
+  "pinned: profile = orbits True": 65659,
+  "pinned: refinement = orbits True": 65659,
+  "not pinned": 2920,
+  "profile_refines_orbits True": 2920,
+  "profile_eq_orbits False": 2920,
+  "refinement_eq_orbits True": 2920,
+  "kernel = prod |C|! True": 2920,
+  "young False / Ya&Yb&Yc False": 2566,
+  "young True / Ya&Yb&Yc True": 354
+ },
+ "exceptions": {},
+ "shapes": [
+  {
+   "type": "(Z/2)^2",
+   "young": false,
+   "contains_1": false,
+   "all_prime": false,
+   "count": 198,
+   "first": [
+    [
+     7,
+     15,
+     19
+    ],
+    [
+     11,
+     15,
+     19
+    ],
+    [
+     5,
+     17,
+     21
+    ],
+    [
+     10,
+     21,
+     22
+    ],
+    [
+     7,
+     15,
+     23
+    ]
+   ]
+  },
+  {
+   "type": "(Z/2)^2",
+   "young": false,
+   "contains_1": false,
+   "all_prime": true,
+   "count": 65,
+   "first": [
+    [
+     2,
+     29,
+     41
+    ],
+    [
+     29,
+     37,
+     41
+    ],
+    [
+     11,
+     23,
+     47
+    ],
+    [
+     23,
+     29,
+     47
+    ],
+    [
+     29,
+     31,
+     37,
+     47
+    ]
+   ]
+  },
+  {
+   "type": "(Z/2)^2",
+   "young": true,
+   "contains_1": false,
+   "all_prime": false,
+   "count": 5,
+   "first": [
+    [
+     26,
+     34
+    ],
+    [
+     22,
+     38
+    ],
+    [
+     14,
+     46
+    ],
+    [
+     38,
+     46
+    ],
+    [
+     26,
+     58
+    ]
+   ]
+  },
+  {
+   "type": "(Z/2)^2",
+   "young": true,
+   "contains_1": false,
+   "all_prime": true,
+   "count": 85,
+   "first": [
+    [
+     13,
+     17
+    ],
+    [
+     11,
+     19
+    ],
+    [
+     7,
+     23
+    ],
+    [
+     19,
+     23
+    ],
+    [
+     13,
+     29
+    ]
+   ]
+  },
+  {
+   "type": "(Z/2)^3",
+   "young": false,
+   "contains_1": false,
+   "all_prime": false,
+   "count": 3,
+   "first": [
+    [
+     29,
+     33,
+     41
+    ],
+    [
+     23,
+     39,
+     47
+    ],
+    [
+     11,
+     57,
+     59
+    ]
+   ]
+  },
+  {
+   "type": "D4",
+   "young": false,
+   "contains_1": false,
+   "all_prime": false,
+   "count": 59,
+   "first": [
+    [
+     33,
+     35
+    ],
+    [
+     8,
+     33,
+     35
+    ],
+    [
+     26,
+     33,
+     35
+    ],
+    [
+     33,
+     35,
+     38
+    ],
+    [
+     35,
+     39
+    ]
+   ]
+  },
+  {
+   "type": "D4",
+   "young": false,
+   "contains_1": false,
+   "all_prime": true,
+   "count": 5,
+   "first": [
+    [
+     19,
+     23,
+     43,
+     59
+    ],
+    [
+     5,
+     41,
+     61,
+     73
+    ],
+    [
+     47,
+     71,
+     83
+    ],
+    [
+     59,
+     71,
+     83
+    ],
+    [
+     3,
+     17,
+     59,
+     89
+    ]
+   ]
+  },
+  {
+   "type": "S3",
+   "young": false,
+   "contains_1": false,
+   "all_prime": false,
+   "count": 3,
+   "first": [
+    [
+     6,
+     14,
+     38
+    ],
+    [
+     6,
+     22,
+     46
+    ],
+    [
+     9,
+     25,
+     49
+    ]
+   ]
+  },
+  {
+   "type": "S3",
+   "young": false,
+   "contains_1": false,
+   "all_prime": true,
+   "count": 30,
+   "first": [
+    [
+     3,
+     7,
+     19
+    ],
+    [
+     3,
+     11,
+     23
+    ],
+    [
+     3,
+     7,
+     31
+    ],
+    [
+     5,
+     17,
+     41
+    ],
+    [
+     3,
+     19,
+     43
+    ]
+   ]
+  },
+  {
+   "type": "S4",
+   "young": false,
+   "contains_1": false,
+   "all_prime": true,
+   "count": 2,
+   "first": [
+    [
+     3,
+     11,
+     23,
+     71
+    ],
+    [
+     3,
+     23,
+     59,
+     83
+    ]
+   ]
+  },
+  {
+   "type": "Z/2",
+   "young": false,
+   "contains_1": false,
+   "all_prime": false,
+   "count": 1924,
+   "first": [
+    [
+     5,
+     6,
+     7
+    ],
+    [
+     3,
+     5,
+     8
+    ],
+    [
+     3,
+     7,
+     10
+    ],
+    [
+     6,
+     7,
+     10
+    ],
+    [
+     5,
+     8,
+     11
+    ]
+   ]
+  },
+  {
+   "type": "Z/2",
+   "young": false,
+   "contains_1": false,
+   "all_prime": true,
+   "count": 261,
+   "first": [
+    [
+     2,
+     3,
+     11
+    ],
+    [
+     2,
+     5,
+     11
+    ],
+    [
+     2,
+     5,
+     17
+    ],
+    [
+     2,
+     11,
+     17
+    ],
+    [
+     2,
+     13,
+     19
+    ]
+   ]
+  },
+  {
+   "type": "Z/2",
+   "young": false,
+   "contains_1": true,
+   "all_prime": false,
+   "count": 16,
+   "first": [
+    [
+     1,
+     6,
+     10
+    ],
+    [
+     1,
+     11,
+     19
+    ],
+    [
+     1,
+     12,
+     28
+    ],
+    [
+     1,
+     13,
+     37
+    ],
+    [
+     1,
+     29,
+     41
+    ]
+   ]
+  },
+  {
+   "type": "Z/2",
+   "young": true,
+   "contains_1": false,
+   "all_prime": false,
+   "count": 73,
+   "first": [
+    [
+     6,
+     10
+    ],
+    [
+     6,
+     14
+    ],
+    [
+     10,
+     14
+    ],
+    [
+     12,
+     20
+    ],
+    [
+     15,
+     21
+    ]
+   ]
+  },
+  {
+   "type": "Z/2",
+   "young": true,
+   "contains_1": false,
+   "all_prime": true,
+   "count": 191,
+   "first": [
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     3,
+     11
+    ],
+    [
+     5,
+     11
+    ]
+   ]
+  }
+ ],
+ "graph_probe": [
+  {
+   "graph": "C3+C4",
+   "E": [
+    15,
+    33,
+    91,
+    119,
+    221,
+    295,
+    649
+   ],
+   "order": 1,
+   "refinement_eq_orbits": true
+  },
+  {
+   "graph": "C3+C4",
+   "E": [
+    87,
+    91,
+    111,
+    329,
+    611,
+    1247,
+    1591
+   ],
+   "order": 1,
+   "refinement_eq_orbits": true
+  },
+  {
+   "graph": "C3+C4",
+   "E": [
+    15,
+    159,
+    265,
+    1271,
+    1457,
+    1517,
+    1739
+   ],
+   "order": 1,
+   "refinement_eq_orbits": true
+  },
+  {
+   "graph": "C3+C4",
+   "E": [
+    95,
+    145,
+    287,
+    413,
+    551,
+    1763,
+    2537
+   ],
+   "order": 2,
+   "refinement_eq_orbits": true
+  },
+  {
+   "graph": "C3+C4",
+   "E": [
+    51,
+    111,
+    629,
+    1247,
+    1363,
+    2279,
+    2491
+   ],
+   "order": 1,
+   "refinement_eq_orbits": true
+  },
+  {
+   "graph": "C3+C4",
+   "E": [
+    85,
+    209,
+    265,
+    407,
+    527,
+    703,
+    1643
+   ],
+   "order": 1,
+   "refinement_eq_orbits": true
+  },
+  {
+   "graph": "C3+C4",
+   "E": [
+    77,
+    217,
+    517,
+    1457,
+    2173,
+    2419,
+    3127
+   ],
+   "order": 1,
+   "refinement_eq_orbits": true
+  },
+  {
+   "graph": "C3+C4",
+   "E": [
+    39,
+    93,
+    209,
+    403,
+    407,
+    1121,
+    2183
+   ],
+   "order": 1,
+   "refinement_eq_orbits": true
+  },
+  {
+   "graph": "C3+C3",
+   "E": [
+    217,
+    259,
+    319,
+    517,
+    1147,
+    1363
+   ],
+   "order": 1,
+   "refinement_eq_orbits": true
+  },
+  {
+   "graph": "C3+C3",
+   "E": [
+    145,
+    235,
+    1363,
+    1763,
+    2419,
+    2537
+   ],
+   "order": 2,
+   "refinement_eq_orbits": true
+  },
+  {
+   "graph": "C3+C3",
+   "E": [
+    203,
+    287,
+    527,
+    731,
+    1189,
+    1333
+   ],
+   "order": 1,
+   "refinement_eq_orbits": true
+  },
+  {
+   "graph": "C3+C3",
+   "E": [
+    55,
+    185,
+    407,
+    1189,
+    1247,
+    1763
+   ],
+   "order": 1,
+   "refinement_eq_orbits": true
+  },
+  {
+   "graph": "C3+C3",
+   "E": [
+    119,
+    259,
+    265,
+    295,
+    629,
+    3127
+   ],
+   "order": 1,
+   "refinement_eq_orbits": true
+  },
+  {
+   "graph": "C3+C3",
+   "E": [
+    51,
+    87,
+    481,
+    493,
+    611,
+    1739
+   ],
+   "order": 2,
+   "refinement_eq_orbits": true
+  },
+  {
+   "graph": "C3+C3",
+   "E": [
+    209,
+    319,
+    403,
+    533,
+    551,
+    1271
+   ],
+   "order": 1,
+   "refinement_eq_orbits": true
+  },
+  {
+   "graph": "C3+C3",
+   "E": [
+    85,
+    235,
+    799,
+    851,
+    989,
+    1591
+   ],
+   "order": 1,
+   "refinement_eq_orbits": true
+  },
+  {
+   "graph": "C6",
+   "E": [
+    377,
+    403,
+    893,
+    1007,
+    1363,
+    1643
+   ],
+   "order": 1,
+   "refinement_eq_orbits": true
+  },
+  {
+   "graph": "C6",
+   "E": [
+    115,
+    161,
+    215,
+    287,
+    1927,
+    2021
+   ],
+   "order": 1,
+   "refinement_eq_orbits": true
+  },
+  {
+   "graph": "C6",
+   "E": [
+    33,
+    39,
+    517,
+    559,
+    817,
+    893
+   ],
+   "order": 1,
+   "refinement_eq_orbits": true
+  },
+  {
+   "graph": "C6",
+   "E": [
+    91,
+    119,
+    323,
+    437,
+    559,
+    989
+   ],
+   "order": 1,
+   "refinement_eq_orbits": true
+  },
+  {
+   "graph": "C6",
+   "E": [
+    559,
+    611,
+    1643,
+    1829,
+    2279,
+    2773
+   ],
+   "order": 1,
+   "refinement_eq_orbits": true
+  },
+  {
+   "graph": "C6",
+   "E": [
+    221,
+    403,
+    779,
+    1003,
+    1121,
+    1271
+   ],
+   "order": 1,
+   "refinement_eq_orbits": true
+  },
+  {
+   "graph": "C6",
+   "E": [
+    77,
+    133,
+    187,
+    247,
+    689,
+    901
+   ],
+   "order": 1,
+   "refinement_eq_orbits": true
+  },
+  {
+   "graph": "C6",
+   "E": [
+    51,
+    87,
+    187,
+    583,
+    1189,
+    2173
+   ],
+   "order": 1,
+   "refinement_eq_orbits": true
+  },
+  {
+   "graph": "C3+C5",
+   "E": [
+    473,
+    517,
+    629,
+    697,
+    899,
+    1333,
+    1363,
+    1517
+   ],
+   "order": 1,
+   "refinement_eq_orbits": true
+  },
+  {
+   "graph": "C3+C5",
+   "E": [
+    209,
+    253,
+    301,
+    413,
+    437,
+    2021,
+    2491,
+    3127
+   ],
+   "order": 1,
+   "refinement_eq_orbits": true
+  },
+  {
+   "graph": "C3+C5",
+   "E": [
+    377,
+    481,
+    517,
+    583,
+    1073,
+    2279,
+    2537,
+    2773
+   ],
+   "order": 1,
+   "refinement_eq_orbits": true
+  },
+  {
+   "graph": "C3+C5",
+   "E": [
+    87,
+    159,
+    713,
+    943,
+    1147,
+    1537,
+    1739,
+    1927
+   ],
+   "order": 1,
+   "refinement_eq_orbits": true
+  },
+  {
+   "graph": "C3+C5",
+   "E": [
+    69,
+    155,
+    159,
+    235,
+    667,
+    1247,
+    1457,
+    2279
+   ],
+   "order": 1,
+   "refinement_eq_orbits": true
+  },
+  {
+   "graph": "C3+C5",
+   "E": [
+    329,
+    413,
+    493,
+    629,
+    1247,
+    1517,
+    1763,
+    2773
+   ],
+   "order": 1,
+   "refinement_eq_orbits": true
+  },
+  {
+   "graph": "C3+C5",
+   "E": [
+    115,
+    155,
+    287,
+    329,
+    667,
+    1073,
+    1147,
+    1927
+   ],
+   "order": 1,
+   "refinement_eq_orbits": true
+  },
+  {
+   "graph": "C3+C5",
+   "E": [
+    21,
+    57,
+    287,
+    437,
+    629,
+    943,
+    1003,
+    2183
+   ],
+   "order": 1,
+   "refinement_eq_orbits": true
+  }
+ ],
+ "seconds": 626
+}
