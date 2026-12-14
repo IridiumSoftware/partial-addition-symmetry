@@ -120,6 +120,14 @@ def check(E, classes, pairs, designated):
         prof = [tuple(v(p, d) for d in D) for p in (r, r2)]
         if same == (prof[0] != prof[1]):
             bad.append(('sep', j, r, r2))
+        # (S) itself: unless both are designated before stage 2j, exactly one of
+        # r, r2 divides s_j = f_(2j) + f_(2j+1) (the other sees s_j = 2). Without
+        # this, accidental divisibilities in the truncation can separate the pair.
+        early = set().union(*classes[1:2 * j])
+        if not (r in early and r2 in early):
+            s = f[2 * j] + f[2 * j + 1]
+            if (s % r == 0) == (s % r2 == 0):
+                bad.append(('sep_s', j, r, r2))
     return bad
 
 

@@ -785,6 +785,21 @@ def test_C40_check_catches_broken_rule_C(monkeypatch):
     assert any(b[0] == 'class' for b in failures)
 
 
+def test_C40_check_catches_dropped_rule_S(monkeypatch):
+    # Control: drop the -1 residue of (S). The profile comparison ('sep') still
+    # passes through accidental divisibilities in the truncation; the direct test
+    # of the separating sums ('sep_s') must fail.
+    import profinite
+    orig = profinite.crt
+
+    def no_minus_one(mods, res):
+        return orig(mods, [1 if (m % 2 and r == m - 1) else r for m, r in zip(mods, res)])
+
+    monkeypatch.setattr(profinite, 'crt', no_minus_one)
+    failures = profinite.check(*profinite.build(31))
+    assert failures and {b[0] for b in failures} == {'sep_s'}
+
+
 # --- C41: finite products S_{c_1} x ... x S_{c_K} (corollary of C40, c_k = 1 for k > K) ---
 
 def test_C41_finite_products():
