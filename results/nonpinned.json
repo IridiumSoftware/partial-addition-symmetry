@@ -1,5 +1,5 @@
 {
- "commit": "5439a8bab5b9bd83d32b06cc72dfa6d64f5c9433",
+ "commit": "25d716156c0730f7a08bbf9f2ca8ed7986e0c88b",
  "dirty": false,
  "script": "scripts/nonpinned.py",
  "seed": 20261214,
@@ -1162,7 +1162,14 @@
   "refinement_eq_orbits True": 2920,
   "kernel = prod |C|! True": 2920,
   "young False / Ya&Yb&Yc False": 2566,
-  "young True / Ya&Yb&Yc True": 354
+  "|E| >= 4: young False, Ya True, Yb True, Yc False": 277,
+  "|E| >= 4: young False, Ya True, Yb False, Yc False": 3,
+  "young True / Ya&Yb&Yc True": 354,
+  "young: Z/2, |E| = 2": 260,
+  "|E| >= 4: young False, Ya False, Yb True, Yc False": 49,
+  "young: (Z/2)^2, |E| = 2": 90,
+  "young: Z/2, |E| = 3": 4,
+  "|E| >= 4: young False, Ya False, Yb False, Yc False": 1
  },
  "exceptions": {},
  "shapes": [
@@ -2068,5 +2075,5 @@
    "refinement_eq_orbits": true
   }
  ],
- "seconds": 626
+ "seconds": 268
 }
