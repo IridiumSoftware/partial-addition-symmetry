@@ -138,12 +138,12 @@ The construction of the second proof also gives explicit sets: {32164377478001, 
 The proof uses three results as black boxes.
 
 - *Frucht (1939).* Γ ≅ Aut(X) for a finite simple graph X, on vertices 1, …, m with m ≥ 1.
-- *Maynard (2016), Theorem 3.4.* For each m there is a k such that, for any admissible set of k linear forms a\_i n + b\_i (a\_i ≥ 1, b\_i ≥ 0), infinitely many n make at least m of the forms prime. (The theorem counts n in \[x, x + y\]; fix the forms, take y = x and let x → ∞.)
+- *Maynard (2016), Theorem 3.4.* For each m there is a k such that, for any admissible set of k linear forms a\_i n + b\_i (a\_i, b\_i ≥ 1), infinitely many n make at least m of the forms prime. (The theorem counts n in \[x, x + y\]; fix ε ≤ 5/12 and the forms, take y = x and let x → ∞.)
 - *Green and Tao (2010), Corollary 1.9.* Integer affine-linear forms, no two affinely dependent, with no local obstruction, are simultaneously prime at infinitely many integer points of an open convex cone on which their linear parts can all be positive. It is stated there conditionally on two conjectures, GI(s) and MN(s), since proved by Green, Tao and Ziegler (2012) and by Green and Tao (2012).
 
 *Idea.* E = {e\_1, …, e\_m} ∪ {f\_1, f\_2, …}. The e\_i are primes that Γ permutes. The f\_n are composite and fixed, and they reach every prime. Each mixed sum is f\_n + e\_i = d·r\_(n,i), with d fixed and r\_(n,i) a new prime, so φ can permute the r\_(n,i) along with the e\_i. Asking for m such primes in a fixed pattern, infinitely often, is a demand of the kind made in Dickson's conjecture. Maynard's theorem meets it, but does not let us choose the pattern.
 
-*Step 1: a pattern that survives every congruence.* Let k be as in Maynard's theorem, with k ≥ m, and let T = {2·k!·4^j : 1 ≤ j ≤ k}. The sums t + t′ with t ≤ t′ in T are distinct, so no t ∈ T is the midpoint of two other elements of T.
+*Step 1: a pattern that survives every congruence.* Let k be as in Maynard's theorem (necessarily k ≥ m), and let T = {2·k!·4^j : 1 ≤ j ≤ k}. The sums t + t′ with t ≤ t′ in T are distinct, so no t ∈ T is the midpoint of two other elements of T.
 
 A *state* is a pair (u, W) with W ≥ 1, u ≥ 0 and gcd(u + t, W) = 1 for all t ∈ T. It *extends* (u₀, W₀) if W₀ ∣ W and u ≡ u₀ mod W₀. An m-subset I of T is *dead* at (u, W) if only finitely many g ≡ u mod W have g + t prime for all t ∈ I, and *alive* otherwise. A dead set stays dead at every extension. There are finitely many m-subsets, so some state (u, W) has the most dead ones. Fix it. Every extension of it has the same dead sets.
 

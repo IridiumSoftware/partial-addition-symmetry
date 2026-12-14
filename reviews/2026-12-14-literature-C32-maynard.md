@@ -47,7 +47,7 @@ The forms are Wn + u + t, t ∈ T = {2·k!·4^j : 1 ≤ j ≤ k}, from a state (
 2. **ε is implicit.** Location: the same parenthetical. Fix, optional: "fix ε ≤ 5/12, take y = x and let x → ∞".
 3. **"with k ≥ m".** Location: Step 1. It reads as a choice, but it holds automatically. Fix, optional: "Let k be as in Maynard's theorem (necessarily k ≥ m)".
 
-These are changes to the note's wording, for an integration session. No tier changes.
+These are changes to the note's wording. No tier changes. All three were fixed on 2026-12-14, in the note (the .md and the source Claude Doc) and, for gaps 1 and 2, in drafts/2026-12-06-C32-whole-group.md.
 
 ## Not verified here
 

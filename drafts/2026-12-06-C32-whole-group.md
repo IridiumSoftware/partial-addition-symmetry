@@ -5,7 +5,7 @@
 Uses, as black boxes:
 
 - **Frucht (1939).** Γ ≅ Aut(X) for a finite simple graph X, on vertices 1, …, m (m ≥ 1).
-- **Maynard (2016), "Dense clusters of primes in subsets", Theorem 3.4.** For each m there is a k such that, for any admissible set of k linear forms a_i n + b_i (a_i ≥ 1, b_i ≥ 0), infinitely many n make at least m of the forms prime. (The theorem counts n in [x, x + y]; fix the forms, take y = x and let x → ∞.)
+- **Maynard (2016), "Dense clusters of primes in subsets", Theorem 3.4.** For each m there is a k such that, for any admissible set of k linear forms a_i n + b_i (a_i, b_i ≥ 1), infinitely many n make at least m of the forms prime. (The theorem counts n in [x, x + y]; fix ε ≤ 5/12 and the forms, take y = x and let x → ∞.)
 - **Green–Tao, "Linear equations in primes" (2010), Corollary 1.9**, stated there conditionally on the conjectures GI(s) and MN(s), which Green–Tao–Ziegler (2012) and Green–Tao (2012) proved. Integer affine-linear forms, no two affinely dependent, with no local obstruction, are simultaneously prime at infinitely many integer points of an open convex cone on which their linear parts can all be positive.
 
 ## Idea
