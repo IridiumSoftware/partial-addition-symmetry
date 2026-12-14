@@ -324,7 +324,7 @@ The proof uses only the Chinese remainder theorem and the infinitude of primes. 
     - (A) f\_n ≡ 2^n − 1 mod 2^(n+1);
     - (B) f\_n ≡ ∏C\_n mod (∏C\_n)²;
     - (C) f\_n ≡ 1 mod p for every p ∈ Δ\_(<n);
-    - (S) if n ∈ {2j, 2j + 1} with j ≥ 1, a condition for the pair {r, r′} = {r\_j, r′\_j}, set by which of r, r′ lie in Δ\_(<2j). If both, none. If only r′, f\_(2j) ≡ 1 and f\_(2j+1) ≡ −1 mod r. If neither, the same at r, and f\_(2j) ≡ f\_(2j+1) ≡ 1 mod r′.
+    - (S) if n ∈ {2j, 2j + 1} with j ≥ 1, a condition for the pair {r, r′} = {r\_j, r′\_j}, set by which of r, r′ lie in Δ\_(<2j). If both, none. If exactly one lies in Δ\_(<2j), f\_(2j) ≡ 1 and f\_(2j+1) ≡ −1 modulo the other. If neither, the same modulo r\_j, and f\_(2j) ≡ f\_(2j+1) ≡ 1 modulo r′\_j.
 
 The moduli are pairwise coprime. 2^(n+1) is the only even one, and C\_n and Δ\_(<n) are disjoint by step 1. A prime constrained in (S) lies in pair j ≤ n, so it is not in C\_n (step 1). By the case split it is not in Δ\_(<2j), and it is not in C\_(2j) or C\_(2j+1), which avoid pairs with index ≤ 2j. So the Chinese remainder theorem gives a residue class, and it contains infinitely many f\_n > 1. Let E = {1} ∪ {f\_n}.
 
@@ -345,7 +345,7 @@ So every prime of C\_k has valuation 1 at f\_k and 2f\_k, and 0 elsewhere.
 
 - 2 and an odd prime: 2 ∈ D.
 - p ∈ C\_k and p′ ∈ C\_l with k ≠ l: p divides f\_k, and p′ does not.
-- Any other pair of odd primes is {r\_j, r′\_j} for some j. By step 1 and (F1), a prime of the pair is designated exactly when it lies in Δ\_(<2j). At most one of the two is designated, since both would be one of the cases above. Let s = f\_(2j) + f\_(2j+1) ∈ D. If only r′ is designated, r ∣ s by (S), while r′ ∤ s by the case list above. If neither is, r ∣ s by (S), while s ≡ 2 mod r′.
+- Any other pair of odd primes is {r\_j, r′\_j} for some j. By step 1 and (F1), a prime of the pair is designated exactly when it lies in Δ\_(<2j). At most one of the two is designated, since both would be one of the cases above. Let s = f\_(2j) + f\_(2j+1) ∈ D. If exactly one is designated, the other divides s by (S), while the designated one does not, by the case list above. If neither is, r\_j ∣ s by (S), while s ≡ 2 mod r′\_j.
 
 So the profile classes are {2}, the sets C\_k, and singletons, and Lemma 5 gives G\_E = ∏\_k Sym(C\_k). The C\_k are finite and disjoint, so Sym(P) induces the product topology on this subgroup. So G\_E ≅ ∏\_k S\_(c\_k) is compact and totally disconnected, hence profinite. It is infinite when infinitely many c\_k ≥ 2. ∎
 
@@ -356,6 +356,16 @@ So the profile classes are {2}, the sets C\_k, and singletons, and Lemma 5 gives
 K = 0 gives trivial G\_E, which the Fibonacci numbers and the odd primes already give (Examples). Every finite group is a whole G\_E (Theorem, every finite group is a whole G\_E), so the corollary adds no new abstract groups. What it adds is an elementary proof, without Maynard or Green–Tao, and explicit support: G\_E moves only the c\_1 + … + c\_K primes of C\_1, …, C\_K. The C\_k are chosen by the construction; whether prescribed classes occur is Question 3.
 
 The construction realizes a specific closed subgroup of Sym(P), with the classes C\_k chosen fresh at each stage. A computed check of the case analysis on truncations of up to 41 terms passes. It tests the case list, not the infinite statement.
+
+**Proposition (covering does not force triviality).** Let E be the set of the Theorem, built with c\_k ≥ 2 for some k. Then E is pinned and covering: every prime divides some element of D. Yet G\_E = ∏\_k Sym(C\_k) is nontrivial.
+
+*Proof.* E is pinned and G\_E = ∏\_k Sym(C\_k) by the Theorem. Call a prime designated if it lies in some C\_k. Let p be a prime.
+
+- p = 2: 2 = 1 + 1 ∈ D, since 1 ∈ E.
+- p ∈ C\_k: by (B), v\_p(f\_k) = 1, so p divides f\_k ∈ D.
+- p odd and undesignated: pick a designated prime q, say q ∈ C\_k; one exists since c\_1 ≥ 1. Then {p, q} is pair j for some j. Step 1 at stage k excludes the pairs with index ≤ k, so j ≥ k + 1, hence k < 2j and q ∈ Δ\_(<2j). As p is undesignated, p ∉ Δ\_(<2j). So the exactly-one case of (S) applies, with p the other prime: f\_(2j) ≡ 1 and f\_(2j+1) ≡ −1 mod p, and p ∣ f\_(2j) + f\_(2j+1) ∈ D.
+
+So E is pinned and covering, with G\_E = ∏\_k Sym(C\_k), which is nontrivial because some c\_k ≥ 2. ∎
 
 ## Related work
 
@@ -399,7 +409,7 @@ Julia Robinson asked whether successor and coprimality define all of arithmetic.
 
 ## Open questions
 
-1. **Triviality criterion.** Call E covering if every prime divides some element of D. By Lemma 4, a trivial G\_E leaves at most one prime uncovered. For pinned E, does covering force G\_E to be trivial? Every set inside a finitely generated monoid fails covering (above). The Fibonacci and Lucas numbers satisfy it (Examples). For Lucas-type sets (other Lucas sequences, powers of an integer b), lifting the exponent suggests covering is the whole story. Is there a pinned, covering E with a non-singleton profile class?
+1. **Triviality criterion.** Call E covering if every prime divides some element of D. By Lemma 4, a trivial G\_E leaves at most one prime uncovered. Answered: for pinned E, covering does not force G\_E to be trivial. The set of the Theorem (A profinite factor), with some c\_k ≥ 2, is pinned and covering and has a non-singleton profile class (Proposition, above). For pinned E, triviality means that profiles separate every pair of primes; covering only gives each prime a nonzero profile. Still open: for which natural families does covering imply separation? Every set inside a finitely generated monoid fails covering (above). The Fibonacci and Lucas numbers satisfy it (Examples). For other Lucas sequences, lifting the exponent suggests covering is the whole story.
 2. **The profinite regime.** Answered: for any sizes c\_k there is an E with G\_E = ∏\_k Sym(C\_k) exactly, so G\_E ≅ (Z/2)^ℕ occurs (Theorem, A profinite factor). Still open: can such an E also leave infinitely many primes free, giving ∏\_k Sym(C\_k) × Sym(ℕ)? The free primes would have to divide no element of D, which the congruence choices there do not control.
 3. **A Galois-style dictionary.** Which closed subgroups of Sym(P) occur as G\_E? Every G\_E is closed (Lemma 2) and, for nonempty E, fixes 2 (Lemma 3), and pinned sets give products of symmetric groups (Lemma 5). Every closed subgroup of Sym(P) is the automorphism group of some structure, so the question is whether partial addition tables are enough. (Z/2)^ℕ alone occurs, on pairs of primes the construction chooses (Theorem, A profinite factor). The test case is every partition of P ∖ {2}, with the classes prescribed in advance. For finite classes, the obstruction is that a prescribed class may divide an earlier element of D. Finite sets already give groups that are not products of symmetric groups (Diagonal symmetry, above). Every finite group occurs as the constrained part H\_E of some finite E (Theorem, above). Frucht-type theorems for general semigroups and semirings are classical (Goralčík–Koubek 1985; Sichler–Trnková 1992); the theorem here realizes each finite group inside Sym(P) by a partial addition table. Every finite group is also the whole of some G\_E, for infinite E (Theorem, above). So every finite group occurs up to isomorphism. Which finite subgroups of Sym(P) occur, as permutation groups, and which infinite closed ones? A true dictionary also needs a correspondence. The relation "φ is additive on the pair (a, b)" gives a Galois connection between sets of pairs and sets of automorphisms. Which of its closed sets are groups, and do they match the realizable G\_E?
 4. **Group versus equation.** Always G\_E ⊆ S\_E ∩ Aut, and the two can differ: for E = {3}, the right side is the stabilizer of 2, while G\_E also fixes 3. Is there an E with G\_E trivial but S\_E ∩ Aut nontrivial?
