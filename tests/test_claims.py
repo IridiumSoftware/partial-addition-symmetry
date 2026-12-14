@@ -821,6 +821,31 @@ def test_C41_finite_products():
 
 # --- C42: the C40 set is pinned and covering, yet G_E is nontrivial (Open question 1) ---
 
+def _C42_mechanism_failures(N, E, classes, pairs, des):
+    """Odd primes of processed pairs not covered by the proof's own mechanism:
+    p in C_k must divide f_k; an undesignated p must divide f_(2j) + f_(2j+1)
+    for some processed pair j = {p, q} with q designated before stage 2j."""
+    bad = []
+    processed = range(1, (N - 1) // 2 + 1)
+    for p in sorted({x for j in processed for x in pairs[j]}):
+        if p in des:
+            k = next(k for k in range(1, N + 1) if p in classes[k])
+            if E[k] % p:
+                bad.append(p)
+            continue
+        ok = False
+        for j in processed:
+            if p not in pairs[j]:
+                continue
+            q = pairs[j][1] if pairs[j][0] == p else pairs[j][0]
+            if any(q in classes[k] for k in range(1, 2 * j)) and (E[2 * j] + E[2 * j + 1]) % p == 0:
+                ok = True
+                break
+        if not ok:
+            bad.append(p)
+    return bad
+
+
 def test_C42_covering():
     # Tests the truncation E_N, not the infinite statement: covering of the odd
     # primes in processed pairs, and a non-singleton class, in E_31 with c = 2.
@@ -834,3 +859,37 @@ def test_C42_covering():
     uncovered = sorted(p for p in odd if not any(d % p == 0 for d in D))
     assert uncovered == []
     assert any(len(C) >= 2 for C in classes[1:])
+    # The proof's mechanism (designated-partner route), not just some divisor in D.
+    assert sorted(odd - des) == [3, 5, 13]
+    assert _C42_mechanism_failures(N, E, classes, pairs, des) == []
+
+
+def test_C42_covering_reversed_labels(monkeypatch):
+    # Labeling-free route: with the pair labels reversed, so the "neither" case of
+    # (S) lands on the larger prime, the mechanism still covers every prime.
+    import profinite
+    orig = profinite.odd_prime_pairs
+    monkeypatch.setattr(profinite, 'odd_prime_pairs', lambda: ((b, a) for a, b in orig()))
+    N = 31
+    E, classes, pairs, des = profinite.build(N, lambda n: 2)
+    assert pairs[1] == (5, 3)
+    assert profinite.check(E, classes, pairs, des) == []
+    assert _C42_mechanism_failures(N, E, classes, pairs, des) == []
+
+
+def test_C42_control_without_minus_one(monkeypatch):
+    # Control: drop the -1 residue of (S). Plain covering still holds in the
+    # truncation (accidental divisors), but the mechanism check catches 13.
+    import profinite
+    orig = profinite.crt
+
+    def no_minus_one(mods, res):
+        return orig(mods, [1 if (m % 2 and r == m - 1) else r for m, r in zip(mods, res)])
+
+    monkeypatch.setattr(profinite, 'crt', no_minus_one)
+    N = 31
+    E, classes, pairs, des = profinite.build(N, lambda n: 2)
+    D = profinite.D_of(E)
+    odd = {x for pr in pairs[1:(N - 1) // 2 + 1] for x in pr}
+    assert all(any(d % p == 0 for d in D) for p in odd)
+    assert 13 in _C42_mechanism_failures(N, E, classes, pairs, des)
