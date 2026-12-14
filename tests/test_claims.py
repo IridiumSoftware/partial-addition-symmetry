@@ -936,6 +936,30 @@ C43_TABLE = {
     (17, 29, 48): (8, 'D4', 2, [[5, 7, 11, 13], [17, 29]], [[5, 13], [7, 11]], False),
     (9, 15, 25): (2, 'Z/2', 2, [[3, 5]], [], True),
 }
+# E: (nontrivial orbits of H_E on E, moved primes dividing no element of E), as in the
+# draft's columns "image in Sym(E)" and "moved outside E"
+C43_ON_E = {
+    (3, 5): ([[3, 5]], []),
+    (5, 6, 7): ([[5, 7]], [11, 13]),
+    (21, 55): ([[21, 55]], []),
+    (3, 7, 19): ([[3, 7, 19]], [5, 11, 13]),
+    (99, 147, 847): ([[99, 147, 847]], [41, 43, 71]),
+    (147, 207, 2527, 10051): ([[147, 207, 2527, 10051]], [59, 191, 223, 331, 1367, 5099]),
+    (101, 269, 953, 1021): ([[101, 269, 953]], [5, 7, 11, 13, 17, 31, 37, 43, 47]),
+    (13, 31, 61, 103): ([[13, 31, 61, 103]], [11, 23, 29, 37, 41, 67]),
+    (293, 1433, 1481, 2053, 2081): ([[1433, 1481, 2081]],
+                                    [7, 13, 17, 19, 23, 31, 47, 53, 83, 137, 251, 863, 887, 1187]),
+    (1, 6, 10): ([[6, 10]], [7, 11]),
+    (2, 3, 11): ([[3, 11]], [5, 13]),
+    (13, 17): ([[13, 17]], [3, 5]),
+    (26, 34): ([[26, 34]], [3, 5]),
+    (33, 35): ([[33, 35]], []),
+    (29, 33, 41): ([[29, 41]], [5, 7, 31, 37]),
+    (6, 14, 38): ([[6, 14, 38]], [5, 11, 13]),
+    (3, 11, 23, 71): ([[3, 11, 23, 71]], [7, 13, 17, 37, 41, 47]),
+    (17, 29, 48): ([[17, 29]], [5, 7, 11, 13]),
+    (9, 15, 25): ([[9, 25]], []),
+}
 C43_SLOW_BRUTE = {(293, 1433, 1481, 2053, 2081)}   # brute.py takes ~4 min here (as in C33)
 
 
@@ -948,11 +972,17 @@ def _C43_check(E, with_brute):
     assert (f['order'], f['type'], f['image_on_E_order']) == (n, typ, img), E
     assert nt(f['orbits']) == orb and nt(f['profile_classes']) == prof, E
     assert f['young'] == young, E
+    assert (nt(f['E_orbits']), f['moved_outside_E']) == C43_ON_E[E], E
     # class comparison: profile classes strictly refine the orbits; refinement classes equal them
     assert f['profile_refines_orbits'] and not f['profile_eq_orbits'], E
     assert f['refinement_eq_orbits'], E
-    # kernel of the action on E is prod Sym(profile class)
-    assert f['kernel_order'] == f['prod_profile_factorials'], E
+    # kernel of the action on E is prod Sym(profile class), as a set: the elements of H_E
+    # fixing E are exactly the profile-preserving ones, and there are prod |C|! of them
+    cls_of = {p: i for i, c in enumerate(f['profile_classes']) for p in c}
+    fixes_E = [g for g in f['G'] if all(nonpinned.phi_on(a, g) == a for a in E)]
+    keeps_profiles = [g for g in f['G'] if all(cls_of[g[p]] == cls_of[p] for p in f['P'])]
+    assert fixes_E == keeps_profiles, E
+    assert len(fixes_E) == f['kernel_order'] == f['prod_profile_factorials'], E
     if with_brute:
         Pb, B = brute.H(set(E))
         key = lambda g: tuple(g[p] for p in f['P'])
@@ -987,6 +1017,10 @@ def test_C44_exhaustive_small_sets():
         assert stats[k] == 2590, k
     assert stats['young True / Ya&Yb&Yc True'] == 354
     assert stats['young False / Ya&Yb&Yc False'] == 2236
+    # Young sets by type and size: 260 Z/2 and 90 (Z/2)^2 with |E| = 2, 4 Z/2 with |E| = 3
+    young = {k: v for k, v in stats.items() if k.startswith('young: ')}
+    assert young == {'young: Z/2, |E| = 2': 260, 'young: (Z/2)^2, |E| = 2': 90,
+                     'young: Z/2, |E| = 3': 4}
 
 
 @pytest.mark.slow  # ~4.5 min: the full seeded sample of results/nonpinned.json
@@ -996,7 +1030,16 @@ def test_C44_seeded_sample_and_graph_probe():
     assert dict(exceptions) == {}
     assert stats['total'] == 68579 and stats['not pinned'] == 2920
     assert stats['pinned: refinement = orbits True'] == stats['pinned'] == 65659
-    assert stats['refinement_eq_orbits True'] == 2920
+    for k in ('profile_refines_orbits True', 'profile_eq_orbits False',
+              'refinement_eq_orbits True', 'kernel = prod |C|! True'):
+        assert stats[k] == 2920, k
     assert stats['young True / Ya&Yb&Yc True'] == 354
+    assert stats['young False / Ya&Yb&Yc False'] == 2566
+    # every Young set has |E| <= 3: the 330 sets with |E| in {4, 5} that are not pinned
+    # exercise only the "only if" direction of C47
+    assert sum(v for k, v in stats.items() if k.startswith('young: ')) == 354
+    assert not any(k.startswith('young: ') and int(k[-1]) >= 4 for k in stats)
+    big = {k: v for k, v in stats.items() if k.startswith('|E| >= 4')}
+    assert sum(big.values()) == 330 and not any('young True' in k for k in big)
     probe = [nonpinned.features(E) for _, E in nonpinned.graph_sets()]
     assert len(probe) == 32 and all(f['refinement_eq_orbits'] for f in probe)

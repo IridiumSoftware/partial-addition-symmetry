@@ -107,7 +107,7 @@ def label(P, G):
         return 'D4' if ords[2] == 5 else 'Q8'
     if n == 12 and ords[2] == 7:
         return 'D6 = S3 x Z/2'
-    if n == 24 and ords[4] == 6 and ords[3] == 8:
+    if n == 24 and ords[2] == 9 and ords[4] == 6 and ords[3] == 8:   # not SL(2,3)
         return 'S4'
     if n == 16 and ords[2] == 11:
         return 'D4 x Z/2'
@@ -238,7 +238,11 @@ def tally(sets):
         stats[f"kernel = prod |C|! {f['kernel_order'] == f['prod_profile_factorials']}"] += 1
         pred = f['Ya'] and f['Yb'] and f['Yc']
         stats[f"young {f['young']} / Ya&Yb&Yc {pred}"] += 1
-        if (not f['refinement_eq_orbits'] or not f['profile_refines_orbits']
+        if f['young']:
+            stats[f"young: {f['type']}, |E| = {len(E)}"] += 1
+        if len(E) >= 4:
+            stats[f"|E| >= 4: young {f['young']}, Ya {f['Ya']}, Yb {f['Yb']}, Yc {f['Yc']}"] += 1
+        if (not f['refinement_eq_orbits'] or not f['profile_refines_orbits'] or f['profile_eq_orbits']
                 or f['kernel_order'] != f['prod_profile_factorials'] or pred != f['young']):
             exceptions['any'].append(list(E))
         allprime = all(sum(fac(a).values()) == 1 for a in E)
