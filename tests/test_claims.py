@@ -908,3 +908,95 @@ def test_C42_control_without_minus_one(monkeypatch):
     odd = {x for pr in pairs[1:(N - 1) // 2 + 1] for x in pr}
     assert all(any(d % p == 0 for d in D) for p in odd)
     assert 13 in _C42_mechanism_failures(N, E, classes, pairs, des)
+
+
+# --- C43, C44: sets that are not pinned (Research question 2 / Lemma 5) -------
+
+# E: (|H_E|, type, |image of H_E in Sym(E)|, nontrivial orbits on P(E),
+#     nontrivial profile classes, H_E Young)
+C43_TABLE = {
+    (3, 5): (2, 'Z/2', 2, [[3, 5]], [], True),
+    (5, 6, 7): (2, 'Z/2', 2, [[5, 7], [11, 13]], [], False),
+    (21, 55): (8, 'D4', 2, [[3, 5, 7, 11]], [[3, 7], [5, 11]], False),
+    (3, 7, 19): (6, 'S3', 6, [[3, 7, 19], [5, 11, 13]], [], False),
+    (99, 147, 847): (3, 'Z/3', 3, [[3, 7, 11], [41, 43, 71]], [], False),
+    (147, 207, 2527, 10051): (4, 'Z/4', 4, [[3, 7, 19, 23], [59, 191, 223, 331], [1367, 5099]], [], False),
+    (101, 269, 953, 1021): (3, 'Z/3', 3, [[5, 17, 47], [7, 11, 43], [13, 31, 37], [101, 269, 953]], [], False),
+    (13, 31, 61, 103): (8, 'D4', 8, [[11, 23, 29, 41], [13, 31, 61, 103], [37, 67]], [], False),
+    (293, 1433, 1481, 2053, 2081): (6, 'Z/6', 3, [[7, 13, 31], [17, 23], [19, 53, 83], [47, 137, 251],
+                                                  [863, 887, 1187], [1433, 1481, 2081]], [[17, 23]], False),
+    (1, 6, 10): (2, 'Z/2', 2, [[3, 5], [7, 11]], [], False),
+    (2, 3, 11): (2, 'Z/2', 2, [[3, 11], [5, 13]], [], False),
+    (13, 17): (4, '(Z/2)^2', 2, [[3, 5], [13, 17]], [[3, 5]], True),
+    (26, 34): (4, '(Z/2)^2', 2, [[3, 5], [13, 17]], [[3, 5]], True),
+    (33, 35): (8, 'D4', 2, [[3, 5, 7, 11]], [[3, 11], [5, 7]], False),
+    (29, 33, 41): (8, '(Z/2)^3', 2, [[3, 11], [5, 7], [29, 41], [31, 37]], [[3, 11], [5, 7]], False),
+    (6, 14, 38): (6, 'S3', 6, [[3, 7, 19], [5, 11, 13]], [], False),
+    (3, 11, 23, 71): (24, 'S4', 24, [[3, 11, 23, 71], [7, 13, 17, 37, 41, 47]], [], False),
+    (17, 29, 48): (8, 'D4', 2, [[5, 7, 11, 13], [17, 29]], [[5, 13], [7, 11]], False),
+    (9, 15, 25): (2, 'Z/2', 2, [[3, 5]], [], True),
+}
+C43_SLOW_BRUTE = {(293, 1433, 1481, 2053, 2081)}   # brute.py takes ~4 min here (as in C33)
+
+
+def _C43_check(E, with_brute):
+    import nonpinned
+    f = nonpinned.features(E)
+    n, typ, img, orb, prof, young = C43_TABLE[E]
+    nt = lambda part: [c for c in part if len(c) > 1]
+    assert not f['pinned'], E
+    assert (f['order'], f['type'], f['image_on_E_order']) == (n, typ, img), E
+    assert nt(f['orbits']) == orb and nt(f['profile_classes']) == prof, E
+    assert f['young'] == young, E
+    # class comparison: profile classes strictly refine the orbits; refinement classes equal them
+    assert f['profile_refines_orbits'] and not f['profile_eq_orbits'], E
+    assert f['refinement_eq_orbits'], E
+    # kernel of the action on E is prod Sym(profile class)
+    assert f['kernel_order'] == f['prod_profile_factorials'], E
+    if with_brute:
+        Pb, B = brute.H(set(E))
+        key = lambda g: tuple(g[p] for p in f['P'])
+        assert Pb == f['P'] and sorted(map(key, B)) == sorted(map(key, f['G'])), E
+
+
+@pytest.mark.parametrize('E', [E for E in C43_TABLE if E not in C43_SLOW_BRUTE])
+def test_C43_non_pinned_examples(E):
+    _C43_check(E, with_brute=True)
+
+
+@pytest.mark.parametrize('E', sorted(C43_SLOW_BRUTE))
+def test_C43_non_pinned_examples_without_brute(E):
+    _C43_check(E, with_brute=False)
+
+
+@pytest.mark.slow  # brute-force cross-check takes ~4 min
+@pytest.mark.parametrize('E', sorted(C43_SLOW_BRUTE))
+def test_C43_non_pinned_examples_brute_slow(E):
+    _C43_check(E, with_brute=True)
+
+
+def test_C44_exhaustive_small_sets():
+    # every 2- and 3-subset of [1, 60] and of the odd primes below 100 (~8 s)
+    import nonpinned
+    stats, _, exceptions = nonpinned.tally(nonpinned.exhaustive_small())
+    assert dict(exceptions) == {}
+    assert stats['total'] == 37610 and stats['pinned'] == 35020 and stats['not pinned'] == 2590
+    assert stats['pinned: profile = orbits True'] == stats['pinned: refinement = orbits True'] == 35020
+    for k in ('profile_refines_orbits True', 'profile_eq_orbits False',
+              'refinement_eq_orbits True', 'kernel = prod |C|! True'):
+        assert stats[k] == 2590, k
+    assert stats['young True / Ya&Yb&Yc True'] == 354
+    assert stats['young False / Ya&Yb&Yc False'] == 2236
+
+
+@pytest.mark.slow  # ~4.5 min: the full seeded sample of results/nonpinned.json
+def test_C44_seeded_sample_and_graph_probe():
+    import nonpinned
+    stats, _, exceptions = nonpinned.tally(nonpinned.candidates())
+    assert dict(exceptions) == {}
+    assert stats['total'] == 68579 and stats['not pinned'] == 2920
+    assert stats['pinned: refinement = orbits True'] == stats['pinned'] == 65659
+    assert stats['refinement_eq_orbits True'] == 2920
+    assert stats['young True / Ya&Yb&Yc True'] == 354
+    probe = [nonpinned.features(E) for _, E in nonpinned.graph_sets()]
+    assert len(probe) == 32 and all(f['refinement_eq_orbits'] for f in probe)
