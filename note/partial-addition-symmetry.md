@@ -349,6 +349,12 @@ So every prime of C\_k has valuation 1 at f\_k and 2f\_k, and 0 elsewhere.
 
 So the profile classes are {2}, the sets C\_k, and singletons, and Lemma 5 gives G\_E = ∏\_k Sym(C\_k). The C\_k are finite and disjoint, so Sym(P) induces the product topology on this subgroup. So G\_E ≅ ∏\_k S\_(c\_k) is compact and totally disconnected, hence profinite. It is infinite when infinitely many c\_k ≥ 2. ∎
 
+**Corollary (finite products).** For any K ≥ 0 and sizes c\_1, …, c\_K ≥ 1 there are an infinite set E and disjoint sets C\_1, …, C\_K of c\_1, …, c\_K odd primes with G\_E = ∏\_(k≤K) Sym(C\_k), fixing every other prime. So G\_E ≅ S\_(c\_1) × … × S\_(c\_K).
+
+*Proof.* Apply the Theorem with c\_k = 1 for k > K; no step of its proof assumes c\_k ≥ 2. Each C\_k with k > K is then a singleton class, whose factor Sym(C\_k) is trivial. ∎
+
+K = 0 gives trivial G\_E, which the Fibonacci numbers and the odd primes already give (Examples). Every finite group is a whole G\_E (Theorem, every finite group is a whole G\_E), so the corollary adds no new abstract groups. What it adds is an elementary proof, without Maynard or Green–Tao, and explicit support: G\_E moves only the c\_1 + … + c\_K primes of C\_1, …, C\_K. The C\_k are chosen by the construction; whether prescribed classes occur is Question 3.
+
 The construction realizes a specific closed subgroup of Sym(P), with the classes C\_k chosen fresh at each stage. A computed check of the case analysis on truncations of up to 41 terms passes. It tests the case list, not the infinite statement.
 
 ## Related work

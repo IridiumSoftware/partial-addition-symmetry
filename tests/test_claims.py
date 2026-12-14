@@ -795,11 +795,25 @@ def test_C41_finite_products():
     E, classes, pairs, des = profinite.build(N, lambda n: sizes[n - 1] if n <= K else 1)
     assert profinite.check(E, classes, pairs, des) == []
     assert [len(C) for C in classes[1:]] == sizes + [1] * (N - K)
-    # Group designated primes by their profile on D(E_N): the classes of size >= 2
-    # are exactly C_1, ..., C_K.
+    # Consistency restatement, not extra evidence: check() already forces every
+    # p in C_k to have profile {f_k: 1, 2f_k: 1}, so grouping designated primes by
+    # profile must recover C_1, ..., C_K as the groups of size >= 2. Restricted to
+    # designated primes because in E_N undesignated prime factors of f_k share
+    # C_k's truncated profile (they are separated only at stages beyond N).
     D = sorted(profinite.D_of(E))
     groups = defaultdict(set)
     for p in des:
         groups[tuple(profinite.v(p, d) for d in D)].add(p)
     big = sorted(sorted(g) for g in groups.values() if len(g) >= 2)
     assert big == sorted(sorted(C) for C in classes[1:K + 1])
+
+    # K = 1, sizes [2]: the singleton C_2 = {17} meets the processed pairs, both
+    # against designated primes of another class ((7, 17), (11, 17)) and against
+    # undesignated primes ((3, 17), (5, 17), (13, 17)).
+    N, sizes = 31, [2]
+    K = len(sizes)
+    E, classes, pairs, des = profinite.build(N, lambda n: sizes[n - 1] if n <= K else 1)
+    assert classes[2] == [17]
+    processed = set(pairs[1:(N - 1) // 2 + 1])
+    assert {(3, 17), (5, 17), (7, 17), (11, 17), (13, 17)} <= processed
+    assert profinite.check(E, classes, pairs, des) == []
