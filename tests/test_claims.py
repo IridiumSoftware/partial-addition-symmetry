@@ -1110,6 +1110,10 @@ def test_C49_fitting_set_coverage():
     assert cov['gap: pinned, not S8'] == 32 and len(f['pinned, not S8']) == 32
     assert cov['gap: pinned, not C46d (K1 misses)'] == 0
     assert f['K3 holds'] == [37610, 37610]
+    # every set that is not pinned: the witness swaps two elements of E; at most one sum edge
+    shapes = f['not pinned, shapes']
+    assert sum(s['count'] for s in shapes) == 2590
+    assert all(s['moved'] == 2 and s['sum edges inside E'] <= 1 for s in shapes)
     assert f['K2 on two-element sets (agree / total)'] == [1926, 1926]
 
 
@@ -1119,7 +1123,10 @@ def test_C53_heldout_B():
     b = pinning.heldout_B()
     cov = b['coverage']
     assert (cov['sets'], cov['pinned'], cov['not pinned']) == (4000, 3975, 25)
-    assert cov['C46d'] == {'certified': 3975, 'false_positives': 0}
+    want = {'S1': 179, 'S2': 1851, 'S3': 194, 'S4': 0, 'S5': 2746, 'S6': 3936,
+            'S7': 3961, 'S8': 3975, 'C46d': 3975}
+    for k, n in want.items():
+        assert cov[k] == {'certified': n, 'false_positives': 0}, k
     assert cov['gap: pinned, not C46d (K1 misses)'] == 0 and b['pinned, not C46d'] == []
     assert cov['gap: pinned, no S1-S6'] == 39 and cov['gap: pinned, not S8'] == 0
     assert b['solve capped'] == 0 and b['K3 holds'] == [4000, 4000]
