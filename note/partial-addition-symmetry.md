@@ -75,6 +75,40 @@ When E is pinned, ρ is trivial, and (1) with Lemma 4 gives Lemma 5: P ∖ P(E) 
 
 Whether ρ splits, so that H\_E is a semidirect product, was checked only in two examples: {33, 35}, where (3 5)(7 11) lifts the swap of 33 and 35, and the Z/6 set of the explicit certificates.
 
+**Proposition (when a pair is pinned).** Let E = {a, b} with a ≠ b. For x ≠ y let T(x, y) be the set of odd primes p with (v\_p(a), v\_p(b)) = (x, y). Then E is not pinned if and only if v\_2(a) = v\_2(b) and |T(x, y)| = |T(y, x)| for all x ≠ y.
+
+*Proof.* Each T(x, y) is finite, because x ≠ y forces p to divide a or b. For φ = φ\_σ we use v\_σ(p)(φ(n)) = v\_p(n), for every prime p and every n ≥ 1 (∗).
+
+Suppose E is not pinned. Then some φ = φ\_σ ∈ G\_E moves an element of E. Since φ(E) = E (Lemma 1) and |E| = 2, φ swaps a and b. By Lemma 3, σ(2) = 2, so (∗) gives v\_2(b) = v\_2(φ(a)) = v\_2(a). Let p ∈ T(x, y). Then σ(p) is odd, and by (∗) v\_σ(p)(b) = v\_p(a) = x and v\_σ(p)(a) = v\_p(b) = y. So σ maps T(x, y) into T(y, x). The inverse φ⁻¹ also lies in G\_E and swaps a and b, so σ⁻¹ maps T(y, x) into T(x, y). Hence the two sets have the same size.
+
+Conversely, suppose the condition holds. For each unordered pair {x, y} with x ≠ y, choose one bijection T(x, y) → T(y, x). Let σ be this bijection on T(x, y), its inverse on T(y, x), and the identity on every other prime, including 2. The sets T(x, y) are pairwise disjoint, so σ is a well-defined involution. Put φ = φ\_σ.
+
+- *φ swaps a and b.* For every prime p, v\_σ(p)(a) = v\_p(b): if p ∈ T(x, y), then σ(p) ∈ T(y, x) and both sides are y; otherwise σ(p) = p and v\_p(a) = v\_p(b), for p = 2 by hypothesis. By (∗), v\_σ(p)(φ(b)) = v\_p(b) = v\_σ(p)(a) for every p, and σ is onto, so φ(b) = a. As φ is an involution, φ(a) = b.
+- *φ fixes a + b.* By (∗) it is enough that v\_σ(p)(a + b) = v\_p(a + b) for every p. If p ∈ T(x, y), then v\_p(a + b) = min(x, y), because the two exponents differ. Since σ(p) ∈ T(y, x), v\_σ(p)(a + b) is the same number. Every other prime is fixed by σ.
+- *φ is additive on E.* φ(a + b) = a + b = φ(a) + φ(b). Since φ(2) = 2, φ(a + a) = 2φ(a) = φ(a) + φ(a), and likewise for b.
+
+So φ(E) = E and φ is additive on E. By Lemma 1, φ ∈ G\_E, and φ moves a, so E is not pinned. ∎
+
+For example, {45, 75} = {3²·5, 3·5²} is not pinned: (3 5) swaps the two elements and fixes 120 = 2³·3·5. But {45, 147} = {3²·5, 3·7²} is pinned: 3 lies in T(2, 1), and T(1, 2) is empty.
+
+**Proposition (sufficient conditions for pinned E).** Let E be nonempty, and let F₀ be the set of elements of E that are 1 or a power of 2. For a prime p let deg(p) be the number of elements of D that p divides. E is pinned if any one of these holds:
+
+1. a ↦ v\_2(a) is injective on E;
+2. a ↦ (v\_2(a), the sorted list of exponents of the odd primes of a) is injective on E;
+3. a ↦ (v\_2(a), (v\_2(a + b)) for b ∈ F₀) is injective on E ∖ F₀;
+4. E is the smallest subset F of E that contains F₀ and is closed under two rules: if a, b ∈ F and a + b ∈ E, then a + b ∈ F; and if b, c ∈ F, a ∈ E and a + b = c, then a ∈ F;
+5. E is finite, and a ↦ (v\_2(a), the multiset of pairs (v\_p(a), deg(p)) over the odd primes p dividing a) is injective on E.
+
+*Proof.* Let φ = φ\_σ ∈ G\_E. By Lemma 1, φ(E) = E, and by Lemma 3, σ fixes 2 and so permutes the odd primes. Since v\_σ(p)(φ(n)) = v\_p(n), φ preserves v\_2(n) and the list of odd exponents of every n ≥ 1. Also φ(1) = 1 and φ(2^k) = 2^k, so φ fixes F₀ pointwise.
+
+For (1) and (2), φ(a) ∈ E has the same value as a under the map, so φ(a) = a. For (3), φ is a bijection of E that fixes F₀ pointwise, so it maps E ∖ F₀ onto itself. For a ∈ E ∖ F₀ and b ∈ F₀, φ(a + b) = φ(a) + b, so v\_2(φ(a) + b) = v\_2(a + b). Again φ(a) has the same value as a, so φ(a) = a.
+
+For (4), every element of F is reached from F₀ in finitely many steps, so we use induction on the steps. If φ fixes a and b, then φ(a + b) = φ(a) + φ(b) = a + b. If φ fixes b and c, and a + b = c with a ∈ E, then φ(a) = φ(c) − φ(b) = c − b = a. So φ fixes F = E pointwise.
+
+For (5), φ(D) = D, and p divides d exactly when σ(p) divides φ(d), so deg(σ(p)) = deg(p). Hence φ(a) has the same value as a, and φ(a) = a. ∎
+
+The pinning steps in the examples below are instances. The powers of 2 and the even perfect numbers satisfy (1). The sets {1} ∪ {m\_n} and {1} ∪ {f\_n} of A profinite factor satisfy (3) with F₀ = {1}, since v\_2(m\_n + 1) = v\_2(f\_n + 1) = n. The Fibonacci and Lucas numbers satisfy (4), through their recurrences. The instances of (3) and (4) use 1 ∈ E. No condition here is claimed to be necessary: {45, 147} is pinned but fails (2), since both elements are odd with exponents 1 and 2.
+
 **Non-monotonicity.** E ↦ G\_E is not order-reversing. For E = {3}, Lemma 1 forces φ(3) = 3, and the only sum, 6 = 3 + 3, adds nothing beyond Lemma 3; so G\_{3} = Sym(P ∖ {2, 3}). For E = {3, 5}, φ may fix or swap 3 and 5, and the sums 6, 8 and 10 add nothing more, since the swap fixes 8 = 3 + 5. So (3 5) lies in G\_{3,5} but not in G\_{3}, although {3} ⊆ {3, 5}. It does lie in S\_{3}, which drops the condition φ(E) = E; Question 4 is about that gap. On pinned sets, E ↦ G\_E is order-reversing.
 
 **Diagonal symmetry.** Pinned sets give products of symmetric groups, but other sets need not. Take E = {5, 6, 7}. φ must map 6 into E, so it fixes 3. Swapping 5 and 7 is allowed, but it swaps the sums 11 = 5 + 6 and 13 = 6 + 7, so 11 and 13 must swap too. The constrained part is {id, (5 7)(11 13)}: one diagonal swap, not a product of symmetric groups.
