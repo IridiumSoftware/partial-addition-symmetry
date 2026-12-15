@@ -1115,6 +1115,8 @@ def test_C49_fitting_set_coverage():
     assert sum(s['count'] for s in shapes) == 2590
     assert all(s['moved'] == 2 and s['sum edges inside E'] <= 1 for s in shapes)
     assert f['K2 on two-element sets (agree / total)'] == [1926, 1926]
+    # C52: 'pinned iff S2' also holds on every fitting pair, so on every pair in [1, 60]
+    assert f['S2 on two-element sets (agree / total)'] == [1926, 1926]
 
 
 def test_C49_search_without_refinement():
