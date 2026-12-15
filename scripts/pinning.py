@@ -171,7 +171,14 @@ def find_moving(c, limit=None):
     each prime to one whose profile is the transport of its own (draft, Method).
     Pruning only uses invariants of every phi: refinement colours of E and D
     (C46, proved half) and the exponent signature (v_2, odd pattern), as 2 is
-    fixed (Lemma 3)."""
+    fixed (Lemma 3).
+
+    Recursion depth: rec uses one stack frame per element of free (the elements
+    of E that share their refinement colour with another), so about 1,000 such
+    elements raise RecursionError at Python's default limit. Running this file
+    as a script raises the limit; importing find_moving or is_pinned does not,
+    so a caller with such an E must raise it (sys.setrecursionlimit, in a thread
+    with a large stack). If refinement separates E, there is no recursion."""
     E, Es, D = c.E, c.Es, c.Ds
     col = c.col
     cls = defaultdict(list)

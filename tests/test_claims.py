@@ -1117,6 +1117,26 @@ def test_C49_fitting_set_coverage():
     assert f['K2 on two-element sets (agree / total)'] == [1926, 1926]
 
 
+def test_C49_search_without_refinement():
+    # refinement alone settles every pinned set computed so far (C46d), so find_moving
+    # returned before searching on each of them. Here every element of D gets the same
+    # colour, so the search has to rule out every permutation of E itself; the signature
+    # (v_2, pat) and membership in E still prune
+    import pinning
+    counts, mismatches = Counter(), []
+    for E in pinning.exhaustive_small():
+        c = pinning.Ctx(E)
+        c._col = {('n', d): 0 for d in c.D}
+        got = pinning.find_moving(c) is None
+        want = pinning.pinned_by_solve(E)
+        assert want in (True, False), E       # solve neither capped nor out of stack
+        counts[got] += 1
+        if got != want:
+            mismatches.append(E)
+    assert mismatches == []
+    assert counts == {True: 35020, False: 2590}
+
+
 def test_C53_heldout_B():
     # held-out set B (seed 2026121402): random 4- and 5-subsets of [1, 1000]
     import pinning
