@@ -4,7 +4,8 @@ Pinned: every phi in G_E fixes E pointwise. This script
   - decides pinned exactly (is_pinned: a search over permutations of E only,
     cross-checked against refine.solve);
   - evaluates the sufficient conditions S1-S6 and C46d of the inventory
-    (drafts/2026-12-14-pinning.md, pre-registered there before fitting);
+    (drafts/2026-12-14-pinning.md, pre-registered there before fitting), and
+    S7 and S8, added after fitting (post hoc);
   - runs them on the fitting set (the C44 exhaustive range) and on the
     held-out sets A (random truncations, C24's design) and B (random 4- and
     5-subsets of [1, 1000]).
@@ -57,14 +58,18 @@ def v2(n):
     return (n & -n).bit_length() - 1
 
 def pat(n, skip=()):
-    """Sorted exponents of the odd primes of n, leaving out the primes in skip."""
+    """Sorted exponents of the odd primes of n, leaving out the primes in skip.
+    (No caller in this file passes skip; S6 computes its unfixed part itself.)"""
     return tuple(sorted(e for p, e in fac(n).items() if p != 2 and p not in skip))
 
 def injective(keys):
     return len(set(keys)) == len(keys)
 
 
-# --- sufficient conditions (inventory; definitions as pre-registered) ---------
+# --- sufficient conditions (inventory) ----------------------------------------
+# S1-S5, rules R1 and R2 of S6, and C46d are as pre-registered. Rule R3 of S6 was
+# added after the first fitting pass, and S7 and S8 after fitting (post hoc); see
+# the addendum to the pre-registration in the draft.
 
 def F0(c):
     return [a for a in c.E if a & (a - 1) == 0]        # 1 and the powers of 2
@@ -98,7 +103,14 @@ def S5(c):
 
 def S6(c, trace=False, chain=True, all_sums=False, rich=False):
     """chain=False: R1, R2 only (the first implementation, missing S4's rules).
-    all_sums=True: S7, post hoc (R1 also uses the multiset over all b in E)."""
+    all_sums=True: S7, post hoc (R1 also uses the multiset over all b in E).
+    rich=True (with all_sums=True): S8, post hoc. The data of each sum use
+    (v_p, deg p) over unfixed p instead of the exponents alone, and record
+    whether the sum lies in E. unf(a) then has the same data for a itself, which
+    the addendum's definition of S8 does not mention; it adds nothing, since the
+    key's third entry already has (v_p(a), deg p) over unfixed p, and a is always
+    in E.
+    trace=True: return (passes, fixed elements, fixed primes)."""
     Fp = {2}
     Fe = set(F0(c))
     def unf(n):                       # unfixed part: (pattern, valuations at fixed primes)
