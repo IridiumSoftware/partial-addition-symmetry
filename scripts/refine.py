@@ -21,7 +21,9 @@ def structure(E):
     P = sorted({p for d in D for p in fac(d)})
     return E, Es, triples, D, P
 
-def refine(E, Es, triples, D, P):
+def refine(E, Es, triples, D, P, full=False):
+    """Stable colouring. Returns the colours of the primes; with full=True,
+    the whole colouring, keyed ('p', p) for primes and ('n', d) for d in D."""
     inc = {d: fac(d) for d in D}
     by_prime = defaultdict(list)
     for d in D:
@@ -57,6 +59,8 @@ def refine(E, Es, triples, D, P):
         if k == ncls:
             break
         ncls = k
+    if full:
+        return col
     return {p: col[('p', p)] for p in P}
 
 def solve(E, cap=20000):

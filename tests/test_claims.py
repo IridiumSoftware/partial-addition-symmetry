@@ -1043,3 +1043,120 @@ def test_C44_seeded_sample_and_graph_probe():
     assert sum(big.values()) == 330 and not any('young True' in k for k in big)
     probe = [nonpinned.features(E) for _, E in nonpinned.graph_sets()]
     assert len(probe) == 32 and all(f['refinement_eq_orbits'] for f in probe)
+
+
+# --- C48-C55: when is E pinned? (drafts/2026-12-14-pinning.md) ----------------
+
+def _note_example_truncations():
+    import profinite
+    def fib(N):
+        a, b, s = 1, 2, {1}
+        while b <= N:
+            s.add(b); a, b = b, a + b
+        return sorted(s)
+    def luc(N):
+        a, b, s = 2, 1, {2, 1}
+        while a + b <= N:
+            a, b = b, a + b; s.add(b)
+        return sorted(s)
+    return {
+        'powers of 2': ([2 ** k for k in range(14)], 'S1'),
+        'Fibonacci': (fib(10 ** 4), 'S4'),
+        'Lucas': (luc(10 ** 4), 'S4'),
+        'even perfect': ([2 ** (p - 1) * (2 ** p - 1) for p in (2, 3, 5, 7, 13, 17, 19)], 'S1'),
+        'C40 f_n': (profinite.build(5)[0], 'S3'),
+        'primes': (list(primerange(2, 1001)), None),
+        'odd primes': (list(primerange(3, 1001)), None),
+        'squares': ([k * k for k in range(1, 101)], None),
+    }
+
+
+@pytest.mark.parametrize('name', sorted(_note_example_truncations()))
+def test_C48_note_pinning_steps_and_S6(name):
+    # the note's pinning step for each example is an instance of S1, S3 or S4;
+    # S6 (which contains them) and C46d certify every truncation; all are pinned
+    import pinning
+    E, step = _note_example_truncations()[name]
+    c = pinning.Ctx(E)
+    assert pinning.is_pinned(c)
+    if step:
+        assert pinning.CONDITIONS[step](c)
+    assert pinning.S6(c) and pinning.C46d(c) and pinning.K3(c)
+
+
+def test_C49_is_pinned_agrees_with_brute():
+    # the new exact decision (search over permutations of E) against brute.py
+    import pinning
+    rng = random.Random(2026121404)
+    for _ in range(80):
+        E = tuple(sorted(rng.sample(range(1, 70), rng.randint(1, 4))))
+        P, G = brute.H(set(E))
+        want = all(prod(g[p] ** e for p, e in factorint(a).items()) == a for g in G for a in E)
+        assert pinning.is_pinned(E) == want, E
+
+
+def test_C49_fitting_set_coverage():
+    # all 2- and 3-subsets of [1, 60] and of the odd primes below 100 (~10 s);
+    # pinning.evaluate asserts is_pinned == refine.solve on every set
+    import pinning
+    f = pinning.fit()
+    cov = f['coverage']
+    assert (cov['sets'], cov['pinned'], cov['not pinned']) == (37610, 35020, 2590)
+    want = {'S1': 11215, 'S2': 25496, 'S3': 13722, 'S4': 60, 'S5': 28678, 'S6': 33104,
+            'S6_first': 33104, 'S7': 34561, 'S8': 34988, 'C46d': 35020}
+    for k, n in want.items():
+        assert cov[k] == {'certified': n, 'false_positives': 0}, k
+    assert cov['gap: pinned, no S1-S6'] == 1916
+    assert cov['gap: pinned, not S8'] == 32 and len(f['pinned, not S8']) == 32
+    assert cov['gap: pinned, not C46d (K1 misses)'] == 0
+    assert f['K3 holds'] == [37610, 37610]
+    assert f['K2 on two-element sets (agree / total)'] == [1926, 1926]
+
+
+def test_C53_heldout_B():
+    # held-out set B (seed 2026121402): random 4- and 5-subsets of [1, 1000]
+    import pinning
+    b = pinning.heldout_B()
+    cov = b['coverage']
+    assert (cov['sets'], cov['pinned'], cov['not pinned']) == (4000, 3975, 25)
+    assert cov['C46d'] == {'certified': 3975, 'false_positives': 0}
+    assert cov['gap: pinned, not C46d (K1 misses)'] == 0 and b['pinned, not C46d'] == []
+    assert cov['gap: pinned, no S1-S6'] == 39 and cov['gap: pinned, not S8'] == 0
+    assert b['solve capped'] == 0 and b['K3 holds'] == [4000, 4000]
+
+
+def test_C52_two_element_checks():
+    # K2 on held-out set C (seed 2026121403) and the structured family; S2 is not necessary
+    import pinning
+    c = pinning.heldout_C()
+    r, s = c['random pairs'], c['structured family']
+    assert r['sets'] == 4999 and r['K2 misses'] == []
+    assert r['counts'] == {'pinned True, K2 True, S2 True': 4588,
+                           'pinned False, K2 False, S2 False': 408,
+                           'pinned True, K2 True, S2 False': 3}
+    assert s['sets'] == 1008 and s['K2 misses'] == []
+    assert s['counts'] == {'pinned True, K2 True, S2 False': 1008}
+    assert r['K3 holds'] == 4999 and s['K3 holds'] == 1008
+    assert r['solve capped or recursion'] == s['solve capped or recursion'] == 0
+    assert pinning.is_pinned((45, 147)) and not pinning.S2(pinning.Ctx((45, 147)))
+    # a symmetric multiset with unequal exponents at a shared prime: not pinned
+    assert not pinning.K2((45, 75)) and not pinning.is_pinned((45, 75))
+
+
+def test_C55_heldout_A_up_to_1e4():
+    # held-out set A (seed 2026121401), N = 10^2, 10^3, 10^4; N = 10^5 is in results/pinning.json
+    import pinning
+    a = pinning.heldout_A(Ns=[100, 1000, 10000])
+    for k, v in a.items():
+        cov = v['coverage']
+        assert v['pinned share'] == 1.0, k
+        assert cov['S6']['certified'] == cov['C46d']['certified'] == 30, k
+        assert cov['gap: pinned, not C46d (K1 misses)'] == 0 and v['K3 holds'] == 30, k
+        assert v['solve capped'] == 0, k
+    sep = {k: round(v['separated share among pinned'] * 30) for k, v in a.items()}
+    assert [sep[f'1/n, N={N}'] for N in (100, 1000, 10000)] == [28, 24, 19]
+    assert all(sep[f'n^-0.75, N={N}'] == 30 for N in (100, 1000, 10000))
+    c24 = {k: v['C24 measure: mean share of the 25 primes < 100 fixed'] for k, v in a.items()}
+    assert [round(c24[f'1/n, N={N}'], 3) for N in (100, 1000, 10000)] == [0.34, 0.536, 0.637]
+    reach = {k: v['mean share of the 25 primes < 100 in reach (in P(E))'] for k, v in a.items()}
+    assert [round(reach[f'1/n, N={N}'], 3) for N in (100, 1000, 10000)] == [0.345, 0.552, 0.664]
