@@ -1,6 +1,6 @@
 # Rigid sets can be arbitrarily thin (discovery notes, 2026-12-22)
 
-Claim C59 (CONJECTURE: proof below, reviewed, not PROOF only because it is not in the note). Reviewed: reviews/2026-12-22-proof-C59.md (proof sound; six gaps in the surrounding text and the row, all fixed). Finite-stage checks: `test_C59_finite_stages`, `test_C59_truncation_separates_processed_primes`.
+Claim C59 (PROOF: in the note since 2026-12-22, as the Proposition (rigid sets can be arbitrarily thin) in First observations, with the proposed Remark below; the density facts are not in the note). Reviewed: reviews/2026-12-22-proof-C59.md (proof sound; six gaps in the surrounding text and the row, all fixed). Finite-stage checks: `test_C59_finite_stages`, `test_C59_truncation_separates_processed_primes`.
 
 ## Claim
 
@@ -57,4 +57,4 @@ These test the truncation {1, f_1, …, f_10} built by `scripts/thin.py`, not th
 ## Not done
 
 - No human read, and no literature search for the statement or for the density-1 fact.
-- The density-1 and density-1/15 facts are not claims in the ledger. Between them there is a question: how large can the density of a set that is not rigid be?
+- The density-1 and density-1/15 facts are not claims in the ledger and were left out of the note at integration; they need their own discovery session. Between them there is a question: how large can the density of a set that is not rigid be?
