@@ -1,6 +1,6 @@
 # C46 against sets with controlled sums (discovery notes, 2026-12-22)
 
-Status: discovery draft. Code: `scripts/controlled.py`. Output: `results/controlled.json`. Tests: `test_C60_*` onward.
+Status: C60–C63 are in the note since 2026-12-22 (Question 3, first sub-item). C60 COMPUTED (it refutes C46); C61 PROOF (impossibility) + COMPUTED (3 sets); C62 PROOF (the note has the full proof; the version below is the sketch); C63 CONJECTURE. The proved parts of C46 are now C64. The text below is the discovery draft. Code: `scripts/controlled.py`. Output: `results/controlled.json`. Tests: `test_C60_*` onward.
 
 ## Pre-registration (written before the script existed and before any search)
 

@@ -1,6 +1,6 @@
 # Research question 2 / Lemma 5: sets that are not pinned (discovery notes, 2026-12-14)
 
-Claims C43–C47 (C43, C44 COMPUTED; C45 PROOF; C46, C47 CONJECTURE). Reviewed in reviews/2026-12-14-proof-C45.md and fixed as listed there; integrated into the note on 2026-12-14 (C45 as a proposition after Lemma 5, C46 and C47 as open questions).
+Claims C43–C47 (C43, C44 COMPUTED; C45 PROOF; C46, C47 CONJECTURE). Reviewed in reviews/2026-12-14-proof-C45.md and fixed as listed there; integrated into the note on 2026-12-14 (C45 as a proposition after Lemma 5, C46 and C47 as open questions). C46 was refuted on 2026-12-22 by C60 (drafts/2026-12-22-C46-controlled-sums.md); its proved parts are now C64. The C46 section below is as written before that.
 Code: `scripts/nonpinned.py`. Output: `results/nonpinned.json` (seed 20261214, commit hash inside). Tests: `test_C43_*`, `test_C44_*`.
 
 ## Question
@@ -137,4 +137,4 @@ Each round of `relabel` applies one map, from signature to colour, to every vert
 - Whether ρ splits (H_E = ker ρ ⋊ ρ(H_E)) beyond {33, 35} and the Z/6 set.
 - An independent test of C47 on a fresh sample (|E| ≥ 4, elements up to 10³).
 - nauty/bliss for larger E, as the note suggests.
-- C45 is proved (reviewed); C46 and C47 are open.
+- C45 is proved (reviewed); C46 and C47 are open. (2026-12-22: C46 is refuted by C60; C47 is still open.)
