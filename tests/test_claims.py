@@ -1189,3 +1189,38 @@ def test_C55_heldout_A_up_to_1e4():
     assert [round(c24[f'1/n, N={N}'], 3) for N in (100, 1000, 10000)] == [0.34, 0.536, 0.637]
     reach = {k: v['mean share of the 25 primes < 100 in reach (in P(E))'] for k, v in a.items()}
     assert [round(reach[f'1/n, N={N}'], 3) for N in (100, 1000, 10000)] == [0.345, 0.552, 0.664]
+
+
+# --- C59: arbitrarily thin E with G_E trivial (drafts/2026-12-22-thin-rigid-sets.md) ---
+
+@pytest.mark.parametrize('floor, h', [
+    (lambda n: 2 ** (3 * n), lambda x: 1 + (x.bit_length() - 1) // 3),
+    # h(x) = 1 + floor(log2(log2 x)) for x >= 2, h(1) = 1
+    (lambda n: 2 ** 2 ** n, lambda x: 1 + max(0, (x.bit_length() - 1).bit_length() - 1)),
+])
+def test_C59_finite_stages(floor, h):
+    # Truncation only: thinness, the pinning tag (a) and the separation (b).
+    import thin
+    E, pairs = thin.build(10, floor)
+    assert E == sorted(set(E))
+    # the count jumps only at elements of E and h is nondecreasing
+    assert all(i + 1 <= h(x) for i, x in enumerate(E))
+    for n, (p, q) in enumerate(pairs, 1):
+        assert (E[n] + 1) % 2 ** (n + 1) == 2 ** n
+        assert E[n] % p == 0 and E[n] % q == 1
+
+
+def test_C59_truncation_separates_processed_primes():
+    # The first 10 pairs are all pairs among 3, 5, 7, 11, 13. No symmetry of the
+    # truncation maps one of these primes to another: at most one of them is outside
+    # P(E), and the others have distinct stable colours (refinement does not use the
+    # proof). They need not be fixed: 13 is free in this truncation.
+    import thin
+    from refine import refine, structure
+    E, pairs = thin.build(10, lambda n: 2 ** (3 * n))
+    primes = {3, 5, 7, 11, 13}
+    assert {frozenset(x) for x in pairs} == {frozenset(x) for x in combinations(primes, 2)}
+    col = refine(*structure(E))
+    reached = primes & set(col)
+    assert primes - reached == {13}
+    assert len({col[p] for p in reached | {2}}) == len(reached) + 1
