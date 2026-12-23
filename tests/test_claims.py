@@ -1224,3 +1224,97 @@ def test_C59_truncation_separates_processed_primes():
     reached = primes & set(col)
     assert primes - reached == {13}
     assert len({col[p] for p in reached | {2}}) == len(reached) + 1
+
+
+# --- C60-C62: C46 against graph sets with controlled sums (drafts/2026-12-22-C46-controlled-sums.md) ---
+
+C60_LABELS = {0: 811, 1: 1231, 2: 1663, 3: 277, 4: 373, 5: 601, 6: 1201, 7: 853}   # C3 on 0-2, C5 on 3-7
+C60_E = [103321, 224173, 236281, 721801, 998341, 1024453, 1348693, 2047153]
+
+
+def _classes(E):
+    from refine import structure, refine
+    from nonpinned import partition
+    s = structure(E)
+    col = refine(*s)
+    return s, col, partition(s[4], lambda p: col[p])
+
+
+def test_C60_controlled_C3_C5_refutes_C46():
+    import controlled
+    from nonpinned import orbits
+    X = controlled.graph(5)
+    assert controlled.E_of(X, C60_LABELS) == C60_E
+    ok, rep = controlled.verify_shape(X, C60_LABELS)          # sympy factorisations of D
+    assert ok and rep['e'] == rep['f'] == [1] and rep['new primes'] == 28, rep
+    (_, _, _, D, P), col, ref = _classes(C60_E)
+    tri, pent = [811, 1231, 1663], [277, 373, 601, 853, 1201]
+    assert len({col[p] for p in tri + pent}) == 1              # refinement merges them
+    # H_E without refinement: fastH (all permutations of the primes of E, then forced
+    # extension) and brute (every prime may go to every prime of P(E))
+    Pf, G = H_elements(set(C60_E))
+    Pb, B = brute.H(set(C60_E))
+    key = lambda g: tuple(g[p] for p in P)
+    assert Pf == Pb == P and sorted(map(key, G)) == sorted(map(key, B))
+    assert len(G) == 60
+    orb = orbits(P, G)
+    assert sorted(tri) in orb and sorted(pent) in orb
+    assert ref != orb                                         # C46 fails for this finite E
+    phi = lambda n, g: prod(g[q] ** e for q, e in factorint(n).items())
+    assert any(phi(a, g) != a for g in G for a in C60_E)      # E is not pinned (not a C50 case)
+
+
+def test_C60_search_reproduces_C3_C5_set():
+    # Exhaustive within the bounds: odd vertex primes below 2000, e = f = 1, no cap hit.
+    import controlled
+    r = controlled.search(5, 2000)
+    assert not r['cycle cap hit'] and not r['time cap hit']
+    assert r['found'] == [C60_LABELS] and r['cycles'] == 7295
+    assert controlled.search(5, 1000)['found'] == []
+
+
+def test_C61_C3_C4_forced_coincidence_and_separation():
+    import controlled
+    X = controlled.graph(4)
+    r = controlled.search(4, 500)
+    assert len(r['found']) == 3 and r['relaxed']
+    for lab in r['found']:
+        ok_strict, rep = controlled.verify_shape(X, lab, relaxed=False)
+        ok_relaxed, rep2 = controlled.verify_shape(X, lab, relaxed=True)
+        assert ok_relaxed and not ok_strict
+        # the forced coincidence: q of the opposite pairs of the square
+        s = [lab[v] for v in (3, 4, 5, 6)]
+        forced = {factorint((s[0] + s[2]) // 2).popitem()[0], factorint((s[1] + s[3]) // 2).popitem()[0]}
+        assert set(rep2['shared new primes']) == forced
+        E = controlled.E_of(X, lab)
+        _, col, ref = _classes(E)
+        Pf, G = H_elements(set(E))
+        from nonpinned import orbits
+        assert len(G) == 48 and ref == orbits(Pf, G)
+        assert col[lab[0]] != col[lab[3]]                     # triangle and square separated
+
+
+def test_C62_stable_colouring_of_controlled_sets():
+    # Instances only: the stable colouring has the 8 classes of the uniform partition,
+    # and |H_E| = |Aut(X)| (C3+C5: 60, C3+C3: 72).
+    import controlled
+    from collections import defaultdict
+    from refine import structure, refine
+    cases = [(5, C60_LABELS, 60)] + [(3, lab, 72) for lab in controlled.search(3, 500)['found']]
+    assert len(cases) == 4
+    for k, lab, aut in cases:
+        X = controlled.graph(k)
+        E = controlled.E_of(X, lab)
+        _, Es, _, D, _ = structure(E)
+        col = refine(*structure(E), full=True)
+        V = set(lab.values())
+        adj_sums = [d for d in D if d not in Es and d // 2 not in Es and len(factorint(d)) == 3]
+        Q = {q for d in adj_sums for q in factorint(d) if q != 2 and q not in V}
+        cls = defaultdict(set)
+        for x, c in col.items():
+            kind = ('p', x[1] == 2, x[1] in V, x[1] in Q) if x[0] == 'p' else ('n', x[1] in E, x[1] // 2 in E, x[1] % 2, len(factorint(x[1])))
+            cls[c].add(kind)
+        assert all(len(v) == 1 for v in cls.values())                 # classes refine the kinds
+        kinds = [next(iter(v)) for v in cls.values()]
+        assert len(kinds) == len(set(kinds)) == 8                     # one class per kind
+        assert len(H_elements(set(E))[1]) == aut

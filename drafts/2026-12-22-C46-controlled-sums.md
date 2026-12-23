@@ -53,3 +53,57 @@ Such an E is not pinned, so it would say nothing directly about C50.
 ### Not run
 
 A rigid regular graph would give a pinned E and test C50. The Frucht graph has 12 vertices and 18 edges, so 153 sums would have to have the right shape at once. That is far beyond this search, and it is not attempted.
+
+## Results (added after the run; the pre-registration above is unchanged)
+
+Run: `python controlled.py 3 4 5` from commit 2a5cf70, seed 20261222, about 8 s in all; output in `results/controlled.json` (clean tree). No cycle or time cap was hit. The C3+C5 runs are exhaustive within their bounds (odd vertex primes below N, e = f = 1, up to automorphisms of X: least label first, one reflection, triangle sorted). The C3+C3 and C3+C4 runs ended at the 3-set limit and are not exhaustive; only their cycle enumeration was complete, so their rejection counts are partial. The script was proved on C3+C3 at N = 500 before the other runs.
+
+| X | N | complete cycles | rejected by `verify_shape` | sets | \|H_E\| | refinement classes = orbits |
+| --- | --- | --- | --- | --- | --- | --- |
+| C3+C3 | 500 | 853 | 4 | 3 (stopped at 3) | 72, 72, 72 | yes, all 3 |
+| C3+C4, relaxed | 500 | 7,659 | 1 | 3 (stopped at 3) | 48, 48, 48 | yes, all 3; triangle and square separated |
+| C3+C5 | 500 | 144 | 0 | 0 | | |
+| C3+C5 | 1000 | 981 | 1 | 0 | | |
+| C3+C5 | 2000 | 7,295 | 2 | 1 | 60 | **no** |
+
+The search rejections are labellings that pass the sieve but not the full check. The two C3+C5 rejections at N = 2000 were inspected in the session: in one, a new prime equals a vertex prime (421); in the other, a new prime occurs in two sums (149) and another equals a vertex prime (11). The JSON does not record the reasons.
+
+*Correction to pre-registration item 4.* For relaxed C3+C4, f = 1 is forced too, so e = f = 1 restricts nothing there: square–square disjoint sums are ≡ 2ab ≡ 2 mod 4, and then triangle–square sums ≡ 1 + ab ≡ 2 mod 4 force p to be constant mod 4 on the whole square.
+
+### The C3+C5 set (C60)
+
+Triangle 811, 1231, 1663; pentagon 277, 373, 601, 1201, 853 (in cycle order). E = {103321, 224173, 236281, 721801, 998341, 1024453, 1348693, 2047153}. |P(E)| = 37: 2, 8 vertex primes, 8 primes q (one per pair of adjacent edges), 20 primes q′ (one per pair of disjoint edges).
+
+- *Shape*, from sympy factorisations of every element of D (`verify_shape`): every adjacent sum is 2 · p_v · q, every disjoint sum is 2 · q′, every double is 2 · p_u · p_v, and the 28 new primes are distinct and are not vertex primes.
+- *Refinement* (`refine.refine`): the stable colouring has 8 classes. On D they are E, the doubles 2a, the adjacent sums and the disjoint sums; on primes they are {2}, the 8 vertex primes, the 8 q's and the 20 q′'s. This partition is equitable, so refinement cannot split it. It merges triangle and pentagon primes.
+- *Orbits.* `fastH.H_elements` and `brute.H` give the same H_E, of order 60. Its orbits on P(E) are: triangle primes (3), pentagon primes (5), q's of the triangle (3), q's of the pentagon (5), q′'s of pentagon–pentagon pairs (5), q′'s of triangle–pentagon pairs (15).
+- *By hand.* φ ∈ H_E permutes E, so it permutes the primes dividing elements of E, which are the vertex primes. p_u p_v ∈ E exactly when uv is an edge, so the induced permutation of vertices is an automorphism of X = C3 + C5. That automorphism preserves components, which have different sizes, so no φ maps a triangle prime to a pentagon prime.
+
+So the refinement class of vertex primes is the union of two orbits, and **C46 fails for this finite E**. E is not pinned (H_E acts on E as S3 × D5), so this is not a C50 case and says nothing directly about C50.
+
+*Why the orbit computation does not depend on refinement.* `fastH.H_elements` runs over all 8! permutations of the primes of E, keeps those with φ(E) = E, and extends each to the primes of the sums by matching factorisations, branching over every free target with the right exponent. `brute.H` lets every prime go to every prime of P(E) and checks φ(E) = E and additivity on all pairs. Neither reads a colour. (`refine.solve`, which searches only inside refinement classes, is not used here.)
+
+Predictions against outcome: (a) C3+C3 yes (N = 500), relaxed C3+C4 yes (N = 500), C3+C5 yes (N = 2000, sooner than the 10⁴ allowed). (b) C3+C5 merged, relaxed C3+C4 separated: both as predicted. (c) Orders 72, 48, 60 as predicted; for C3+C5 the triangle and pentagon primes are two orbits, as predicted. The heuristic count I made while writing the script (a few sets expected at N = 10⁴) was too pessimistic.
+
+### Relaxed C3+C4 (C61)
+
+Strict C3+C4 is impossible for every labelling (pre-registration, item 1). In the relaxed sets the two opposite pairs {v3, v5}, {v4, v6} of the square each give one new prime that divides two adjacent sums, and no triangle prime has that property. This is the datum that splits the triangle primes from the square primes: a square vertex prime is the middle prime of two adjacent sums, and their q's are the two shared primes (their incidence counts differ from those of a triangle q). In all 3 sets the refinement classes are the orbits (|H_E| = 48 = |Aut(C3 + C4)|), by `fastH` and `brute`. The same obstruction rules out the strict shape for any graph with a 4-cycle, including the triangular prism and K_{3,3}, so those were not run. The impossibility is an unreviewed two-line argument; the 3 computed sets are evidence only about themselves.
+
+### What the construction shows in general (C62, C63; conjectures)
+
+The C3+C5 computation is an instance of a pattern. Let X be a finite d-regular graph (d ≥ 2) in which no two vertices have two common neighbours (no 4-cycles) and which has two disjoint edges (this excludes only X = C3). Let p be a labelling with the shape. Then, I believe:
+
+- The stable colouring of `refine.refine` is the 8-class partition above. *No finer:* each class has the same counts into each other class. A vertex prime divides d elements of E, d doubles and C(d, 2) adjacent sums; each q and each q′ divides exactly one sum; each element of E has 2(d − 1) adjacent partners and |E| − 2d + 1 disjoint ones. *No coarser:* after round 1, the primes 2, the vertex primes and the primes dividing a single sum have different incidences. After round 2, doubles (2 and two vertex primes), adjacent sums (2 and one vertex prime) and disjoint sums (2 only) differ, and then q and q′ differ. For X = C3 there are no disjoint sums and 6 classes.
+- H_E ≅ Aut(X), acting on the vertex primes as Aut(X) acts on the vertices. Every automorphism σ of X extends to H_E: send p_v to p_σv, q_{uw} to q_{σu σw}, and q′ similarly; this is additive on E by construction. Conversely, φ ∈ H_E permutes the primes dividing elements of E, which are the vertex primes, and p_u p_v ∈ E exactly when uv is an edge, so φ induces an automorphism of X. If that automorphism is trivial, φ fixes E, hence fixes each adjacent sum 2^e · p_v · q and so q, and each disjoint sum 2^f · q′ and so q′. So the kernel is trivial. (This replaces the Whitney's-theorem step of the first version.)
+
+So C46 would fail for every such labelling of every regular graph without 4-cycles that is not vertex-transitive (C62). If X is also asymmetric, then H_E = 1, so G_E fixes E pointwise, E is pinned, and the colouring puts all of E in one class. That is a counterexample to C50 (K1), provided such a labelling exists (C63). Asymmetric cubic graphs without 4-cycles should exist (not checked here). The standard facts I am relying on, from memory and uncited: random cubic graphs are asymmetric with probability tending to 1, and the number of 4-cycles tends to Poisson(2), so P(no 4-cycle) → e^−2.
+
+Whether labellings exist is a prime-pattern question with one condition per pair of edges (C(#edges, 2)). There is no local obstruction: if every vertex prime is ≡ 1 mod 4 · ∏ r over small primes r, every adjacent and disjoint half-sum is odd and ≡ 1 mod each r. What remains is a multivariate Bateman–Horn-type heuristic for many quadratic forms, which is not a theorem, plus distinctness.
+
+*Doubt.* The two bullets are proof sketches, not reviewed. The existence of labellings for an asymmetric graph is out of reach here. The Frucht graph has 4-cycles (vertex pairs 1, 10 and 2, 11 in LCF order each have two common neighbours; checked in the session), so the strict shape is impossible for it, as for every graph with a 4-cycle (C61). The pre-registration's "out of reach" is therefore wrong for Frucht. The relevant candidates are asymmetric regular graphs without 4-cycles. A cubic one has at least 12 vertices and 18 edges, so at least 153 sums must have the shape at once, against 28 for C3+C5, and the smallest such graph may be larger.
+
+## Not run
+
+- The triangular prism + K_{3,3}: the strict shape is impossible (4-cycles); a relaxed version is expected to be separated by the shared q's, as in C61 (not tested).
+- A rigid regular graph: Frucht is excluded by the 4-cycle obstruction (C61); an asymmetric regular graph without 4-cycles is out of reach, as above.
+- Other regular graphs that are not vertex-transitive and have no 4-cycles (C3 + C6, C5 + C6, C3 + C7, …): would test C62 further. Not run, so that this session stays within the step-5 budget.
