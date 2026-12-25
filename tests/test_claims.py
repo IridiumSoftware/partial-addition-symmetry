@@ -1369,3 +1369,52 @@ def test_C65_minimality_nauty():
     for s in C65_GRAPHS:
         adj = cubic.parse_graph6(s)
         assert sum(len(cubic.automorphisms(union(adj, g))) == 2 for g in found) == 1
+
+
+# --- C66: K1 is false under Hypothesis H (drafts/2026-12-24-hypothesis-H.md) ---
+
+def test_C66_hypothesis_H_certificate():
+    # Exact checks behind the hypotheses of Hypothesis H, and the graph hypotheses of C62.
+    # Fixed prime divisors: r <= 392 here; r > 392, and the step from H to "C50 is false",
+    # are the argument in the draft, not a computation.
+    import json
+    import cubic
+    import hypH
+    with open(hypH.RESULTS) as fh:
+        stored = json.load(fh)
+    assert stored['M'] == str(hypH.M) and hypH.M % 4 == 0 and hypH.M % 8 == 4
+    assert all(hypH.M % r == 0 for r in primerange(3, 393))
+    assert hypH.graphs() == C65_GRAPHS == [r['graph6'] for r in stored['graphs']]
+    for i, s in enumerate(C65_GRAPHS):
+        adj = cubic.parse_graph6(s)
+        assert all(hypH.graph_checks(adj).values())
+        ab, failures, failed = hypH.certificate(i, adj)
+        assert ab is not None and failed == [] and not any(failures.values())
+        row, fam = stored['graphs'][i], hypH.family(adj, ab)
+        assert ab == list(zip(row['alpha'], row['beta'])) and row['pass']
+        assert len(hypH.members(fam)) == 224
+        assert hypH.digest(fam) == row['sha256 of the polynomials']
+    assert hypH.sanity(adj, ab) == ([], {'real M': 3 * 252, 'small M': 3 * 252})
+    # Negative controls: each condition can fail.
+    p, adjacent, disjoint = fam
+    key = next(iter(disjoint))
+    spoil = lambda f: (p, adjacent, disjoint | {key: f})
+    assert hypH.check_a(spoil(tuple(397 * c for c in disjoint[key])))         # content 397
+    a, b, c = disjoint[key]
+    assert any('leading' in m for m in hypH.check_a(spoil((a, b, -c))))
+    reducible = hypH.check_b(spoil(hypH.mul(p[0], p[1])))
+    assert any('discriminant' in m for m in reducible) and any('factor_list' in m for m in reducible)
+    assert hypH.check_c(spoil(hypH.add(disjoint[key], (1,))))                 # 2 mod r
+    odd_part = hypH.family(adj, ab, hypH.M // 2)                              # M not 0 mod 4
+    assert any('not 1 mod 4' in m for m in hypH.check_c(odd_part))
+    assert any('sum not 2 mod 4' in m for m in hypH.check_c(odd_part))
+    assert hypH.check_d(({**p, 0: p[1]}, adjacent, disjoint))                 # repeated
+    assert any('<= 2' in m for m in hypH.check_e(spoil((1, 0, 1))))           # 2 at t = 1
+    assert any('even' in m for m in hypH.check_e(({**p, 0: (4, 2)}, adjacent, disjoint)))
+    crossing = hypH.check_e(({**p, 0: (9, 2), 1: (3, 4)}, adjacent, disjoint))
+    assert any('at t = 3' in m for m in crossing)
+    assert hypH.check_counts(hypH.family(cubic.petersen(), ab[:10]))          # wrong graph
+    square = [{1, 3}, {0, 2}, {1, 3}, {0, 2}]                                 # a 4-cycle
+    assert hypH.check_d(hypH.family(square, ab[:4]))                          # q's coincide
+    bad = hypH.graph_checks(square)
+    assert bad['simple'] and not any(v for k, v in bad.items() if k not in ('simple', 'two disjoint edges'))

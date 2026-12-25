@@ -1,6 +1,6 @@
 # K1 (C50) under Schinzel's Hypothesis H (discovery notes, 2026-12-24)
 
-Status: pre-registered, not run. Planned claim: C66 (CONJECTURE: a conditional proof with a computed certificate). Planned code: `scripts/hypH.py`. Planned output: `results/hypH.json`.
+Status: run on 2026-12-24; results below. Claim: C66 (CONJECTURE: a conditional proof, assuming H, with a computed certificate), not in the note. Code: `scripts/hypH.py`. Output: `results/hypH.json`.
 
 ## Pre-registration (written before the script existed and before any computation)
 
@@ -87,3 +87,28 @@ All 5 graphs pass, at the first draw or after a few redraws for content.
 ### Not run
 
 No search for an actual labelling, no degree d ≥ 4, no change to the note or to the C50, C63 and C65 rows, no literature search.
+
+## Results (added after the run; the pre-registration above is unchanged)
+
+From `results/hypH.json` (commit e10ec9f, seed 20261224). M has 159 digits.
+
+| graph6 | graph checks | counts | (a) | (b) | (c) | (d) | (e) | failed draws | sanity |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `M?AA@ASqAcF?BOGo?` | pass | pass | pass | pass | pass | pass | pass | 0 | pass |
+| `M?AAD?ooQWDOD_EG?` | pass | pass | pass | pass | pass | pass | pass | 0 | pass |
+| `M?AAD?WoR_AoJ?Ag?` | pass | pass | pass | pass | pass | pass | pass | 0 | pass |
+| `M?AAD?WKHWI_Aoo_?` | pass | pass | pass | pass | pass | pass | pass | 0 | pass |
+| `M?AA@_gwCQAcE_P_?` | pass | pass | pass | pass | pass | pass | pass | 0 | pass |
+
+So the conditional argument applies to each of the 5 graphs. The prediction was right, and no redraw was needed.
+
+The sanity check covered 252 elements of D for each graph and each t = 1, 2, 3, once with the real M (trial division up to 1000 only) and once with M replaced by 420 (full factorisation).
+
+### Hypotheses of C62 that need an argument beyond the polynomial identities
+
+- *Labels, q and q′ prime:* only from H, for the chosen t.
+- *New primes distinct, and none a label:* true only after leaving out the finitely many t at which two of the polynomials agree. This uses (d), and that H gives infinitely many t.
+- *q and q′ odd:* the values are prime and > 2 by (e). That e = f = 1 for every pair follows from this, or from the sums being ≡ 2 mod 4 by (c).
+- *No two vertices with two common neighbours, and Aut(X) = 1:* properties of the graphs from C65, checked again here.
+
+The other hypotheses (finite, simple, 3-regular, two disjoint edges, labels odd and distinct) are met directly. The labels are distinct at every t ≥ 1 by (e), so the argument's use of (d) for them is not needed.

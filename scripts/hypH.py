@@ -2,8 +2,9 @@
 labellings, so that C50 (K1) is false under H.
 
 Pre-registration and the conditional argument: drafts/2026-12-24-hypothesis-H.md. This script
-checks the hypotheses of H for 224 explicit polynomials per graph, and the graph hypotheses of
-C62. It does not look for a labelling.
+checks 224 explicit polynomials per graph for the hypotheses of H, and the graph hypotheses of
+C62. Fixed prime divisors are checked here for r <= 392; for r > 392 the draft excludes them
+from content 1 and total degree 392. It does not look for a labelling.
 
 Polynomials are tuples of integers, lowest degree first.
 

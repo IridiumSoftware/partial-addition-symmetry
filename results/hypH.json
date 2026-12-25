@@ -1,0 +1,321 @@
+{
+ "commit": "e10ec9f932a79846ed5ca00e80cbf4c2c7f66dc6",
+ "dirty": false,
+ "script": "scripts/hypH.py",
+ "parameters": {
+  "seed": 20261224,
+  "draw max": 1000000,
+  "max draws": 20,
+  "degree": 392,
+  "t": [
+   1,
+   2,
+   3
+  ],
+  "small M": 420
+ },
+ "M": "512402081303863198610764922503851563717694340530397993704182381258648336898055456071085752669969156376490118372459947798930105820408386886701360768613588733140",
+ "M digits": 159,
+ "graphs": [
+  {
+   "graph6": "M?AA@ASqAcF?BOGo?",
+   "graph checks": {
+    "simple": true,
+    "3-regular": true,
+    "14 vertices, 21 edges": true,
+    "no two vertices with two common neighbours": true,
+    "two disjoint edges": true,
+    "only the identity automorphism": true
+   },
+   "failed draws": [],
+   "checks": {
+    "counts": "pass",
+    "a": "pass",
+    "b": "pass",
+    "c": "pass",
+    "d": "pass",
+    "e": "pass"
+   },
+   "alpha": [
+    184414,
+    672544,
+    237827,
+    57397,
+    984671,
+    481634,
+    626286,
+    424098,
+    52960,
+    415936,
+    246897,
+    19929,
+    968364,
+    745894
+   ],
+   "beta": [
+    993460,
+    225157,
+    710775,
+    468935,
+    639402,
+    723251,
+    377700,
+    828889,
+    348778,
+    477667,
+    851748,
+    313122,
+    972848,
+    939043
+   ],
+   "polynomials": 224,
+   "sha256 of the polynomials": "f2ab1b6c3da6311c814548f58496acacf3e8041792cadbf00e8db722a6f5f90f",
+   "sanity": "pass",
+   "sanity elements": {
+    "real M": 756,
+    "small M": 756
+   },
+   "pass": true
+  },
+  {
+   "graph6": "M?AAD?ooQWDOD_EG?",
+   "graph checks": {
+    "simple": true,
+    "3-regular": true,
+    "14 vertices, 21 edges": true,
+    "no two vertices with two common neighbours": true,
+    "two disjoint edges": true,
+    "only the identity automorphism": true
+   },
+   "failed draws": [],
+   "checks": {
+    "counts": "pass",
+    "a": "pass",
+    "b": "pass",
+    "c": "pass",
+    "d": "pass",
+    "e": "pass"
+   },
+   "alpha": [
+    938453,
+    485420,
+    794220,
+    710880,
+    861162,
+    171666,
+    797073,
+    478979,
+    603158,
+    771728,
+    33825,
+    59539,
+    868843,
+    448548
+   ],
+   "beta": [
+    844411,
+    939628,
+    784242,
+    182602,
+    880687,
+    261607,
+    849868,
+    324703,
+    192579,
+    885732,
+    373282,
+    189444,
+    753004,
+    854055
+   ],
+   "polynomials": 224,
+   "sha256 of the polynomials": "53888728f5e29fa3e6cd47349e942e428aa6bfaac996c01a8bb484d7c0e8509a",
+   "sanity": "pass",
+   "sanity elements": {
+    "real M": 756,
+    "small M": 756
+   },
+   "pass": true
+  },
+  {
+   "graph6": "M?AAD?WoR_AoJ?Ag?",
+   "graph checks": {
+    "simple": true,
+    "3-regular": true,
+    "14 vertices, 21 edges": true,
+    "no two vertices with two common neighbours": true,
+    "two disjoint edges": true,
+    "only the identity automorphism": true
+   },
+   "failed draws": [],
+   "checks": {
+    "counts": "pass",
+    "a": "pass",
+    "b": "pass",
+    "c": "pass",
+    "d": "pass",
+    "e": "pass"
+   },
+   "alpha": [
+    837436,
+    88182,
+    500946,
+    141875,
+    186116,
+    537408,
+    417089,
+    568019,
+    521757,
+    299788,
+    171383,
+    649505,
+    77286,
+    112223
+   ],
+   "beta": [
+    306948,
+    498149,
+    354726,
+    342608,
+    544507,
+    682473,
+    821817,
+    77378,
+    547458,
+    340304,
+    639856,
+    939116,
+    999075,
+    250389
+   ],
+   "polynomials": 224,
+   "sha256 of the polynomials": "cd6b91ba2e5ffec0a0b1b7095619b4b4c1f01e1d100d7d41928b52161525fae1",
+   "sanity": "pass",
+   "sanity elements": {
+    "real M": 756,
+    "small M": 756
+   },
+   "pass": true
+  },
+  {
+   "graph6": "M?AAD?WKHWI_Aoo_?",
+   "graph checks": {
+    "simple": true,
+    "3-regular": true,
+    "14 vertices, 21 edges": true,
+    "no two vertices with two common neighbours": true,
+    "two disjoint edges": true,
+    "only the identity automorphism": true
+   },
+   "failed draws": [],
+   "checks": {
+    "counts": "pass",
+    "a": "pass",
+    "b": "pass",
+    "c": "pass",
+    "d": "pass",
+    "e": "pass"
+   },
+   "alpha": [
+    49498,
+    97618,
+    825471,
+    396976,
+    632856,
+    488109,
+    907971,
+    68812,
+    995340,
+    786808,
+    867822,
+    477286,
+    541582,
+    335266
+   ],
+   "beta": [
+    289327,
+    962670,
+    901333,
+    306024,
+    243368,
+    619790,
+    770761,
+    851219,
+    863533,
+    365357,
+    554117,
+    762206,
+    360409,
+    898036
+   ],
+   "polynomials": 224,
+   "sha256 of the polynomials": "4a86905881b0d2506cf86c0b2b457683164da8cacf5d408468dff5d94a98f686",
+   "sanity": "pass",
+   "sanity elements": {
+    "real M": 756,
+    "small M": 756
+   },
+   "pass": true
+  },
+  {
+   "graph6": "M?AA@_gwCQAcE_P_?",
+   "graph checks": {
+    "simple": true,
+    "3-regular": true,
+    "14 vertices, 21 edges": true,
+    "no two vertices with two common neighbours": true,
+    "two disjoint edges": true,
+    "only the identity automorphism": true
+   },
+   "failed draws": [],
+   "checks": {
+    "counts": "pass",
+    "a": "pass",
+    "b": "pass",
+    "c": "pass",
+    "d": "pass",
+    "e": "pass"
+   },
+   "alpha": [
+    965132,
+    307266,
+    460973,
+    368893,
+    456223,
+    165291,
+    413246,
+    698947,
+    749916,
+    481295,
+    813559,
+    520053,
+    222166,
+    468602
+   ],
+   "beta": [
+    599037,
+    360642,
+    928410,
+    588993,
+    677518,
+    597792,
+    838034,
+    947315,
+    273565,
+    306391,
+    768777,
+    843116,
+    51336,
+    322908
+   ],
+   "polynomials": 224,
+   "sha256 of the polynomials": "022e27372b84b85e95bb97119f5cc56a939b637a7f8d365da67c26ccac3c0535",
+   "sanity": "pass",
+   "sanity elements": {
+    "real M": 756,
+    "small M": 756
+   },
+   "pass": true
+  }
+ ]
+}
