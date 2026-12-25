@@ -1,0 +1,238 @@
+{
+ "commit": "02758419d470f02a6891f391aea6c9d5b38d3bea",
+ "dirty": false,
+ "script": "scripts/cubic.py",
+ "nauty": "2.9.3",
+ "flags": {
+  "geng": [
+   "-q",
+   "-c",
+   "-f",
+   "-d3",
+   "-D3"
+  ],
+  "countg": [
+   "-q",
+   "-1",
+   "--a"
+  ],
+  "pickg": [
+   "-q",
+   "-a1"
+  ]
+ },
+ "parameters": {
+  "n max": 20
+ },
+ "sanity": {
+  "connected cubic graphs": {
+   "4": 1,
+   "6": 2,
+   "8": 5,
+   "10": 19,
+   "12": 85,
+   "14": 509
+  },
+  "girth at least 5": {
+   "4": 0,
+   "6": 0,
+   "8": 0,
+   "10": 1
+  },
+  "girth 5, n = 10, group size": 120,
+  "4-cycle-free, by -f": {
+   "4": 0,
+   "6": 0,
+   "8": 0,
+   "10": 3,
+   "12": 8,
+   "14": 36
+  },
+  "4-cycle-free, by Python": {
+   "4": 0,
+   "6": 0,
+   "8": 0,
+   "10": 3,
+   "12": 8,
+   "14": 36
+  },
+  "Petersen automorphisms, by Python": 120
+ },
+ "levels": [
+  {
+   "n": 4,
+   "m": 6,
+   "C(m, 2)": 15,
+   "graphs": 0,
+   "group sizes": {},
+   "group sizes, by Python": {}
+  },
+  {
+   "n": 6,
+   "m": 9,
+   "C(m, 2)": 36,
+   "graphs": 0,
+   "group sizes": {},
+   "group sizes, by Python": {}
+  },
+  {
+   "n": 8,
+   "m": 12,
+   "C(m, 2)": 66,
+   "graphs": 0,
+   "group sizes": {},
+   "group sizes, by Python": {}
+  },
+  {
+   "n": 10,
+   "m": 15,
+   "C(m, 2)": 105,
+   "graphs": 3,
+   "group sizes": {
+    "6": 1,
+    "12": 1,
+    "120": 1
+   },
+   "group sizes, by Python": {
+    "6": 1,
+    "12": 1,
+    "120": 1
+   }
+  },
+  {
+   "n": 12,
+   "m": 18,
+   "C(m, 2)": 153,
+   "graphs": 8,
+   "group sizes": {
+    "2": 1,
+    "4": 1,
+    "12": 2,
+    "16": 1,
+    "18": 1,
+    "24": 1,
+    "36": 1
+   },
+   "group sizes, by Python": {
+    "2": 1,
+    "4": 1,
+    "12": 2,
+    "16": 1,
+    "18": 1,
+    "24": 1,
+    "36": 1
+   }
+  },
+  {
+   "n": 14,
+   "m": 21,
+   "C(m, 2)": 210,
+   "graphs": 36,
+   "group sizes": {
+    "1": 5,
+    "2": 10,
+    "4": 10,
+    "6": 2,
+    "8": 4,
+    "12": 3,
+    "14": 1,
+    "336": 1
+   },
+   "group sizes, by Python": {
+    "1": 5,
+    "2": 10,
+    "4": 10,
+    "6": 2,
+    "8": 4,
+    "12": 3,
+    "14": 1,
+    "336": 1
+   }
+  },
+  {
+   "n": 16,
+   "m": 24,
+   "C(m, 2)": 276,
+   "graphs": 269,
+   "group sizes": {
+    "1": 111,
+    "2": 100,
+    "4": 33,
+    "6": 8,
+    "8": 6,
+    "12": 6,
+    "16": 2,
+    "24": 2,
+    "96": 1
+   }
+  }
+ ],
+ "smallest": {
+  "n": 14,
+  "m": 21,
+  "C(m, 2)": 210,
+  "graphs": 36,
+  "group sizes": {
+   "1": 5,
+   "2": 10,
+   "4": 10,
+   "6": 2,
+   "8": 4,
+   "12": 3,
+   "14": 1,
+   "336": 1
+  },
+  "group sizes, by Python": {
+   "1": 5,
+   "2": 10,
+   "4": 10,
+   "6": 2,
+   "8": 4,
+   "12": 3,
+   "14": 1,
+   "336": 1
+  },
+  "asymmetric": [
+   {
+    "graph6": "M?AA@ASqAcF?BOGo?",
+    "cubic": true,
+    "connected": true,
+    "4-cycle-free": true,
+    "automorphisms": 1,
+    "triangles": 3
+   },
+   {
+    "graph6": "M?AAD?ooQWDOD_EG?",
+    "cubic": true,
+    "connected": true,
+    "4-cycle-free": true,
+    "automorphisms": 1,
+    "triangles": 2
+   },
+   {
+    "graph6": "M?AAD?WoR_AoJ?Ag?",
+    "cubic": true,
+    "connected": true,
+    "4-cycle-free": true,
+    "automorphisms": 1,
+    "triangles": 2
+   },
+   {
+    "graph6": "M?AAD?WKHWI_Aoo_?",
+    "cubic": true,
+    "connected": true,
+    "4-cycle-free": true,
+    "automorphisms": 1,
+    "triangles": 2
+   },
+   {
+    "graph6": "M?AA@_gwCQAcE_P_?",
+    "cubic": true,
+    "connected": true,
+    "4-cycle-free": true,
+    "automorphisms": 1,
+    "triangles": 1
+   }
+  ]
+ }
+}

@@ -1318,3 +1318,54 @@ def test_C62_stable_colouring_of_controlled_sets():
         kinds = [next(iter(v)) for v in cls.values()]
         assert len(kinds) == len(set(kinds)) == 8                     # one class per kind
         assert len(H_elements(set(E))[1]) == aut
+
+
+# --- C65: the smallest asymmetric cubic graph without 4-cycles (drafts/2026-12-24-asymmetric-cubic.md) ---
+
+C65_GRAPHS = ['M?AA@ASqAcF?BOGo?', 'M?AAD?ooQWDOD_EG?', 'M?AAD?WoR_AoJ?Ag?',
+              'M?AAD?WKHWI_Aoo_?', 'M?AA@_gwCQAcE_P_?']
+
+
+def test_C65_asymmetric_cubic_graph():
+    # Plain Python, no nauty. Existence at n = 14 only; minimality is the slow test.
+    import json
+    import os
+    import cubic
+    assert len(cubic.automorphisms(cubic.petersen())) == 120          # control
+    graphs = [cubic.parse_graph6(s) for s in C65_GRAPHS]
+    for adj in graphs:
+        assert len(adj) == 14 and sum(map(len, adj)) == 2 * 21
+        assert cubic.is_cubic(adj) and cubic.is_connected(adj) and not cubic.has_4_cycle(adj)
+        assert cubic.automorphisms(adj) == [tuple(range(14))]
+        assert cubic.triangles(adj) > 0
+    # Pairwise not isomorphic: an isomorphism would give the disjoint union a swap.
+    union = lambda a, b: [set(x) for x in a] + [{w + len(a) for w in x} for x in b]
+    assert len(cubic.automorphisms(union(graphs[0], graphs[0]))) == 2  # control
+    assert all(len(cubic.automorphisms(union(a, b))) == 1 for a, b in combinations(graphs, 2))
+    with open(cubic.RESULTS) as fh:
+        smallest = json.load(fh)['smallest']
+    assert (smallest['n'], smallest['m'], smallest['C(m, 2)']) == (14, 21, 210)
+    assert [r['graph6'] for r in smallest['asymmetric']] == C65_GRAPHS
+
+
+@pytest.mark.slow  # needs nauty; under a second
+def test_C65_minimality_nauty():
+    import cubic
+    if not all(map(cubic.tool, ('geng', 'countg', 'pickg'))):
+        pytest.skip('nauty not installed')
+    cubic.sanity()                                                    # raises on a mismatch
+    hists = {}
+    for n in range(4, 15, 2):
+        graphs = cubic.geng(n, *cubic.FILTERED)
+        hists[n] = cubic.group_sizes(graphs)
+        assert hists[n] == Counter(len(cubic.automorphisms(cubic.parse_graph6(s))) for s in graphs)
+    assert hists == {4: {}, 6: {}, 8: {}, 10: {6: 1, 12: 1, 120: 1},
+                     12: {2: 1, 4: 1, 12: 2, 16: 1, 18: 1, 24: 1, 36: 1},
+                     14: {1: 5, 2: 10, 4: 10, 6: 2, 8: 4, 12: 3, 14: 1, 336: 1}}
+    # geng's output order and labelling may differ between versions: compare up to isomorphism
+    found = [cubic.parse_graph6(s) for s in cubic.asymmetric(cubic.geng(14, *cubic.FILTERED))]
+    union = lambda a, b: [set(x) for x in a] + [{w + len(a) for w in x} for x in b]
+    assert len(found) == 5
+    for s in C65_GRAPHS:
+        adj = cubic.parse_graph6(s)
+        assert sum(len(cubic.automorphisms(union(adj, g))) == 2 for g in found) == 1

@@ -1,6 +1,6 @@
 # The smallest asymmetric cubic graph without 4-cycles (discovery notes, 2026-12-24)
 
-Status: pre-registered; not run. Planned claim: C65. Code: `scripts/cubic.py`. Output: `results/cubic.json`.
+Status: run on 2026-12-24; results below. Claim: C65 (EVIDENCE), not in the note. Code: `scripts/cubic.py`. Output: `results/cubic.json`.
 
 ## Pre-registration (written before the script existed and before any enumeration)
 
@@ -56,3 +56,44 @@ The same search is run on every graph from `-f` up to the smallest n, and its hi
 ### Not run
 
 No labelling search, no degree d ≥ 4, no change to C50, C62 or C63, no change to the note.
+
+## Results (added after the run; the pre-registration above is unchanged)
+
+From `results/cubic.json` (commit 0275841, nauty 2.9.3).
+
+Sanity checks: all three passed. Check 1 was compared with OEIS A002851, which gives the same six values. Check 3 gives 0, 0, 0, 3, 8, 36 both ways. The Petersen control in Python gives 120.
+
+| n | m | C(m, 2) | connected cubic, no 4-cycle | group sizes (size: number of graphs) |
+| --- | --- | --- | --- | --- |
+| 4, 6, 8 | 6, 9, 12 | 15, 36, 66 | 0 | |
+| 10 | 15 | 105 | 3 | 6: 1, 12: 1, 120: 1 |
+| 12 | 18 | 153 | 8 | 2: 1, 4: 1, 12: 2, 16: 1, 18: 1, 24: 1, 36: 1 |
+| **14** | **21** | **210** | **36** | **1: 5**, 2: 10, 4: 10, 6: 2, 8: 4, 12: 3, 14: 1, 336: 1 |
+| 16 (context) | 24 | 276 | 269 | 1: 111, 2: 100, 4: 33, 6: 8, 8: 6, 12: 6, 16: 2, 24: 2, 96: 1 |
+
+The smallest n is 14, with five graphs:
+
+| graph6 | triangles |
+| --- | --- |
+| `M?AA@ASqAcF?BOGo?` | 3 |
+| `M?AAD?ooQWDOD_EG?` | 2 |
+| `M?AAD?WoR_AoJ?Ag?` | 2 |
+| `M?AAD?WKHWI_Aoo_?` | 2 |
+| `M?AA@_gwCQAcE_P_?` | 1 |
+
+The plain-Python check confirms each one: cubic, connected, no 4-cycle, only the identity automorphism. The Python group sizes equal those of `countg` for every graph up to n = 14.
+
+Predictions against outcome: n ≥ 12 was right, and the answer is the larger of the two values left open.
+
+For C63: its bound "at least 12 vertices and 18 edges, so at least 153 sums" is true but too small. The smallest cubic case has 14 vertices, 21 edges and 210 sums.
+
+### Not pre-registered (checked after the run)
+
+- The five graphs are pairwise not isomorphic, checked without nauty: the disjoint union of any two has only the identity automorphism.
+- Without the 4-cycle filter, `geng -c -d3 -D3 n` with `pickg -a1` gives no asymmetric graph for n = 4 to 10, five for n = 12 and 103 for n = 14. So the note's "An asymmetric cubic graph has at least 12 vertices" is right and sharp for cubic graphs in general; by the table, all five on 12 vertices have 4-cycles. This is not in `results/cubic.json` and has no test.
+
+### For integration
+
+- C63 (row) and the note's doubt paragraph: replace the unchecked existence remark and the numbers 12, 18, 153 for the case without 4-cycles by C65's 14, 21, 210. In the note, the 12-vertex sentence is about all asymmetric cubic graphs and is true as it stands; the numbers that matter for C63 are the larger ones.
+- Other degrees (from the review, finding 5; no computation): 21 edges and 210 sums are also the minimum over all d ≥ 2. For d = 2 the graph is a union of cycles, never asymmetric. For d ≥ 4, no 4-cycle gives n · C(d, 2) ≤ C(n, 2), so n ≥ d(d − 1) + 1 ≥ 13 and m = dn/2 ≥ 26. This does not show that 14 vertices are the minimum over all degrees.
+- CI does not install nauty, so it skips `test_C65_minimality_nauty` (review, finding 1). To settle before C65 is raised to COMPUTED.
