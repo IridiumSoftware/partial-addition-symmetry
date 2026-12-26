@@ -1448,6 +1448,81 @@ def test_C57_marked_are_fixed():
     assert all(seen['R3 matters', v, k] for v in ('pinned', 'not pinned') for k in ('S6', 'S7', 'S8'))
 
 
+# --- C56: marked elements and primes are alone in their stable class
+# (drafts/2026-12-26-C56-refinement-separates.md) ---
+
+def _C56_doubles():
+    """(B + 2B, the same set with one double 2a, a in B, left out, a). If 2a were in B, nothing
+    would be left out; this does not occur for this seed. When refinement
+    merges a with another a' of B in B + 2B, the second set has 2a' in E and 2a not."""
+    rng = random.Random(2026122656)
+    primes = list(primerange(3, 100))
+    for _ in range(500):
+        B = rng.sample(rng.choice([primes, range(1, 101)]), rng.choice([2, 2, 3]))
+        full = {*B, *(2 * a for a in B)}
+        a = rng.choice(B)
+        yield tuple(sorted(full)), tuple(sorted({*B, *(full - {2 * a})})), a
+
+
+def _C56_sets():
+    yield from _C57_sets()
+    for full, less, _ in _C56_doubles():
+        yield from (full, less)
+    rng = random.Random(2026122657)
+    for _ in range(200):
+        yield tuple(sorted(rng.sample(range(1, 1001), rng.randint(5, 9))))
+
+
+def test_C56_marked_are_singletons():
+    # The invariant of the proof, whether or not E passes: every prime and every element
+    # marked at the end of the run is alone in its class of the stable colouring.
+    # A sanity check on finite sets, not evidence for the tier.
+    import pinning
+    seen = Counter()
+    for E in sorted(set(_C56_sets())):
+        c = pinning.Ctx(E)
+        size = Counter(c.col.values())
+        alone = lambda kind, x: size[c.col[kind, x]] == 1
+        start = {a for a in E if a & (a - 1) == 0}
+        pinned = pinning.is_pinned(c)
+        passes = {}
+        for name, kw in [('S6', {}), ('S7', {'all_sums': True}), ('S8', {'all_sums': True, 'rich': True})]:
+            passes[name], Fe, Fp = pinning.S6(c, trace=True, **kw)
+            assert all(alone('p', p) for p in Fp), (E, name)
+            assert all(alone('n', a) for a in Fe), (E, name)
+            seen['not pinned, marks beyond the start', name] += not pinned and (Fp != {2} or Fe != start)
+            seen['R3 matters', name] += pinning.S6(c, trace=True, chain=False, **kw)[1:] != (Fe, Fp)
+        # C56 itself, for each of S1-S8
+        assert pinning.C46d(c) or not any(pinning.CONDITIONS[f'S{i}'](c) for i in range(1, 9)), E
+        # the doubles: two elements of E of one colour have doubles of one colour
+        for a, b in combinations(E, 2):
+            if c.col['n', a] == c.col['n', b]:
+                assert c.col['n', 2 * a] == c.col['n', 2 * b], (E, a, b)
+                seen['pairs a, b of one colour'] += 1
+                seen['pairs of one colour, 2a and 2b in E'] += 2 * a in c.Es and 2 * b in c.Es
+                seen['pairs of one colour, only one double in E'] += (2 * a in c.Es) != (2 * b in c.Es)
+        seen['sets'] += 1
+        seen['not pinned'] += not pinned
+        seen['a and 2a in E'] += any(2 * a in c.Es for a in E)
+        seen['S6'] += passes['S6']
+        seen['S7, not S6'] += passes['S7'] and not passes['S6']
+        seen['S8, not S7'] += passes['S8'] and not passes['S7']
+        seen['fails S8, separated'] += not passes['S8'] and pinning.C46d(c)
+    # aimed at the doubles: a and some b share a colour in B + 2B; leaving out 2a must split them
+    for full, less, a in set(_C56_doubles()):
+        c, d = pinning.Ctx(full), pinning.Ctx(less)
+        for b in less:
+            if b != a and 2 * b in d.Es and 2 * a not in d.Es and c.col['n', a] == c.col['n', b]:
+                assert d.col['n', a] != d.col['n', b], (less, a, b)
+                seen['pairs split by leaving out one double'] += 1
+    print(dict(seen))
+    assert seen['pairs of one colour, only one double in E'] == 0
+    for kind in ('not pinned', 'a and 2a in E', 'S6', 'S7, not S6', 'S8, not S7', 'fails S8, separated',
+                 'pairs of one colour, 2a and 2b in E', 'pairs split by leaving out one double'):
+        assert seen[kind], kind
+    assert all(seen[kind, k] for kind in ('not pinned, marks beyond the start', 'R3 matters') for k in ('S6', 'S7', 'S8'))
+
+
 # --- C65: the smallest asymmetric cubic graph without 4-cycles (drafts/2026-12-24-asymmetric-cubic.md) ---
 
 C65_GRAPHS = ['M?AA@ASqAcF?BOGo?', 'M?AAD?ooQWDOD_EG?', 'M?AAD?WoR_AoJ?Ag?',
