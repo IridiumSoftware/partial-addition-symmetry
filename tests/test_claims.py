@@ -1391,6 +1391,63 @@ def test_C54_two_isolated():
     assert E == tuple(C60_E) and len({(A[p], U[p]) for p in C60_LABELS.values()}) == 1
 
 
+# --- C57: marked elements and primes are fixed (drafts/2026-12-25-C57-local-closure.md) ---
+
+def _C57_sets():
+    """Small hand-picked sets, then fixed-seed random ones, small enough for brute.H."""
+    yield from [(1,), (2,), (3,), (6,), (3, 5), (21, 55), (45, 75), (45, 147), (5, 6, 7),
+                (3, 7, 19), (9, 15, 25), (1, 5, 13), (2, 37, 53)]
+    # rule R3 marks more here than R1 and R2 do; the random sets below never need it
+    yield from [(1, 32, 33, 145), (1, 32, 33, 145, 334, 2734),     # (i)  33 = 1 + 32
+                (1, 29, 30, 41), (1, 29, 30, 41, 73, 613)]         # (ii) 29 + 1 = 30
+    # 21 = 8 + 13 and 831 = 8 + 823 with only 8 fixed: R3 must not mark 21 or 831
+    yield (8, 13, 21, 823, 831)
+    rng = random.Random(2026122557)
+    primes = list(primerange(3, 100))
+    for _ in range(1500):
+        yield tuple(sorted(rng.sample(range(1, 61), rng.choice([2, 3]))))
+        yield tuple(sorted(rng.sample(primes, rng.choice([2, 3]))))
+    for _ in range(300):
+        yield tuple(sorted(rng.sample(range(1, 121), rng.choice([4, 5]))))
+
+
+def test_C57_marked_are_fixed():
+    # The invariant of the proof, whether or not E passes: every marked prime and every
+    # marked element is fixed by all of H_E. H_E is from brute.py, which uses neither
+    # refinement nor pinning.py. H_E is enough: G_E = H_E x Sym(P - P(E)) (Lemma 4), and
+    # the second factor fixes P(E), so D, pointwise.
+    import pinning
+    seen = Counter()
+    for E in sorted(set(_C57_sets())):
+        P, G = brute.H(E)
+        fixed_p = {p for p in P if all(g[p] == p for g in G)}
+        fixed_e = {a for a in E if all(prod(g[p] ** e for p, e in factorint(a).items()) == a for g in G)}
+        pinned = fixed_e == set(E)
+        c = pinning.Ctx(E)
+        start = {a for a in E if a & (a - 1) == 0}
+        passes = {}
+        for name, kw in [('S6', {}), ('S7', {'all_sums': True}), ('S8', {'all_sums': True, 'rich': True})]:
+            passes[name], Fe, Fp = pinning.S6(c, trace=True, **kw)
+            assert Fp <= fixed_p, (E, name, Fp - fixed_p)
+            assert Fe <= fixed_e, (E, name, Fe - fixed_e)
+            assert passes[name] == (Fe == set(E)) == pinning.CONDITIONS[name](c), (E, name)
+            without_R3 = pinning.S6(c, trace=True, chain=False, **kw)[1:]
+            seen['R3 matters', 'pinned' if pinned else 'not pinned', name] += without_R3 != (Fe, Fp)
+            seen['not pinned, marks beyond the start', name] += not pinned and (Fp != {2} or Fe != start)
+        assert pinned or not any(passes.values()), E
+        seen['sets'] += 1
+        seen['not pinned'] += not pinned
+        seen['S6'] += passes['S6']
+        seen['S7, not S6'] += passes['S7'] and not passes['S6']
+        seen['S8, not S7'] += passes['S8'] and not passes['S7']
+        seen['pinned, not S8'] += pinned and not passes['S8']
+    print(dict(seen))
+    for kind in ('not pinned', 'S6', 'S7, not S6', 'S8, not S7', 'pinned, not S8'):
+        assert seen[kind], kind
+    assert all(seen['not pinned, marks beyond the start', k] for k in ('S6', 'S7', 'S8'))
+    assert all(seen['R3 matters', v, k] for v in ('pinned', 'not pinned') for k in ('S6', 'S7', 'S8'))
+
+
 # --- C65: the smallest asymmetric cubic graph without 4-cycles (drafts/2026-12-24-asymmetric-cubic.md) ---
 
 C65_GRAPHS = ['M?AA@ASqAcF?BOGo?', 'M?AAD?ooQWDOD_EG?', 'M?AAD?WoR_AoJ?Ag?',
