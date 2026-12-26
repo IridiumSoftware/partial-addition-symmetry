@@ -1,6 +1,6 @@
 # K3 (C54): refinement isolates the prime 2 (discovery notes, 2026-12-25)
 
-Status: discovery draft. The proof below was checked by hand, step by step and against the code of `scripts/refine.py`, in the session that wrote it up, and then reviewed (claim-reviewer, 2026-12-25, reviews/2026-12-25-proof-C54.md: sound, six minor findings, fixed here and in the C54 row). Human read pending. C54 stays CONJECTURE until an integration session. Not in the note.
+Status: discovery draft. The proof below was checked by hand, step by step and against the code of `scripts/refine.py`, in the session that wrote it up, and then reviewed (claim-reviewer, 2026-12-25, reviews/2026-12-25-proof-C54.md: sound, six minor findings, fixed here and in the C54 row). Human read pending. Integrated 2026-12-25: the refinement rule and the proof are in the note (Open questions, Question 3, first sub-item, Proposition (refinement isolates 2)), reviewed there (reviews/2026-12-25-C54-integration.md), and C54 is PROOF.
 
 ## Statement
 
@@ -99,3 +99,5 @@ These are finite checks of the steps. They do not replace the proof.
 - Integration: put the proof into the note, and state the refinement rule there first (one addition triple per unordered pair, a = b included; the signature of an element lists the pairs that sum to it). Step 1 needs both, and it is the only step that depends on the code.
 - C56. If C54 is proved, the hypothesis "whenever the stable colouring gives 2 its own colour" in C56 is automatic for finite nonempty E. C56 itself does not follow: its implication S1–S8 ⇒ C46d is still only a sketch in drafts/2026-12-14-pinning.md.
 - drafts/2026-12-14-pinning.md still lists "a proof of K3" under *What was not tried*, and the note (Question 3, What is open (b)) calls C54 a conjecture. Both are left for an integration session after review.
+
+*2026-12-25, integration:* the first and third points are done. C56 is unchanged: still a sketch, still CONJECTURE.
