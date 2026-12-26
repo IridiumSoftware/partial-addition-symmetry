@@ -1,6 +1,6 @@
 # The smallest asymmetric cubic graph without 4-cycles (discovery notes, 2026-12-24)
 
-Status: run on 2026-12-24; results below. Claim: C65 (EVIDENCE), not in the note. Code: `scripts/cubic.py`. Output: `results/cubic.json`.
+Status: run on 2026-12-24; results below. Claim: C65 (EVIDENCE at discovery; COMPUTED since integration). **Integrated into the note 2026-12-25** (Question 3, first sub-item). Code: `scripts/cubic.py`. Output: `results/cubic.json`.
 
 ## Pre-registration (written before the script existed and before any enumeration)
 

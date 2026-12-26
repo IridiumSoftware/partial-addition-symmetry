@@ -1,6 +1,6 @@
 # K1 (C50) under Schinzel's Hypothesis H (discovery notes, 2026-12-24)
 
-Status: run on 2026-12-24; results below. Claim: C66 (CONJECTURE: a conditional proof, assuming H, with a computed certificate), not in the note. Code: `scripts/hypH.py`. Output: `results/hypH.json`.
+Status: run on 2026-12-24; results below. Claim: C66 (CONJECTURE: a conditional proof, assuming H, with a computed certificate; PROOF, conditional on Hypothesis H, since integration). **Integrated into the note 2026-12-25** (Question 3, first sub-item). Code: `scripts/hypH.py`. Output: `results/hypH.json`.
 
 ## Pre-registration (written before the script existed and before any computation)
 
