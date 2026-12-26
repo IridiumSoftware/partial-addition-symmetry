@@ -1320,6 +1320,77 @@ def test_C62_stable_colouring_of_controlled_sets():
         assert len(H_elements(set(E))[1]) == aut
 
 
+# --- C54: refinement isolates the prime 2 (drafts/2026-12-25-C54-two-isolated.md) ---
+
+def _C54_sets():
+    """Edge cases, small exhaustive sets, fixed-seed random sets (also scaled and with
+    planted multiples, so that m > 0 and s > 0 occur), and the C60 set last."""
+    yield from [(1,), (2,), (3,), (6,), (1, 5), (2, 10), (6, 30), (6, 12, 18), (30, 42, 66), (1, 2, 3)]
+    for r in range(1, 11):
+        yield from combinations(range(1, 11), r)
+    for r in (1, 2):
+        yield from combinations(range(1, 61), r)
+    rng = random.Random(20261225)
+    for _ in range(300):
+        E = rng.sample(range(1, 10 ** rng.randint(2, 4)), rng.randint(3, 12))
+        q, m = rng.choice([3, 5, 7]), rng.randint(0, 2)
+        planted = [2 * q * rng.randint(1, 50) for _ in range(rng.randint(0, 3))]
+        yield tuple(sorted({(2 * q) ** m * a for a in E + planted}))
+    yield tuple(C60_E)
+
+
+def test_C54_two_isolated():
+    from refine import structure, refine
+    def val(p, x):
+        v = 0
+        while x % p == 0:
+            x //= p; v += 1
+        return v
+    seen = Counter()
+    for E in _C54_sets():
+        # A_p(k), U_p(k) for k >= 1, from E alone
+        pairs = [a + b for a, b in combinations_with_replacement(E, 2)]
+        K = range(1, (2 * max(E)).bit_length() + 1)
+        P = sorted({p for d in {*E, *pairs} for p in factorint(d)})
+        assert P[0] == 2
+        A, U = {}, {}
+        for p in P:
+            va, vu = [val(p, a) for a in E], [val(p, c) for c in pairs]
+            A[p] = tuple(sum(v >= k for v in va) for k in K)
+            U[p] = tuple(sum(v >= k for v in vu) for k in K)
+        for q in P[1:]:
+            assert (A[2], U[2]) != (A[q], U[q]), (E, q)
+            if A[2] != A[q]:
+                continue
+            # steps 2-4 at k = m + 1
+            m, n = min(val(2, a) for a in E), len(E)
+            assert m == min(val(q, a) for a in E)
+            s = A[2][m]                                   # index m is k = m + 1
+            t = n - s
+            assert t >= 1 and s == A[q][m]
+            assert 2 * U[2][m] == s * s + t * t + n, (E, q)
+            assert 4 * U[q][m] <= 2 * s * s + t * t + 2 * s, (E, q)
+            seen['m > 0' if m else 'm = 0', 's > 0' if s else 's = 0'] += 1
+            seen['bound attained'] += 4 * U[q][m] == 2 * s * s + t * t + 2 * s
+        # the code: 2 is alone, and (step 1) primes of one colour have equal A and U
+        st = structure(E)
+        assert st[4] == P
+        col = refine(*st, full=True)
+        assert [x for x, c in col.items() if c == col['p', 2]] == [('p', 2)], E
+        classes = defaultdict(set)
+        for p in P:
+            classes[col['p', p]].add((A[p], U[p]))
+        assert all(len(v) == 1 for v in classes.values()), E
+        seen['sets'] += 1
+        seen['sets with a merged class'] += len(classes) < len(P)
+    print(dict(seen))
+    # the case A_2 = A_q, where the proof does its work, is reached in all four regimes
+    assert all(seen[m, s] for m in ('m = 0', 'm > 0') for s in ('s = 0', 's > 0'))
+    assert seen['bound attained'] and seen['sets with a merged class']
+    # C60 (the last set): two orbits in one class, so step 1 must give them equal A and U
+    assert E == tuple(C60_E) and len({(A[p], U[p]) for p in C60_LABELS.values()}) == 1
+
+
 # --- C65: the smallest asymmetric cubic graph without 4-cycles (drafts/2026-12-24-asymmetric-cubic.md) ---
 
 C65_GRAPHS = ['M?AA@ASqAcF?BOGo?', 'M?AAD?ooQWDOD_EG?', 'M?AAD?WoR_AoJ?Ag?',
