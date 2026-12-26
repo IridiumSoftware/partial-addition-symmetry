@@ -1,6 +1,6 @@
 # K3 (C54): refinement isolates the prime 2 (discovery notes, 2026-12-25)
 
-Status: discovery draft. The proof below was checked by hand, step by step and against the code of `scripts/refine.py`, in the session that wrote it up; it has **not** been reviewed (claim-reviewer or human). C54 stays CONJECTURE. Not in the note.
+Status: discovery draft. The proof below was checked by hand, step by step and against the code of `scripts/refine.py`, in the session that wrote it up, and then reviewed (claim-reviewer, 2026-12-25, reviews/2026-12-25-proof-C54.md: sound, six minor findings, fixed here and in the C54 row). Human read pending. C54 stays CONJECTURE until an integration session. Not in the note.
 
 ## Statement
 
@@ -50,9 +50,9 @@ and 2U_2(k) − 2U_q(k) ≥ t²/2 + t > 0, since n − s = t ≥ 1. This contrad
 ## Where the hypotheses are used
 
 - **q odd**, twice. Step 3: r ≢ −r, which gives the factor 1/2 in T_q. Step 4: q^k | 2a iff q^k | a. For q = 2 both fail, as they must.
-- **E finite.** `refine` is defined only for finite E. In the proof, finiteness makes n, s, t, A and U finite, so that s < n and the subtraction n − s make sense. Nothing is claimed for infinite E, and nothing about a truncation transfers to the infinite set.
-- **E nonempty.** 2 ∈ P(E), and t ≥ 1.
-- **The doubles a + a are in the structure.** Without the pairs a = b, the difference 2U_2(k) − 2U_q(k) would be t² − T_q − t, which can be 0 (t = 1, T_q = 0; or t = 2, T_q = 2), so this argument would fail for t ≤ 2. The claim itself fails then: for E = {1, 5} with only the triple 1 + 5 = 6, D = {1, 5, 6}, the primes 2 and 3 both divide only 6, and `refine` gives them one colour (run once by hand, not in the test).
+- **E finite.** `refine` is defined only for finite E. Then D and P(E) are finite, so the number of classes is bounded and the loop stops (Step 1). In the proof, finiteness makes n, s, t, A and U finite, so that s < n and the subtraction n − s make sense. Nothing is claimed for infinite E, and nothing about a truncation transfers to the infinite set.
+- **E nonempty.** 2 ∈ P(E); m exists, as a minimum over E (Step 2); and t ≥ 1.
+- **The doubles a + a are in the structure.** Without the pairs a = b, the difference 2U_2(k) − 2U_q(k) would be t² − T_q − t, which can be 0 (t = 1, T_q = 0; or t = 2, T_q = 2), so this argument would fail for t ≤ 2. The claim itself fails then: for E = {1, 5} with only the triple 1 + 5 = 6, D = {1, 5, 6}, and the primes 2 and 3 each divide only 6, once, so they have the same signature in every round and share a colour (by hand; not in the test).
 
 The proof uses only membership in E, the numbers U(d) and the exponents. These reach the primes' colours after two rounds: round 1 puts [d ∈ E] and U(d) into the colour of d, and round 2 puts them into the colours of the primes. So 2 is already isolated after at most two rounds. (By hand; the test looks only at the final colouring.)
 
@@ -76,24 +76,26 @@ In the C60 set, refinement puts the 8 vertex primes, two orbits of H_E, into one
 
 ## Computational check
 
-`test_C54_two_isolated` in `tests/test_claims.py`. A and U are computed directly from E, by listing pairs, not from the colours. 3,164 sets (a few repeat): 10 edge cases, all nonempty subsets of [1, 10], all 1- and 2-subsets of [1, 60], 300 random sets (seed 20261225, some with planted multiples of 2q or scaled by (2q)^m), and the C60 set.
+`test_C54_two_isolated` in `tests/test_claims.py`. A and U are computed directly from E, by listing pairs, not from the colours. 3,164 sets, 3,101 of them distinct: 10 edge cases, all nonempty subsets of [1, 10], all 1- and 2-subsets of [1, 60], 300 random sets (seed 20261225, some with planted multiples of 2q or scaled by (2q)^m), and the C60 set.
 
 - For every odd q ∈ P(E), (A_2, U_2) ≠ (A_q, U_q).
-- Whenever A_2 = A_q, the formula for U_2(m + 1) and the bound for U_q(m + 1) hold. This case occurs 1,533 times: 467 with m = 0, s = 0; 1,031 with m = 0, s > 0; 24 with m > 0, s = 0; 11 with m > 0, s > 0. The bound is attained 463 times.
+- Whenever A_2 = A_q, the formula for U_2(m + 1) and the bound for U_q(m + 1) hold. This case occurs for 1,533 pairs (E, q), counted over the 3,164 sets: 467 with m = 0, s = 0; 1,031 with m = 0, s > 0; 24 with m > 0, s = 0; 11 with m > 0, s > 0. The bound is attained 463 times.
 - `refine.refine` gives 2 a colour that nothing else has.
 - Step 1 against the code: primes with the same stable colour have equal A and U. In 918 of the sets some class has at least two primes, so this is not vacuous.
+
+The test prints these counts but does not assert them. It asserts only that each of the four (m, s) cases, an attained bound and a merged class occur.
 
 These are finite checks of the steps. They do not replace the proof.
 
 ## Not checked
 
-- No independent review, and no Lean version.
+- No human review, and no Lean version.
 - The two-round remark is by hand only.
 - `refine` gets its factorisations from `sympy.factorint`; the statement assumes that they are correct.
 - Nothing about infinite E.
 
 ## Follow-up (not done here)
 
-- claim-reviewer review of this draft. The step to read most closely is Step 1, because it is the only one that depends on the code.
+- Integration: put the proof into the note, and state the refinement rule there first (one addition triple per unordered pair, a = b included; the signature of an element lists the pairs that sum to it). Step 1 needs both, and it is the only step that depends on the code.
 - C56. If C54 is proved, the hypothesis "whenever the stable colouring gives 2 its own colour" in C56 is automatic for finite nonempty E. C56 itself does not follow: its implication S1–S8 ⇒ C46d is still only a sketch in drafts/2026-12-14-pinning.md.
 - drafts/2026-12-14-pinning.md still lists "a proof of K3" under *What was not tried*, and the note (Question 3, What is open (b)) calls C54 a conjecture. Both are left for an integration session after review.
