@@ -1,6 +1,6 @@
 # C56: S1–S8 make refinement separate E (discovery notes, 2026-12-26)
 
-Status: discovery draft, reviewed (claim-reviewer, 2026-12-26; reviews/2026-12-26-proof-C56.md: no error or gap, five minor findings, fixed here). Human read pending. C56 stays CONJECTURE until an integration session puts the proof into the note. This draft replaces, as the place to read the proof, the paragraph *Why "given K3"* and the last column of the Inventory table in drafts/2026-12-14-pinning.md.
+Status: discovery draft, reviewed (claim-reviewer, 2026-12-26; reviews/2026-12-26-proof-C56.md: no error or gap, five minor findings, fixed here). Human read pending. Integrated 2026-12-26: the proof is in the note (Open questions, Question 3, first sub-item, Lemma (doubles) and Proposition (the conditions make refinement separate E)), reviewed there (reviews/2026-12-26-C56-integration.md), and C56 is PROOF. This draft replaces, as the place to read the proof, the paragraph *Why "given K3"* and the last column of the Inventory table in drafts/2026-12-14-pinning.md.
 
 ## Definitions
 
@@ -167,6 +167,8 @@ Also run once in this session, not kept in the repository:
 - The one-off checks above cannot be repeated from the repository.
 
 ## For the integration session
+
+*2026-12-26, integration:* done. The note has the lists read off a stable colour, Lemma D as the Lemma (doubles) with its Corollary, and the invariant with its full induction, inside the proof of the Proposition. The comparison with the code, the test counts and the one-off searches were left out. The note uses other letters: C, C′, X, K, G and N here are Y, Y′, V, Z, J and W there; I, V, L and S here are the divisibility, prime, summand and sum lists there; and it writes "colour of" for χ. The places listed below that are not dated records were updated.
 
 - *What goes into the note.* Lemma D and the invariant with its proof, in Question 3, first sub-item, after the Proposition (refinement isolates 2), which it uses. The definitions of states, keys, rules and runs are already in the note, and so are the data that a round of refinement records. The notation χ, I, V, L, S, the word *alone* and the name C46d for "refinement separates the elements of E" are not.
 - *Hypothesis on 2.* Row C56 used to say "whenever the stable colouring gives the prime 2 its own colour". By C54 this always holds for finite nonempty E, so it was dropped from the Claim cell on 2026-12-26, with the author's approval.

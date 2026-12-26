@@ -101,3 +101,5 @@ These are finite checks of the steps. They do not replace the proof.
 - drafts/2026-12-14-pinning.md still lists "a proof of K3" under *What was not tried*, and the note (Question 3, What is open (b)) calls C54 a conjecture. Both are left for an integration session after review.
 
 *2026-12-25, integration:* the first and third points are done. C56 is unchanged: still a sketch, still CONJECTURE.
+
+*2026-12-26:* C56 is now proved in the note and PROOF (reviews/2026-12-26-C56-integration.md). Its proof uses C54 twice.

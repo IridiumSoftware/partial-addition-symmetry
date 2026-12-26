@@ -189,6 +189,8 @@ Also run once in this session, not kept in the repository:
 
 *2026-12-26, integration:* done, in the .md and in the Claude Doc. The note has the definitions, the statement for S6, S7 and S8, the proof of the invariant, and "S6 contains S1–S5" with its short proof. It writes h_M for δ_M, because the PDF font has no δ. The comparison with the code, the test counts and side claims A and B were left out. C56 is unchanged: still a sketch, still CONJECTURE.
 
+*Later on 2026-12-26:* C56 is now proved in the note too, and PROOF (drafts/2026-12-26-C56-refinement-separates.md; reviews/2026-12-26-C56-integration.md). So what this section says about C56 and its row (a sketch, CONJECTURE, "cited, not proved there") is out of date. The proof of C56 uses the definitions here, not C57.
+
 - *Where the proof goes.* In the note, First observations, directly after the Proposition (sufficient conditions for pinned E) and the paragraph on its instances: a new Proposition (iterated conditions), with the definitions, the statement and the proof of the invariant. Its conditions (1)–(5) are S1–S5. Lemmas 1 and 3, which are all it uses, come before.
 - *Definitions the note lacks.* Marked and unmarked primes and elements; the data δ_M, ε_M and g_M; the three keys; the rules R1–R3; runs and passing; the names S6, S7, S8. The note has F₀, deg and D. If only S8 is wanted, K₈ alone is enough, but the row states all three.
 - *Side claims.* If the note calls the closure "the" closure, it needs side claim A, or it can say "some run ends with F = E", as here. Side claim B is needed only if the note derives S6 and S7 from S8.
