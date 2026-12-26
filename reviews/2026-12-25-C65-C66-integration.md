@@ -252,9 +252,9 @@ The report above is the reviewer's text, unedited. Its quotations are from the t
 
 All note fixes were also made in the Claude Doc. The fixes were not re-read by the reviewer.
 
-## Open: gaps reported, not fixed
+## Gaps: G1 and G2 open, G3 and G4 fixed afterwards
 
 - **G1** (C65): CI does not install nauty, so it skips `test_C65_minimality_nauty`. The test was run locally on 2026-12-25 with nauty installed and passed. CI was not changed, and the draft's "to settle before C65 is raised to COMPUTED" is not met.
 - **G2**: no References entries for Schinzel–Sierpiński, Tinhofer, or Ramana–Scheinerman–Ullman, and no Open checks rows for them.
-- **G3**: the last sentence of the fractional-isomorphism remark also uses a per-vertex form of the equivalence, which the remark does not flag; the remark has no ledger row.
-- **G4**: rows C54, C56 and C57 still say "not in the note", although the note now cites them; paragraph (b) does not give C57's status.
+- **G3**: the last sentence of the fractional-isomorphism remark also uses a per-vertex form of the equivalence, which the remark does not flag; the remark has no ledger row. *Fixed 2026-12-25 at the user's request:* the note now states the per-vertex form, says it is from memory and not checked, and makes the last sentence conditional on it. No ledger row was added, because the remark is not a claim.
+- **G4**: rows C54, C56 and C57 still say "not in the note", although the note now cites them; paragraph (b) does not give C57's status. *Fixed 2026-12-25 at the user's request:* the three rows and the status line of drafts/2026-12-14-pinning.md say that the note cites them, and (b) says that C57 is proved only in a draft. Tiers unchanged. Neither fix was re-read by the reviewer.
