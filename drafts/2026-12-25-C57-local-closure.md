@@ -1,6 +1,6 @@
 # C57 (S6, S7, S8): the local closure pins E (discovery notes, 2026-12-25)
 
-Status: discovery draft, reviewed (claim-reviewer, 2026-12-25; reviews/2026-12-25-proof-C57.md: sound, no error or gap; seven minor findings, handled as described there). Human read pending. It replaces, as the place to read the proof, the paragraphs *S6, the induction*, *S7 and S8* and *S8, draft and code* of drafts/2026-12-14-pinning.md. C57 stays CONJECTURE until an integration session puts the proof into the note.
+Status: discovery draft, reviewed (claim-reviewer, 2026-12-25; reviews/2026-12-25-proof-C57.md: sound, no error or gap; seven minor findings, handled as described there). Human read pending. It replaces, as the place to read the proof, the paragraphs *S6, the induction*, *S7 and S8* and *S8, draft and code* of drafts/2026-12-14-pinning.md. Integrated 2026-12-26: the definitions and the proof are in the note (First observations, Proposition (iterated conditions for pinned E)), reviewed there (reviews/2026-12-26-C57-integration.md), and C57 is PROOF.
 
 ## Definitions
 
@@ -186,6 +186,8 @@ Also run once in this session, not kept in the repository:
 - Nothing about infinite E. A possible follow-up: the invariance arguments (a)–(c) do not obviously need E finite, but deg, the multisets and the closure would have to be redefined. Not done here.
 
 ## For the integration session
+
+*2026-12-26, integration:* done, in the .md and in the Claude Doc. The note has the definitions, the statement for S6, S7 and S8, the proof of the invariant, and "S6 contains S1–S5" with its short proof. It writes h_M for δ_M, because the PDF font has no δ. The comparison with the code, the test counts and side claims A and B were left out. C56 is unchanged: still a sketch, still CONJECTURE.
 
 - *Where the proof goes.* In the note, First observations, directly after the Proposition (sufficient conditions for pinned E) and the paragraph on its instances: a new Proposition (iterated conditions), with the definitions, the statement and the proof of the invariant. Its conditions (1)–(5) are S1–S5. Lemmas 1 and 3, which are all it uses, come before.
 - *Definitions the note lacks.* Marked and unmarked primes and elements; the data δ_M, ε_M and g_M; the three keys; the rules R1–R3; runs and passing; the names S6, S7, S8. The note has F₀, deg and D. If only S8 is wanted, K₈ alone is enough, but the row states all three.

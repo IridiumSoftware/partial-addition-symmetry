@@ -109,6 +109,58 @@ For (5), φ(D) = D, and p divides d exactly when σ(p) divides φ(d), so deg(σ(
 
 The pinning steps in the examples below are instances. The powers of 2 and the even perfect numbers satisfy (1). The sets {1} ∪ {m\_n} and {1} ∪ {f\_n} of A profinite factor satisfy (3) with F₀ = {1}, since v\_2(m\_n + 1) = v\_2(f\_n + 1) = n. So does the set of the Proposition (rigid sets can be arbitrarily thin). The Fibonacci and Lucas numbers satisfy (4), through their recurrences. The instances of (3) and (4) use 1 ∈ E. No condition here is claimed to be necessary: {45, 147} is pinned but fails (2), since both elements are odd with exponents 1 and 2.
 
+These conditions can be iterated: whatever is known to be fixed helps to fix more. The next Proposition does this for finite nonempty E, with D, F₀ and deg(p) as above. It has three versions, called S6, S7 and S8. These are names of conditions, not symmetric groups. The definitions come first. The word *marked* has the meaning given here only in this Proposition, its proof and the remarks on it.
+
+*States.* A state is a pair (M, F), where M is a finite set of primes and F is a subset of E. The primes in M and the elements in F are called *marked*, all other primes and elements of E *unmarked*. The start is the state ({2}, F₀).
+
+*Data.* Fix a state (M, F). For every integer n ≥ 1, define:
+
+- h\_M(n): the family (v\_q(n)) for q ∈ M, together with the multiset of the exponents v\_p(n) over the unmarked primes p dividing n;
+- g\_M(n): the multiset of the pairs (v\_p(n), deg(p)) over the unmarked primes p dividing n;
+- ε\_M(n): the family (v\_q(n)) for q ∈ M, together with g\_M(n) and the information whether n ∈ E.
+
+*Keys.* In the state (M, F), every unmarked a ∈ E has a key, which depends on the version:
+
+- for S6, K₆(a) consists of h\_M(a), the family (h\_M(a + b)) for b ∈ F, and g\_M(a);
+- for S7, K₇(a) consists of the three entries of K₆(a) and the multiset of the h\_M(a + b) over all b ∈ E;
+- for S8, K₈(a) consists of h\_M(a), the family (ε\_M(a + b)) for b ∈ F, g\_M(a), and the multiset of the ε\_M(a + b) over all b ∈ E.
+
+In the last entry of K₇ and K₈, b runs over all of E, marked or not. The term b = a is included, and it contributes the data of 2a.
+
+*Rules.* From the state (M, F), three rules permit marking something new:
+
+- R1 permits marking an unmarked a ∈ E if no other unmarked element of E has the same key;
+- R2 permits marking an unmarked prime p if there is a d, either in F or of the form a + b with a, b ∈ F (a = b allowed), such that p divides d and no other unmarked prime p′ dividing d has v\_(p′)(d) = v\_p(d);
+- R3 permits marking an unmarked a ∈ E if a = b + c with b, c ∈ F, or if a + b = c with b, c ∈ F.
+
+*Runs and passing.* A step chooses one rule and marks one or more things that this rule permits from the current state. A run is a sequence of steps from the start. Only elements of E and primes dividing an element of D can be marked in a step. There are finitely many of these, and each step marks something new, so every run is finite. A run is complete if no rule permits anything new from its last state. E *passes* S6, S7 or S8 if, with the keys of that version, some complete run ends with every element of E marked.
+
+**Proposition (iterated conditions for pinned E).** Let E be finite and nonempty. If E passes S6, S7 or S8, then E is pinned (claim C57).
+
+*Proof.* Fix one of the three versions and let φ = φ\_σ ∈ G\_E. We show by induction on the number of steps that in every state (M, F) of every run, σ(q) = q for all q ∈ M and φ(a) = a for all a ∈ F. This proves the Proposition: if E passes, some run ends with F = E, so φ fixes E pointwise. Throughout we use v\_σ(p)(φ(n)) = v\_p(n), for every prime p and every n ≥ 1.
+
+*Start.* By Lemma 3, which needs E to be nonempty, σ(2) = 2. Also φ(1) = 1 and φ(2^k) = 2^k, so φ fixes F₀ pointwise.
+
+*What the induction hypothesis gives.* Assume the statement for the state (M, F).
+
+- (a) *φ permutes what is unmarked.* σ is a permutation of P that fixes M pointwise, so it permutes the unmarked primes. By Lemma 1, φ(E) = E, and φ is injective, so φ is a bijection of E. It fixes F pointwise, so it maps E ∖ F onto itself.
+- (b) *φ preserves deg and membership in E.* By Lemma 1, φ(E) = E and φ is additive on E, so φ(E + E) = E + E and φ(D) = D. A prime p divides d ∈ D exactly when σ(p) divides φ(d). So φ maps the elements of D divisible by p bijectively onto those divisible by σ(p), and deg(σ(p)) = deg(p). For every n ≥ 1, n ∈ E exactly when φ(n) ∈ E, since φ is a bijection of ℕ⁺ with φ(E) = E.
+- (c) *φ preserves the data.* For every n ≥ 1, h\_M(φ(n)) = h\_M(n), g\_M(φ(n)) = g\_M(n) and ε\_M(φ(n)) = ε\_M(n). For q ∈ M, σ(q) = q, so v\_q(φ(n)) = v\_q(n). By (a), σ maps the unmarked primes dividing n bijectively onto the unmarked primes dividing φ(n), and it keeps exponents. By (b) it keeps deg too, so the multisets agree. Membership in E is (b). Here n need not be fixed by φ, and it need not lie in E or D.
+
+*Rule R1, version S6.* Let a ∈ E be unmarked. By (a), φ(a) is an unmarked element of E, so it has a key. By (c), h\_M(φ(a)) = h\_M(a) and g\_M(φ(a)) = g\_M(a). For b ∈ F, φ(b) = b, so φ(a) + b = φ(a) + φ(b) = φ(a + b), and by (c) h\_M(φ(a) + b) = h\_M(a + b). So φ(a) has the same key as a. If no other unmarked element of E has this key, then φ(a) = a.
+
+*Rule R1, versions S7 and S8.* The first three entries of the key agree as before; for S8, use ε\_M in place of h\_M in the second entry. For the last entry, let b be any element of E. It need not be marked, so φ(b) may differ from b. Still φ(a) + φ(b) = φ(a + b), so by (c) the sum φ(a) + φ(b) has the same data as a + b, both for h\_M and for ε\_M. As b runs over E, so does c = φ(b), by (a). So the multiset of the data of φ(a) + c over all c ∈ E equals the multiset of the data of a + b over all b ∈ E. The term b = a corresponds to c = φ(a): 2φ(a) = φ(2a) has the same data as 2a. So φ(a) has the same key as a, and again φ(a) = a if no other unmarked element has this key. Only the multiset is preserved, not the function that sends b to the data of a + b. This is why the last entry is a multiset.
+
+*Rule R2.* Let d ∈ F, or d = a + b with a, b ∈ F. Then φ(d) = d, in the second case because φ(a + b) = φ(a) + φ(b) = a + b. By (a), σ permutes the unmarked primes dividing d, and v\_σ(p)(d) = v\_σ(p)(φ(d)) = v\_p(d). If no other unmarked prime dividing d has the exponent of p, then σ(p) = p.
+
+*Rule R3.* If a = b + c with b, c ∈ F, then φ(a) = φ(b) + φ(c) = b + c = a. If a ∈ E and a + b = c with b, c ∈ F, then c = φ(c) = φ(a) + φ(b) = φ(a) + b, so φ(a) = c − b = a.
+
+*Several marks in one step.* A step may mark several things at once. Each argument above uses only the induction hypothesis for the state (M, F) before the step, never that something else marked in the same step is fixed. So everything marked in the step is fixed, and the statement holds for the next state. ∎
+
+S6 contains the conditions (1)–(5) of the Proposition before it: a finite nonempty E that satisfies one of them passes S6. At the start, the key K₆(a) determines v\_2(a), the sorted list of exponents of the odd primes of a, the family (v\_2(a + b)) for b ∈ F₀, and the multiset in (5). So under (1), (2), (3) or (5), the elements of E ∖ F₀ have pairwise different keys, and one step with R1 marks all of them (if E = F₀, all of E is marked at the start). The two rules in (4) are the two cases of R3, so under (4) R3, applied repeatedly from F₀, marks all of E. In each case, continue until the run is complete; nothing is ever unmarked.
+
+S6, S7 and S8 are not claimed to be necessary for E to be pinned. S7 and S8, and R3 as a separate rule, were added after fitting, that is, after the conditions had been tried on a computed sample of sets. The proof does not depend on how the conditions were found. Nothing is claimed here for infinite E.
+
 **Non-monotonicity.** E ↦ G\_E is not order-reversing. For E = {3}, Lemma 1 forces φ(3) = 3, and the only sum, 6 = 3 + 3, adds nothing beyond Lemma 3; so G\_{3} = Sym(P ∖ {2, 3}). For E = {3, 5}, φ may fix or swap 3 and 5, and the sums 6, 8 and 10 add nothing more, since the swap fixes 8 = 3 + 5. So (3 5) lies in G\_{3,5} but not in G\_{3}, although {3} ⊆ {3, 5}. It does lie in S\_{3}, which drops the condition φ(E) = E; Question 4 is about that gap. On pinned sets, E ↦ G\_E is order-reversing.
 
 **Diagonal symmetry.** Pinned sets give products of symmetric groups, but other sets need not. Take E = {5, 6, 7}. φ must map 6 into E, so it fixes 3. Swapping 5 and 7 is allowed, but it swaps the sums 11 = 5 + 6 and 13 = 6 + 7, so 11 and 13 must swap too. The constrained part is {id, (5 7)(11 13)}: one diagonal swap, not a product of symmetric groups.
@@ -583,7 +635,7 @@ Julia Robinson asked whether successor and coprimality define all of arithmetic.
       *What is open.* Two questions remain.
 
       - (a) Is there an unconditional counterexample to C50? The construction above needs one prime condition for each pair of edges, and this is why it needs H. A proof that avoids H needs a new idea, for example sums that are forced to coincide, or that share primes in a uniform way. An explicit labelling found by a larger search would also settle (a), and so might the second route.
-      - (b) Is there a positive statement for typical E? One direction is to show that sufficient conditions for E to be pinned also make refinement separate the elements of E. For S8, an iterated form of the conditions in First observations, this is claim C56. That S8 is sufficient for E to be pinned is claim C57, proved only in a draft, not in this note. C56 has only a proof sketch, not reviewed. It assumes that refinement gives the prime 2 its own colour, and the Proposition (refinement isolates 2) proves this for every finite nonempty E. So C56 rests on no open conjecture about the prime 2, but it is still unproved, and so (b) is a direction, not a near-theorem. Nothing else above needs that Proposition.
+      - (b) Is there a positive statement for typical E? One direction is to show that sufficient conditions for E to be pinned also make refinement separate the elements of E. For the conditions (1)–(5) and S6–S8 of First observations, this is claim C56. S6–S8 are defined there and proved sufficient for E to be pinned (Proposition, iterated conditions for pinned E; claim C57). C56 has only a proof sketch, not reviewed. It assumes that refinement gives the prime 2 its own colour, and the Proposition (refinement isolates 2) proves this for every finite nonempty E. So C56 rests on no open conjecture about the prime 2, but it is still unproved, and so (b) is a direction, not a near-theorem. Nothing else above needs the Proposition (refinement isolates 2).
 
       *Remark (fractional isomorphism).* For graphs, colour refinement is known to be equivalent to fractional isomorphism (Tinhofer; Ramana, Scheinerman and Ullman; cited from memory). That is a statement about pairs of graphs. The remark needs a form for two vertices of one graph: they share a stable colour exactly when some fractional automorphism has a positive entry at that pair. This form is also from memory and not checked. The refinement used here treats the addition triples as ternary relations, not as vertices of a graph. Carrying either form over to this structure, through the incidence graph with one vertex for each triple, is not checked here. If the form for two vertices carried over, C50 would read: no pinned finite E has a fractional automorphism that mixes two elements of E, that is, one with a positive entry at a pair of different elements of E.
     - **When is H\_E a product of symmetric groups?** By the Proposition (sets that are not pinned), this happens exactly when |ρ(H\_E)| · ∏ |C|! equals the product of |O|! over the orbits O. A criterion fitted to the computation: H\_E acts on E as a Young subgroup; each element of E that H\_E moves has exactly one prime factor that H\_E moves; and each moved prime that divides no element of E has a profile class that is a whole orbit. It matches all 2,920 sets that are not pinned in the search, but it was fitted to those sets, and every product case found has |E| ≤ 3. Does it hold in general? (Conjecture C47.)
