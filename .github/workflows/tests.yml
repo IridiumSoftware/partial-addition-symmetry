@@ -7,6 +7,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: sudo apt-get update && sudo apt-get install -y gap
+      - run: sudo apt-get update && sudo apt-get install -y gap nauty
+      - name: nauty programs are on PATH (without them the C65 minimality test is skipped, not failed)
+        run: which nauty-geng nauty-countg nauty-pickg
       - run: pip install -r requirements.txt
       - run: python -m pytest -q
