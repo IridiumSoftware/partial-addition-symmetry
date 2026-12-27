@@ -2,6 +2,8 @@
 
 Status: run on 2026-12-24; results below. Claim: C66 (CONJECTURE: a conditional proof, assuming H, with a computed certificate; PROOF, conditional on Hypothesis H, since integration). **Integrated into the note 2026-12-25** (Question 3, first sub-item). Code: `scripts/hypH.py`. Output: `results/hypH.json`.
 
+Remark, 2026-12-26: the statement of Hypothesis H below was written from memory. It has now been checked against the primary source (Schinzel–Sierpiński 1958, p. 188, with the correction of 1959) and is equivalent to it: reviews/2026-12-26-C66-hypothesis-H-source.md. Nothing below was changed.
+
 ## Pre-registration (written before the script existed and before any computation)
 
 This section is not edited after its commit. Later sections may only add to it.
