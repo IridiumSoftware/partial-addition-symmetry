@@ -23,7 +23,7 @@ pip install -r requirements.txt
 python -m pytest -q
 ```
 
-The GAP cross-check (`test_C16_C17_gap_cross_check`) needs `gap` on PATH, with the smallgrp package for `IdGroup`. Without it the test is skipped, not failed. Install it with `brew install gap` on macOS or `sudo apt-get install gap` on Ubuntu. CI (`.github/workflows/tests.yml`) installs GAP and runs the full suite on every push and pull request.
+The GAP cross-check (`test_C16_C17_gap_cross_check`) needs `gap` on PATH, with the smallgrp package for `IdGroup`. Without it the test is skipped, not failed. Install it with `brew install gap` on macOS or `sudo apt-get install gap` on Ubuntu. The C65 minimality test (`test_C65_minimality_nauty`) needs nauty (`geng`, `countg`, `pickg`) in the same way: `brew install nauty` or `sudo apt-get install nauty`. CI (`.github/workflows/tests.yml`) installs GAP and nauty and runs the full suite on every push and pull request.
 
 ## Before sharing with colleagues
 
