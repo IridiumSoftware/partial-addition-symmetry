@@ -93,7 +93,7 @@ When E is pinned, ρ is trivial, and (1) with Lemma 4 gives Lemma 5: P ∖ P(E) 
 
 *Proof.* ρ is well defined, because φ(E) = E by Lemma 1 and φ is injective, and it is a homomorphism. For (1), if φ\_σ fixes E pointwise, it fixes E + E too, so it fixes D. As in Lemma 5, σ then preserves every profile, so σ and σ⁻¹ map each class into itself. Conversely, let σ be the identity off P(E) and map each class onto itself. Then φ\_σ fixes D pointwise, so it maps E onto E and is additive on E. It lies in G\_E by Lemma 1, and in H\_E because it fixes P ∖ P(E). (2) is the first isomorphism theorem, and (3) holds because each Sym(C) lies in H\_E. For (4), Lemma 4 gives G\_E = H\_E × Sym(P ∖ P(E)), whose second factor fixes D pointwise, so E is pinned exactly when ρ is trivial. If E is pinned, H\_E = ∏ Sym(C), whose orbits are the classes. If not, take φ\_σ ∈ H\_E moving some a ∈ E. By the converse half of (1), σ moves some prime p to a prime with a different profile. Here p lies in P(E), since σ is the identity off P(E). So p and σ(p) share an orbit but not a class, and by (3) the classes strictly refine the orbits. ∎
 
-Whether ρ splits, so that H\_E is a semidirect product, was checked only in two examples: {33, 35}, where (3 5)(7 11) lifts the swap of 33 and 35, and the Z/6 set of the explicit certificates.
+Whether ρ splits, so that H\_E is a semidirect product, was checked only in two examples: {33, 35}, where (3 5)(7 11) lifts the swap of 33 and 35, and the Z/6 set of the explicit certificates (Appendix A).
 
 ### Monotonicity and transfer
 
@@ -238,65 +238,13 @@ Since n − s = t, the difference 2U\_2(k) − 2U\_q(k) is at least t²/2 + t > 
 
 The proof uses that q is odd twice: for r ≢ −r in Step 3, and for the doubles in Step 4. It needs the doubles: without them the difference would be t² − T\_q − t, which the bound on T\_q does not make positive when t ≤ 2. It does not separate two odd primes. For these, both sides have only the upper bound of Step 3, and in the counterexample of Part B eight odd primes in two orbits share one class.
 
-*Lists read off a stable colour.* The next Lemma and Proposition show that the conditions of Certificates for pinned sets make refinement separate the elements of E. From here to the end of the paragraph after their proofs, *colour* means stable colour, and a class is a set of all vertices of one colour. A vertex is *alone in its class* if no other vertex has its colour. Every colour refines a starting colour, so a class consists of primes only, of elements of E only, or of elements of D outside E only. By stability, two vertices of the same colour have the same lists, in the following sense:
-
-- for a prime p, the *divisibility list*: the multiset of pairs (colour of d, v\_p(d)) over the d ∈ D that p divides;
-- for d ∈ D, the *prime list*: the multiset of pairs (colour of p, v\_p(d)) over the primes p dividing d;
-- for a ∈ E, the *summand list*: the multiset that contains the pair (colour of b, colour of a + b) once for each b ∈ E with b ≠ a, and the pair (colour of a, colour of 2a) twice, because the triple (a, a, 2a) is listed twice for a;
-- for d ∈ D, the *sum list*: the multiset of unordered pairs {colour of a, colour of b} over the unordered pairs {a, b} from E, a = b allowed, with a + b = d.
-
-**Lemma (doubles).** Let E be finite and nonempty. If a, a′ ∈ E have the same colour, then 2a and 2a′ have the same colour. In particular, 2a ∈ E if and only if 2a′ ∈ E.
-
-*Proof.* Let Y be the class of a, and Y′ the class of 2a. Then Y ⊆ E and Y′ ⊆ D. For a finite nonempty set V of positive integers, let J(V) be its geometric mean, so that J(V)^(|V|) is the product of the elements of V.
-
-*Step 1: geometric means of classes.* Let V ⊆ D be a class, and let Z be a class of primes. For d ∈ V, let s\_Z(V) be the sum of v\_p(d) over p ∈ Z. It does not depend on the choice of d ∈ V, because the prime list does not. For p ∈ Z, let w\_Z(V) be the sum of v\_p(d) over d ∈ V. It does not depend on the choice of p ∈ Z, because the divisibility list does not. Adding up v\_p(d) over all p ∈ Z and d ∈ V in both orders gives |Z| · w\_Z(V) = |V| · s\_Z(V). Every prime dividing an element of V lies in P(E), so it lies in one of the classes Z. In the product of the elements of V, each p ∈ Z has exponent w\_Z(V), so the primes of Z contribute the factor J(Z)^(|Z| · w\_Z(V)) = J(Z)^(|V| · s\_Z(V)). Taking the root of order |V|, we see that J(V) is the product of J(Z)^(s\_Z(V)) over all classes Z of primes.
-
-*Step 2: J(Y′) = 2 · J(Y).* By the Proposition (refinement isolates 2), {2} is a class. The numbers v\_p(2a) and v\_p(a) agree for p ≠ 2, and v\_2(2a) = v\_2(a) + 1. Since a ∈ Y and 2a ∈ Y′, this gives s\_Z(Y′) = s\_Z(Y) for every class Z of primes other than {2}. For Z = {2} it gives s\_Z(Y′) = s\_Z(Y) + 1. Now apply Step 1 to Y and to Y′.
-
-*Step 3: a sum of two elements of Y that lies in Y′ is a double.* Let W be the set of unordered pairs {b, b′} with b, b′ ∈ Y, b = b′ allowed, and b + b′ ∈ Y′. It contains {a, a}, so it is not empty. We compute two products over W.
-
-- *The sums.* By stability, the sum list of d contains the pair {colour of a, colour of a} equally often for every d ∈ Y′, say t times. So every d ∈ Y′ is the sum of exactly t pairs in W. Hence |W| = t · |Y′|, and the product of b + b′ over the pairs in W is J(Y′)^(t · |Y′|) = J(Y′)^(|W|).
-- *The summands.* By stability, the summand list of b contains the pair (colour of a, colour of 2a) equally often for every b ∈ Y, say k times. A pair {b, b′} ∈ W with b ≠ b′ gives one such entry to b and one to b′. A pair {b, b} ∈ W gives two to b, because (b, b, 2b) is listed twice. So in the product of b · b′ over the pairs in W, every b ∈ Y occurs exactly k times as a factor. Counting factors gives 2 · |W| = k · |Y|, and the product is J(Y)^(k · |Y|) = J(Y)^(2 · |W|).
-
-For positive numbers, (b + b′)² ≥ 4 · b · b′, with equality only if b = b′. Multiplying over W gives J(Y′)^(2 · |W|) ≥ 4^(|W|) · J(Y)^(2 · |W|). By Step 2 the two sides are equal. All factors are positive, so equality holds for each pair in W. So b = b′ for every pair in W.
-
-*Step 4: conclusion.* The summand list of a contains the pair (colour of a, colour of 2a). So the summand list of a′ contains it too, and there is a b ∈ Y with a′ + b ∈ Y′. Since a′ ∈ Y, the pair {a′, b} lies in W, so b = a′ by Step 3, and 2a′ ∈ Y′. The last sentence of the Lemma holds because a class lies inside E or outside it. ∎
-
-**Corollary.** If a, a′ ∈ E have the same colour, then the multiset of pairs (colour of b, colour of a + b) over all b ∈ E equals the multiset of pairs (colour of b, colour of a′ + b) over all b ∈ E. Here b = a on the left and b = a′ on the right are counted once.
-
-*Proof.* These multisets are the summand lists of a and a′ with one copy of (colour of a, colour of 2a) and one copy of (colour of a′, colour of 2a′) removed. The two lists are equal by stability, and the two removed pairs are equal by the Lemma (doubles). ∎
-
 **Proposition (the conditions make refinement separate E).** Let E be finite and nonempty. If E satisfies one of the conditions (1)–(5) of the Proposition (sufficient conditions for pinned E), or passes S6, S7 or S8, then refinement separates the elements of E: each of them is alone in its class (claim C56).
 
-*Proof.* States, data, keys, rules and runs are those defined before the Proposition (iterated conditions for pinned E). A set that satisfies one of (1)–(5) passes S6, as shown after the proof of that Proposition. So it is enough to treat S6, S7 and S8. Fix one of these versions. We show by induction on the number of steps that in every state (M, F) of every run, every prime in M and every element of F is alone in its class. This proves the Proposition: if E passes, some run ends with F = E. Every marked prime lies in P(E), so it has a colour: 2 ∈ P(E), and R2 only marks primes that divide an element of D.
-
-*Start.* The prime 2 is alone in its class by the Proposition (refinement isolates 2). If 1 ∈ E, then 1 is the only element of D with an empty prime list, so it is alone. If 2^k ∈ E with k ≥ 1, its prime list has the single entry (colour of the prime 2, k). An element d ∈ D of the same colour has the same prime list. Since the prime 2 is alone, it is the only prime dividing d, with exponent k, so d = 2^k.
-
-*What a colour determines.* Assume the statement for the state (M, F).
-
-- (a) *The data.* If n, n′ ∈ D have the same colour, then h\_M(n) = h\_M(n′), g\_M(n) = g\_M(n′) and ε\_M(n) = ε\_M(n′). Indeed, n and n′ have the same prime list. Each q ∈ M is alone, so v\_q(n) is the exponent in the entry of this list with the colour of q, and it is 0 if there is no such entry. The other entries are those of the unmarked primes dividing n, and their exponents form the multiset in h\_M(n). For p ∈ P(E), deg(p) is the number of entries in the divisibility list of p, so the colour of p determines it. Replacing the colour of p by deg(p) in these other entries gives g\_M(n). Whether n ∈ E is determined by the colour of n.
-- (b) *Sums with a marked summand.* If a, a′ ∈ E are unmarked and have the same colour, and b ∈ F, then a + b and a′ + b have the same colour. Indeed, b ≠ a, and b is alone. So the summand list of a contains exactly one entry with the colour of b in first place, namely (colour of b, colour of a + b). The same holds for a′, and the two lists are equal.
-- (c) *Sums of two marked elements.* If a, b ∈ F, a = b allowed, then d = a + b is alone. Indeed, let d′ ∈ D have the colour of d. The sum list of d contains {colour of a, colour of b}, so the sum list of d′ contains it too. Hence d′ is a sum of two elements of E with these colours. As a and b are alone, these elements are a and b, and d′ = d.
-
-*Rule R1.* Let R1 permit marking a, and let a′ have the same colour as a. Then a′ ∈ E. If a′ were in F, it would be alone, so a = a′ would be marked, but a is unmarked. So a′ is unmarked and has a key. We show that it is the key of a.
-
-- By (a), h\_M(a) = h\_M(a′) and g\_M(a) = g\_M(a′).
-- For b ∈ F, a + b and a′ + b have the same colour by (b). So by (a) they have the same h\_M and the same ε\_M.
-- For S7 and S8, the last entry of the key runs over all b ∈ E. By the Corollary, the multiset of the colours of a + b over all b ∈ E equals that of the colours of a′ + b. By (a), the colour of a sum determines its h\_M and its ε\_M. So the last entries of the two keys are equal.
-
-No other unmarked element of E has the key of a, so a′ = a. Hence a is alone.
-
-*Rule R2.* Let R2 permit marking p, with d as in the rule. Then d is alone: by the induction hypothesis if d ∈ F, and by (c) if d = a + b with a, b ∈ F. Let p′ have the same colour as p. Then p′ is a prime in P(E). It is unmarked, since otherwise it would be alone and equal to p, which is unmarked. The divisibility list of p contains (colour of d, v\_p(d)), so that of p′ contains it too. As d is alone, p′ divides d and v\_(p′)(d) = v\_p(d). By the condition in R2, p′ = p. Hence p is alone.
-
-*Rule R3.* In the first case, a = b + c with b, c ∈ F, and a is alone by (c). In the second case, a + b = c with b, c ∈ F, and b ≠ a because a is unmarked. Let a′ have the same colour as a. The summand list of a contains (colour of b, colour of c), so that of a′ contains it too. As b and c are alone, a′ + b = c. So a′ = c − b = a, and a is alone.
-
-*Several marks in one step.* A step may mark several things at once. Each argument above uses only the statement for the state (M, F) before the step, never that something else marked in the same step is alone. So everything marked in the step is alone in its class, and the statement holds for the next state. ∎
-
-The proof uses the Proposition (refinement isolates 2) twice: at the start, and in Step 2 of the Lemma (doubles). The proof applies the Lemma, through the Corollary, to S7 and S8, but only S8 needs it, because its key records whether 2a ∈ E. The key of S6 does not involve 2a. In S7, h\_M(2a) is h\_M(a) with v\_2 raised by 1, since 2 ∈ M. So by (a) in the proof the colour of a already determines it, and one copy of it can be removed from the data given by the summand list. The proof does not use claim C57 (that passing S6, S7 or S8 pins E), Conjecture C50, or that E is pinned. No converse is claimed: refinement may separate the elements of a set that satisfies none of these conditions.
+The proof is in Appendix C. Here *alone in its class* means that no other vertex has the same stable colour. No converse is claimed: refinement may separate the elements of a set that satisfies none of these conditions.
 
 ### Natural families
 
-G\_E is trivial for the Fibonacci numbers (claim C11), the Lucas numbers (C30), the odd primes (C12) and the squares (C31), with proofs below. By transfer from results on additive uniqueness it is also trivial for the primes, the triangular numbers and the primes minus 1, and again for the squares (C13; sources in the table of Examples). For the primes and the squares up to N, every prime in reach is already fixed (C29, C31).
+G\_E is trivial for the Fibonacci numbers (claim C11), the Lucas numbers (C30), the odd primes (C12) and the squares (C31), with proofs below. By transfer from results on additive uniqueness it is also trivial for the primes, the triangular numbers and the primes minus 1, and again for the squares (C13; sources in the table of Appendix A). For the primes and the squares up to N, every prime in reach is already fixed (C29, C31).
 
 **Fibonacci numbers.** φ(1) = 1, and F\_(n+1) = F\_n + F\_(n−1) gives φ(F\_n) = F\_n by induction. Every prime divides some Fibonacci number (2 ∣ F\_3, 5 ∣ F\_5, and p ∣ F\_(p − (5/p)) otherwise), so no prime is free. Primes in one class share a rank of apparition z.
 
@@ -394,7 +342,7 @@ Let φ ∈ H\_E. It permutes E, so φ(q\_s) = q\_π(s) for a permutation π of S
 
 *Step 3.* By Frucht (1939), every finite group is Aut(X) for some finite graph X. ∎
 
-**A second proof, without Green and Tao.** Step 1 needs a long progression of primes, which is where Green and Tao enter. A different construction needs only primes that satisfy a system of linear equations of complexity 1, the case the circle method handles (Green and Tao 2010, §1). For |Γ| = 1 or 2 take E = {3} or {3, 5} (Explicit certificates, below); let Γ have order n ≥ 3. Fix a bijection i from Γ ∖ {1} to {1, …, n − 1}, and distinct primes ℓ\_g ≥ 5, one for each g ∈ Γ. For u ≠ v put D\_uv = ℓ\_u^i(u⁻¹v) · ℓ\_v^i(v⁻¹u). Suppose there are primes p\_g and c\_uv with
+**A second proof, without Green and Tao.** Step 1 needs a long progression of primes, which is where Green and Tao enter. A different construction needs only primes that satisfy a system of linear equations of complexity 1, the case the circle method handles (Green and Tao 2010, §1). For |Γ| = 1 or 2 take E = {3} or {3, 5} (Explicit certificates, Appendix A); let Γ have order n ≥ 3. Fix a bijection i from Γ ∖ {1} to {1, …, n − 1}, and distinct primes ℓ\_g ≥ 5, one for each g ∈ Γ. For u ≠ v put D\_uv = ℓ\_u^i(u⁻¹v) · ℓ\_v^i(v⁻¹u). Suppose there are primes p\_g and c\_uv with
 
 p\_u + p\_v = 2 · D\_uv · c\_uv for all u ≠ v,
 
@@ -424,57 +372,7 @@ The proof uses three results as black boxes.
 
 *Idea.* E = {e\_1, …, e\_m} ∪ {f\_1, f\_2, …}. The e\_i are primes that Γ permutes. The f\_n are composite and fixed, and they reach every prime. Each mixed sum is f\_n + e\_i = d·r\_(n,i), with d fixed and r\_(n,i) a new prime, so φ can permute the r\_(n,i) along with the e\_i. Asking for m such primes in a fixed pattern, infinitely often, is a demand of the kind made in Dickson's conjecture. Maynard's theorem meets it, but does not let us choose the pattern.
 
-*Step 1: a pattern that survives every congruence.* Let k be as in Maynard's theorem (necessarily k ≥ m), and let T = {2·k!·4^j : 1 ≤ j ≤ k}. The sums t + t′ with t ≤ t′ in T are distinct, so no t ∈ T is the midpoint of two other elements of T.
-
-A *state* is a pair (u, W) with W ≥ 1, u ≥ 0 and gcd(u + t, W) = 1 for all t ∈ T. It *extends* (u₀, W₀) if W₀ ∣ W and u ≡ u₀ mod W₀. An m-subset I of T is *dead* at (u, W) if only finitely many g ≡ u mod W have g + t prime for all t ∈ I, and *alive* otherwise. A dead set stays dead at every extension. There are finitely many m-subsets, so some state (u, W) has the most dead ones. Fix it. Every extension of it has the same dead sets.
-
-Some m-subset I is alive at (u, W). The forms Wn + u + t, for t ∈ T, are admissible: at p ∣ W none vanishes, and at p ∤ W they have at most k roots mod p, and only one if p ≤ k, since then p ∣ t. Maynard gives infinitely many n with at least m of them prime, and some m-subset recurs. So:
-
-(∗) For every extension (u′, W′) of (u, W), there are infinitely many g ≡ u′ mod W′ with g + t prime for all t ∈ I.
-
-Write I = {t\_1, …, t\_m}.
-
-*Step 2: the primes e\_i.* Choose B such that W ∣ B, every prime p ≤ 4k² + max T divides B, and the valuations v\_p(B), for p ∣ B, are distinct and at least 2. Let X₀ consist of the (t\_i + t\_j)/2 for i ≤ j, all positive integers. Apply Green and Tao to the forms z and a + Bxz (x ∈ X₀) in the variables (a, z), on the cone 0 < a < z. No two are affinely dependent. There is no local obstruction: for p ∣ B take a = z = 1; for p ∤ B take z = 1 and let a avoid |X₀| ≤ m² < p residues. So there are solutions with z > B. Fix one, and put
-
-- d = Bz, so the primes dividing d have distinct valuations in d;
-- q\_x = a + dx for integers x ≥ 0, prime when x ∈ X₀;
-- e\_i = q\_(t\_i), and q\_ij = q\_((t\_i + t\_j)/2) for i < j.
-
-The e\_i and q\_ij are distinct primes. They exceed z, so they do not divide d. Also e\_i + e\_j = 2q\_ij.
-
-*Dictionary.* For g large put f = dg − a. Then f + q\_t = d(g + t) for t ∈ T. Let p ∤ d be prime, so p > 4k² + max T and p ∤ W. Call a residue c mod p *allowed* if c ≢ −q\_t for all t ∈ T. Prescribing f mod a power of p, with an allowed residue mod p, amounts to prescribing g there with g + t ≢ 0 mod p for all t ∈ T. So finitely many such prescriptions, together with g ≡ u mod W, form an extension of (u, W), and (∗) applies. At most k residues mod p are not allowed. The residue 0 is allowed if p divides no q\_t with t ∈ T. It is also allowed at p = q\_ij: q\_t − q\_ij = d(t − (t\_i + t\_j)/2) is not divisible by p, since p ∤ d and 0 < |t − (t\_i + t\_j)/2| < p.
-
-*Step 3: the elements f\_n.* Choose f\_n = d·g\_n − a inductively by (∗), with r\_(n,i) = g\_n + t\_i prime. The *marked* primes are the e\_i, the q\_ij and the r\_(n,i). List all ordered pairs of distinct primes as (p\_j, p′\_j), j ≥ 1. At stage n impose the following, at primes not dividing d.
-
-- (a) *Tag.* For a new prime s\_n, unmarked so far, different from every other prime used at this stage, and dividing no q\_t with t ∈ T: s\_n^(b\_n) ∣ f\_n, where b\_1 = 2, and 2^(b\_n) > f\_(n−1) for n ≥ 2.
-- (b) *Old marked primes.* For each p among the e\_i and q\_ij, fix once an allowed c\_p ≢ 0, and impose f\_n ≡ c\_p mod p. For each p = r\_(l,i) with l < n, fix once an allowed c\_p that is not 0, e\_i, −f\_1, …, −f\_(l−1) mod p, and impose f\_n ≡ c\_p mod p.
-- (c) *Edges.* One exception to (b): for n = 1 and each edge ij of X, q\_ij divides f\_1 exactly once.
-- (d) *Separation.* For n = 2j or 2j + 1, let (p, p′) = (p\_j, p′\_j). If neither divides d or is marked before stage 2j, impose f\_(2j) ≡ c and f\_(2j+1) ≡ −c mod p, with c and −c allowed, and f\_(2j) ≡ f\_(2j+1) ≡ c′ mod p′, with c′ ≢ 0 allowed.
-- (e) *Size.* g\_n is so large that each r\_(n,i) exceeds 2f\_1, …, 2f\_(n−1), d, every 2e\_j, k + n + 2, every prime named in (a)–(d) at stages up to n, and every r\_(l,j) with l < n. Also f\_n > f\_(n−1), and f\_n exceeds every e\_j.
-
-The choices in (b) and (d) exist: p > 4k² leaves enough residues, and for p = r\_(l,i) the bound k + l + 2 in (e) does. Let E = {e\_i} ∪ {f\_n}. Then D consists of the e\_i, 2e\_i, 2q\_ij, f\_n, 2f\_n, d·r\_(n,i), and f\_l + f\_n for l < n.
-
-*Claim.* No marked prime divides any f\_n or f\_l + f\_n with l ≤ n, except that q\_ij divides f\_1 and 2f\_1 exactly once for each edge ij.
-
-*Proof of the claim.* Marked primes are odd, since 2 ∣ d and they do not divide d. Let p be an e\_i or q\_ij. Each f\_n is ≡ c\_p mod p, apart from f\_1 at edges, which is ≡ 0. So f\_l + f\_n is ≡ 2c\_p or c\_p, except for 2f\_1 at edges. Now let p = r\_(l,i). For n > l, f\_n ≡ c\_p. For n < l, 0 < f\_n < p. And f\_l = d·r\_(l,i) − e\_i ≡ −e\_i. All are nonzero mod p. For sums of two:
-
-- both indices > l: 2c\_p ≢ 0;
-- both < l: the sum is at most 2f\_(l−1) < p, by (e);
-- one > l and one n < l: c\_p + f\_n ≢ 0, by the choice of c\_p;
-- one > l and one = l: c\_p − e\_i ≢ 0;
-- one n < l and one = l: f\_n − e\_i is nonzero, since f\_n > e\_i, and smaller than p;
-- both = l: −2e\_i ≢ 0, since 0 < 2e\_i < p.
-
-*Step 4: Aut(X) acts.* For π ∈ Aut(X), let φ come from the prime permutation sending e\_i to e\_π(i), q\_ij to q\_π(i)π(j) and r\_(n,i) to r\_(n,π(i)), and fixing every other prime. By the claim, and since π preserves edges, φ fixes every f\_n and every f\_l + f\_n. It also fixes 2 and d. So it maps E onto E, and it is additive on E: φ(e\_i + e\_j) = 2q\_π(i)π(j) = e\_π(i) + e\_π(j), and likewise for i = j; φ(f\_n + e\_i) = d·r\_(n,π(i)) = f\_n + e\_π(i); and φ(f\_l + f\_n) = f\_l + f\_n. So Aut(X) embeds in G\_E.
-
-*Step 5: nothing else acts.* Let φ ∈ G\_E, with prime permutation σ.
-
-- *φ fixes each f\_n.* φ maps primes to primes and composites to composites. The f\_n are composite by (a), so φ permutes the f\_n, and it permutes the e\_i, say φ(e\_i) = e\_π(i). φ preserves the largest exponent in a factorization. That exponent is at least b\_n for f\_n, and at most log₂ f\_(n−1) < b\_n for f\_(n−1). So it increases strictly with n, and φ(f\_n) = f\_n.
-- *φ fixes d and its prime factors, and acts on the r\_(n,i) by π.* Applying φ to f\_n + e\_i gives φ(d)·σ(r\_(n,i)) = f\_n + e\_π(i) = d·r\_(n,π(i)). For n large, r\_(n,π(i)) does not divide φ(d), so σ(r\_(n,i)) = r\_(n,π(i)) and φ(d) = d. Then σ(r\_(n,i)) = r\_(n,π(i)) for all n. The primes dividing d have distinct valuations in d, so σ fixes each.
-- *π ∈ Aut(X).* φ fixes 2 by Lemma 3, so e\_i + e\_j = 2q\_ij gives σ(q\_ij) = q\_π(i)π(j). By the claim, q\_ij ∣ f\_1 exactly when ij is an edge, and φ(f\_1) = f\_1.
-- *π determines φ.* Composing with the inverse of the automorphism from Step 4, assume π = id. Then σ fixes every marked prime and every prime dividing d. Let p be any other prime, and suppose p′ = σ(p) ≠ p. Then p′ is also unmarked and does not divide d. Say (p, p′) = (p\_j, p′\_j). By (d), p divides f\_(2j) + f\_(2j+1), while f\_(2j) + f\_(2j+1) ≡ 2c′ ≢ 0 mod p′. But φ fixes f\_(2j) + f\_(2j+1), so p and p′ have the same valuation there, a contradiction.
-
-So G\_E ≅ Aut(X) ≅ Γ. ∎
+The proof is in Appendix C.
 
 E must be infinite here, by Lemma 4. Every nontrivial element of this G\_E moves infinitely many primes, the r\_(n,i).
 
@@ -510,7 +408,7 @@ Let E = {1} ∪ {m\_n}. Take φ ∈ G\_E. By Lemma 1, φ maps E onto E, and φ(1
 
 So p\_k and q\_k have the same profile: valuation 1 at m\_k and 2m\_k, and 0 elsewhere. Any prime with that profile divides m\_k = p\_k q\_k, so {p\_k, q\_k} is exactly one profile class. E is pinned, so Lemma 5 gives the direct factor ∏\_k Sym{p\_k, q\_k} ≅ (Z/2)^ℕ.
 
-The other classes are not controlled. In a computed four-term truncation, extra non-singleton classes appear among the primes of the sums. Separation stages, as in step (d) of the whole-group theorem, control them all.
+The other classes are not controlled. In a computed four-term truncation, extra non-singleton classes appear among the primes of the sums. Separation stages, as in step (d) of the whole-group theorem (Appendix C, Step 3), control them all.
 
 **Theorem (G\_E can be infinite and profinite).** For any sizes c\_1, c\_2, … ≥ 1 there are an infinite set E and disjoint sets C\_k of c\_k odd primes with G\_E = ∏\_k Sym(C\_k), fixing every other prime. With every c\_k = 2, G\_E ≅ (Z/2)^ℕ.
 
@@ -592,7 +490,7 @@ The labelling of the triangle and pentagon is uniform, with e = f = 1.
 
 ### Conjecture C50 under Hypothesis H
 
-*The open case for pinned E.* Conjecture C50: every pinned finite nonempty E is separated by refinement. By the Lemma (refinement on pinned sets), this says exactly that for pinned E the classes on primes are the orbits. The counterexample above is not pinned, so it does not settle this. Under C50, pinning is decided by one refinement run on a structure of size polynomial in |E| and log max E. That is polynomial time given the factorisations of E ∪ (E + E) or a factoring oracle, polynomial in max E for unary input, and polynomial in the binary input length only if factoring is. Pinning of finite E is decidable anyway, by search; what C50 would add is the cost. No pinned set that refinement fails to separate turned up among 35,020 pinned sets of a fitting sample, 3,975 pinned held-out sets B and 360 pinned truncations of held-out set A (claim C50, computation). These are generic sets: their pairwise sums carry primes with irregular exponents, which break refinement’s blind spot. So they test C50 weakly.
+*The open case for pinned E.* Conjecture C50: every pinned finite nonempty E is separated by refinement. By the Lemma (refinement on pinned sets), this says exactly that for pinned E the classes on primes are the orbits. The counterexample above is not pinned, so it does not settle this. Under C50, pinning is decided by one refinement run on a structure of size polynomial in |E| and log max E. That is polynomial time given the factorisations of E ∪ (E + E) or a factoring oracle, polynomial in max E for unary input, and polynomial in the binary input length only if factoring is. Pinning of finite E is decidable anyway, by search; what C50 would add is the cost. No pinned set that refinement fails to separate turned up among 35,020 pinned sets of a fitting sample, 3,975 pinned held-out sets B and 360 pinned truncations of held-out set A (Appendix B; claim C50, computation). These are generic sets: their pairwise sums carry primes with irregular exponents, which break refinement’s blind spot. So they test C50 weakly.
 
 *A route to a pinned counterexample.* Suppose X is also asymmetric, meaning that Aut(X) is trivial. By the Proposition (uniform graph sets), H\_E = 1, so E is pinned (Lemma 4), yet all of E has one colour. So a uniform labelling of a single asymmetric regular graph of degree d ≥ 2 would refute C50. Conjecture C63: every finite d-regular graph, d ≥ 2, without 4-cycles has a uniform labelling. The condition on 4-cycles is necessary (claim C61). If v₁v₂v₃v₄ is a 4-cycle, then {v₁v₂, v₂v₃} and {v₃v₄, v₄v₁} are two different pairs of adjacent edges, and for both the prime q is the odd part of p\_(v₁) + p\_(v₃). So the primes q are not distinct. For a triangle and a 4-cycle, three labellings that are uniform except for these forced coincidences were computed. In each, refinement separates the two components and its classes are the orbits (claim C61, computation).
 
@@ -625,85 +523,6 @@ The 42 pairs {w, x} are all different, because X has no 4-cycle. There are 42 + 
 A second route is also untested. Steps 1 and 2 of the first theorem on finite groups (every finite group occurs), applied to a rigid regular graph, also give a finite E with H\_E = 1. The elements of that E are primes q\_s with the same local data. They are separated only through the midpoint relation q\_s + q\_t = 2q\_((s+t)/2), on which refinement may be blind. These elements are not products over edges, so the obstruction from 4-cycles does not apply to them. The primes are beyond the present solver.
 
 *Remark (fractional isomorphism).* For graphs, colour refinement is known to be equivalent to fractional isomorphism (Ramana, Scheinerman and Ullman 1994, Theorem 2.2, which credits the equivalence to Tinhofer 1986). That is a statement about pairs of graphs. The remark needs a form for two vertices of one graph: they share a stable colour exactly when some fractional automorphism has a positive entry at that pair. This form follows from Theorem 4.1 of Grohe, Kersting, Mladenov and Selman (2014). By that theorem, every equitable partition gives a fractional automorphism that is positive exactly inside its classes, and the positive entries of any fractional automorphism stay inside the classes of some equitable partition. The stable colouring is the coarsest equitable partition. The refinement used here treats the addition triples as ternary relations, not as vertices of a graph. Carrying either form over to this structure, through the incidence graph with one vertex for each triple, is not checked here. If the form for two vertices carried over, C50 would read: no pinned finite E has a fractional automorphism that mixes two elements of E, that is, one with a positive entry at a pair of different elements of E.
-
-**Diagonal symmetry.** Pinned sets give products of symmetric groups, but other sets need not. Take E = {5, 6, 7}. φ must map 6 into E, so it fixes 3. Swapping 5 and 7 is allowed, but it swaps the sums 11 = 5 + 6 and 13 = 6 + 7, so 11 and 13 must swap too. The constrained part is {id, (5 7)(11 13)}: one diagonal swap, not a product of symmetric groups.
-
-An exact computer search over small finite sets found more of these. E = {21, 55} gives the dihedral group of order 8 on {3, 5, 7, 11}. E = {3, 7, 19} gives S₃ acting on two triples at once, {3, 7, 19} and {5, 11, 13}, through the sums 10, 22 and 26.
-
-Some more examples, computed exactly and checked by brute force (claim C43, computation). Classes and orbits of size 1 are omitted.
-
-| E | H\_E | Action on E | Orbits of H\_E on P(E) | Profile classes | Product of symmetric groups |
-| --- | --- | --- | --- | --- | --- |
-| {9, 15, 25} | Z/2 | swaps 9 and 25, fixes 15 | {3, 5} | none | yes |
-| {17, 29, 48} | D₄ | swaps 17 and 29 | {17, 29}, {5, 7, 11, 13} | {5, 13}, {7, 11} | no |
-| {3, 11, 23, 71} | S₄ | S₄ | {3, 11, 23, 71}, {7, 13, 17, 37, 41, 47} | none | no |
-
-{9, 15, 25} has three elements, yet H\_E = Sym{3, 5}. In {17, 29, 48} the kernel of the action on E is Sym{5, 13} × Sym{7, 11}, and the swap of 17 and 29 merges these two classes into one orbit. In {3, 11, 23, 71} the full S₄ on E is coupled to the six primes that the six pairwise sums carry privately. A search over every 2- and 3-element subset of \[1, 60\] and of the odd primes below 100, plus a seeded sample of 4- and 5-element sets (2,920 sets that are not pinned in all), confirmed the Proposition above in every case, and found a product of symmetric groups only for 354 sets, all with |E| ≤ 3 (claim C44, computation).
-
-**Chiral sets and cyclic groups.** Odd order does occur. Read rᵢrⱼ² as an arrow from rᵢ to rⱼ. Then E = {147, 847, 99} = {3·7², 7·11², 11·3²} is a directed triangle on 3, 7 and 11, whose only symmetries are its rotations. A swap such as 3 ↔ 7 sends 147 to 3²·7 = 63, which is not in E.
-
-The sums are 246 = 2·3·41, 994 = 2·7·71 and 946 = 2·11·43. So the rotation 3→7→11 extends by 41→71→43. Each sum has exactly one private prime, which pins it, so the constrained part is exactly Z/3. Other triples work the same way, such as (3, 7, 19) and (3, 11, 19).
-
-A directed 4-cycle gives Z/4 the same way. For 3→7→19→23→3, E = {147, 2527, 10051, 207}. Every pairwise sum has exactly one prime outside the cycle and 2, and the constrained part is exactly Z/4, checked by computer. A directed 5-cycle gives Z/5: for 3→67→271→367→71→3, E = {13467, 4920547, 36500719, 1850047, 639}.
-
-The encoding also explains the earlier examples: {21, 55} = {3·7, 5·11} is two undirected edges, whose symmetry group has order 8. It suggests a Frucht-type statement: every finite group is the constrained part of some finite E. This is proved in Part B.
-
-The obstacle is a kernel effect. When two elements share no prime, their sum usually has several private primes, and two with equal exponents can be swapped freely. Unfiltered tests of directed 4- and 6-cycles gave Z/2 × Z/2 and S₃, not Z/4 and Z/6. The fix is a shape condition. Each sum of neighbouring arrows should be 2^e × (their shared prime) × one new prime, and each other sum 2^f × one new prime, with e and f constant around the cycle. Every 5-cycle found with this shape gave exactly Z/5. The theorem in Part B avoids the problem by taking E inside an arithmetic progression of primes.
-
-**Explicit certificates.** For small groups a computer finds explicit sets of primes. Each H\_E below was computed exactly and checked independently (claims C16, C33–C36).
-
-| Γ | E with H\_E ≅ Γ |
-| --- | --- |
-| Z/2 | {3, 5} |
-| Z/3 | {101, 269, 953, 1021} |
-| Z/4 | {73, 113, 157, 677} |
-| Z/5 | {283, 619, 751, 1051, 1663} |
-| Z/6 | {293, 1433, 1481, 2053, 2081} |
-| S₃ | {3, 7, 19} |
-| D₄ | {13, 31, 61, 103} |
-| A₅ | five primes of up to 46 digits, listed below |
-
-For Z/6, the element of order 2 fixes E: it swaps 17 and 23, the two primes that divide only 293 + 2053 = 2·3·17·23.
-
-Random search finds D₄, Z/3, Z/4 and Z/6, but not Z/5. Suppose φ rotates five elements of E and fixes an odd prime ℓ. Then ℓ divides p + q only when q ≡ −p mod ℓ, so the pairs whose sum ℓ divides form a bipartite graph, and the rotation preserves it. Every nonempty rotation-invariant graph on five points has an odd cycle, so this graph is empty: ℓ divides no sum of two different elements. Hence every odd prime dividing those sums is moved by φ. The same argument with 4 in place of ℓ applies because φ fixes 2: 4 divides p + q only when q ≡ −p mod 4, so it divides none of the sums, and all five elements lie in one class mod 4. The Z/5 set is built to fit: listed in order p₀, …, p₄, every sum is 2 times two primes, and pᵢ + pᵢ₊₁ shares exactly one prime with pᵢ + pᵢ₊₂. That pattern survives the rotation but not the reflection.
-
-A₅ must act on five elements of E, and the same constraint means a single prime's divisibility pattern always has an odd symmetry. Exponents break this. A prime that divides two opposite sums of a 4-cycle once, and the other two twice, has only the Klein four-group as symmetries, and all of those are even. Take one such prime from 5 to 59 for each of the 15 patterns in one A₅-orbit, and require each sum's remaining factor to be prime. That gives H\_E ≅ A₅ for
-
-E = {290759666074276174283792341737892724288909653, 808236296552674905360578854128396602196729997, 1081149025818908335002220333587526417255928617, 1542130429328513025881786787847585599877479733, 1896826763190068095379402200483474939025867029}.
-
-The usual solvers do not finish on this set. Since φ fixes 2, it is determined by where it sends E, and enumerating those images gives exactly 60 elements, in Python and separately in GAP.
-
-The construction of the second proof (Part B) also gives explicit sets: {32164377478001, 136252719920129, 202848083553149} has H\_E ≅ Z/3, and sets of 22 digits give Z/4 and V₄.
-
-### Examples
-
-| E | G\_E | Reason |
-| --- | --- | --- |
-| {3, 5} | Z/2 × Sym(P ∖ {2, 3, 5}) | Lemma 4; the swap fixes 8 = 3 + 5 |
-| {1, …, N} | Sym(primes > 2N) | Lemma 4 |
-| Powers of 2 | Sym(Q′), Q′ = odd primes p with ord\_p(2) odd | Lemma 5 plus lifting the exponent (Part A) |
-| Fibonacci numbers | Trivial | Lemma 5 plus lifting the exponent (Part A) |
-| Even perfect numbers (any nonempty set) | Product of Sym(C) over profile classes; contains (5 13), so ≠ 1 | Euclid–Euler, Lemmas 4 and 5 (below) |
-| Odd primes | Trivial | Chen–Chen Theorem 1 (Part A) |
-| Primes; triangular numbers; primes − 1 | Trivial | Transfer from Spiro; Chung–Phong; Park |
-| Squares | Trivial | Transfer: Chung (1996), Corollary: a completely multiplicative solution has f(q) = ±q for q ≡ 3 mod 4, so the only nonnegative one is the identity; also proved in Part A (Squares up to N) |
-| {1} ∪ {p\_k q\_k} (constructed) | Has a factor (Z/2)^ℕ | Lemma 5 (Part B) |
-| {1} ∪ {f\_n} (constructed) | Exactly ∏\_k Sym(C\_k), e.g. (Z/2)^ℕ: infinite and profinite | Lemma 5 plus separation stages (Part B) |
-
-**Even perfect numbers.** Let E be a nonempty set of even perfect numbers. By the Euclid–Euler theorem, each element is N\_p = 2^(p−1)(2^p − 1) with 2^p − 1 prime. Then p is prime: if p = ab with 1 < a, b, then 2^a − 1 divides 2^p − 1. We show that 5 and 13 lie outside P(E). So (5 13) ∈ G\_E by Lemma 4, and G\_E ≠ 1. Nothing here concerns odd perfect numbers.
-
-*Proof.* Let q be an odd prime and m = ord\_q(2). For p ≥ 2 the exponents p − 1 and p are nonnegative, and 2^k mod q depends only on k mod m. So N\_p mod q depends only on p mod m. Every prime p either divides m or lies in a class r mod m with gcd(r, m) = 1.
-
-- *q = 5, m = 4.* p = 2 gives 6 ≡ 1. p ≡ 1 mod 4 gives 1 · 1 = 1. p ≡ 3 mod 4 gives 4 · 7 = 28 ≡ 3. So every N\_p mod 5 lies in R₅ = {1, 3}. The sums 2, 4 and 6 ≡ 1 are nonzero.
-- *q = 13, m = 12.* p = 2 gives 6, and p = 3 gives 28 ≡ 2. The classes 1, 5, 7 and 11 mod 12 give 1 · 1 = 1, 3 · 5 ≡ 2, 12 · 10 ≡ 3 and 10 · 6 ≡ 8. So R₁₃ = {1, 2, 3, 6, 8}, and −R₁₃ = {5, 7, 10, 11, 12} does not meet it.
-
-In both cases 0 ∉ R and R ∩ (−R) = ∅. So q divides no element of E and no sum a + b with a, b ∈ E, the case a = b included. ∎
-
-The proof uses only that p is prime, not which primes are Mersenne exponents. It does need p prime: the composite exponent p = 4 gives 120 ≡ 0 mod 5.
-
-E is pinned. Every φ ∈ G\_E fixes 2 (Lemma 3), so it preserves 2-adic valuations. Distinct elements of E have distinct valuations v\_2(N\_p) = p − 1. Since φ(E) = E (Lemma 1), φ fixes each element of E. So Lemma 5 applies: G\_E is the product of Sym(C) over the profile classes, and 5 and 13 lie in the class of primes that divide no element of D.
-
-For the 52 known even perfect numbers, a computation over the primes 3 ≤ q ≤ 20000 finds 471 primes in P(E). Among these, the profile classes with more than one element are 25 pairs and one triple, {1511, 2711, 6691}. A class may also contain primes above 20000, so these are only the parts of the classes below 20000. Still, H\_E contains a subgroup isomorphic to (Z/2)^25 × S₃.
 
 ## Related work
 
@@ -794,6 +613,227 @@ As of 7 December 2026, three checks behind statements in this note are still ope
 | G\_E is new, and so is reading the bases theorem as a statement about G\_E; the arithmetic behind it is known | Related work | zbMATH searched (no prior study found); support-problem papers checked; MathSciNet not searched |
 | The theorem that every finite group occurs is new | First observations (Theorem) | Searched zbMATH, arXiv and the web (not found); MathSciNet not checked |
 | The theorem that every finite group is a whole G\_E is new | First observations (second Theorem) | Searched zbMATH, arXiv and the web (not found); MathSciNet not checked |
+
+## Appendix A: Examples
+
+### Table
+
+| E | G\_E | Reason |
+| --- | --- | --- |
+| {3, 5} | Z/2 × Sym(P ∖ {2, 3, 5}) | Lemma 4; the swap fixes 8 = 3 + 5 |
+| {1, …, N} | Sym(primes > 2N) | Lemma 4 |
+| Powers of 2 | Sym(Q′), Q′ = odd primes p with ord\_p(2) odd | Lemma 5 plus lifting the exponent (Part A) |
+| Fibonacci numbers | Trivial | Lemma 5 plus lifting the exponent (Part A) |
+| Even perfect numbers (any nonempty set) | Product of Sym(C) over profile classes; contains (5 13), so ≠ 1 | Euclid–Euler, Lemmas 4 and 5 (below) |
+| Odd primes | Trivial | Chen–Chen Theorem 1 (Part A) |
+| Primes; triangular numbers; primes − 1 | Trivial | Transfer from Spiro; Chung–Phong; Park |
+| Squares | Trivial | Transfer: Chung (1996), Corollary: a completely multiplicative solution has f(q) = ±q for q ≡ 3 mod 4, so the only nonnegative one is the identity; also proved in Part A (Squares up to N) |
+| {1} ∪ {p\_k q\_k} (constructed) | Has a factor (Z/2)^ℕ | Lemma 5 (Part B) |
+| {1} ∪ {f\_n} (constructed) | Exactly ∏\_k Sym(C\_k), e.g. (Z/2)^ℕ: infinite and profinite | Lemma 5 plus separation stages (Part B) |
+
+### Diagonal symmetry
+
+**Diagonal symmetry.** Pinned sets give products of symmetric groups, but other sets need not. Take E = {5, 6, 7}. φ must map 6 into E, so it fixes 3. Swapping 5 and 7 is allowed, but it swaps the sums 11 = 5 + 6 and 13 = 6 + 7, so 11 and 13 must swap too. The constrained part is {id, (5 7)(11 13)}: one diagonal swap, not a product of symmetric groups.
+
+An exact computer search over small finite sets found more of these. E = {21, 55} gives the dihedral group of order 8 on {3, 5, 7, 11}. E = {3, 7, 19} gives S₃ acting on two triples at once, {3, 7, 19} and {5, 11, 13}, through the sums 10, 22 and 26.
+
+Some more examples, computed exactly and checked by brute force (claim C43, computation). Classes and orbits of size 1 are omitted.
+
+| E | H\_E | Action on E | Orbits of H\_E on P(E) | Profile classes | Product of symmetric groups |
+| --- | --- | --- | --- | --- | --- |
+| {9, 15, 25} | Z/2 | swaps 9 and 25, fixes 15 | {3, 5} | none | yes |
+| {17, 29, 48} | D₄ | swaps 17 and 29 | {17, 29}, {5, 7, 11, 13} | {5, 13}, {7, 11} | no |
+| {3, 11, 23, 71} | S₄ | S₄ | {3, 11, 23, 71}, {7, 13, 17, 37, 41, 47} | none | no |
+
+{9, 15, 25} has three elements, yet H\_E = Sym{3, 5}. In {17, 29, 48} the kernel of the action on E is Sym{5, 13} × Sym{7, 11}, and the swap of 17 and 29 merges these two classes into one orbit. In {3, 11, 23, 71} the full S₄ on E is coupled to the six primes that the six pairwise sums carry privately.
+
+### Chiral sets and cyclic groups
+
+**Chiral sets and cyclic groups.** Odd order does occur. Read rᵢrⱼ² as an arrow from rᵢ to rⱼ. Then E = {147, 847, 99} = {3·7², 7·11², 11·3²} is a directed triangle on 3, 7 and 11, whose only symmetries are its rotations. A swap such as 3 ↔ 7 sends 147 to 3²·7 = 63, which is not in E.
+
+The sums are 246 = 2·3·41, 994 = 2·7·71 and 946 = 2·11·43. So the rotation 3→7→11 extends by 41→71→43. Each sum has exactly one private prime, which pins it, so the constrained part is exactly Z/3. Other triples work the same way, such as (3, 7, 19) and (3, 11, 19).
+
+A directed 4-cycle gives Z/4 the same way. For 3→7→19→23→3, E = {147, 2527, 10051, 207}. Every pairwise sum has exactly one prime outside the cycle and 2, and the constrained part is exactly Z/4, checked by computer. A directed 5-cycle gives Z/5: for 3→67→271→367→71→3, E = {13467, 4920547, 36500719, 1850047, 639}.
+
+The encoding also explains the earlier examples: {21, 55} = {3·7, 5·11} is two undirected edges, whose symmetry group has order 8. It suggests a Frucht-type statement: every finite group is the constrained part of some finite E. This is proved in Part B.
+
+The obstacle is a kernel effect. When two elements share no prime, their sum usually has several private primes, and two with equal exponents can be swapped freely. Unfiltered tests of directed 4- and 6-cycles gave Z/2 × Z/2 and S₃, not Z/4 and Z/6. The fix is a shape condition. Each sum of neighbouring arrows should be 2^e × (their shared prime) × one new prime, and each other sum 2^f × one new prime, with e and f constant around the cycle. Every 5-cycle found with this shape gave exactly Z/5. The theorem in Part B avoids the problem by taking E inside an arithmetic progression of primes.
+
+### Explicit certificates
+
+**Explicit certificates.** For small groups a computer finds explicit sets of primes. Each H\_E below was computed exactly and checked independently (claims C16, C33–C36).
+
+| Γ | E with H\_E ≅ Γ |
+| --- | --- |
+| Z/2 | {3, 5} |
+| Z/3 | {101, 269, 953, 1021} |
+| Z/4 | {73, 113, 157, 677} |
+| Z/5 | {283, 619, 751, 1051, 1663} |
+| Z/6 | {293, 1433, 1481, 2053, 2081} |
+| S₃ | {3, 7, 19} |
+| D₄ | {13, 31, 61, 103} |
+| A₅ | five primes of up to 46 digits, listed below |
+
+For Z/6, the element of order 2 fixes E: it swaps 17 and 23, the two primes that divide only 293 + 2053 = 2·3·17·23.
+
+Random search finds D₄, Z/3, Z/4 and Z/6, but not Z/5. Suppose φ rotates five elements of E and fixes an odd prime ℓ. Then ℓ divides p + q only when q ≡ −p mod ℓ, so the pairs whose sum ℓ divides form a bipartite graph, and the rotation preserves it. Every nonempty rotation-invariant graph on five points has an odd cycle, so this graph is empty: ℓ divides no sum of two different elements. Hence every odd prime dividing those sums is moved by φ. The same argument with 4 in place of ℓ applies because φ fixes 2: 4 divides p + q only when q ≡ −p mod 4, so it divides none of the sums, and all five elements lie in one class mod 4. The Z/5 set is built to fit: listed in order p₀, …, p₄, every sum is 2 times two primes, and pᵢ + pᵢ₊₁ shares exactly one prime with pᵢ + pᵢ₊₂. That pattern survives the rotation but not the reflection.
+
+A₅ must act on five elements of E, and the same constraint means a single prime's divisibility pattern always has an odd symmetry. Exponents break this. A prime that divides two opposite sums of a 4-cycle once, and the other two twice, has only the Klein four-group as symmetries, and all of those are even. Take one such prime from 5 to 59 for each of the 15 patterns in one A₅-orbit, and require each sum's remaining factor to be prime. That gives H\_E ≅ A₅ for
+
+E = {290759666074276174283792341737892724288909653, 808236296552674905360578854128396602196729997, 1081149025818908335002220333587526417255928617, 1542130429328513025881786787847585599877479733, 1896826763190068095379402200483474939025867029}.
+
+The usual solvers do not finish on this set. Since φ fixes 2, it is determined by where it sends E, and enumerating those images gives exactly 60 elements, in Python and separately in GAP.
+
+The construction of the second proof (Part B) also gives explicit sets: {32164377478001, 136252719920129, 202848083553149} has H\_E ≅ Z/3, and sets of 22 digits give Z/4 and V₄.
+
+### Even perfect numbers
+
+**Even perfect numbers.** Let E be a nonempty set of even perfect numbers. By the Euclid–Euler theorem, each element is N\_p = 2^(p−1)(2^p − 1) with 2^p − 1 prime. Then p is prime: if p = ab with 1 < a, b, then 2^a − 1 divides 2^p − 1. We show that 5 and 13 lie outside P(E). So (5 13) ∈ G\_E by Lemma 4, and G\_E ≠ 1. Nothing here concerns odd perfect numbers.
+
+*Proof.* Let q be an odd prime and m = ord\_q(2). For p ≥ 2 the exponents p − 1 and p are nonnegative, and 2^k mod q depends only on k mod m. So N\_p mod q depends only on p mod m. Every prime p either divides m or lies in a class r mod m with gcd(r, m) = 1.
+
+- *q = 5, m = 4.* p = 2 gives 6 ≡ 1. p ≡ 1 mod 4 gives 1 · 1 = 1. p ≡ 3 mod 4 gives 4 · 7 = 28 ≡ 3. So every N\_p mod 5 lies in R₅ = {1, 3}. The sums 2, 4 and 6 ≡ 1 are nonzero.
+- *q = 13, m = 12.* p = 2 gives 6, and p = 3 gives 28 ≡ 2. The classes 1, 5, 7 and 11 mod 12 give 1 · 1 = 1, 3 · 5 ≡ 2, 12 · 10 ≡ 3 and 10 · 6 ≡ 8. So R₁₃ = {1, 2, 3, 6, 8}, and −R₁₃ = {5, 7, 10, 11, 12} does not meet it.
+
+In both cases 0 ∉ R and R ∩ (−R) = ∅. So q divides no element of E and no sum a + b with a, b ∈ E, the case a = b included. ∎
+
+The proof uses only that p is prime, not which primes are Mersenne exponents. It does need p prime: the composite exponent p = 4 gives 120 ≡ 0 mod 5.
+
+E is pinned. Every φ ∈ G\_E fixes 2 (Lemma 3), so it preserves 2-adic valuations. Distinct elements of E have distinct valuations v\_2(N\_p) = p − 1. Since φ(E) = E (Lemma 1), φ fixes each element of E. So Lemma 5 applies: G\_E is the product of Sym(C) over the profile classes, and 5 and 13 lie in the class of primes that divide no element of D.
+
+For the 52 known even perfect numbers, a computation over the primes 3 ≤ q ≤ 20000 finds 471 primes in P(E). Among these, the profile classes with more than one element are 25 pairs and one triple, {1511, 2711, 6691}. A class may also contain primes above 20000, so these are only the parts of the classes below 20000. Still, H\_E contains a subgroup isomorphic to (Z/2)^25 × S₃.
+
+For larger primes a one-sided residue test gives partial information: 632 primes q < 2·10⁶ with ord\_q(2) ≤ 20000 divide no element of D for any set E of even perfect numbers (claim C39, computation).
+
+## Appendix B: Computations
+
+Everything here concerns finite sets or truncations. The results are exact for the sets named, and they say nothing about other sets. They are sanity checks for the proofs, not part of them. S1–S8 are the conditions of Certificates for pinned sets.
+
+**Small sets (claims C43, C44, computation).** A search over every 2- and 3-element subset of \[1, 60\] and of the odd primes below 100, plus a seeded sample of 4- and 5-element sets (2,920 sets that are not pinned in all), confirmed the Proposition (sets that are not pinned) in every case, and found a product of symmetric groups only for 354 sets, all with |E| ≤ 3. In every set of the search the refinement classes were the orbits. The examples of claim C43 are in Appendix A, Diagonal symmetry.
+
+**Fitting set (claim C49, computation).** The exhaustive part of that search has 37,610 sets, of which 35,020 are pinned. S6 certifies 33,104 of the pinned sets, S7 34,561 and S8 34,988, and no set that is not pinned is certified. So 32 pinned sets fail S8, for example {2, 37, 53}. Refinement separates all 35,020. S7 and S8 were added after this sample had been tried.
+
+**Held-out set B (claim C53, computation).** Of 4,000 distinct random 4- and 5-element subsets of \[1, 1000\], 3,975 are pinned. Refinement separates every one of these and none of the other 25. S6 certifies 3,936 of the pinned sets, and S8 all 3,975.
+
+**Pairs (claim C52, computation).** The Proposition (when a pair is pinned) agrees with the exact answer on the 1,926 pairs of the fitting set, on 4,999 random pairs from \[1, 10⁴\] and on 1,008 pairs of the form {2^k p²q, 2^k p r²}. On 1,011 of the pinned pairs outside the fitting set condition S2 fails, as for {45, 147}.
+
+**Held-out set A: random sets (claim C55, evidence).** For each of the rates p\_n = 1/n², 1/n and n^(−0.75), 30 random sets were truncated at N = 10², 10³, 10⁴ and 10⁵. All 360 truncations are pinned, and S6 certifies each. The number with H\_E = 1, out of 30, is 29 at every N for 1/n², then 28, 24, 19 and 11 for 1/n, and 30 at every N for n^(−0.75). These are results about truncations only. Pinning is not monotone in N (Non-monotonicity), so they settle nothing about the infinite random set of Question 8.
+
+## Appendix C: Long proofs
+
+### Proof of the Theorem (every finite group is a whole G\_E)
+
+The three results used as black boxes, and the idea, are in Part B (Every finite group as G\_E).
+
+*Step 1: a pattern that survives every congruence.* Let k be as in Maynard's theorem (necessarily k ≥ m), and let T = {2·k!·4^j : 1 ≤ j ≤ k}. The sums t + t′ with t ≤ t′ in T are distinct, so no t ∈ T is the midpoint of two other elements of T.
+
+A *state* is a pair (u, W) with W ≥ 1, u ≥ 0 and gcd(u + t, W) = 1 for all t ∈ T. It *extends* (u₀, W₀) if W₀ ∣ W and u ≡ u₀ mod W₀. An m-subset I of T is *dead* at (u, W) if only finitely many g ≡ u mod W have g + t prime for all t ∈ I, and *alive* otherwise. A dead set stays dead at every extension. There are finitely many m-subsets, so some state (u, W) has the most dead ones. Fix it. Every extension of it has the same dead sets.
+
+Some m-subset I is alive at (u, W). The forms Wn + u + t, for t ∈ T, are admissible: at p ∣ W none vanishes, and at p ∤ W they have at most k roots mod p, and only one if p ≤ k, since then p ∣ t. Maynard gives infinitely many n with at least m of them prime, and some m-subset recurs. So:
+
+(∗) For every extension (u′, W′) of (u, W), there are infinitely many g ≡ u′ mod W′ with g + t prime for all t ∈ I.
+
+Write I = {t\_1, …, t\_m}.
+
+*Step 2: the primes e\_i.* Choose B such that W ∣ B, every prime p ≤ 4k² + max T divides B, and the valuations v\_p(B), for p ∣ B, are distinct and at least 2. Let X₀ consist of the (t\_i + t\_j)/2 for i ≤ j, all positive integers. Apply Green and Tao to the forms z and a + Bxz (x ∈ X₀) in the variables (a, z), on the cone 0 < a < z. No two are affinely dependent. There is no local obstruction: for p ∣ B take a = z = 1; for p ∤ B take z = 1 and let a avoid |X₀| ≤ m² < p residues. So there are solutions with z > B. Fix one, and put
+
+- d = Bz, so the primes dividing d have distinct valuations in d;
+- q\_x = a + dx for integers x ≥ 0, prime when x ∈ X₀;
+- e\_i = q\_(t\_i), and q\_ij = q\_((t\_i + t\_j)/2) for i < j.
+
+The e\_i and q\_ij are distinct primes. They exceed z, so they do not divide d. Also e\_i + e\_j = 2q\_ij.
+
+*Dictionary.* For g large put f = dg − a. Then f + q\_t = d(g + t) for t ∈ T. Let p ∤ d be prime, so p > 4k² + max T and p ∤ W. Call a residue c mod p *allowed* if c ≢ −q\_t for all t ∈ T. Prescribing f mod a power of p, with an allowed residue mod p, amounts to prescribing g there with g + t ≢ 0 mod p for all t ∈ T. So finitely many such prescriptions, together with g ≡ u mod W, form an extension of (u, W), and (∗) applies. At most k residues mod p are not allowed. The residue 0 is allowed if p divides no q\_t with t ∈ T. It is also allowed at p = q\_ij: q\_t − q\_ij = d(t − (t\_i + t\_j)/2) is not divisible by p, since p ∤ d and 0 < |t − (t\_i + t\_j)/2| < p.
+
+*Step 3: the elements f\_n.* Choose f\_n = d·g\_n − a inductively by (∗), with r\_(n,i) = g\_n + t\_i prime. The *marked* primes are the e\_i, the q\_ij and the r\_(n,i). List all ordered pairs of distinct primes as (p\_j, p′\_j), j ≥ 1. At stage n impose the following, at primes not dividing d.
+
+- (a) *Tag.* For a new prime s\_n, unmarked so far, different from every other prime used at this stage, and dividing no q\_t with t ∈ T: s\_n^(b\_n) ∣ f\_n, where b\_1 = 2, and 2^(b\_n) > f\_(n−1) for n ≥ 2.
+- (b) *Old marked primes.* For each p among the e\_i and q\_ij, fix once an allowed c\_p ≢ 0, and impose f\_n ≡ c\_p mod p. For each p = r\_(l,i) with l < n, fix once an allowed c\_p that is not 0, e\_i, −f\_1, …, −f\_(l−1) mod p, and impose f\_n ≡ c\_p mod p.
+- (c) *Edges.* One exception to (b): for n = 1 and each edge ij of X, q\_ij divides f\_1 exactly once.
+- (d) *Separation.* For n = 2j or 2j + 1, let (p, p′) = (p\_j, p′\_j). If neither divides d or is marked before stage 2j, impose f\_(2j) ≡ c and f\_(2j+1) ≡ −c mod p, with c and −c allowed, and f\_(2j) ≡ f\_(2j+1) ≡ c′ mod p′, with c′ ≢ 0 allowed.
+- (e) *Size.* g\_n is so large that each r\_(n,i) exceeds 2f\_1, …, 2f\_(n−1), d, every 2e\_j, k + n + 2, every prime named in (a)–(d) at stages up to n, and every r\_(l,j) with l < n. Also f\_n > f\_(n−1), and f\_n exceeds every e\_j.
+
+The choices in (b) and (d) exist: p > 4k² leaves enough residues, and for p = r\_(l,i) the bound k + l + 2 in (e) does. Let E = {e\_i} ∪ {f\_n}. Then D consists of the e\_i, 2e\_i, 2q\_ij, f\_n, 2f\_n, d·r\_(n,i), and f\_l + f\_n for l < n.
+
+*Claim.* No marked prime divides any f\_n or f\_l + f\_n with l ≤ n, except that q\_ij divides f\_1 and 2f\_1 exactly once for each edge ij.
+
+*Proof of the claim.* Marked primes are odd, since 2 ∣ d and they do not divide d. Let p be an e\_i or q\_ij. Each f\_n is ≡ c\_p mod p, apart from f\_1 at edges, which is ≡ 0. So f\_l + f\_n is ≡ 2c\_p or c\_p, except for 2f\_1 at edges. Now let p = r\_(l,i). For n > l, f\_n ≡ c\_p. For n < l, 0 < f\_n < p. And f\_l = d·r\_(l,i) − e\_i ≡ −e\_i. All are nonzero mod p. For sums of two:
+
+- both indices > l: 2c\_p ≢ 0;
+- both < l: the sum is at most 2f\_(l−1) < p, by (e);
+- one > l and one n < l: c\_p + f\_n ≢ 0, by the choice of c\_p;
+- one > l and one = l: c\_p − e\_i ≢ 0;
+- one n < l and one = l: f\_n − e\_i is nonzero, since f\_n > e\_i, and smaller than p;
+- both = l: −2e\_i ≢ 0, since 0 < 2e\_i < p.
+
+*Step 4: Aut(X) acts.* For π ∈ Aut(X), let φ come from the prime permutation sending e\_i to e\_π(i), q\_ij to q\_π(i)π(j) and r\_(n,i) to r\_(n,π(i)), and fixing every other prime. By the claim, and since π preserves edges, φ fixes every f\_n and every f\_l + f\_n. It also fixes 2 and d. So it maps E onto E, and it is additive on E: φ(e\_i + e\_j) = 2q\_π(i)π(j) = e\_π(i) + e\_π(j), and likewise for i = j; φ(f\_n + e\_i) = d·r\_(n,π(i)) = f\_n + e\_π(i); and φ(f\_l + f\_n) = f\_l + f\_n. So Aut(X) embeds in G\_E.
+
+*Step 5: nothing else acts.* Let φ ∈ G\_E, with prime permutation σ.
+
+- *φ fixes each f\_n.* φ maps primes to primes and composites to composites. The f\_n are composite by (a), so φ permutes the f\_n, and it permutes the e\_i, say φ(e\_i) = e\_π(i). φ preserves the largest exponent in a factorization. That exponent is at least b\_n for f\_n, and at most log₂ f\_(n−1) < b\_n for f\_(n−1). So it increases strictly with n, and φ(f\_n) = f\_n.
+- *φ fixes d and its prime factors, and acts on the r\_(n,i) by π.* Applying φ to f\_n + e\_i gives φ(d)·σ(r\_(n,i)) = f\_n + e\_π(i) = d·r\_(n,π(i)). For n large, r\_(n,π(i)) does not divide φ(d), so σ(r\_(n,i)) = r\_(n,π(i)) and φ(d) = d. Then σ(r\_(n,i)) = r\_(n,π(i)) for all n. The primes dividing d have distinct valuations in d, so σ fixes each.
+- *π ∈ Aut(X).* φ fixes 2 by Lemma 3, so e\_i + e\_j = 2q\_ij gives σ(q\_ij) = q\_π(i)π(j). By the claim, q\_ij ∣ f\_1 exactly when ij is an edge, and φ(f\_1) = f\_1.
+- *π determines φ.* Composing with the inverse of the automorphism from Step 4, assume π = id. Then σ fixes every marked prime and every prime dividing d. Let p be any other prime, and suppose p′ = σ(p) ≠ p. Then p′ is also unmarked and does not divide d. Say (p, p′) = (p\_j, p′\_j). By (d), p divides f\_(2j) + f\_(2j+1), while f\_(2j) + f\_(2j+1) ≡ 2c′ ≢ 0 mod p′. But φ fixes f\_(2j) + f\_(2j+1), so p and p′ have the same valuation there, a contradiction.
+
+So G\_E ≅ Aut(X) ≅ Γ. ∎
+
+### Proof of the Proposition (the conditions make refinement separate E)
+
+*Lists read off a stable colour.* The next Lemma and the Proposition show that the conditions of Certificates for pinned sets make refinement separate the elements of E. From here to the end of the paragraph after their proofs, *colour* means stable colour, and a class is a set of all vertices of one colour. A vertex is *alone in its class* if no other vertex has its colour. Every colour refines a starting colour, so a class consists of primes only, of elements of E only, or of elements of D outside E only. By stability, two vertices of the same colour have the same lists, in the following sense:
+
+- for a prime p, the *divisibility list*: the multiset of pairs (colour of d, v\_p(d)) over the d ∈ D that p divides;
+- for d ∈ D, the *prime list*: the multiset of pairs (colour of p, v\_p(d)) over the primes p dividing d;
+- for a ∈ E, the *summand list*: the multiset that contains the pair (colour of b, colour of a + b) once for each b ∈ E with b ≠ a, and the pair (colour of a, colour of 2a) twice, because the triple (a, a, 2a) is listed twice for a;
+- for d ∈ D, the *sum list*: the multiset of unordered pairs {colour of a, colour of b} over the unordered pairs {a, b} from E, a = b allowed, with a + b = d.
+
+**Lemma (doubles).** Let E be finite and nonempty. If a, a′ ∈ E have the same colour, then 2a and 2a′ have the same colour. In particular, 2a ∈ E if and only if 2a′ ∈ E.
+
+*Proof.* Let Y be the class of a, and Y′ the class of 2a. Then Y ⊆ E and Y′ ⊆ D. For a finite nonempty set V of positive integers, let J(V) be its geometric mean, so that J(V)^(|V|) is the product of the elements of V.
+
+*Step 1: geometric means of classes.* Let V ⊆ D be a class, and let Z be a class of primes. For d ∈ V, let s\_Z(V) be the sum of v\_p(d) over p ∈ Z. It does not depend on the choice of d ∈ V, because the prime list does not. For p ∈ Z, let w\_Z(V) be the sum of v\_p(d) over d ∈ V. It does not depend on the choice of p ∈ Z, because the divisibility list does not. Adding up v\_p(d) over all p ∈ Z and d ∈ V in both orders gives |Z| · w\_Z(V) = |V| · s\_Z(V). Every prime dividing an element of V lies in P(E), so it lies in one of the classes Z. In the product of the elements of V, each p ∈ Z has exponent w\_Z(V), so the primes of Z contribute the factor J(Z)^(|Z| · w\_Z(V)) = J(Z)^(|V| · s\_Z(V)). Taking the root of order |V|, we see that J(V) is the product of J(Z)^(s\_Z(V)) over all classes Z of primes.
+
+*Step 2: J(Y′) = 2 · J(Y).* By the Proposition (refinement isolates 2), {2} is a class. The numbers v\_p(2a) and v\_p(a) agree for p ≠ 2, and v\_2(2a) = v\_2(a) + 1. Since a ∈ Y and 2a ∈ Y′, this gives s\_Z(Y′) = s\_Z(Y) for every class Z of primes other than {2}. For Z = {2} it gives s\_Z(Y′) = s\_Z(Y) + 1. Now apply Step 1 to Y and to Y′.
+
+*Step 3: a sum of two elements of Y that lies in Y′ is a double.* Let W be the set of unordered pairs {b, b′} with b, b′ ∈ Y, b = b′ allowed, and b + b′ ∈ Y′. It contains {a, a}, so it is not empty. We compute two products over W.
+
+- *The sums.* By stability, the sum list of d contains the pair {colour of a, colour of a} equally often for every d ∈ Y′, say t times. So every d ∈ Y′ is the sum of exactly t pairs in W. Hence |W| = t · |Y′|, and the product of b + b′ over the pairs in W is J(Y′)^(t · |Y′|) = J(Y′)^(|W|).
+- *The summands.* By stability, the summand list of b contains the pair (colour of a, colour of 2a) equally often for every b ∈ Y, say k times. A pair {b, b′} ∈ W with b ≠ b′ gives one such entry to b and one to b′. A pair {b, b} ∈ W gives two to b, because (b, b, 2b) is listed twice. So in the product of b · b′ over the pairs in W, every b ∈ Y occurs exactly k times as a factor. Counting factors gives 2 · |W| = k · |Y|, and the product is J(Y)^(k · |Y|) = J(Y)^(2 · |W|).
+
+For positive numbers, (b + b′)² ≥ 4 · b · b′, with equality only if b = b′. Multiplying over W gives J(Y′)^(2 · |W|) ≥ 4^(|W|) · J(Y)^(2 · |W|). By Step 2 the two sides are equal. All factors are positive, so equality holds for each pair in W. So b = b′ for every pair in W.
+
+*Step 4: conclusion.* The summand list of a contains the pair (colour of a, colour of 2a). So the summand list of a′ contains it too, and there is a b ∈ Y with a′ + b ∈ Y′. Since a′ ∈ Y, the pair {a′, b} lies in W, so b = a′ by Step 3, and 2a′ ∈ Y′. The last sentence of the Lemma holds because a class lies inside E or outside it. ∎
+
+**Corollary.** If a, a′ ∈ E have the same colour, then the multiset of pairs (colour of b, colour of a + b) over all b ∈ E equals the multiset of pairs (colour of b, colour of a′ + b) over all b ∈ E. Here b = a on the left and b = a′ on the right are counted once.
+
+*Proof.* These multisets are the summand lists of a and a′ with one copy of (colour of a, colour of 2a) and one copy of (colour of a′, colour of 2a′) removed. The two lists are equal by stability, and the two removed pairs are equal by the Lemma (doubles). ∎
+
+**Proof of the Proposition (the conditions make refinement separate E).** The statement is in Part A (Refinement on certified sets).
+
+*Proof.* States, data, keys, rules and runs are those defined before the Proposition (iterated conditions for pinned E). A set that satisfies one of (1)–(5) passes S6, as shown after the proof of that Proposition. So it is enough to treat S6, S7 and S8. Fix one of these versions. We show by induction on the number of steps that in every state (M, F) of every run, every prime in M and every element of F is alone in its class. This proves the Proposition: if E passes, some run ends with F = E. Every marked prime lies in P(E), so it has a colour: 2 ∈ P(E), and R2 only marks primes that divide an element of D.
+
+*Start.* The prime 2 is alone in its class by the Proposition (refinement isolates 2). If 1 ∈ E, then 1 is the only element of D with an empty prime list, so it is alone. If 2^k ∈ E with k ≥ 1, its prime list has the single entry (colour of the prime 2, k). An element d ∈ D of the same colour has the same prime list. Since the prime 2 is alone, it is the only prime dividing d, with exponent k, so d = 2^k.
+
+*What a colour determines.* Assume the statement for the state (M, F).
+
+- (a) *The data.* If n, n′ ∈ D have the same colour, then h\_M(n) = h\_M(n′), g\_M(n) = g\_M(n′) and ε\_M(n) = ε\_M(n′). Indeed, n and n′ have the same prime list. Each q ∈ M is alone, so v\_q(n) is the exponent in the entry of this list with the colour of q, and it is 0 if there is no such entry. The other entries are those of the unmarked primes dividing n, and their exponents form the multiset in h\_M(n). For p ∈ P(E), deg(p) is the number of entries in the divisibility list of p, so the colour of p determines it. Replacing the colour of p by deg(p) in these other entries gives g\_M(n). Whether n ∈ E is determined by the colour of n.
+- (b) *Sums with a marked summand.* If a, a′ ∈ E are unmarked and have the same colour, and b ∈ F, then a + b and a′ + b have the same colour. Indeed, b ≠ a, and b is alone. So the summand list of a contains exactly one entry with the colour of b in first place, namely (colour of b, colour of a + b). The same holds for a′, and the two lists are equal.
+- (c) *Sums of two marked elements.* If a, b ∈ F, a = b allowed, then d = a + b is alone. Indeed, let d′ ∈ D have the colour of d. The sum list of d contains {colour of a, colour of b}, so the sum list of d′ contains it too. Hence d′ is a sum of two elements of E with these colours. As a and b are alone, these elements are a and b, and d′ = d.
+
+*Rule R1.* Let R1 permit marking a, and let a′ have the same colour as a. Then a′ ∈ E. If a′ were in F, it would be alone, so a = a′ would be marked, but a is unmarked. So a′ is unmarked and has a key. We show that it is the key of a.
+
+- By (a), h\_M(a) = h\_M(a′) and g\_M(a) = g\_M(a′).
+- For b ∈ F, a + b and a′ + b have the same colour by (b). So by (a) they have the same h\_M and the same ε\_M.
+- For S7 and S8, the last entry of the key runs over all b ∈ E. By the Corollary, the multiset of the colours of a + b over all b ∈ E equals that of the colours of a′ + b. By (a), the colour of a sum determines its h\_M and its ε\_M. So the last entries of the two keys are equal.
+
+No other unmarked element of E has the key of a, so a′ = a. Hence a is alone.
+
+*Rule R2.* Let R2 permit marking p, with d as in the rule. Then d is alone: by the induction hypothesis if d ∈ F, and by (c) if d = a + b with a, b ∈ F. Let p′ have the same colour as p. Then p′ is a prime in P(E). It is unmarked, since otherwise it would be alone and equal to p, which is unmarked. The divisibility list of p contains (colour of d, v\_p(d)), so that of p′ contains it too. As d is alone, p′ divides d and v\_(p′)(d) = v\_p(d). By the condition in R2, p′ = p. Hence p is alone.
+
+*Rule R3.* In the first case, a = b + c with b, c ∈ F, and a is alone by (c). In the second case, a + b = c with b, c ∈ F, and b ≠ a because a is unmarked. Let a′ have the same colour as a. The summand list of a contains (colour of b, colour of c), so that of a′ contains it too. As b and c are alone, a′ + b = c. So a′ = c − b = a, and a is alone.
+
+*Several marks in one step.* A step may mark several things at once. Each argument above uses only the statement for the state (M, F) before the step, never that something else marked in the same step is alone. So everything marked in the step is alone in its class, and the statement holds for the next state. ∎
+
+The proof uses the Proposition (refinement isolates 2) twice: at the start, and in Step 2 of the Lemma (doubles). The proof applies the Lemma, through the Corollary, to S7 and S8, but only S8 needs it, because its key records whether 2a ∈ E. The key of S6 does not involve 2a. In S7, h\_M(2a) is h\_M(a) with v\_2 raised by 1, since 2 ∈ M. So by (a) in the proof the colour of a already determines it, and one copy of it can be removed from the data given by the summand list. The proof does not use claim C57 (that passing S6, S7 or S8 pins E), Conjecture C50, or that E is pinned. No converse is claimed: refinement may separate the elements of a set that satisfies none of these conditions.
 
 ## References
 
