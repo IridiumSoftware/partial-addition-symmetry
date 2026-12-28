@@ -20,7 +20,9 @@ This note tracks two thresholds: where symmetry dies, and where decidability die
 
 **A handle on wildness.** Defining addition forces rigidity, but rigidity does not force defining addition. Maurin's structure (ℕ⁺, ·, <\_P) is rigid, yet its theory is decidable; Robinson's (ℕ, ·, S) is rigid and undecidable. G\_E measures the first threshold exactly. The family (ℕ, ·, R\_E) is therefore a laboratory for asking where the second threshold falls, and why the two come apart.
 
-## Setup
+## Setup and vocabulary
+
+### Definitions
 
 The objects are the groups G\_E, defined as automorphism groups so that they are genuinely groups. Write ℕ⁺ for the positive integers and P for the primes.
 
@@ -32,6 +34,26 @@ R_E = \{\, (a,\, b,\, a+b) \;:\; a, b \in E \,\}
 
 Define G\_E = Aut(ℕ⁺, ·, R\_E), viewed as a subgroup of Sym(P). Also write S\_E for the set of automorphisms φ satisfying φ(a+b) = φ(a) + φ(b) for all a, b ∈ E.
 
+### Glossary
+
+Some terms are defined where they are first needed; this list collects them, with standard names where there are any.
+
+- **D, P(E), in reach.** D = E ∪ (E + E), and P(E) is the set of primes dividing some element of D (Lemma 4). These primes are *in reach*. E is *covering* if every prime is in reach.
+- **Constrained part.** H\_E, the part of G\_E that fixes every prime outside P(E) (Lemma 4).
+- **Rigid.** E is rigid if G\_E is trivial. In the language of distinguishing group actions: R\_E distinguishes Sym(P), that is, only the identity of Sym(P) preserves R\_E.
+- **Pinned.** E is pinned if every φ ∈ G\_E fixes each element of E (Lemma 5). A rigid set is pinned; a pinned set need not be rigid.
+- **Certified, S1–S8.** S1–S5 are the conditions (1)–(5) of the Proposition (sufficient conditions for pinned E), and S6–S8 are its iterated versions. A finite nonempty E is certified if one of them holds. These are names of conditions, not symmetric groups.
+- **Colour refinement, or 1-WL.** The procedure of the section Colour refinement (`refine.refine` in the repository). It runs on a structure with ternary addition triples, not on a plain graph, so results about 1-WL on graphs do not carry over without a check.
+- **Separates, exact.** Refinement *separates* E if each element of E gets its own stable colour. It is *exact* if its classes on primes are the orbits of H\_E on P(E).
+- **Conjecture C50 (K1).** Refinement separates every pinned finite nonempty E.
+- **Distinguishing cost.** An informal name for the trade-off between the size of E and the symmetry it leaves.
+
+## Structure
+
+This section holds what both parts use: how G\_E splits, what pinning means, and what colour refinement always gets right. Most of it is elementary, and the literature search behind this note did not turn it up. Most statements were sanity-checked by computer on small cases.
+
+### Basic lemmas
+
 **Lemma 1 (characterization).** For every E, φ ∈ G\_E if and only if φ(E) = E and φ is additive on E. So G\_E = {φ ∈ S\_E : φ(E) = E}; in particular G\_∅ = Sym(P).
 
 *Proof.* E is the set of first coordinates of R\_E, so an automorphism preserves E, and it is additive on E by definition. Conversely, if φ(E) = E and φ is additive on E, write a = φ(a′), b = φ(b′); then φ(a′ + b′) = a + b, so φ⁻¹ is additive on E too. ∎
@@ -41,10 +63,6 @@ Define G\_E = Aut(ℕ⁺, ·, R\_E), viewed as a subgroup of Sym(P). Also write 
 *Proof.* φ\_σ(n) depends only on σ at the primes dividing n. Each condition in Lemma 1 therefore involves finitely many values of σ or σ⁻¹, so G\_E is an intersection of clopen sets. ∎
 
 **Why the relation, not the equation.** The number-theory literature uses the functional equation alone, without φ(E) = E. The sets S\_E need not be closed under composition, so they are not groups in general. They still matter here because G\_F ⊆ S\_E whenever E ⊆ F.
-
-## First observations
-
-Most of these are elementary, and the literature search behind this note did not turn them up. The two theorems on finite groups are not elementary: they use deep results on primes and build on known constructions (see there). Most were sanity-checked by computer on small cases.
 
 **Lemma 3 (2 is always pinned).** If E is nonempty, every φ ∈ S\_E fixes 2.
 
@@ -62,6 +80,8 @@ So any finite E leaves infinitely many primes free, and G\_E contains a copy of 
 
 For pinned E this gives a clean trichotomy. G\_E is trivial when profiles separate all primes. It is profinite when every class is finite. Otherwise it contains Sym(C) for an infinite class C.
 
+### Sets that are not pinned
+
 **Proposition (sets that are not pinned).** Let ρ: H\_E → Sym(E) restrict φ to E. Write each φ ∈ H\_E as φ\_σ, with σ the identity off P(E) (Lemma 4), and take the profile classes inside P(E). Then:
 
 1. ker ρ is the product of Sym(C) over the profile classes C, so H\_E is an extension of this product by the permutation group it induces on E;
@@ -74,6 +94,37 @@ When E is pinned, ρ is trivial, and (1) with Lemma 4 gives Lemma 5: P ∖ P(E) 
 *Proof.* ρ is well defined, because φ(E) = E by Lemma 1 and φ is injective, and it is a homomorphism. For (1), if φ\_σ fixes E pointwise, it fixes E + E too, so it fixes D. As in Lemma 5, σ then preserves every profile, so σ and σ⁻¹ map each class into itself. Conversely, let σ be the identity off P(E) and map each class onto itself. Then φ\_σ fixes D pointwise, so it maps E onto E and is additive on E. It lies in G\_E by Lemma 1, and in H\_E because it fixes P ∖ P(E). (2) is the first isomorphism theorem, and (3) holds because each Sym(C) lies in H\_E. For (4), Lemma 4 gives G\_E = H\_E × Sym(P ∖ P(E)), whose second factor fixes D pointwise, so E is pinned exactly when ρ is trivial. If E is pinned, H\_E = ∏ Sym(C), whose orbits are the classes. If not, take φ\_σ ∈ H\_E moving some a ∈ E. By the converse half of (1), σ moves some prime p to a prime with a different profile. Here p lies in P(E), since σ is the identity off P(E). So p and σ(p) share an orbit but not a class, and by (3) the classes strictly refine the orbits. ∎
 
 Whether ρ splits, so that H\_E is a semidirect product, was checked only in two examples: {33, 35}, where (3 5)(7 11) lifts the swap of 33 and 35, and the Z/6 set of the explicit certificates.
+
+### Monotonicity and transfer
+
+**Non-monotonicity.** E ↦ G\_E is not order-reversing. For E = {3}, Lemma 1 forces φ(3) = 3, and the only sum, 6 = 3 + 3, adds nothing beyond Lemma 3; so G\_{3} = Sym(P ∖ {2, 3}). For E = {3, 5}, φ may fix or swap 3 and 5, and the sums 6, 8 and 10 add nothing more, since the swap fixes 8 = 3 + 5. So (3 5) lies in G\_{3,5} but not in G\_{3}, although {3} ⊆ {3, 5}. It does lie in S\_{3}, which drops the condition φ(E) = E; Question 4 is about that gap. On pinned sets, E ↦ G\_E is order-reversing.
+
+**Transfer.** Call E an additive uniqueness (AU) set for a class 𝓕 of functions if the identity is the only f ∈ 𝓕 with f(a + b) = f(a) + f(b) for all a, b ∈ E. If E is AU for a class containing every φ\_σ, then G\_F is trivial for every F ⊇ E, because G\_F ⊆ S\_F ⊆ S\_E = {id}. Only two-term results transfer this way. A k-additive uniqueness result for k ≥ 3 says nothing about R\_E, which records only two-term sums.
+
+### Colour refinement
+
+**Does colour refinement find the orbits?** For finite E, colour refinement on the coloured structure defined next stops at a stable colouring. Its classes on primes always contain whole orbits of H\_E. Are they exactly the orbits, so that the orbits are computable without search even when H\_E is not a product of symmetric groups? Not always. They are in every set of the search over small sets (claim C44, computation), but a set of eight products is a counterexample (claim C60, computation; see Question 3). So Conjecture C46, which said they always are, is false. Two parts of it are proved and still stand. With the Lemma (refinement on pinned sets) below, they leave exactly one open case for pinned E, Conjecture C50.
+
+*The refinement rule.* The vertices are the primes in P(E) and the elements of D. A prime that is also an element of D gives two different vertices, one of each kind. There is one addition triple (a, b, a + b) for each unordered pair {a, b} from E, with a = b allowed. At the start there are three colours: one for the primes, one for the elements of E and one for the elements of D outside E. In each round, every vertex gets a new colour, which records its old colour and the following data, all in the old colours:
+
+- for a prime p, the multiset of pairs (colour of d, v\_p(d)) over the d ∈ D that p divides;
+- for d ∈ D, the multiset of pairs (colour of p, v\_p(d)) over the primes p dividing d;
+- for d ∈ D, the multiset of pairs (colour of the other summand, colour of the sum) over the triples in which d is a summand, where the triple (d, d, 2d) is listed twice, once for each place of d;
+- for d ∈ D, the multiset of unordered pairs {colour of a, colour of b} over the triples with a + b = d.
+
+Two vertices get the same new colour exactly when all of this agrees, so each round refines the one before. The process stops when a round leaves the number of classes unchanged. The partition is then unchanged too. So two vertices with the same final colour have the same data in terms of the final classes. This is what “by stability” means below.
+
+*Proved: the orbits refine the refinement classes.* Every φ ∈ H\_E preserves the graph. It permutes D and P(E) (Lemma 4), keeps membership in E (Lemma 1), keeps exponent labels, since v\_σ(p)(φ(d)) = v\_p(d), and maps addition triples to addition triples, since φ(a + b) = φ(a) + φ(b). Each round of refinement applies one rule to every vertex, so by induction every round’s colouring is constant on orbits. Each round refines the one before, so the process stops, and each orbit lies in one stable class. The same holds for every φ ∈ G\_E, not only H\_E. By Lemma 4, φ is an element of H\_E times a permutation of P ∖ P(E), and that permutation fixes P(E) and every element of D.
+
+*Proved: if refinement separates the elements of E, it is exact and E is pinned.* Suppose each element of E has its own stable colour. Every φ ∈ G\_E maps E onto E (Lemma 1) and keeps colours, so it fixes each element of E: E is pinned. Elements of D outside E are told apart from E by membership. Two of them have disjoint sets of representing pairs {a, b} ⊆ E, so by stability their colours differ, and D is discrete. By stability again, two primes of one colour have the same multiset of pairs (d, v\_p(d)), that is, the same profile. So refinement classes ⊆ profile classes ⊆ orbits ⊆ refinement classes, the middle step by part (3) of the Proposition (sets that are not pinned). All three partitions of P(E) coincide.
+
+**Lemma (refinement on pinned sets).** Let E be finite, nonempty and pinned. Then refinement separates the elements of E if and only if its classes on primes are the orbits of H\_E on P(E).
+
+*Proof.* (⇒) This is the second proved part above, which does not use that E is pinned. (⇐) Assume the classes on primes are the orbits. Since E is pinned, the orbits are the profile classes (Proposition, sets that are not pinned, part (4)). So each colour class K of primes lies in one profile class, and this inclusion is all that is used. Every coloured prime lies in P(E), since the graph’s primes are those dividing an element of D. Let a ∈ E. Since a ∈ D, the profiles record v\_p(a), so v\_p(a) is the same for all p ∈ K; call it e\_K(a). Each K is finite, because P(E) is. Now suppose a, b ∈ E have the same stable colour. By stability they have the same multiset of pairs (colour of p, v\_p) over the primes dividing them. The last round compares the colours of the round before, but the two partitions are the same, so the classes K are too. If e\_K(a) > 0, the pair (K, e\_K(a)) occurs exactly |K| times in the multiset of a, and otherwise not at all; the same holds for b. So e\_K(a) = e\_K(b) for every K, and a = ∏\_K (∏K)^(e\_K(a)) = b. ∎
+
+## First observations
+
+Most of these are elementary, and the literature search behind this note did not turn them up. The two theorems on finite groups are not elementary: they use deep results on primes and build on known constructions (see there). Most were sanity-checked by computer on small cases.
 
 **Proposition (when a pair is pinned).** Let E = {a, b} with a ≠ b. For x ≠ y let T(x, y) be the set of odd primes p with (v\_p(a), v\_p(b)) = (x, y). Then E is not pinned if and only if v\_2(a) = v\_2(b) and |T(x, y)| = |T(y, x)| for all x ≠ y.
 
@@ -160,8 +211,6 @@ In the last entry of K₇ and K₈, b runs over all of E, marked or not. The ter
 S6 contains the conditions (1)–(5) of the Proposition before it: a finite nonempty E that satisfies one of them passes S6. At the start, the key K₆(a) determines v\_2(a), the sorted list of exponents of the odd primes of a, the family (v\_2(a + b)) for b ∈ F₀, and the multiset in (5). So under (1), (2), (3) or (5), the elements of E ∖ F₀ have pairwise different keys, and one step with R1 marks all of them (if E = F₀, all of E is marked at the start). The two rules in (4) are the two cases of R3, so under (4) R3, applied repeatedly from F₀, marks all of E. In each case, continue until the run is complete; nothing is ever unmarked.
 
 S6, S7 and S8 are not claimed to be necessary for E to be pinned. S7 and S8, and R3 as a separate rule, were added after fitting, that is, after the conditions had been tried on a computed sample of sets. The proof does not depend on how the conditions were found. Nothing is claimed here for infinite E.
-
-**Non-monotonicity.** E ↦ G\_E is not order-reversing. For E = {3}, Lemma 1 forces φ(3) = 3, and the only sum, 6 = 3 + 3, adds nothing beyond Lemma 3; so G\_{3} = Sym(P ∖ {2, 3}). For E = {3, 5}, φ may fix or swap 3 and 5, and the sums 6, 8 and 10 add nothing more, since the swap fixes 8 = 3 + 5. So (3 5) lies in G\_{3,5} but not in G\_{3}, although {3} ⊆ {3, 5}. It does lie in S\_{3}, which drops the condition φ(E) = E; Question 4 is about that gap. On pinned sets, E ↦ G\_E is order-reversing.
 
 **Diagonal symmetry.** Pinned sets give products of symmetric groups, but other sets need not. Take E = {5, 6, 7}. φ must map 6 into E, so it fixes 3. Swapping 5 and 7 is allowed, but it swaps the sums 11 = 5 + 6 and 13 = 6 + 7, so 11 and 13 must swap too. The constrained part is {id, (5 7)(11 13)}: one diagonal swap, not a product of symmetric groups.
 
@@ -342,8 +391,6 @@ The moduli 2^(n+1), r\_n and r′\_n are pairwise coprime, so the Chinese remain
 
 *Remark.* The powers of 2 and the Fibonacci numbers both grow exponentially, but only the second set is rigid. By the Proposition, rigidity needs no lower bound on the growth of E beyond E being infinite. Thinness does not decide it either way. A set of powers of 2 lies in the monoid generated by 2, so by the Corollary above it is never rigid. For h as above, E = {2^(k\_n) : n ≥ 1} with k\_1 < k\_2 < … and h(2^(k\_n)) ≥ n is just as thin. What decides rigidity, for every E, is whether E is pinned and whether the profiles in D separate the primes: G\_E is trivial exactly when both hold. If both hold, Lemma 5 gives G\_E = 1. If G\_E = 1, E is pinned, and Lemma 5 makes every profile class a singleton.
 
-**Transfer.** Call E an additive uniqueness (AU) set for a class 𝓕 of functions if the identity is the only f ∈ 𝓕 with f(a + b) = f(a) + f(b) for all a, b ∈ E. If E is AU for a class containing every φ\_σ, then G\_F is trivial for every F ⊇ E, because G\_F ⊆ S\_F ⊆ S\_E = {id}. Only two-term results transfer this way. A k-additive uniqueness result for k ≥ 3 says nothing about R\_E, which records only two-term sums.
-
 ### Examples
 
 | E | G\_E | Reason |
@@ -410,7 +457,7 @@ Hence φ fixes every n ≤ K, and by additivity every element of D.
 
 Now let q > K be a prime dividing an element of D. It divides no element of E, so q ∣ a² + b² with a, b ≤ K, and q ∤ ab. So −1 is a square mod q. Since q > K ≥ 1, either q = 2, which φ fixes, or q ≡ 1 mod 4. In the second case, q = x² + y² with x, y ≥ 1 by Fermat's two-square theorem. If q = a² + b², then q ∈ D. Otherwise q ≤ (a² + b²)/2 ≤ K², so x, y < √q ≤ K, and again q ∈ D. Either way φ(q) = q. ∎
 
-Let F be the set of all squares. For every K, G\_F ⊆ S\_E (Setup), so G\_F fixes every prime p ≤ K. So G\_F is trivial, without using Chung's theorem.
+Let F be the set of all squares. For every K, G\_F ⊆ S\_E (Structure, Basic lemmas), so G\_F fixes every prime p ≤ K. So G\_F is trivial, without using Chung's theorem.
 
 **A profinite factor.** Choose distinct odd primes p\_n, q\_n inductively, by Dirichlet's theorem and the Chinese remainder theorem:
 
@@ -541,24 +588,7 @@ Julia Robinson asked whether successor and coprimality define all of arithmetic.
 1. **Triviality criterion.** Call E covering if every prime divides some element of D. By Lemma 4, a trivial G\_E leaves at most one prime uncovered. Answered: for pinned E, covering does not force G\_E to be trivial. The set of the Theorem (A profinite factor), with some c\_k ≥ 2, is pinned and covering and has a non-singleton profile class (Proposition, above). For pinned E, triviality means that profiles separate every pair of primes; covering only gives each prime a nonzero profile. Still open: for which natural families does covering imply separation? Every set inside a finitely generated monoid fails covering (above). The Fibonacci and Lucas numbers satisfy it (Examples). For other Lucas sequences, lifting the exponent suggests covering is the whole story.
 2. **The profinite regime.** Answered: for any sizes c\_k there is an E with G\_E = ∏\_k Sym(C\_k) exactly, so G\_E ≅ (Z/2)^ℕ occurs (Theorem, A profinite factor). Still open: can such an E also leave infinitely many primes free, giving ∏\_k Sym(C\_k) × Sym(ℕ)? The free primes would have to divide no element of D, which the congruence choices there do not control.
 3. **A Galois-style dictionary.** Which closed subgroups of Sym(P) occur as G\_E? Every G\_E is closed (Lemma 2) and, for nonempty E, fixes 2 (Lemma 3), and pinned sets give products of symmetric groups (Lemma 5). Every closed subgroup of Sym(P) is the automorphism group of some structure, so the question is whether partial addition tables are enough. (Z/2)^ℕ alone occurs, on pairs of primes the construction chooses (Theorem, A profinite factor). The test case is every partition of P ∖ {2}, with the classes prescribed in advance. For finite classes, the obstruction is that a prescribed class may divide an earlier element of D. Finite sets already give groups that are not products of symmetric groups (Diagonal symmetry, above). Every finite group occurs as the constrained part H\_E of some finite E (Theorem, above). Frucht-type theorems for general semigroups and semirings are classical (Goralčík–Koubek 1985; Sichler–Trnková 1992); the theorem here realizes each finite group inside Sym(P) by a partial addition table. Every finite group is also the whole of some G\_E, for infinite E (Theorem, above). So every finite group occurs up to isomorphism. Which finite subgroups of Sym(P) occur, as permutation groups, and which infinite closed ones? A true dictionary also needs a correspondence. The relation "φ is additive on the pair (a, b)" gives a Galois connection between sets of pairs and sets of automorphisms. Which of its closed sets are groups, and do they match the realizable G\_E? Two questions about finite E belong here:
-    - **Does colour refinement find the orbits?** For finite E, colour refinement on the coloured graph of the chemistry paragraph (Implications) stops at a stable colouring. Its classes on primes always contain whole orbits of H\_E. Are they exactly the orbits, so that the orbits are computable without search even when H\_E is not a product of symmetric groups? Not always. They are in every set of the search over small sets (claim C44, computation), but the set of eight products below is a counterexample (claim C60, computation). So Conjecture C46, which said they always are, is false. Two parts of it are proved and still stand. With the Lemma (refinement on pinned sets) below, they leave exactly one open case for pinned E, Conjecture C50.
-
-      *The refinement rule.* The vertices are the primes in P(E) and the elements of D. A prime that is also an element of D gives two different vertices, one of each kind. There is one addition triple (a, b, a + b) for each unordered pair {a, b} from E, with a = b allowed. At the start there are three colours: one for the primes, one for the elements of E and one for the elements of D outside E. In each round, every vertex gets a new colour, which records its old colour and the following data, all in the old colours:
-
-      - for a prime p, the multiset of pairs (colour of d, v\_p(d)) over the d ∈ D that p divides;
-      - for d ∈ D, the multiset of pairs (colour of p, v\_p(d)) over the primes p dividing d;
-      - for d ∈ D, the multiset of pairs (colour of the other summand, colour of the sum) over the triples in which d is a summand, where the triple (d, d, 2d) is listed twice, once for each place of d;
-      - for d ∈ D, the multiset of unordered pairs {colour of a, colour of b} over the triples with a + b = d.
-
-      Two vertices get the same new colour exactly when all of this agrees, so each round refines the one before. The process stops when a round leaves the number of classes unchanged. The partition is then unchanged too. So two vertices with the same final colour have the same data in terms of the final classes. This is what “by stability” means below.
-
-      *Proved: the orbits refine the refinement classes.* Every φ ∈ H\_E preserves the graph. It permutes D and P(E) (Lemma 4), keeps membership in E (Lemma 1), keeps exponent labels, since v\_σ(p)(φ(d)) = v\_p(d), and maps addition triples to addition triples, since φ(a + b) = φ(a) + φ(b). Each round of refinement applies one rule to every vertex, so by induction every round’s colouring is constant on orbits. Each round refines the one before, so the process stops, and each orbit lies in one stable class. The same holds for every φ ∈ G\_E, not only H\_E. By Lemma 4, φ is an element of H\_E times a permutation of P ∖ P(E), and that permutation fixes P(E) and every element of D.
-
-      *Proved: if refinement separates the elements of E, it is exact and E is pinned.* Suppose each element of E has its own stable colour. Every φ ∈ G\_E maps E onto E (Lemma 1) and keeps colours, so it fixes each element of E: E is pinned. Elements of D outside E are told apart from E by membership. Two of them have disjoint sets of representing pairs {a, b} ⊆ E, so by stability their colours differ, and D is discrete. By stability again, two primes of one colour have the same multiset of pairs (d, v\_p(d)), that is, the same profile. So refinement classes ⊆ profile classes ⊆ orbits ⊆ refinement classes, the middle step by part (3) of the Proposition (sets that are not pinned). All three partitions of P(E) coincide.
-
-      **Lemma (refinement on pinned sets).** Let E be finite, nonempty and pinned. Then refinement separates the elements of E if and only if its classes on primes are the orbits of H\_E on P(E).
-
-      *Proof.* (⇒) This is the second proved part above, which does not use that E is pinned. (⇐) Assume the classes on primes are the orbits. Since E is pinned, the orbits are the profile classes (Proposition, sets that are not pinned, part (4)). So each colour class K of primes lies in one profile class, and this inclusion is all that is used. Every coloured prime lies in P(E), since the graph’s primes are those dividing an element of D. Let a ∈ E. Since a ∈ D, the profiles record v\_p(a), so v\_p(a) is the same for all p ∈ K; call it e\_K(a). Each K is finite, because P(E) is. Now suppose a, b ∈ E have the same stable colour. By stability they have the same multiset of pairs (colour of p, v\_p) over the primes dividing them. The last round compares the colours of the round before, but the two partitions are the same, so the classes K are too. If e\_K(a) > 0, the pair (K, e\_K(a)) occurs exactly |K| times in the multiset of a, and otherwise not at all; the same holds for b. So e\_K(a) = e\_K(b) for every K, and a = ∏\_K (∏K)^(e\_K(a)) = b. ∎
+    - **Does colour refinement find the orbits?** See Colour refinement (Structure) for the question, the refinement rule and what is proved. The rest follows here.
 
       *Counterexample.* Let X be the disjoint union of a triangle and a pentagon. Label the triangle with the primes 811, 1231, 1663, and the pentagon, in cyclic order, with 277, 373, 601, 1201, 853. Let E be the set of the eight products p\_u p\_v over the edges uv of X: E = {103321, 224173, 236281, 721801, 998341, 1024453, 1348693, 2047153}. Refinement puts all eight labels in one class. But H\_E has order 60, and the triangle labels and the pentagon labels are two separate orbits (claim C60, computation; H\_E was computed without using colours). That the orbits are separate is also clear by hand. Every φ ∈ H\_E maps E onto E (Lemma 1), so it permutes the primes dividing elements of E, which are the labels. Since p\_u p\_v ∈ E exactly when uv is an edge, φ induces an automorphism of X, and no automorphism maps the triangle to the pentagon. This E is not pinned.
 
@@ -691,7 +721,7 @@ Julia Robinson asked whether successor and coprimality define all of arithmetic.
       *What is open.* Two questions remain.
 
       - (a) Is there an unconditional counterexample to C50? The construction above needs one prime condition for each pair of edges, and this is why it needs H. A proof that avoids H needs a new idea, for example sums that are forced to coincide, or that share primes in a uniform way. An explicit labelling found by a larger search would also settle (a), and so might the second route.
-      - (b) Is there a positive statement for typical E? One direction is to show that sufficient conditions for E to be pinned also make refinement separate the elements of E. For the conditions (1)–(5) and S6–S8 of First observations this is proved, for every finite nonempty E (Proposition, the conditions make refinement separate E; claim C56). By the second proved part above, refinement is then exact for these sets. What is open is whether a typical finite E satisfies one of these conditions, or at least is separated by refinement. No density or probability statement of this kind is proved here. Nor does C56 settle C50. It gives that a pinned E that refinement does not separate must fail S8, and S8 is not necessary for E to be pinned: 32 of the 35,020 pinned sets of the fitting sample fail it (claim C49, computation).
+      - (b) Is there a positive statement for typical E? One direction is to show that sufficient conditions for E to be pinned also make refinement separate the elements of E. For the conditions (1)–(5) and S6–S8 of First observations this is proved, for every finite nonempty E (Proposition, the conditions make refinement separate E; claim C56). By the second proved part in Colour refinement, refinement is then exact for these sets. What is open is whether a typical finite E satisfies one of these conditions, or at least is separated by refinement. No density or probability statement of this kind is proved here. Nor does C56 settle C50. It gives that a pinned E that refinement does not separate must fail S8, and S8 is not necessary for E to be pinned: 32 of the 35,020 pinned sets of the fitting sample fail it (claim C49, computation).
 
       *Remark (fractional isomorphism).* For graphs, colour refinement is known to be equivalent to fractional isomorphism (Ramana, Scheinerman and Ullman 1994, Theorem 2.2, which credits the equivalence to Tinhofer 1986). That is a statement about pairs of graphs. The remark needs a form for two vertices of one graph: they share a stable colour exactly when some fractional automorphism has a positive entry at that pair. This form follows from Theorem 4.1 of Grohe, Kersting, Mladenov and Selman (2014). By that theorem, every equitable partition gives a fractional automorphism that is positive exactly inside its classes, and the positive entries of any fractional automorphism stay inside the classes of some equitable partition. The stable colouring is the coarsest equitable partition. The refinement used here treats the addition triples as ternary relations, not as vertices of a graph. Carrying either form over to this structure, through the incidence graph with one vertex for each triple, is not checked here. If the form for two vertices carried over, C50 would read: no pinned finite E has a fractional automorphism that mixes two elements of E, that is, one with a positive entry at a pair of different elements of E.
     - **When is H\_E a product of symmetric groups?** By the Proposition (sets that are not pinned), this happens exactly when |ρ(H\_E)| · ∏ |C|! equals the product of |O|! over the orbits O. A criterion fitted to the computation: H\_E acts on E as a Young subgroup; each element of E that H\_E moves has exactly one prime factor that H\_E moves; and each moved prime that divides no element of E has a profile class that is a whole orbit. It matches all 2,920 sets that are not pinned in the search, but it was fitted to those sets, and every product case found has |E| ≤ 3. Does it hold in general? (Conjecture C47.)
