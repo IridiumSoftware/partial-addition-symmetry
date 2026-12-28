@@ -103,7 +103,7 @@ Whether ρ splits, so that H\_E is a semidirect product, was checked only in two
 
 ### Colour refinement
 
-**Does colour refinement find the orbits?** For finite E, colour refinement on the coloured structure defined next stops at a stable colouring. Its classes on primes always contain whole orbits of H\_E. Are they exactly the orbits, so that the orbits are computable without search even when H\_E is not a product of symmetric groups? Not always. They are in every set of the search over small sets (claim C44, computation), but a set of eight products is a counterexample (claim C60, computation; see Question 3). So Conjecture C46, which said they always are, is false. Two parts of it are proved and still stand. With the Lemma (refinement on pinned sets) below, they leave exactly one open case for pinned E, Conjecture C50.
+**Does colour refinement find the orbits?** For finite E, colour refinement on the coloured structure defined next stops at a stable colouring. Its classes on primes always contain whole orbits of H\_E. Are they exactly the orbits, so that the orbits are computable without search even when H\_E is not a product of symmetric groups? Not always. They are in every set of the search over small sets (claim C44, computation), but a set of eight products is a counterexample (claim C60, computation; see Part B, Where refinement fails). So Conjecture C46, which said they always are, is false. Two parts of it are proved and still stand. With the Lemma (refinement on pinned sets) below, they leave exactly one open case for pinned E, Conjecture C50.
 
 *The refinement rule.* The vertices are the primes in P(E) and the elements of D. A prime that is also an element of D gives two different vertices, one of each kind. There is one addition triple (a, b, a + b) for each unordered pair {a, b} from E, with a = b allowed. At the start there are three colours: one for the primes, one for the elements of E and one for the elements of D outside E. In each round, every vertex gets a new colour, which records its old colour and the following data, all in the old colours:
 
@@ -160,7 +160,7 @@ For (4), every element of F is reached from F₀ in finitely many steps, so we u
 
 For (5), φ(D) = D, and p divides d exactly when σ(p) divides φ(d), so deg(σ(p)) = deg(p). Hence φ(a) has the same value as a, and φ(a) = a. ∎
 
-The pinning steps in the examples below are instances. The powers of 2 and the even perfect numbers satisfy (1). The sets {1} ∪ {m\_n} and {1} ∪ {f\_n} of A profinite factor satisfy (3) with F₀ = {1}, since v\_2(m\_n + 1) = v\_2(f\_n + 1) = n. So does the set of the Proposition (rigid sets can be arbitrarily thin). The Fibonacci and Lucas numbers satisfy (4), through their recurrences. The instances of (3) and (4) use 1 ∈ E. No condition here is claimed to be necessary: {45, 147} is pinned but fails (2), since both elements are odd with exponents 1 and 2.
+The pinning steps in the examples below are instances. The powers of 2 and the even perfect numbers satisfy (1). The sets {1} ∪ {m\_n} and {1} ∪ {f\_n} of Part B (Profinite products) satisfy (3) with F₀ = {1}, since v\_2(m\_n + 1) = v\_2(f\_n + 1) = n. So does the set of the Proposition (rigid sets can be arbitrarily thin). The Fibonacci and Lucas numbers satisfy (4), through their recurrences. The instances of (3) and (4) use 1 ∈ E. No condition here is claimed to be necessary: {45, 147} is pinned but fails (2), since both elements are odd with exponents 1 and 2.
 
 These conditions can be iterated: whatever is known to be fixed helps to fix more. The next Proposition does this for finite nonempty E, with D, F₀ and deg(p) as above. It has three versions, called S6, S7 and S8. These are names of conditions, not symmetric groups. The definitions come first. The word *marked* has the meaning given here only in this Proposition, its proof and the remarks on it, and in the Proposition (the conditions make refinement separate E) below and its proof.
 
@@ -220,7 +220,7 @@ Two results: refinement always isolates the prime 2, and it separates the elemen
 
 **Proposition (refinement isolates 2).** Let E be finite and nonempty. Then 2 ∈ P(E), and no other prime of P(E) has the same stable colour as 2 (claim C54). No element of D has it either, since primes and elements of D start with different colours. So 2 is alone in its class.
 
-This does not follow from Lemma 3. That lemma makes {2} an orbit, but a refinement class can contain several orbits, as the counterexample shows.
+This does not follow from Lemma 3. That lemma makes {2} an orbit, but a refinement class can contain several orbits, as the counterexample in Part B shows.
 
 *Proof.* Let n = |E| ≥ 1. For a ∈ E, 2a ∈ D, so 2 ∈ P(E). For a prime p and k ≥ 1, let A\_p(k) be the number of a ∈ E with p^k ∣ a. Let U\_p(k) be the number of unordered pairs {a, b} from E, with a = b allowed, such that p^k ∣ a + b. Suppose an odd prime q ∈ P(E) has the same stable colour as 2.
 
@@ -236,7 +236,7 @@ This does not follow from Lemma 3. That lemma makes {2} an orbit, but a refineme
 
 Since n − s = t, the difference 2U\_2(k) − 2U\_q(k) is at least t²/2 + t > 0. This contradicts Step 1. ∎
 
-The proof uses that q is odd twice: for r ≢ −r in Step 3, and for the doubles in Step 4. It needs the doubles: without them the difference would be t² − T\_q − t, which the bound on T\_q does not make positive when t ≤ 2. It does not separate two odd primes. For these, both sides have only the upper bound of Step 3, and in the counterexample eight odd primes in two orbits share one class.
+The proof uses that q is odd twice: for r ≢ −r in Step 3, and for the doubles in Step 4. It needs the doubles: without them the difference would be t² − T\_q − t, which the bound on T\_q does not make positive when t ≤ 2. It does not separate two odd primes. For these, both sides have only the upper bound of Step 3, and in the counterexample of Part B eight odd primes in two orbits share one class.
 
 *Lists read off a stable colour.* The next Lemma and Proposition show that the conditions of Certificates for pinned sets make refinement separate the elements of E. From here to the end of the paragraph after their proofs, *colour* means stable colour, and a class is a set of all vertices of one colour. A vertex is *alone in its class* if no other vertex has its colour. Every colour refines a starting colour, so a class consists of primes only, of elements of E only, or of elements of D outside E only. By stability, two vertices of the same colour have the same lists, in the following sense:
 
@@ -376,33 +376,11 @@ The moduli 2^(n+1), r\_n and r′\_n are pairwise coprime, so the Chinese remain
 
 *Remark.* The powers of 2 and the Fibonacci numbers both grow exponentially, but only the second set is rigid. By the Proposition, rigidity needs no lower bound on the growth of E beyond E being infinite. Thinness does not decide it either way. A set of powers of 2 lies in the monoid generated by 2, so by the Corollary above it is never rigid. For h as above, E = {2^(k\_n) : n ≥ 1} with k\_1 < k\_2 < … and h(2^(k\_n)) ≥ n is just as thin. What decides rigidity, for every E, is whether E is pinned and whether the profiles in D separate the primes: G\_E is trivial exactly when both hold. If both hold, Lemma 5 gives G\_E = 1. If G\_E = 1, E is pinned, and Lemma 5 makes every profile class a singleton.
 
-## First observations
+## Part B: universal expressiveness
 
-Most of these are elementary, and the literature search behind this note did not turn them up. The two theorems on finite groups are not elementary: they use deep results on primes and build on known constructions (see there). Most were sanity-checked by computer on small cases.
+Designed sets behave differently from the families of Part A. They realize every finite group and every countable product of finite symmetric groups, and they can defeat colour refinement. The two theorems on finite groups are not elementary: they use deep results on primes and build on known constructions (see there). The theorem on products is elementary.
 
-**Diagonal symmetry.** Pinned sets give products of symmetric groups, but other sets need not. Take E = {5, 6, 7}. φ must map 6 into E, so it fixes 3. Swapping 5 and 7 is allowed, but it swaps the sums 11 = 5 + 6 and 13 = 6 + 7, so 11 and 13 must swap too. The constrained part is {id, (5 7)(11 13)}: one diagonal swap, not a product of symmetric groups.
-
-An exact computer search over small finite sets found more of these. E = {21, 55} gives the dihedral group of order 8 on {3, 5, 7, 11}. E = {3, 7, 19} gives S₃ acting on two triples at once, {3, 7, 19} and {5, 11, 13}, through the sums 10, 22 and 26.
-
-Some more examples, computed exactly and checked by brute force (claim C43, computation). Classes and orbits of size 1 are omitted.
-
-| E | H\_E | Action on E | Orbits of H\_E on P(E) | Profile classes | Product of symmetric groups |
-| --- | --- | --- | --- | --- | --- |
-| {9, 15, 25} | Z/2 | swaps 9 and 25, fixes 15 | {3, 5} | none | yes |
-| {17, 29, 48} | D₄ | swaps 17 and 29 | {17, 29}, {5, 7, 11, 13} | {5, 13}, {7, 11} | no |
-| {3, 11, 23, 71} | S₄ | S₄ | {3, 11, 23, 71}, {7, 13, 17, 37, 41, 47} | none | no |
-
-{9, 15, 25} has three elements, yet H\_E = Sym{3, 5}. In {17, 29, 48} the kernel of the action on E is Sym{5, 13} × Sym{7, 11}, and the swap of 17 and 29 merges these two classes into one orbit. In {3, 11, 23, 71} the full S₄ on E is coupled to the six primes that the six pairwise sums carry privately. A search over every 2- and 3-element subset of \[1, 60\] and of the odd primes below 100, plus a seeded sample of 4- and 5-element sets (2,920 sets that are not pinned in all), confirmed the Proposition above in every case, and found a product of symmetric groups only for 354 sets, all with |E| ≤ 3 (claim C44, computation).
-
-**Chiral sets and cyclic groups.** Odd order does occur. Read rᵢrⱼ² as an arrow from rᵢ to rⱼ. Then E = {147, 847, 99} = {3·7², 7·11², 11·3²} is a directed triangle on 3, 7 and 11, whose only symmetries are its rotations. A swap such as 3 ↔ 7 sends 147 to 3²·7 = 63, which is not in E.
-
-The sums are 246 = 2·3·41, 994 = 2·7·71 and 946 = 2·11·43. So the rotation 3→7→11 extends by 41→71→43. Each sum has exactly one private prime, which pins it, so the constrained part is exactly Z/3. Other triples work the same way, such as (3, 7, 19) and (3, 11, 19).
-
-A directed 4-cycle gives Z/4 the same way. For 3→7→19→23→3, E = {147, 2527, 10051, 207}. Every pairwise sum has exactly one prime outside the cycle and 2, and the constrained part is exactly Z/4, checked by computer. A directed 5-cycle gives Z/5: for 3→67→271→367→71→3, E = {13467, 4920547, 36500719, 1850047, 639}.
-
-The encoding also explains the earlier examples: {21, 55} = {3·7, 5·11} is two undirected edges, whose symmetry group has order 8. It suggests a Frucht-type statement: every finite group is the constrained part of some finite E. This is proved below.
-
-The obstacle is a kernel effect. When two elements share no prime, their sum usually has several private primes, and two with equal exponents can be swapped freely. Unfiltered tests of directed 4- and 6-cycles gave Z/2 × Z/2 and S₃, not Z/4 and Z/6. The fix is a shape condition. Each sum of neighbouring arrows should be 2^e × (their shared prime) × one new prime, and each other sum 2^f × one new prime, with e and f constant around the cycle. Every 5-cycle found with this shape gave exactly Z/5. The theorem below avoids the problem by taking E inside an arithmetic progression of primes.
+### Every finite group as H\_E
 
 **Theorem (every finite group occurs).** For every finite group Γ there is a finite set E of primes with H\_E ≅ Γ.
 
@@ -434,30 +412,7 @@ Solutions in which two unknowns coincide, or one equals 2 or some ℓ\_g, satisf
 
 **Prior work on the theorem.** The graph encoding in Step 2 is close to one of Doignon (2016), who shows that every finite group is the automorphism group of a polytope with vertices 0, e\_v and e\_u + e\_v. A(S) is the group of Freiman automorphisms of S of order 2. Balog (1992, Corollary 3) showed that for every m there are m primes whose pairwise averages are all prime; when those averages are distinct from each other and from the m primes, such a set has H\_E ≅ S\_m. We have not found in the literature that every finite group occurs as A(S), but given Frucht's theorem the proof is short and the result may be folklore, so we do not claim it as new. We have also not found the theorem for H\_E.
 
-**Explicit certificates.** For small groups a computer finds explicit sets of primes. Each H\_E below was computed exactly and checked independently (claims C16, C33–C36).
-
-| Γ | E with H\_E ≅ Γ |
-| --- | --- |
-| Z/2 | {3, 5} |
-| Z/3 | {101, 269, 953, 1021} |
-| Z/4 | {73, 113, 157, 677} |
-| Z/5 | {283, 619, 751, 1051, 1663} |
-| Z/6 | {293, 1433, 1481, 2053, 2081} |
-| S₃ | {3, 7, 19} |
-| D₄ | {13, 31, 61, 103} |
-| A₅ | five primes of up to 46 digits, listed below |
-
-For Z/6, the element of order 2 fixes E: it swaps 17 and 23, the two primes that divide only 293 + 2053 = 2·3·17·23.
-
-Random search finds D₄, Z/3, Z/4 and Z/6, but not Z/5. Suppose φ rotates five elements of E and fixes an odd prime ℓ. Then ℓ divides p + q only when q ≡ −p mod ℓ, so the pairs whose sum ℓ divides form a bipartite graph, and the rotation preserves it. Every nonempty rotation-invariant graph on five points has an odd cycle, so this graph is empty: ℓ divides no sum of two different elements. Hence every odd prime dividing those sums is moved by φ. The same argument with 4 in place of ℓ applies because φ fixes 2: 4 divides p + q only when q ≡ −p mod 4, so it divides none of the sums, and all five elements lie in one class mod 4. The Z/5 set is built to fit: listed in order p₀, …, p₄, every sum is 2 times two primes, and pᵢ + pᵢ₊₁ shares exactly one prime with pᵢ + pᵢ₊₂. That pattern survives the rotation but not the reflection.
-
-A₅ must act on five elements of E, and the same constraint means a single prime's divisibility pattern always has an odd symmetry. Exponents break this. A prime that divides two opposite sums of a 4-cycle once, and the other two twice, has only the Klein four-group as symmetries, and all of those are even. Take one such prime from 5 to 59 for each of the 15 patterns in one A₅-orbit, and require each sum's remaining factor to be prime. That gives H\_E ≅ A₅ for
-
-E = {290759666074276174283792341737892724288909653, 808236296552674905360578854128396602196729997, 1081149025818908335002220333587526417255928617, 1542130429328513025881786787847585599877479733, 1896826763190068095379402200483474939025867029}.
-
-The usual solvers do not finish on this set. Since φ fixes 2, it is determined by where it sends E, and enumerating those images gives exactly 60 elements, in Python and separately in GAP.
-
-The construction of the second proof also gives explicit sets: {32164377478001, 136252719920129, 202848083553149} has H\_E ≅ Z/3, and sets of 22 digits give Z/4 and V₄.
+### Every finite group as G\_E
 
 **Theorem (every finite group is a whole G\_E).** For every finite group Γ there is an infinite set E with G\_E ≅ Γ.
 
@@ -525,35 +480,7 @@ E must be infinite here, by Lemma 4. Every nontrivial element of this G\_E moves
 
 **Prior work on this theorem.** Step 1 is close to an argument of Banks, Freiberg and Turnage-Butterbaugh (2015), who also use maximality over subsets of an admissible tuple, within one residue class. The extension to all refinements is short and may be known, so we do not claim it as new. We have not found the theorem itself in the literature.
 
-### Examples
-
-| E | G\_E | Reason |
-| --- | --- | --- |
-| {3, 5} | Z/2 × Sym(P ∖ {2, 3, 5}) | Lemma 4; the swap fixes 8 = 3 + 5 |
-| {1, …, N} | Sym(primes > 2N) | Lemma 4 |
-| Powers of 2 | Sym(Q′), Q′ = odd primes p with ord\_p(2) odd | Lemma 5 plus lifting the exponent (Part A) |
-| Fibonacci numbers | Trivial | Lemma 5 plus lifting the exponent (Part A) |
-| Even perfect numbers (any nonempty set) | Product of Sym(C) over profile classes; contains (5 13), so ≠ 1 | Euclid–Euler, Lemmas 4 and 5 (below) |
-| Odd primes | Trivial | Chen–Chen Theorem 1 (Part A) |
-| Primes; triangular numbers; primes − 1 | Trivial | Transfer from Spiro; Chung–Phong; Park |
-| Squares | Trivial | Transfer: Chung (1996), Corollary: a completely multiplicative solution has f(q) = ±q for q ≡ 3 mod 4, so the only nonnegative one is the identity; also proved in Part A (Squares up to N) |
-| {1} ∪ {p\_k q\_k} (constructed) | Has a factor (Z/2)^ℕ | Lemma 5 (below) |
-| {1} ∪ {f\_n} (constructed) | Exactly ∏\_k Sym(C\_k), e.g. (Z/2)^ℕ: infinite and profinite | Lemma 5 plus separation stages (below) |
-
-**Even perfect numbers.** Let E be a nonempty set of even perfect numbers. By the Euclid–Euler theorem, each element is N\_p = 2^(p−1)(2^p − 1) with 2^p − 1 prime. Then p is prime: if p = ab with 1 < a, b, then 2^a − 1 divides 2^p − 1. We show that 5 and 13 lie outside P(E). So (5 13) ∈ G\_E by Lemma 4, and G\_E ≠ 1. Nothing here concerns odd perfect numbers.
-
-*Proof.* Let q be an odd prime and m = ord\_q(2). For p ≥ 2 the exponents p − 1 and p are nonnegative, and 2^k mod q depends only on k mod m. So N\_p mod q depends only on p mod m. Every prime p either divides m or lies in a class r mod m with gcd(r, m) = 1.
-
-- *q = 5, m = 4.* p = 2 gives 6 ≡ 1. p ≡ 1 mod 4 gives 1 · 1 = 1. p ≡ 3 mod 4 gives 4 · 7 = 28 ≡ 3. So every N\_p mod 5 lies in R₅ = {1, 3}. The sums 2, 4 and 6 ≡ 1 are nonzero.
-- *q = 13, m = 12.* p = 2 gives 6, and p = 3 gives 28 ≡ 2. The classes 1, 5, 7 and 11 mod 12 give 1 · 1 = 1, 3 · 5 ≡ 2, 12 · 10 ≡ 3 and 10 · 6 ≡ 8. So R₁₃ = {1, 2, 3, 6, 8}, and −R₁₃ = {5, 7, 10, 11, 12} does not meet it.
-
-In both cases 0 ∉ R and R ∩ (−R) = ∅. So q divides no element of E and no sum a + b with a, b ∈ E, the case a = b included. ∎
-
-The proof uses only that p is prime, not which primes are Mersenne exponents. It does need p prime: the composite exponent p = 4 gives 120 ≡ 0 mod 5.
-
-E is pinned. Every φ ∈ G\_E fixes 2 (Lemma 3), so it preserves 2-adic valuations. Distinct elements of E have distinct valuations v\_2(N\_p) = p − 1. Since φ(E) = E (Lemma 1), φ fixes each element of E. So Lemma 5 applies: G\_E is the product of Sym(C) over the profile classes, and 5 and 13 lie in the class of primes that divide no element of D.
-
-For the 52 known even perfect numbers, a computation over the primes 3 ≤ q ≤ 20000 finds 471 primes in P(E). Among these, the profile classes with more than one element are 25 pairs and one triple, {1511, 2711, 6691}. A class may also contain primes above 20000, so these are only the parts of the classes below 20000. Still, H\_E contains a subgroup isomorphic to (Z/2)^25 × S₃.
+### Profinite products
 
 **A profinite factor.** Choose distinct odd primes p\_n, q\_n inductively, by Dirichlet's theorem and the Chinese remainder theorem:
 
@@ -639,6 +566,145 @@ The construction realizes a specific closed subgroup of Sym(P), with the classes
 
 So E is pinned and covering, with G\_E = ∏\_k Sym(C\_k), which is nontrivial because some c\_k ≥ 2. ∎
 
+### Where refinement fails
+
+Refinement classes are unions of orbits (Colour refinement, first proved part). For the next set one class contains two orbits, which refutes Conjecture C46. The Proposition after it explains why.
+
+*Counterexample.* Let X be the disjoint union of a triangle and a pentagon. Label the triangle with the primes 811, 1231, 1663, and the pentagon, in cyclic order, with 277, 373, 601, 1201, 853. Let E be the set of the eight products p\_u p\_v over the edges uv of X: E = {103321, 224173, 236281, 721801, 998341, 1024453, 1348693, 2047153}. Refinement puts all eight labels in one class. But H\_E has order 60, and the triangle labels and the pentagon labels are two separate orbits (claim C60, computation; H\_E was computed without using colours). That the orbits are separate is also clear by hand. Every φ ∈ H\_E maps E onto E (Lemma 1), so it permutes the primes dividing elements of E, which are the labels. Since p\_u p\_v ∈ E exactly when uv is an edge, φ induces an automorphism of X, and no automorphism maps the triangle to the pentagon. This E is not pinned.
+
+*Why it works: uniform sums.* Let X be a finite simple graph whose vertices v are labelled by distinct odd primes p\_v, and let E = {p\_u p\_v : uv an edge}. Two edges are adjacent if they share exactly one vertex, and disjoint if they share none. Call the labelling *uniform* if there are fixed e, f ≥ 1 such that:
+
+- for any two adjacent edges uv and vw, p\_u + p\_w = 2^e · q with q an odd prime;
+- for any two disjoint edges uv and xy, p\_u p\_v + p\_x p\_y = 2^f · q′ with q′ an odd prime;
+- the primes q, one for each pair of adjacent edges, and q′, one for each pair of disjoint edges, are all distinct, and none is a label.
+
+The labelling of the triangle and pentagon is uniform, with e = f = 1.
+
+**Proposition (uniform graph sets).** Let X be a finite simple d-regular graph, d ≥ 2, with two disjoint edges (this excludes only the triangle), and let E come from a uniform labelling of X. Then the stable colouring has exactly eight classes. On D they are E, the doubles 2a, the sums of adjacent edges and the sums of disjoint edges; on primes they are {2}, the labels, the primes q and the primes q′. And H\_E ≅ Aut(X), acting on the labels as Aut(X) acts on the vertices. So if X is not vertex-transitive, the class of labels is a union of two or more orbits.
+
+*Proof.* Two adjacent edges uv and vw give the sum p\_v (p\_u + p\_w) = 2^e · p\_v · q. So each element of E + E is a double 2 · p\_u · p\_v, an adjacent sum 2^e · p\_v · q or a disjoint sum 2^f · q′. By unique factorization, different pairs {a, b} give different sums. All sums are even, so none lies in E.
+
+*At most eight classes.* It is enough that any two vertices in the same one of the eight classes have the same neighbours, counted by class and edge label. An element of E is divisible by two labels, each once. As a summand it is paired with itself, with 2(d − 1) adjacent elements and with |E| − 2d + 1 disjoint ones, and it is not itself a sum. Each sum comes from one pair in E, and its primes are as displayed. The prime 2 is alone in its class. A label divides d elements of E, d doubles and d(d − 1)/2 adjacent sums, each exactly once, and no other element of D. Each q divides one adjacent sum, once, and nothing else, and each q′ divides one disjoint sum, once, and nothing else. The starting colours (E, the rest of D, primes) are unions of the eight classes, so by induction every round has colours that are unions of them.
+
+*At least eight.* In the stable colouring E, the rest of D and the primes have different colours. Labels divide elements of E, and other primes do not. The prime 2 divides several elements of D ∖ E, and each q and q′ divides only one. So 2, the labels and the new primes q, q′ have different colours. Doubles are divisible by two labels, adjacent sums by one and disjoint sums by none, so these three have different colours, and hence so do the q and the q′. No class is empty, since d ≥ 2 and X has two disjoint edges.
+
+*The group.* As in the counterexample, each φ ∈ H\_E permutes the labels and induces an automorphism of X. If it fixes every label, it fixes E and E + E pointwise. It fixes 2 (Lemma 3), so it fixes every q and q′, and it is the identity. So H\_E embeds in Aut(X). Conversely, let τ ∈ Aut(X). Send p\_v to p\_τ(v), send the q or q′ of a pair of edges to that of its image under τ, and fix all other primes. This is a permutation of P, because the new primes are distinct, odd and not labels. It maps E onto E, and it is additive on E by the displayed forms of the sums, so it lies in G\_E (Lemma 1), and in H\_E because it fixes every prime outside P(E). ∎
+
+### Conjecture C50 under Hypothesis H
+
+*The open case for pinned E.* Conjecture C50: every pinned finite nonempty E is separated by refinement. By the Lemma (refinement on pinned sets), this says exactly that for pinned E the classes on primes are the orbits. The counterexample above is not pinned, so it does not settle this. Under C50, pinning is decided by one refinement run on a structure of size polynomial in |E| and log max E. That is polynomial time given the factorisations of E ∪ (E + E) or a factoring oracle, polynomial in max E for unary input, and polynomial in the binary input length only if factoring is. Pinning of finite E is decidable anyway, by search; what C50 would add is the cost. No pinned set that refinement fails to separate turned up among 35,020 pinned sets of a fitting sample, 3,975 pinned held-out sets B and 360 pinned truncations of held-out set A (claim C50, computation). These are generic sets: their pairwise sums carry primes with irregular exponents, which break refinement’s blind spot. So they test C50 weakly.
+
+*A route to a pinned counterexample.* Suppose X is also asymmetric, meaning that Aut(X) is trivial. By the Proposition (uniform graph sets), H\_E = 1, so E is pinned (Lemma 4), yet all of E has one colour. So a uniform labelling of a single asymmetric regular graph of degree d ≥ 2 would refute C50. Conjecture C63: every finite d-regular graph, d ≥ 2, without 4-cycles has a uniform labelling. The condition on 4-cycles is necessary (claim C61). If v₁v₂v₃v₄ is a 4-cycle, then {v₁v₂, v₂v₃} and {v₃v₄, v₄v₁} are two different pairs of adjacent edges, and for both the prime q is the odd part of p\_(v₁) + p\_(v₃). So the primes q are not distinct. For a triangle and a 4-cycle, three labellings that are uniform except for these forced coincidences were computed. In each, refinement separates the two components and its classes are the orbits (claim C61, computation).
+
+*Doubt.* C63 rests on a heuristic for prime patterns, not a theorem. It asks for one prime for each pair of edges, all at once. No congruence stands in the way, but uniform labellings are known here only for two triangles and for the triangle with the pentagon. The smallest connected asymmetric cubic graphs without 4-cycles have 14 vertices and 21 edges, and up to isomorphism there are exactly five of them (claim C65, computation). So a uniform labelling of one of them has to satisfy 210 conditions, one for each pair of edges, against 28 for the counterexample; this is beyond the present search. The Frucht graph is not one of them, since it has 4-cycles.
+
+*Conditional counterexample (Hypothesis H).* Schinzel’s Hypothesis H (Schinzel and Sierpiński 1958, p. 188, with the correction of 1959, which adds the missing word “irreducible”) is an open conjecture. It says the following. Let f₁, …, f\_k be irreducible polynomials in t with integer coefficients and positive leading coefficients, and suppose that no prime divides the product f₁(t) · … · f\_k(t) for every integer t. Then for infinitely many positive integers t, all the f\_i(t) are prime. Assuming H, C50 is false, and so is C46 for pinned E (claim C66, conditional proof). This does not refute C50 unconditionally, and no labelling is exhibited.
+
+*The polynomials.* Let X be one of the five graphs of claim C65, and let M = 4 · ∏ r, the product over the odd primes r ≤ 392. Give each vertex v a linear polynomial p\_v(t) = a\_v t + b\_v with positive integers a\_v ≡ 0 and b\_v ≡ 1 mod M. Consider these 224 polynomials:
+
+- the 14 vertex polynomials p\_v;
+- the 42 polynomials (p\_w + p\_x)/2, one for each vertex v and each pair {w, x} of its neighbours;
+- the 168 polynomials (p\_u p\_w + p\_x p\_y)/2, one for each pair of disjoint edges uw and xy.
+
+The 42 pairs {w, x} are all different, because X has no 4-cycle. There are 42 + 168 = 210 pairs of edges, and the degrees add up to 14 + 42 + 2 · 168 = 392.
+
+*The certificate.* For each of the five graphs, numbers a\_v and b\_v were drawn at random with a fixed seed, and these properties were checked in exact integer arithmetic (claim C66, computation):
+
+- (a) every polynomial has integer coefficients with greatest common divisor 1, and a positive leading coefficient;
+- (b) every polynomial is irreducible over the rationals;
+- (c) for every prime r ≤ 392, including 2, every polynomial is ≡ 1 in 𝔽\_r\[t\]: its constant term is ≡ 1 mod r, and its other coefficients are ≡ 0 mod r;
+- (d) the 224 polynomials are pairwise distinct;
+- (e) for every t ≥ 1, all values are greater than 2, and the vertex values are odd and distinct.
+
+*Hypothesis H applies.* Let F be the product of the 224 polynomials, and let r be a prime. If r ≤ 392, then F(t) ≡ 1 mod r for every t, by (c). If r > 392, each factor is nonzero in 𝔽\_r\[t\] by (a), so F is nonzero there. Its degree there is at most 392, so it has at most 392 < r roots in 𝔽\_r, and some t has F(t) ≢ 0 mod r. So no prime divides F(t) for every t. With (a) and (b), H gives infinitely many positive integers t for which all 224 values are prime.
+
+*A uniform labelling.* By (d), two of the polynomials differ by a nonzero polynomial of degree at most 2, so they agree for at most two values of t. Leave out these finitely many t. Take any other t ≥ 1 for which all 224 values are prime, and label each vertex v by the prime p\_v(t). The labels are odd and distinct by (e). For adjacent edges wv and vx, p\_w(t) + p\_x(t) = 2q, and for disjoint edges uw and xy, p\_u(t) p\_w(t) + p\_x(t) p\_y(t) = 2q′. Here q and q′ are among the 224 values, so they are prime, and by (e) they are greater than 2, so they are odd. By the choice of t, the 210 primes q and q′ are all distinct, and none is a label. So the labelling is uniform, with e = f = 1.
+
+*Conclusion.* X is a finite simple 3-regular graph with two disjoint edges, no two of its vertices have two common neighbours, and Aut(X) is trivial. Let E be the set of the 21 products of labels over the edges of X. By the Proposition (uniform graph sets), H\_E ≅ Aut(X) is trivial, and all 21 elements of E have one colour. By Lemma 4, every φ ∈ G\_E then only permutes primes outside P(E), so it fixes E pointwise, and E is pinned. So, assuming H, C50 is false. By the Lemma (refinement on pinned sets, claim C58), C46 fails for this pinned E too: the 14 labels form one class, but each is an orbit by itself. The argument also gives C63 for these five graphs, assuming H, and says nothing about other graphs.
+
+A second route is also untested. Steps 1 and 2 of the first theorem on finite groups (every finite group occurs), applied to a rigid regular graph, also give a finite E with H\_E = 1. The elements of that E are primes q\_s with the same local data. They are separated only through the midpoint relation q\_s + q\_t = 2q\_((s+t)/2), on which refinement may be blind. These elements are not products over edges, so the obstruction from 4-cycles does not apply to them. The primes are beyond the present solver.
+
+*Remark (fractional isomorphism).* For graphs, colour refinement is known to be equivalent to fractional isomorphism (Ramana, Scheinerman and Ullman 1994, Theorem 2.2, which credits the equivalence to Tinhofer 1986). That is a statement about pairs of graphs. The remark needs a form for two vertices of one graph: they share a stable colour exactly when some fractional automorphism has a positive entry at that pair. This form follows from Theorem 4.1 of Grohe, Kersting, Mladenov and Selman (2014). By that theorem, every equitable partition gives a fractional automorphism that is positive exactly inside its classes, and the positive entries of any fractional automorphism stay inside the classes of some equitable partition. The stable colouring is the coarsest equitable partition. The refinement used here treats the addition triples as ternary relations, not as vertices of a graph. Carrying either form over to this structure, through the incidence graph with one vertex for each triple, is not checked here. If the form for two vertices carried over, C50 would read: no pinned finite E has a fractional automorphism that mixes two elements of E, that is, one with a positive entry at a pair of different elements of E.
+
+**Diagonal symmetry.** Pinned sets give products of symmetric groups, but other sets need not. Take E = {5, 6, 7}. φ must map 6 into E, so it fixes 3. Swapping 5 and 7 is allowed, but it swaps the sums 11 = 5 + 6 and 13 = 6 + 7, so 11 and 13 must swap too. The constrained part is {id, (5 7)(11 13)}: one diagonal swap, not a product of symmetric groups.
+
+An exact computer search over small finite sets found more of these. E = {21, 55} gives the dihedral group of order 8 on {3, 5, 7, 11}. E = {3, 7, 19} gives S₃ acting on two triples at once, {3, 7, 19} and {5, 11, 13}, through the sums 10, 22 and 26.
+
+Some more examples, computed exactly and checked by brute force (claim C43, computation). Classes and orbits of size 1 are omitted.
+
+| E | H\_E | Action on E | Orbits of H\_E on P(E) | Profile classes | Product of symmetric groups |
+| --- | --- | --- | --- | --- | --- |
+| {9, 15, 25} | Z/2 | swaps 9 and 25, fixes 15 | {3, 5} | none | yes |
+| {17, 29, 48} | D₄ | swaps 17 and 29 | {17, 29}, {5, 7, 11, 13} | {5, 13}, {7, 11} | no |
+| {3, 11, 23, 71} | S₄ | S₄ | {3, 11, 23, 71}, {7, 13, 17, 37, 41, 47} | none | no |
+
+{9, 15, 25} has three elements, yet H\_E = Sym{3, 5}. In {17, 29, 48} the kernel of the action on E is Sym{5, 13} × Sym{7, 11}, and the swap of 17 and 29 merges these two classes into one orbit. In {3, 11, 23, 71} the full S₄ on E is coupled to the six primes that the six pairwise sums carry privately. A search over every 2- and 3-element subset of \[1, 60\] and of the odd primes below 100, plus a seeded sample of 4- and 5-element sets (2,920 sets that are not pinned in all), confirmed the Proposition above in every case, and found a product of symmetric groups only for 354 sets, all with |E| ≤ 3 (claim C44, computation).
+
+**Chiral sets and cyclic groups.** Odd order does occur. Read rᵢrⱼ² as an arrow from rᵢ to rⱼ. Then E = {147, 847, 99} = {3·7², 7·11², 11·3²} is a directed triangle on 3, 7 and 11, whose only symmetries are its rotations. A swap such as 3 ↔ 7 sends 147 to 3²·7 = 63, which is not in E.
+
+The sums are 246 = 2·3·41, 994 = 2·7·71 and 946 = 2·11·43. So the rotation 3→7→11 extends by 41→71→43. Each sum has exactly one private prime, which pins it, so the constrained part is exactly Z/3. Other triples work the same way, such as (3, 7, 19) and (3, 11, 19).
+
+A directed 4-cycle gives Z/4 the same way. For 3→7→19→23→3, E = {147, 2527, 10051, 207}. Every pairwise sum has exactly one prime outside the cycle and 2, and the constrained part is exactly Z/4, checked by computer. A directed 5-cycle gives Z/5: for 3→67→271→367→71→3, E = {13467, 4920547, 36500719, 1850047, 639}.
+
+The encoding also explains the earlier examples: {21, 55} = {3·7, 5·11} is two undirected edges, whose symmetry group has order 8. It suggests a Frucht-type statement: every finite group is the constrained part of some finite E. This is proved in Part B.
+
+The obstacle is a kernel effect. When two elements share no prime, their sum usually has several private primes, and two with equal exponents can be swapped freely. Unfiltered tests of directed 4- and 6-cycles gave Z/2 × Z/2 and S₃, not Z/4 and Z/6. The fix is a shape condition. Each sum of neighbouring arrows should be 2^e × (their shared prime) × one new prime, and each other sum 2^f × one new prime, with e and f constant around the cycle. Every 5-cycle found with this shape gave exactly Z/5. The theorem in Part B avoids the problem by taking E inside an arithmetic progression of primes.
+
+**Explicit certificates.** For small groups a computer finds explicit sets of primes. Each H\_E below was computed exactly and checked independently (claims C16, C33–C36).
+
+| Γ | E with H\_E ≅ Γ |
+| --- | --- |
+| Z/2 | {3, 5} |
+| Z/3 | {101, 269, 953, 1021} |
+| Z/4 | {73, 113, 157, 677} |
+| Z/5 | {283, 619, 751, 1051, 1663} |
+| Z/6 | {293, 1433, 1481, 2053, 2081} |
+| S₃ | {3, 7, 19} |
+| D₄ | {13, 31, 61, 103} |
+| A₅ | five primes of up to 46 digits, listed below |
+
+For Z/6, the element of order 2 fixes E: it swaps 17 and 23, the two primes that divide only 293 + 2053 = 2·3·17·23.
+
+Random search finds D₄, Z/3, Z/4 and Z/6, but not Z/5. Suppose φ rotates five elements of E and fixes an odd prime ℓ. Then ℓ divides p + q only when q ≡ −p mod ℓ, so the pairs whose sum ℓ divides form a bipartite graph, and the rotation preserves it. Every nonempty rotation-invariant graph on five points has an odd cycle, so this graph is empty: ℓ divides no sum of two different elements. Hence every odd prime dividing those sums is moved by φ. The same argument with 4 in place of ℓ applies because φ fixes 2: 4 divides p + q only when q ≡ −p mod 4, so it divides none of the sums, and all five elements lie in one class mod 4. The Z/5 set is built to fit: listed in order p₀, …, p₄, every sum is 2 times two primes, and pᵢ + pᵢ₊₁ shares exactly one prime with pᵢ + pᵢ₊₂. That pattern survives the rotation but not the reflection.
+
+A₅ must act on five elements of E, and the same constraint means a single prime's divisibility pattern always has an odd symmetry. Exponents break this. A prime that divides two opposite sums of a 4-cycle once, and the other two twice, has only the Klein four-group as symmetries, and all of those are even. Take one such prime from 5 to 59 for each of the 15 patterns in one A₅-orbit, and require each sum's remaining factor to be prime. That gives H\_E ≅ A₅ for
+
+E = {290759666074276174283792341737892724288909653, 808236296552674905360578854128396602196729997, 1081149025818908335002220333587526417255928617, 1542130429328513025881786787847585599877479733, 1896826763190068095379402200483474939025867029}.
+
+The usual solvers do not finish on this set. Since φ fixes 2, it is determined by where it sends E, and enumerating those images gives exactly 60 elements, in Python and separately in GAP.
+
+The construction of the second proof (Part B) also gives explicit sets: {32164377478001, 136252719920129, 202848083553149} has H\_E ≅ Z/3, and sets of 22 digits give Z/4 and V₄.
+
+### Examples
+
+| E | G\_E | Reason |
+| --- | --- | --- |
+| {3, 5} | Z/2 × Sym(P ∖ {2, 3, 5}) | Lemma 4; the swap fixes 8 = 3 + 5 |
+| {1, …, N} | Sym(primes > 2N) | Lemma 4 |
+| Powers of 2 | Sym(Q′), Q′ = odd primes p with ord\_p(2) odd | Lemma 5 plus lifting the exponent (Part A) |
+| Fibonacci numbers | Trivial | Lemma 5 plus lifting the exponent (Part A) |
+| Even perfect numbers (any nonempty set) | Product of Sym(C) over profile classes; contains (5 13), so ≠ 1 | Euclid–Euler, Lemmas 4 and 5 (below) |
+| Odd primes | Trivial | Chen–Chen Theorem 1 (Part A) |
+| Primes; triangular numbers; primes − 1 | Trivial | Transfer from Spiro; Chung–Phong; Park |
+| Squares | Trivial | Transfer: Chung (1996), Corollary: a completely multiplicative solution has f(q) = ±q for q ≡ 3 mod 4, so the only nonnegative one is the identity; also proved in Part A (Squares up to N) |
+| {1} ∪ {p\_k q\_k} (constructed) | Has a factor (Z/2)^ℕ | Lemma 5 (Part B) |
+| {1} ∪ {f\_n} (constructed) | Exactly ∏\_k Sym(C\_k), e.g. (Z/2)^ℕ: infinite and profinite | Lemma 5 plus separation stages (Part B) |
+
+**Even perfect numbers.** Let E be a nonempty set of even perfect numbers. By the Euclid–Euler theorem, each element is N\_p = 2^(p−1)(2^p − 1) with 2^p − 1 prime. Then p is prime: if p = ab with 1 < a, b, then 2^a − 1 divides 2^p − 1. We show that 5 and 13 lie outside P(E). So (5 13) ∈ G\_E by Lemma 4, and G\_E ≠ 1. Nothing here concerns odd perfect numbers.
+
+*Proof.* Let q be an odd prime and m = ord\_q(2). For p ≥ 2 the exponents p − 1 and p are nonnegative, and 2^k mod q depends only on k mod m. So N\_p mod q depends only on p mod m. Every prime p either divides m or lies in a class r mod m with gcd(r, m) = 1.
+
+- *q = 5, m = 4.* p = 2 gives 6 ≡ 1. p ≡ 1 mod 4 gives 1 · 1 = 1. p ≡ 3 mod 4 gives 4 · 7 = 28 ≡ 3. So every N\_p mod 5 lies in R₅ = {1, 3}. The sums 2, 4 and 6 ≡ 1 are nonzero.
+- *q = 13, m = 12.* p = 2 gives 6, and p = 3 gives 28 ≡ 2. The classes 1, 5, 7 and 11 mod 12 give 1 · 1 = 1, 3 · 5 ≡ 2, 12 · 10 ≡ 3 and 10 · 6 ≡ 8. So R₁₃ = {1, 2, 3, 6, 8}, and −R₁₃ = {5, 7, 10, 11, 12} does not meet it.
+
+In both cases 0 ∉ R and R ∩ (−R) = ∅. So q divides no element of E and no sum a + b with a, b ∈ E, the case a = b included. ∎
+
+The proof uses only that p is prime, not which primes are Mersenne exponents. It does need p prime: the composite exponent p = 4 gives 120 ≡ 0 mod 5.
+
+E is pinned. Every φ ∈ G\_E fixes 2 (Lemma 3), so it preserves 2-adic valuations. Distinct elements of E have distinct valuations v\_2(N\_p) = p − 1. Since φ(E) = E (Lemma 1), φ fixes each element of E. So Lemma 5 applies: G\_E is the product of Sym(C) over the profile classes, and 5 and 13 lie in the class of primes that divide no element of D.
+
+For the 52 known even perfect numbers, a computation over the primes 3 ≤ q ≤ 20000 finds 471 primes in P(E). Among these, the profile classes with more than one element are 25 pairs and one triple, {1511, 2711, 6691}. A class may also contain primes above 20000, so these are only the parts of the classes below 20000. Still, H\_E contains a subgroup isomorphic to (Z/2)^25 × S₃.
+
 ## Related work
 
 The closest literature is on additive uniqueness (AU) sets. It asks a yes-or-no question about functional equations; no paper found studies the group that survives.
@@ -686,64 +752,11 @@ Julia Robinson asked whether successor and coprimality define all of arithmetic.
 3. **A Galois-style dictionary.** Which closed subgroups of Sym(P) occur as G\_E? Every G\_E is closed (Lemma 2) and, for nonempty E, fixes 2 (Lemma 3), and pinned sets give products of symmetric groups (Lemma 5). Every closed subgroup of Sym(P) is the automorphism group of some structure, so the question is whether partial addition tables are enough. (Z/2)^ℕ alone occurs, on pairs of primes the construction chooses (Theorem, A profinite factor). The test case is every partition of P ∖ {2}, with the classes prescribed in advance. For finite classes, the obstruction is that a prescribed class may divide an earlier element of D. Finite sets already give groups that are not products of symmetric groups (Diagonal symmetry, above). Every finite group occurs as the constrained part H\_E of some finite E (Theorem, above). Frucht-type theorems for general semigroups and semirings are classical (Goralčík–Koubek 1985; Sichler–Trnková 1992); the theorem here realizes each finite group inside Sym(P) by a partial addition table. Every finite group is also the whole of some G\_E, for infinite E (Theorem, above). So every finite group occurs up to isomorphism. Which finite subgroups of Sym(P) occur, as permutation groups, and which infinite closed ones? A true dictionary also needs a correspondence. The relation "φ is additive on the pair (a, b)" gives a Galois connection between sets of pairs and sets of automorphisms. Which of its closed sets are groups, and do they match the realizable G\_E? Two questions about finite E belong here:
     - **Does colour refinement find the orbits?** See Colour refinement (Structure) for the question, the refinement rule and what is proved. The rest follows here.
 
-      *Counterexample.* Let X be the disjoint union of a triangle and a pentagon. Label the triangle with the primes 811, 1231, 1663, and the pentagon, in cyclic order, with 277, 373, 601, 1201, 853. Let E be the set of the eight products p\_u p\_v over the edges uv of X: E = {103321, 224173, 236281, 721801, 998341, 1024453, 1348693, 2047153}. Refinement puts all eight labels in one class. But H\_E has order 60, and the triangle labels and the pentagon labels are two separate orbits (claim C60, computation; H\_E was computed without using colours). That the orbits are separate is also clear by hand. Every φ ∈ H\_E maps E onto E (Lemma 1), so it permutes the primes dividing elements of E, which are the labels. Since p\_u p\_v ∈ E exactly when uv is an edge, φ induces an automorphism of X, and no automorphism maps the triangle to the pentagon. This E is not pinned.
-
-      *Why it works: uniform sums.* Let X be a finite simple graph whose vertices v are labelled by distinct odd primes p\_v, and let E = {p\_u p\_v : uv an edge}. Two edges are adjacent if they share exactly one vertex, and disjoint if they share none. Call the labelling *uniform* if there are fixed e, f ≥ 1 such that:
-
-      - for any two adjacent edges uv and vw, p\_u + p\_w = 2^e · q with q an odd prime;
-      - for any two disjoint edges uv and xy, p\_u p\_v + p\_x p\_y = 2^f · q′ with q′ an odd prime;
-      - the primes q, one for each pair of adjacent edges, and q′, one for each pair of disjoint edges, are all distinct, and none is a label.
-
-      The labelling of the triangle and pentagon is uniform, with e = f = 1.
-
-      **Proposition (uniform graph sets).** Let X be a finite simple d-regular graph, d ≥ 2, with two disjoint edges (this excludes only the triangle), and let E come from a uniform labelling of X. Then the stable colouring has exactly eight classes. On D they are E, the doubles 2a, the sums of adjacent edges and the sums of disjoint edges; on primes they are {2}, the labels, the primes q and the primes q′. And H\_E ≅ Aut(X), acting on the labels as Aut(X) acts on the vertices. So if X is not vertex-transitive, the class of labels is a union of two or more orbits.
-
-      *Proof.* Two adjacent edges uv and vw give the sum p\_v (p\_u + p\_w) = 2^e · p\_v · q. So each element of E + E is a double 2 · p\_u · p\_v, an adjacent sum 2^e · p\_v · q or a disjoint sum 2^f · q′. By unique factorization, different pairs {a, b} give different sums. All sums are even, so none lies in E.
-
-      *At most eight classes.* It is enough that any two vertices in the same one of the eight classes have the same neighbours, counted by class and edge label. An element of E is divisible by two labels, each once. As a summand it is paired with itself, with 2(d − 1) adjacent elements and with |E| − 2d + 1 disjoint ones, and it is not itself a sum. Each sum comes from one pair in E, and its primes are as displayed. The prime 2 is alone in its class. A label divides d elements of E, d doubles and d(d − 1)/2 adjacent sums, each exactly once, and no other element of D. Each q divides one adjacent sum, once, and nothing else, and each q′ divides one disjoint sum, once, and nothing else. The starting colours (E, the rest of D, primes) are unions of the eight classes, so by induction every round has colours that are unions of them.
-
-      *At least eight.* In the stable colouring E, the rest of D and the primes have different colours. Labels divide elements of E, and other primes do not. The prime 2 divides several elements of D ∖ E, and each q and q′ divides only one. So 2, the labels and the new primes q, q′ have different colours. Doubles are divisible by two labels, adjacent sums by one and disjoint sums by none, so these three have different colours, and hence so do the q and the q′. No class is empty, since d ≥ 2 and X has two disjoint edges.
-
-      *The group.* As in the counterexample, each φ ∈ H\_E permutes the labels and induces an automorphism of X. If it fixes every label, it fixes E and E + E pointwise. It fixes 2 (Lemma 3), so it fixes every q and q′, and it is the identity. So H\_E embeds in Aut(X). Conversely, let τ ∈ Aut(X). Send p\_v to p\_τ(v), send the q or q′ of a pair of edges to that of its image under τ, and fix all other primes. This is a permutation of P, because the new primes are distinct, odd and not labels. It maps E onto E, and it is additive on E by the displayed forms of the sums, so it lies in G\_E (Lemma 1), and in H\_E because it fixes every prime outside P(E). ∎
-
-      *The open case for pinned E.* Conjecture C50: every pinned finite nonempty E is separated by refinement. By the Lemma (refinement on pinned sets), this says exactly that for pinned E the classes on primes are the orbits. The counterexample above is not pinned, so it does not settle this. Under C50, pinning is decided by one refinement run on a structure of size polynomial in |E| and log max E. That is polynomial time given the factorisations of E ∪ (E + E) or a factoring oracle, polynomial in max E for unary input, and polynomial in the binary input length only if factoring is. Pinning of finite E is decidable anyway, by search; what C50 would add is the cost. No pinned set that refinement fails to separate turned up among 35,020 pinned sets of a fitting sample, 3,975 pinned held-out sets B and 360 pinned truncations of held-out set A (claim C50, computation). These are generic sets: their pairwise sums carry primes with irregular exponents, which break refinement’s blind spot. So they test C50 weakly.
-
-      *A route to a pinned counterexample.* Suppose X is also asymmetric, meaning that Aut(X) is trivial. By the Proposition (uniform graph sets), H\_E = 1, so E is pinned (Lemma 4), yet all of E has one colour. So a uniform labelling of a single asymmetric regular graph of degree d ≥ 2 would refute C50. Conjecture C63: every finite d-regular graph, d ≥ 2, without 4-cycles has a uniform labelling. The condition on 4-cycles is necessary (claim C61). If v₁v₂v₃v₄ is a 4-cycle, then {v₁v₂, v₂v₃} and {v₃v₄, v₄v₁} are two different pairs of adjacent edges, and for both the prime q is the odd part of p\_(v₁) + p\_(v₃). So the primes q are not distinct. For a triangle and a 4-cycle, three labellings that are uniform except for these forced coincidences were computed. In each, refinement separates the two components and its classes are the orbits (claim C61, computation).
-
-      *Doubt.* C63 rests on a heuristic for prime patterns, not a theorem. It asks for one prime for each pair of edges, all at once. No congruence stands in the way, but uniform labellings are known here only for two triangles and for the triangle with the pentagon. The smallest connected asymmetric cubic graphs without 4-cycles have 14 vertices and 21 edges, and up to isomorphism there are exactly five of them (claim C65, computation). So a uniform labelling of one of them has to satisfy 210 conditions, one for each pair of edges, against 28 for the counterexample; this is beyond the present search. The Frucht graph is not one of them, since it has 4-cycles.
-
-      *Conditional counterexample (Hypothesis H).* Schinzel’s Hypothesis H (Schinzel and Sierpiński 1958, p. 188, with the correction of 1959, which adds the missing word “irreducible”) is an open conjecture. It says the following. Let f₁, …, f\_k be irreducible polynomials in t with integer coefficients and positive leading coefficients, and suppose that no prime divides the product f₁(t) · … · f\_k(t) for every integer t. Then for infinitely many positive integers t, all the f\_i(t) are prime. Assuming H, C50 is false, and so is C46 for pinned E (claim C66, conditional proof). This does not refute C50 unconditionally, and no labelling is exhibited.
-
-      *The polynomials.* Let X be one of the five graphs of claim C65, and let M = 4 · ∏ r, the product over the odd primes r ≤ 392. Give each vertex v a linear polynomial p\_v(t) = a\_v t + b\_v with positive integers a\_v ≡ 0 and b\_v ≡ 1 mod M. Consider these 224 polynomials:
-
-      - the 14 vertex polynomials p\_v;
-      - the 42 polynomials (p\_w + p\_x)/2, one for each vertex v and each pair {w, x} of its neighbours;
-      - the 168 polynomials (p\_u p\_w + p\_x p\_y)/2, one for each pair of disjoint edges uw and xy.
-
-      The 42 pairs {w, x} are all different, because X has no 4-cycle. There are 42 + 168 = 210 pairs of edges, and the degrees add up to 14 + 42 + 2 · 168 = 392.
-
-      *The certificate.* For each of the five graphs, numbers a\_v and b\_v were drawn at random with a fixed seed, and these properties were checked in exact integer arithmetic (claim C66, computation):
-
-      - (a) every polynomial has integer coefficients with greatest common divisor 1, and a positive leading coefficient;
-      - (b) every polynomial is irreducible over the rationals;
-      - (c) for every prime r ≤ 392, including 2, every polynomial is ≡ 1 in 𝔽\_r\[t\]: its constant term is ≡ 1 mod r, and its other coefficients are ≡ 0 mod r;
-      - (d) the 224 polynomials are pairwise distinct;
-      - (e) for every t ≥ 1, all values are greater than 2, and the vertex values are odd and distinct.
-
-      *Hypothesis H applies.* Let F be the product of the 224 polynomials, and let r be a prime. If r ≤ 392, then F(t) ≡ 1 mod r for every t, by (c). If r > 392, each factor is nonzero in 𝔽\_r\[t\] by (a), so F is nonzero there. Its degree there is at most 392, so it has at most 392 < r roots in 𝔽\_r, and some t has F(t) ≢ 0 mod r. So no prime divides F(t) for every t. With (a) and (b), H gives infinitely many positive integers t for which all 224 values are prime.
-
-      *A uniform labelling.* By (d), two of the polynomials differ by a nonzero polynomial of degree at most 2, so they agree for at most two values of t. Leave out these finitely many t. Take any other t ≥ 1 for which all 224 values are prime, and label each vertex v by the prime p\_v(t). The labels are odd and distinct by (e). For adjacent edges wv and vx, p\_w(t) + p\_x(t) = 2q, and for disjoint edges uw and xy, p\_u(t) p\_w(t) + p\_x(t) p\_y(t) = 2q′. Here q and q′ are among the 224 values, so they are prime, and by (e) they are greater than 2, so they are odd. By the choice of t, the 210 primes q and q′ are all distinct, and none is a label. So the labelling is uniform, with e = f = 1.
-
-      *Conclusion.* X is a finite simple 3-regular graph with two disjoint edges, no two of its vertices have two common neighbours, and Aut(X) is trivial. Let E be the set of the 21 products of labels over the edges of X. By the Proposition (uniform graph sets), H\_E ≅ Aut(X) is trivial, and all 21 elements of E have one colour. By Lemma 4, every φ ∈ G\_E then only permutes primes outside P(E), so it fixes E pointwise, and E is pinned. So, assuming H, C50 is false. By the Lemma (refinement on pinned sets, claim C58), C46 fails for this pinned E too: the 14 labels form one class, but each is an orbit by itself. The argument also gives C63 for these five graphs, assuming H, and says nothing about other graphs.
-
-      A second route is also untested. Steps 1 and 2 of the first theorem on finite groups (every finite group occurs), applied to a rigid regular graph, also give a finite E with H\_E = 1. The elements of that E are primes q\_s with the same local data. They are separated only through the midpoint relation q\_s + q\_t = 2q\_((s+t)/2), on which refinement may be blind. These elements are not products over edges, so the obstruction from 4-cycles does not apply to them. The primes are beyond the present solver.
-
       *What is open.* Two questions remain.
 
       - (a) Is there an unconditional counterexample to C50? The construction above needs one prime condition for each pair of edges, and this is why it needs H. A proof that avoids H needs a new idea, for example sums that are forced to coincide, or that share primes in a uniform way. An explicit labelling found by a larger search would also settle (a), and so might the second route.
       - (b) Is there a positive statement for typical E? One direction is to show that sufficient conditions for E to be pinned also make refinement separate the elements of E. For the conditions (1)–(5) and S6–S8 of Certificates for pinned sets this is proved, for every finite nonempty E (Proposition, the conditions make refinement separate E; claim C56). By the second proved part in Colour refinement, refinement is then exact for these sets. What is open is whether a typical finite E satisfies one of these conditions, or at least is separated by refinement. No density or probability statement of this kind is proved here. Nor does C56 settle C50. It gives that a pinned E that refinement does not separate must fail S8, and S8 is not necessary for E to be pinned: 32 of the 35,020 pinned sets of the fitting sample fail it (claim C49, computation).
 
-      *Remark (fractional isomorphism).* For graphs, colour refinement is known to be equivalent to fractional isomorphism (Ramana, Scheinerman and Ullman 1994, Theorem 2.2, which credits the equivalence to Tinhofer 1986). That is a statement about pairs of graphs. The remark needs a form for two vertices of one graph: they share a stable colour exactly when some fractional automorphism has a positive entry at that pair. This form follows from Theorem 4.1 of Grohe, Kersting, Mladenov and Selman (2014). By that theorem, every equitable partition gives a fractional automorphism that is positive exactly inside its classes, and the positive entries of any fractional automorphism stay inside the classes of some equitable partition. The stable colouring is the coarsest equitable partition. The refinement used here treats the addition triples as ternary relations, not as vertices of a graph. Carrying either form over to this structure, through the incidence graph with one vertex for each triple, is not checked here. If the form for two vertices carried over, C50 would read: no pinned finite E has a fractional automorphism that mixes two elements of E, that is, one with a positive entry at a pair of different elements of E.
     - **When is H\_E a product of symmetric groups?** By the Proposition (sets that are not pinned), this happens exactly when |ρ(H\_E)| · ∏ |C|! equals the product of |O|! over the orbits O. A criterion fitted to the computation: H\_E acts on E as a Young subgroup; each element of E that H\_E moves has exactly one prime factor that H\_E moves; and each moved prime that divides no element of E has a profile class that is a whole orbit. It matches all 2,920 sets that are not pinned in the search, but it was fitted to those sets, and every product case found has |E| ≤ 3. Does it hold in general? (Conjecture C47.)
 4. **Group versus equation.** Always G\_E ⊆ S\_E ∩ Aut, and the two can differ: for E = {3}, the right side is the stabilizer of 2, while G\_E also fixes 3. Is there an E with G\_E trivial but S\_E ∩ Aut nontrivial?
 5. **Rate of collapse.** Let ρ\_E(N) count the primes fixed by all of G\_(E ∩ \[1, N\]). Computation says that, within reach, collapse is immediate. For the primes up to N, every prime dividing some element of D was pinned at every N tested, up to 10⁴. The only prime above N in reach is a twin, such as 31 = 29 + 2 at N = 30. Squares behaved the same up to 10⁵. Sparse sets keep a few unpinned primes at the frontier: 29 and 113 from 2¹⁴ + 1 = 5·29·113 for powers of 2, and four primes for Fibonacci numbers at 10⁵. So the rate is governed by reach. For the primes and the squares it is now a theorem (Natural families). How fast does reach grow for sparse sets?
@@ -764,7 +777,7 @@ Beyond number theory, the note offers an exactly computable model of one phenome
 
 **Physics: realizability as an isotropy question** *(precise correspondence).* In Landau theory and Higgs model-building, a given representation can break a symmetry only to its isotropy subgroups, and not every subgroup qualifies. Question 3 asks the same of partial addition tables. Every finite group occurs, as an abstract group, as a constrained part H\_E (Theorem, above). For such a finite E the full residual group is H\_E × Sym(ℕ); for a suitable infinite E, it is exactly the given finite group (Theorem, above).
 
-**Chemistry: equivalent atoms and canonical labelling** *(precise correspondence for the graph; for refinement, proved in part, with a computed counterexample).* For finite E, H\_E is the automorphism group, restricted to the primes, of a coloured graph: primes and elements of D as vertices, exponent-labelled edges, the addition triples, and E marked. Tools such as nauty or bliss could therefore push the Question 3 search far past brute force. Colour refinement, which the Morgan algorithm applies to atoms in a molecular graph, gives classes of primes that the orbits of H\_E always refine. In every set of the search over small sets, pinned or not, the refinement classes were exactly the orbits (claim C44, computation). In general they are not: for the graph set of a triangle and a pentagon in Question 3, refinement merges two orbits (claim C60, computation). So refinement alone does not find the equivalent primes, just as it can fail to find the equivalent atoms in a graph; an exact method must also search. Exactness is proved when refinement separates the elements of E. Whether that covers every pinned E is open (Conjecture C50); assuming Hypothesis H, it does not (claim C66). For pinned E the orbits are the profile classes (Lemma 5), so there exactness is observed, not proved. The diagonal and dihedral examples do not show refinement failing: their refinement classes are the orbits. What fails there is that H\_E is not the product of the symmetric groups on those classes.
+**Chemistry: equivalent atoms and canonical labelling** *(precise correspondence for the graph; for refinement, proved in part, with a computed counterexample).* For finite E, H\_E is the automorphism group, restricted to the primes, of a coloured graph: primes and elements of D as vertices, exponent-labelled edges, the addition triples, and E marked. Tools such as nauty or bliss could therefore push the Question 3 search far past brute force. Colour refinement, which the Morgan algorithm applies to atoms in a molecular graph, gives classes of primes that the orbits of H\_E always refine. In every set of the search over small sets, pinned or not, the refinement classes were exactly the orbits (claim C44, computation). In general they are not: for the graph set of a triangle and a pentagon in Part B, refinement merges two orbits (claim C60, computation). So refinement alone does not find the equivalent primes, just as it can fail to find the equivalent atoms in a graph; an exact method must also search. Exactness is proved when refinement separates the elements of E. Whether that covers every pinned E is open (Conjecture C50); assuming Hypothesis H, it does not (claim C66). For pinned E the orbits are the profile classes (Lemma 5), so there exactness is observed, not proved. The diagonal and dihedral examples do not show refinement failing: their refinement classes are the orbits. What fails there is that H\_E is not the product of the symmetric groups on those classes.
 
 **Measurement and sampling: identifiability and aliasing** *(strong analogy).* Lay out primes against elements of D, filled with valuations. For pinned E, G\_E is trivial exactly when all rows differ: a separating design, as in group testing and identifying codes. The powers of 2 are a structured design with a blind spot. Primes where 2 has odd order sit in its null space, much as regular sampling aliases some frequencies. Question 8 is the compressed-sensing lesson in arithmetic form: random designs identify generically, while structured ones can alias. That is why density does not decide the outcome.
 
