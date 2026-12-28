@@ -1621,3 +1621,32 @@ def test_C66_hypothesis_H_certificate():
     assert hypH.check_d(hypH.family(square, ab[:4]))                          # q's coincide
     bad = hypH.graph_checks(square)
     assert bad['simple'] and not any(v for k, v in bad.items() if k not in ('simple', 'two disjoint edges'))
+
+
+def test_C67_T1_weak_sanity():
+    # Sanity checks for C67, not evidence for its asymptotic statement (drafts/2026-12-28-T1-weak.md).
+    # (a) seeded random k-subsets (seed 2026122801) and edge cases: S5's multiset has omega_odd(a)
+    #     entries, S5 fails only with an omega_odd collision, S5 sets are pinned and satisfy C46d.
+    # (b) exact sieve, N = 10^3 .. 10^6: Durkan's explicit Hardy-Ramanujan inequality holds there.
+    import json
+    import t1_weak
+    with open(t1_weak.RESULTS) as fh:
+        stored = json.load(fh)
+    summary, rows = t1_weak.part_a()
+    assert summary == stored['part a'] and rows == stored['part a rows']
+    assert summary['sets'] == 513
+    for k in ('sizes = omega_odd fails', 'S5 disagrees with its key',
+              'S5 fails, no omega_odd collision', 'S5 holds, not pinned', 'S5 holds, not C46d'):
+        assert summary[k] == 0, k
+    assert summary['S5 holds'] == 398 and summary['no omega_odd collision'] == 106
+    assert summary['omega_odd collision, S5 holds'] == 292   # the reduction is lossy
+    # 1 and the powers of 2 have omega_odd = 0; all-even sets are handled like any other
+    assert [t1_weak.omega_odd(n) for n in (1, 2, 8, 6, 30)] == [0, 0, 0, 1, 2]
+    b = t1_weak.part_b()
+    assert b == stored['part b']
+    for r in b:
+        assert r['Durkan holds for all m'] and r['max_m count/Durkan bound'] < 1
+        assert r['max_m P(omega = m)'] <= r['derived bound on max_m P(omega = m)']
+        assert r['P(omega_odd(a) = omega_odd(b)), uniform 2-subset'] <= r['max_m P(omega_odd = m)']
+        assert r['max_m P(omega_odd = m)'] <= 2 * r['max_m P(omega = m)']
+        assert sum(r['counts omega']) == sum(r['counts omega_odd']) == r['N']
