@@ -122,9 +122,11 @@ Two vertices get the same new colour exactly when all of this agrees, so each ro
 
 *Proof.* (⇒) This is the second proved part above, which does not use that E is pinned. (⇐) Assume the classes on primes are the orbits. Since E is pinned, the orbits are the profile classes (Proposition, sets that are not pinned, part (4)). So each colour class K of primes lies in one profile class, and this inclusion is all that is used. Every coloured prime lies in P(E), since the graph’s primes are those dividing an element of D. Let a ∈ E. Since a ∈ D, the profiles record v\_p(a), so v\_p(a) is the same for all p ∈ K; call it e\_K(a). Each K is finite, because P(E) is. Now suppose a, b ∈ E have the same stable colour. By stability they have the same multiset of pairs (colour of p, v\_p) over the primes dividing them. The last round compares the colours of the round before, but the two partitions are the same, so the classes K are too. If e\_K(a) > 0, the pair (K, e\_K(a)) occurs exactly |K| times in the multiset of a, and otherwise not at all; the same holds for b. So e\_K(a) = e\_K(b) for every K, and a = ∏\_K (∏K)^(e\_K(a)) = b. ∎
 
-## First observations
+## Part A: generic rigidity
 
-Most of these are elementary, and the literature search behind this note did not turn them up. The two theorems on finite groups are not elementary: they use deep results on primes and build on known constructions (see there). Most were sanity-checked by computer on small cases.
+A set E is rigid exactly when it is pinned and the profiles in D separate the primes. This part gives certificates for pinning, shows that refinement is exact on every finite set they certify, and proves rigidity for natural families and for arbitrarily thin sets. That a typical infinite set is rigid is a conjecture, not a theorem (claim C24, Question 8).
+
+### Certificates for pinned sets
 
 **Proposition (when a pair is pinned).** Let E = {a, b} with a ≠ b. For x ≠ y let T(x, y) be the set of odd primes p with (v\_p(a), v\_p(b)) = (x, y). Then E is not pinned if and only if v\_2(a) = v\_2(b) and |T(x, y)| = |T(y, x)| for all x ≠ y.
 
@@ -160,7 +162,7 @@ For (5), φ(D) = D, and p divides d exactly when σ(p) divides φ(d), so deg(σ(
 
 The pinning steps in the examples below are instances. The powers of 2 and the even perfect numbers satisfy (1). The sets {1} ∪ {m\_n} and {1} ∪ {f\_n} of A profinite factor satisfy (3) with F₀ = {1}, since v\_2(m\_n + 1) = v\_2(f\_n + 1) = n. So does the set of the Proposition (rigid sets can be arbitrarily thin). The Fibonacci and Lucas numbers satisfy (4), through their recurrences. The instances of (3) and (4) use 1 ∈ E. No condition here is claimed to be necessary: {45, 147} is pinned but fails (2), since both elements are odd with exponents 1 and 2.
 
-These conditions can be iterated: whatever is known to be fixed helps to fix more. The next Proposition does this for finite nonempty E, with D, F₀ and deg(p) as above. It has three versions, called S6, S7 and S8. These are names of conditions, not symmetric groups. The definitions come first. The word *marked* has the meaning given here only in this Proposition, its proof and the remarks on it, and in the Proposition (the conditions make refinement separate E) of Question 3 and its proof.
+These conditions can be iterated: whatever is known to be fixed helps to fix more. The next Proposition does this for finite nonempty E, with D, F₀ and deg(p) as above. It has three versions, called S6, S7 and S8. These are names of conditions, not symmetric groups. The definitions come first. The word *marked* has the meaning given here only in this Proposition, its proof and the remarks on it, and in the Proposition (the conditions make refinement separate E) below and its proof.
 
 *States.* A state is a pair (M, F), where M is a finite set of primes and F is a subset of E. The primes in M and the elements in F are called *marked*, all other primes and elements of E *unmarked*. The start is the state ({2}, F₀).
 
@@ -211,6 +213,172 @@ In the last entry of K₇ and K₈, b runs over all of E, marked or not. The ter
 S6 contains the conditions (1)–(5) of the Proposition before it: a finite nonempty E that satisfies one of them passes S6. At the start, the key K₆(a) determines v\_2(a), the sorted list of exponents of the odd primes of a, the family (v\_2(a + b)) for b ∈ F₀, and the multiset in (5). So under (1), (2), (3) or (5), the elements of E ∖ F₀ have pairwise different keys, and one step with R1 marks all of them (if E = F₀, all of E is marked at the start). The two rules in (4) are the two cases of R3, so under (4) R3, applied repeatedly from F₀, marks all of E. In each case, continue until the run is complete; nothing is ever unmarked.
 
 S6, S7 and S8 are not claimed to be necessary for E to be pinned. S7 and S8, and R3 as a separate rule, were added after fitting, that is, after the conditions had been tried on a computed sample of sets. The proof does not depend on how the conditions were found. Nothing is claimed here for infinite E.
+
+### Refinement on certified sets
+
+Two results: refinement always isolates the prime 2, and it separates the elements of every certified set. With the second proved part in Colour refinement, it is then exact on these sets.
+
+**Proposition (refinement isolates 2).** Let E be finite and nonempty. Then 2 ∈ P(E), and no other prime of P(E) has the same stable colour as 2 (claim C54). No element of D has it either, since primes and elements of D start with different colours. So 2 is alone in its class.
+
+This does not follow from Lemma 3. That lemma makes {2} an orbit, but a refinement class can contain several orbits, as the counterexample shows.
+
+*Proof.* Let n = |E| ≥ 1. For a ∈ E, 2a ∈ D, so 2 ∈ P(E). For a prime p and k ≥ 1, let A\_p(k) be the number of a ∈ E with p^k ∣ a. Let U\_p(k) be the number of unordered pairs {a, b} from E, with a = b allowed, such that p^k ∣ a + b. Suppose an odd prime q ∈ P(E) has the same stable colour as 2.
+
+*Step 1: A and U can be read off the stable colour.* The stable colour of d ∈ D determines whether d ∈ E, since it refines the starting colour. By stability it also determines U(d), the number of unordered pairs {a, b} from E, a = b allowed, with a + b = d, because there is one triple for each such pair. By stability again, the stable colour of a prime p determines the multiset of pairs (colour of d, v\_p(d)) over the d ∈ D that p divides. For k ≥ 1, A\_p(k) is the number of d in this multiset with v\_p(d) ≥ k and d ∈ E, and U\_p(k) is the sum of U(d) over the d in it with v\_p(d) ≥ k. So A\_2(k) = A\_q(k) and U\_2(k) = U\_q(k) for every k ≥ 1.
+
+*Step 2: a common minimum.* Put A\_p(0) = n. The minimum of v\_p over E, which exists because E is nonempty, is the largest k ≥ 0 with A\_p(k) = n. By Step 1 it is the same number m for p = 2 and for p = q. Put k = m + 1, s = A\_2(k) = A\_q(k) and t = n − s. By the choice of m, s < n, so t ≥ 1.
+
+*Step 3: ordered pairs.* Let p be 2 or q, and write a = p^m · a′ for each a ∈ E; the a′ depend on p. Then p ∣ a′ for exactly s elements a, and p^k ∣ a + b exactly when p ∣ a′ + b′. This holds for the s² ordered pairs (a, b) in which p divides both a′ and b′, and fails when p divides exactly one of them. Let T\_p be the number of ordered pairs (a, b) such that p divides neither a′ nor b′ but p ∣ a′ + b′. Then exactly s² + T\_p ordered pairs (a, b) have p^k ∣ a + b. For p = 2, the sum of two odd numbers is even, so T\_2 = t². For p = q, let n\_r be the number of a ∈ E with a′ ≡ r mod q, for each nonzero residue r mod q. These numbers add up to t, and T\_q is the sum of n\_r · n\_(−r) over the nonzero r. Since q is odd, r ≢ −r mod q, so the nonzero residues split into two-element sets {r, −r}. Each of them contributes 2 · n\_r · n\_(−r) ≤ (n\_r + n\_(−r))²/2. The squares of nonnegative numbers with sum t add up to at most t², so T\_q ≤ t²/2.
+
+*Step 4: unordered pairs.* The ordered pairs count each {a, b} with a ≠ b twice and each {a, a} once. So 2U\_p(k) is s² + T\_p plus the number of a ∈ E with p^k ∣ 2a. This last term counts the doubles a + a. For p = 2 it is n, because v\_2(2a) = v\_2(a) + 1 ≥ m + 1 for every a ∈ E. For p = q it is s, because q is odd, so q^k ∣ 2a exactly when q^k ∣ a. Hence
+
+2U\_2(k) = s² + t² + n and 2U\_q(k) = s² + T\_q + s ≤ s² + t²/2 + s.
+
+Since n − s = t, the difference 2U\_2(k) − 2U\_q(k) is at least t²/2 + t > 0. This contradicts Step 1. ∎
+
+The proof uses that q is odd twice: for r ≢ −r in Step 3, and for the doubles in Step 4. It needs the doubles: without them the difference would be t² − T\_q − t, which the bound on T\_q does not make positive when t ≤ 2. It does not separate two odd primes. For these, both sides have only the upper bound of Step 3, and in the counterexample eight odd primes in two orbits share one class.
+
+*Lists read off a stable colour.* The next Lemma and Proposition show that the conditions of Certificates for pinned sets make refinement separate the elements of E. From here to the end of the paragraph after their proofs, *colour* means stable colour, and a class is a set of all vertices of one colour. A vertex is *alone in its class* if no other vertex has its colour. Every colour refines a starting colour, so a class consists of primes only, of elements of E only, or of elements of D outside E only. By stability, two vertices of the same colour have the same lists, in the following sense:
+
+- for a prime p, the *divisibility list*: the multiset of pairs (colour of d, v\_p(d)) over the d ∈ D that p divides;
+- for d ∈ D, the *prime list*: the multiset of pairs (colour of p, v\_p(d)) over the primes p dividing d;
+- for a ∈ E, the *summand list*: the multiset that contains the pair (colour of b, colour of a + b) once for each b ∈ E with b ≠ a, and the pair (colour of a, colour of 2a) twice, because the triple (a, a, 2a) is listed twice for a;
+- for d ∈ D, the *sum list*: the multiset of unordered pairs {colour of a, colour of b} over the unordered pairs {a, b} from E, a = b allowed, with a + b = d.
+
+**Lemma (doubles).** Let E be finite and nonempty. If a, a′ ∈ E have the same colour, then 2a and 2a′ have the same colour. In particular, 2a ∈ E if and only if 2a′ ∈ E.
+
+*Proof.* Let Y be the class of a, and Y′ the class of 2a. Then Y ⊆ E and Y′ ⊆ D. For a finite nonempty set V of positive integers, let J(V) be its geometric mean, so that J(V)^(|V|) is the product of the elements of V.
+
+*Step 1: geometric means of classes.* Let V ⊆ D be a class, and let Z be a class of primes. For d ∈ V, let s\_Z(V) be the sum of v\_p(d) over p ∈ Z. It does not depend on the choice of d ∈ V, because the prime list does not. For p ∈ Z, let w\_Z(V) be the sum of v\_p(d) over d ∈ V. It does not depend on the choice of p ∈ Z, because the divisibility list does not. Adding up v\_p(d) over all p ∈ Z and d ∈ V in both orders gives |Z| · w\_Z(V) = |V| · s\_Z(V). Every prime dividing an element of V lies in P(E), so it lies in one of the classes Z. In the product of the elements of V, each p ∈ Z has exponent w\_Z(V), so the primes of Z contribute the factor J(Z)^(|Z| · w\_Z(V)) = J(Z)^(|V| · s\_Z(V)). Taking the root of order |V|, we see that J(V) is the product of J(Z)^(s\_Z(V)) over all classes Z of primes.
+
+*Step 2: J(Y′) = 2 · J(Y).* By the Proposition (refinement isolates 2), {2} is a class. The numbers v\_p(2a) and v\_p(a) agree for p ≠ 2, and v\_2(2a) = v\_2(a) + 1. Since a ∈ Y and 2a ∈ Y′, this gives s\_Z(Y′) = s\_Z(Y) for every class Z of primes other than {2}. For Z = {2} it gives s\_Z(Y′) = s\_Z(Y) + 1. Now apply Step 1 to Y and to Y′.
+
+*Step 3: a sum of two elements of Y that lies in Y′ is a double.* Let W be the set of unordered pairs {b, b′} with b, b′ ∈ Y, b = b′ allowed, and b + b′ ∈ Y′. It contains {a, a}, so it is not empty. We compute two products over W.
+
+- *The sums.* By stability, the sum list of d contains the pair {colour of a, colour of a} equally often for every d ∈ Y′, say t times. So every d ∈ Y′ is the sum of exactly t pairs in W. Hence |W| = t · |Y′|, and the product of b + b′ over the pairs in W is J(Y′)^(t · |Y′|) = J(Y′)^(|W|).
+- *The summands.* By stability, the summand list of b contains the pair (colour of a, colour of 2a) equally often for every b ∈ Y, say k times. A pair {b, b′} ∈ W with b ≠ b′ gives one such entry to b and one to b′. A pair {b, b} ∈ W gives two to b, because (b, b, 2b) is listed twice. So in the product of b · b′ over the pairs in W, every b ∈ Y occurs exactly k times as a factor. Counting factors gives 2 · |W| = k · |Y|, and the product is J(Y)^(k · |Y|) = J(Y)^(2 · |W|).
+
+For positive numbers, (b + b′)² ≥ 4 · b · b′, with equality only if b = b′. Multiplying over W gives J(Y′)^(2 · |W|) ≥ 4^(|W|) · J(Y)^(2 · |W|). By Step 2 the two sides are equal. All factors are positive, so equality holds for each pair in W. So b = b′ for every pair in W.
+
+*Step 4: conclusion.* The summand list of a contains the pair (colour of a, colour of 2a). So the summand list of a′ contains it too, and there is a b ∈ Y with a′ + b ∈ Y′. Since a′ ∈ Y, the pair {a′, b} lies in W, so b = a′ by Step 3, and 2a′ ∈ Y′. The last sentence of the Lemma holds because a class lies inside E or outside it. ∎
+
+**Corollary.** If a, a′ ∈ E have the same colour, then the multiset of pairs (colour of b, colour of a + b) over all b ∈ E equals the multiset of pairs (colour of b, colour of a′ + b) over all b ∈ E. Here b = a on the left and b = a′ on the right are counted once.
+
+*Proof.* These multisets are the summand lists of a and a′ with one copy of (colour of a, colour of 2a) and one copy of (colour of a′, colour of 2a′) removed. The two lists are equal by stability, and the two removed pairs are equal by the Lemma (doubles). ∎
+
+**Proposition (the conditions make refinement separate E).** Let E be finite and nonempty. If E satisfies one of the conditions (1)–(5) of the Proposition (sufficient conditions for pinned E), or passes S6, S7 or S8, then refinement separates the elements of E: each of them is alone in its class (claim C56).
+
+*Proof.* States, data, keys, rules and runs are those defined before the Proposition (iterated conditions for pinned E). A set that satisfies one of (1)–(5) passes S6, as shown after the proof of that Proposition. So it is enough to treat S6, S7 and S8. Fix one of these versions. We show by induction on the number of steps that in every state (M, F) of every run, every prime in M and every element of F is alone in its class. This proves the Proposition: if E passes, some run ends with F = E. Every marked prime lies in P(E), so it has a colour: 2 ∈ P(E), and R2 only marks primes that divide an element of D.
+
+*Start.* The prime 2 is alone in its class by the Proposition (refinement isolates 2). If 1 ∈ E, then 1 is the only element of D with an empty prime list, so it is alone. If 2^k ∈ E with k ≥ 1, its prime list has the single entry (colour of the prime 2, k). An element d ∈ D of the same colour has the same prime list. Since the prime 2 is alone, it is the only prime dividing d, with exponent k, so d = 2^k.
+
+*What a colour determines.* Assume the statement for the state (M, F).
+
+- (a) *The data.* If n, n′ ∈ D have the same colour, then h\_M(n) = h\_M(n′), g\_M(n) = g\_M(n′) and ε\_M(n) = ε\_M(n′). Indeed, n and n′ have the same prime list. Each q ∈ M is alone, so v\_q(n) is the exponent in the entry of this list with the colour of q, and it is 0 if there is no such entry. The other entries are those of the unmarked primes dividing n, and their exponents form the multiset in h\_M(n). For p ∈ P(E), deg(p) is the number of entries in the divisibility list of p, so the colour of p determines it. Replacing the colour of p by deg(p) in these other entries gives g\_M(n). Whether n ∈ E is determined by the colour of n.
+- (b) *Sums with a marked summand.* If a, a′ ∈ E are unmarked and have the same colour, and b ∈ F, then a + b and a′ + b have the same colour. Indeed, b ≠ a, and b is alone. So the summand list of a contains exactly one entry with the colour of b in first place, namely (colour of b, colour of a + b). The same holds for a′, and the two lists are equal.
+- (c) *Sums of two marked elements.* If a, b ∈ F, a = b allowed, then d = a + b is alone. Indeed, let d′ ∈ D have the colour of d. The sum list of d contains {colour of a, colour of b}, so the sum list of d′ contains it too. Hence d′ is a sum of two elements of E with these colours. As a and b are alone, these elements are a and b, and d′ = d.
+
+*Rule R1.* Let R1 permit marking a, and let a′ have the same colour as a. Then a′ ∈ E. If a′ were in F, it would be alone, so a = a′ would be marked, but a is unmarked. So a′ is unmarked and has a key. We show that it is the key of a.
+
+- By (a), h\_M(a) = h\_M(a′) and g\_M(a) = g\_M(a′).
+- For b ∈ F, a + b and a′ + b have the same colour by (b). So by (a) they have the same h\_M and the same ε\_M.
+- For S7 and S8, the last entry of the key runs over all b ∈ E. By the Corollary, the multiset of the colours of a + b over all b ∈ E equals that of the colours of a′ + b. By (a), the colour of a sum determines its h\_M and its ε\_M. So the last entries of the two keys are equal.
+
+No other unmarked element of E has the key of a, so a′ = a. Hence a is alone.
+
+*Rule R2.* Let R2 permit marking p, with d as in the rule. Then d is alone: by the induction hypothesis if d ∈ F, and by (c) if d = a + b with a, b ∈ F. Let p′ have the same colour as p. Then p′ is a prime in P(E). It is unmarked, since otherwise it would be alone and equal to p, which is unmarked. The divisibility list of p contains (colour of d, v\_p(d)), so that of p′ contains it too. As d is alone, p′ divides d and v\_(p′)(d) = v\_p(d). By the condition in R2, p′ = p. Hence p is alone.
+
+*Rule R3.* In the first case, a = b + c with b, c ∈ F, and a is alone by (c). In the second case, a + b = c with b, c ∈ F, and b ≠ a because a is unmarked. Let a′ have the same colour as a. The summand list of a contains (colour of b, colour of c), so that of a′ contains it too. As b and c are alone, a′ + b = c. So a′ = c − b = a, and a is alone.
+
+*Several marks in one step.* A step may mark several things at once. Each argument above uses only the statement for the state (M, F) before the step, never that something else marked in the same step is alone. So everything marked in the step is alone in its class, and the statement holds for the next state. ∎
+
+The proof uses the Proposition (refinement isolates 2) twice: at the start, and in Step 2 of the Lemma (doubles). The proof applies the Lemma, through the Corollary, to S7 and S8, but only S8 needs it, because its key records whether 2a ∈ E. The key of S6 does not involve 2a. In S7, h\_M(2a) is h\_M(a) with v\_2 raised by 1, since 2 ∈ M. So by (a) in the proof the colour of a already determines it, and one copy of it can be removed from the data given by the summand list. The proof does not use claim C57 (that passing S6, S7 or S8 pins E), Conjecture C50, or that E is pinned. No converse is claimed: refinement may separate the elements of a set that satisfies none of these conditions.
+
+### Natural families
+
+G\_E is trivial for the Fibonacci numbers (claim C11), the Lucas numbers (C30), the odd primes (C12) and the squares (C31), with proofs below. By transfer from results on additive uniqueness it is also trivial for the primes, the triangular numbers and the primes minus 1, and again for the squares (C13; sources in the table of Examples). For the primes and the squares up to N, every prime in reach is already fixed (C29, C31).
+
+**Fibonacci numbers.** φ(1) = 1, and F\_(n+1) = F\_n + F\_(n−1) gives φ(F\_n) = F\_n by induction. Every prime divides some Fibonacci number (2 ∣ F\_3, 5 ∣ F\_5, and p ∣ F\_(p − (5/p)) otherwise), so no prime is free. Primes in one class share a rank of apparition z.
+
+For p ≠ 2, 5, Lengyel's theorem (§3, p. 236) gives v\_p(F\_n) = v\_p(n) + v\_p(F\_z) whenever z ∣ n. Taking n = z forces v\_p(z) = 0, so v\_p(F\_(zk)) = v\_p(F\_z) + v\_p(k), and k = p separates p from any other prime of rank z. The primes 2 and 5 are alone in their rank classes, since F\_3 = 2 and F\_5 = 5. Hence G\_E is trivial. Park's counterexample to additive uniqueness uses F\_31 = 557 · 2417, two primes of rank 31. Complete multiplicativity rules that out: v\_557(F\_(31·557)) = 2 but v\_2417(F\_(31·557)) = 1.
+
+**Lucas numbers.** Let E = {L\_n : n ≥ 0} = {2, 1, 3, 4, 7, 11, …}. φ(1) = 1, φ(2) = 2 by Lemma 3, and L\_(n+1) = L\_n + L\_(n−1) gives φ(L\_n) = L\_n by induction, so E is pinned. The identity L\_(n+1) + L\_(n−1) = 5F\_n puts 5F\_n in D for every n ≥ 1. Every prime divides some Fibonacci number, so no prime is free. The prime 5 is alone in its class, since 5 = L\_0 + L\_2 ∈ D. For p ≠ 5, v\_p(5F\_n) = v\_p(F\_n), so primes in one class share a rank of apparition, and the Fibonacci argument separates them, applied to the elements 5F\_(zk) of D. The prime 2 is alone in its rank class, since F\_3 = 2. Hence G\_E is trivial.
+
+**Odd primes.** By Lemma 1, G\_E ⊆ S\_E. Each φ ∈ S\_E is multiplicative, has φ(3) = σ(3) ≠ 0, and satisfies φ(p) + φ(q) = φ(p + q) for all odd primes p, q. Chen–Chen's Theorem 1 covers exactly the multiplicative f that do not vanish at some odd prime, so φ ∈ {g₁, g₂}, where g₁(n) = n and g₂(n) is 1 for odd n and 2 for even n. Since g₂(1) = g₂(3) = 1, g₂ is not injective, so φ = g₁ = id. The hypothesis matters: f(1) = 1, f(n) = 0 for n > 1 also solves the equation.
+
+**Primes up to N: collapse is immediate.** Let E be the set of primes up to N. Every prime dividing an element of D is fixed by every φ ∈ G\_E; for N ≥ 5, by every φ ∈ S\_E.
+
+*Proof.* Write φ(p) = σ(p). By Lemma 3, σ(2) = 2 when N ≥ 2.
+
+Suppose N ≥ 5. Since 5 = 2 + 3 and 7 = 2 + 5 with 2, 3, 5 ∈ E, φ(5) = σ(3) + 2 and φ(7) = σ(5) + 2 = σ(3) + 4. So σ(3), σ(3) + 2 and σ(3) + 4 are all prime. One of them is divisible by 3, hence equal to 3, and since σ(3) ≥ 2 this forces σ(3) = 3.
+
+Now let 5 ≤ p ≤ N be prime, and assume σ fixes every smaller prime. Write p + 3 = 2^a·m with m odd. Then m ≤ (p + 3)/2 < p, so every prime factor of p + 3 is fixed, and φ(p + 3) = p + 3. Additivity on (p, 3) gives φ(p + 3) = σ(p) + 3, so σ(p) = p.
+
+Let q > N be a prime dividing a + b, with a, b ∈ E. If a + b is even, q divides (a + b)/2 ≤ N, which is impossible. So one summand is 2, and q divides p′ + 2 ≤ N + 2 < 2q. Hence q = p′ + 2, and σ(q) = σ(p′) + 2 = q.
+
+For N < 2, D is empty. For N = 2, D = {2, 4} and only 2 is in reach. For N = 3 or 4 and φ ∈ G\_E, E = {2, 3}; φ(E) = E and σ fixes 2, so it fixes 3. The only other prime in reach is 5 = 2 + 3, and σ(5) = σ(2) + σ(3) = 5. ∎
+
+The bound N ≥ 5 is needed for S\_E. For E = {2, 3}, σ(3) = 5, σ(5) = 7 is additive on every pair.
+
+**Squares up to N: collapse is immediate.** Let E = {1², 2², …, K²} with K ≥ 1. Every prime dividing an element of D is fixed by every φ ∈ S\_E, hence by every φ ∈ G\_E.
+
+*Proof.* First, φ fixes every prime p ≤ K, by induction on p. Lemma 3 gives φ(2) = 2. Let p be odd, and assume φ fixes every smaller prime, hence every n < p. Put x = (p + 1)/2 and y = (p − 1)/2, so 1 ≤ y < x < p and p² + 1 = 2(x² + y²). Additivity on (x², y²) gives φ(x² + y²) = x² + y², so φ(p² + 1) = p² + 1. Additivity on (p², 1) gives φ(p² + 1) = φ(p)² + 1. So φ(p) = p.
+
+Hence φ fixes every n ≤ K, and by additivity every element of D.
+
+Now let q > K be a prime dividing an element of D. It divides no element of E, so q ∣ a² + b² with a, b ≤ K, and q ∤ ab. So −1 is a square mod q. Since q > K ≥ 1, either q = 2, which φ fixes, or q ≡ 1 mod 4. In the second case, q = x² + y² with x, y ≥ 1 by Fermat's two-square theorem. If q = a² + b², then q ∈ D. Otherwise q ≤ (a² + b²)/2 ≤ K², so x, y < √q ≤ K, and again q ∈ D. Either way φ(q) = q. ∎
+
+Let F be the set of all squares. For every K, G\_F ⊆ S\_E (Structure, Basic lemmas), so G\_F fixes every prime p ≤ K. So G\_F is trivial, without using Chung's theorem.
+
+### Finitely generated sets
+
+Not every natural set is rigid. A set inside a finitely generated multiplicative monoid never is, and the powers of 2 are the simplest case.
+
+**Finitely generated sets never become rigid.** Let S be the multiplicative monoid generated by positive integers b₁, …, b\_k, and let E ⊆ S be nonempty. If p is an odd prime dividing no b\_i, and every b\_i has odd order mod p, then p divides no element of D.
+
+*Proof.* Elements of S are units mod p. If p divided x + y with x, y ∈ S, then −1 ≡ y/x would lie in the subgroup generated by the b\_i. That subgroup has odd order, but −1 has order 2. ∎
+
+Such primes are plentiful. Every prime p ≡ 3 mod 4 at which each b\_i is a quadratic residue qualifies, since each order then divides the odd number (p − 1)/2. Chebotarev's theorem gives these primes positive density, because Q(√b₁, …, √b\_k) is real and so does not contain i; with K = Q(√b₁, …, √b\_k), Gal(K(i)/Q) ≅ Gal(K/Q) × Z/2, and the primes whose Frobenius is (id, complex conjugation), excluding the finitely many p ∣ b\_i, have density 1/(2\[K:Q\]). By Lemma 4, G\_E contains a copy of Sym(ℕ).
+
+**Corollary.** If G\_E is trivial, infinitely many primes divide elements of E. Powers of any integer, and sets like {2^a 3^b}, can never be rigid.
+
+*Proof.* If E = ∅, G\_E = Sym(P). Otherwise, if only finitely many primes divide elements of E, E lies in the monoid they generate, and the bases theorem with Lemma 4 gives G\_E ⊇ Sym(ℕ). ∎
+
+A computer check matched the predicted free primes exactly, for every prime below 3000 and eight base sets. Below 10⁶, the share of primes left free is 0.292 for powers of 2, close to the density 7/24 (Hasse 1966), and about 1/3 for powers of 3, 5, 6 or 10. For the bases {2, 3}, {2, 3, 5} and {2, 3, 5, 7} it is 0.130, 0.063 and 0.031. Each extra base roughly halves the free share but never removes it. For prime bases these shares match the densities given by Pappalardi's (2015) formula: 7/24 for powers of 2, 1/3 for powers of 3 or 5, and 29/224 ≈ 0.129, 121/1920 ≈ 0.063 and 497/15872 ≈ 0.031 for the three base sets.
+
+**Prior work.** The divisibility step is classical in spirit. A prime p not dividing ab divides some a^k + b^k exactly when a/b has even order mod p, and Moree and Sury (2007) compute densities of such primes. Pappalardi (2015) computes, for any finitely generated group of rationals, the density of primes at which the reduction's order is divisible by a given m; m = 2 gives the complement of the free share here. The qualitative part, that infinitely many primes divide no element of D, is also a special case of a known local-global principle: if −1 lay in the reduction of ⟨b₁, …, b\_k⟩ modulo almost every prime, it would lie in ⟨b₁, …, b\_k⟩ itself (Schinzel's theorem on detecting linear dependence in the multiplicative group; see Perucca 2010, Theorem 9 in the arXiv numbering). The argument above is direct and also gives the explicit criterion and a positive density. What appears new is the consequence for G\_E.
+
+**Powers of 2.** Whether or not 1 ∈ E, the odd parts of D are the same. φ fixes 2, hence every 2^k, so E is pinned and Lemma 5 applies; φ must fix every 2^c + 1. An odd prime p divides some 2^c + 1 exactly when ord\_p(2) is even: if 2^c ≡ −1 then the order is even, and if ord\_p(2) = 2c then 2^c ≡ −1. So the free primes are exactly Q′. Q′ is infinite: for p ≡ 7 mod 8, 2 is a quadratic residue, so ord\_p(2) divides the odd number (p − 1)/2, and Dirichlet gives infinitely many such p. If ord\_p(2) = 2c, then v\_p(2^m + 1) > 0 exactly when m is an odd multiple of c, so the profile of p determines c.
+
+Lifting the exponent says that for an odd prime r dividing 2^c + 1 and odd k, v\_r(2^(ck) + 1) = v\_r(2^c + 1) + v\_r(k). Taking k = p raises the valuation for p but not for any other prime r with ord\_r(2) = 2c. So σ(p) = p, and G\_E = Sym(Q′). The set is exponentially sparse, yet G\_E contains a copy of Sym(ℕ).
+
+The Fibonacci numbers grow exponentially too, yet they are rigid. The difference is covering: every prime divides some Fibonacci number, but not every prime divides some 2^c + 1.
+
+### Thin rigid sets
+
+**Proposition (rigid sets can be arbitrarily thin).** Let h: ℕ⁺ → \[1, ∞) be nondecreasing and unbounded. Then there is a set E ⊆ ℕ⁺ with G\_E trivial and |E ∩ \[1, N\]| ≤ h(N) for every N ≥ 1. No finite E has G\_E trivial. So rigidity requires E to be infinite, and no growth rate beyond that.
+
+*Proof.* List the unordered pairs of distinct odd primes as {r\_n, r′\_n}, n ≥ 1. Choose integers 1 < g\_1 < g\_2 < … inductively so that
+
+- (a) g\_n ≡ 2^n − 1 mod 2^(n+1);
+- (b) g\_n ≡ 0 mod r\_n and g\_n ≡ 1 mod r′\_n;
+- (c) h(g\_n) ≥ n + 1.
+
+The moduli 2^(n+1), r\_n and r′\_n are pairwise coprime, so the Chinese remainder theorem gives a residue class satisfying (a) and (b). It contains arbitrarily large integers, and h is nondecreasing and unbounded, so (c) and g\_n > g\_(n−1) can also be met. Let E = {1} ∪ {g\_n : n ≥ 1}.
+
+*E is thin.* If N < g\_1, then |E ∩ \[1, N\]| = 1 ≤ h(N). If g\_n ≤ N < g\_(n+1), then |E ∩ \[1, N\]| = n + 1 ≤ h(g\_n) ≤ h(N).
+
+*E is pinned.* By (a), g\_n + 1 ≡ 2^n mod 2^(n+1), so v\_2(g\_n + 1) = n. Each g\_n is odd and greater than 1, so F₀ = {1}, and a ↦ v\_2(a + 1) is injective on E ∖ F₀. So condition (3) of the Proposition (sufficient conditions for pinned E) holds.
+
+*Profiles separate all primes.* E is pinned, so by Lemma 5 G\_E is the product of Sym(C) over the profile classes C, and it is enough that no two primes share a profile. Two distinct odd primes are {r\_n, r′\_n} for some n. By (b), r\_n divides g\_n ∈ D and r′\_n does not, so their profiles differ. The prime 2 divides 2 = 1 + 1 ∈ D, and no odd prime does. So every class is a singleton, and G\_E is trivial.
+
+*Finite sets.* If E is finite, so is D, and infinitely many primes divide no element of D. By Lemma 4, G\_E contains a copy of Sym(ℕ). ∎
+
+*Remark.* The powers of 2 and the Fibonacci numbers both grow exponentially, but only the second set is rigid. By the Proposition, rigidity needs no lower bound on the growth of E beyond E being infinite. Thinness does not decide it either way. A set of powers of 2 lies in the monoid generated by 2, so by the Corollary above it is never rigid. For h as above, E = {2^(k\_n) : n ≥ 1} with k\_1 < k\_2 < … and h(2^(k\_n)) ≥ n is just as thin. What decides rigidity, for every E, is whether E is pinned and whether the profiles in D separate the primes: G\_E is trivial exactly when both hold. If both hold, Lemma 5 gives G\_E = 1. If G\_E = 1, E is pinned, and Lemma 5 makes every profile class a singleton.
+
+## First observations
+
+Most of these are elementary, and the literature search behind this note did not turn them up. The two theorems on finite groups are not elementary: they use deep results on primes and build on known constructions (see there). Most were sanity-checked by computer on small cases.
 
 **Diagonal symmetry.** Pinned sets give products of symmetric groups, but other sets need not. Take E = {5, 6, 7}. φ must map 6 into E, so it fixes 3. Swapping 5 and 7 is allowed, but it swaps the sums 11 = 5 + 6 and 13 = 6 + 7, so 11 and 13 must swap too. The constrained part is {id, (5 7)(11 13)}: one diagonal swap, not a product of symmetric groups.
 
@@ -357,66 +525,20 @@ E must be infinite here, by Lemma 4. Every nontrivial element of this G\_E moves
 
 **Prior work on this theorem.** Step 1 is close to an argument of Banks, Freiberg and Turnage-Butterbaugh (2015), who also use maximality over subsets of an admissible tuple, within one residue class. The extension to all refinements is short and may be known, so we do not claim it as new. We have not found the theorem itself in the literature.
 
-**Finitely generated sets never become rigid.** Let S be the multiplicative monoid generated by positive integers b₁, …, b\_k, and let E ⊆ S be nonempty. If p is an odd prime dividing no b\_i, and every b\_i has odd order mod p, then p divides no element of D.
-
-*Proof.* Elements of S are units mod p. If p divided x + y with x, y ∈ S, then −1 ≡ y/x would lie in the subgroup generated by the b\_i. That subgroup has odd order, but −1 has order 2. ∎
-
-Such primes are plentiful. Every prime p ≡ 3 mod 4 at which each b\_i is a quadratic residue qualifies, since each order then divides the odd number (p − 1)/2. Chebotarev's theorem gives these primes positive density, because Q(√b₁, …, √b\_k) is real and so does not contain i; with K = Q(√b₁, …, √b\_k), Gal(K(i)/Q) ≅ Gal(K/Q) × Z/2, and the primes whose Frobenius is (id, complex conjugation), excluding the finitely many p ∣ b\_i, have density 1/(2\[K:Q\]). By Lemma 4, G\_E contains a copy of Sym(ℕ).
-
-**Corollary.** If G\_E is trivial, infinitely many primes divide elements of E. Powers of any integer, and sets like {2^a 3^b}, can never be rigid.
-
-*Proof.* If E = ∅, G\_E = Sym(P). Otherwise, if only finitely many primes divide elements of E, E lies in the monoid they generate, and the bases theorem with Lemma 4 gives G\_E ⊇ Sym(ℕ). ∎
-
-A computer check matched the predicted free primes exactly, for every prime below 3000 and eight base sets. Below 10⁶, the share of primes left free is 0.292 for powers of 2, close to the density 7/24 (Hasse 1966), and about 1/3 for powers of 3, 5, 6 or 10. For the bases {2, 3}, {2, 3, 5} and {2, 3, 5, 7} it is 0.130, 0.063 and 0.031. Each extra base roughly halves the free share but never removes it. For prime bases these shares match the densities given by Pappalardi's (2015) formula: 7/24 for powers of 2, 1/3 for powers of 3 or 5, and 29/224 ≈ 0.129, 121/1920 ≈ 0.063 and 497/15872 ≈ 0.031 for the three base sets.
-
-**Prior work.** The divisibility step is classical in spirit. A prime p not dividing ab divides some a^k + b^k exactly when a/b has even order mod p, and Moree and Sury (2007) compute densities of such primes. Pappalardi (2015) computes, for any finitely generated group of rationals, the density of primes at which the reduction's order is divisible by a given m; m = 2 gives the complement of the free share here. The qualitative part, that infinitely many primes divide no element of D, is also a special case of a known local-global principle: if −1 lay in the reduction of ⟨b₁, …, b\_k⟩ modulo almost every prime, it would lie in ⟨b₁, …, b\_k⟩ itself (Schinzel's theorem on detecting linear dependence in the multiplicative group; see Perucca 2010, Theorem 9 in the arXiv numbering). The argument above is direct and also gives the explicit criterion and a positive density. What appears new is the consequence for G\_E.
-
-**Proposition (rigid sets can be arbitrarily thin).** Let h: ℕ⁺ → \[1, ∞) be nondecreasing and unbounded. Then there is a set E ⊆ ℕ⁺ with G\_E trivial and |E ∩ \[1, N\]| ≤ h(N) for every N ≥ 1. No finite E has G\_E trivial. So rigidity requires E to be infinite, and no growth rate beyond that.
-
-*Proof.* List the unordered pairs of distinct odd primes as {r\_n, r′\_n}, n ≥ 1. Choose integers 1 < g\_1 < g\_2 < … inductively so that
-
-- (a) g\_n ≡ 2^n − 1 mod 2^(n+1);
-- (b) g\_n ≡ 0 mod r\_n and g\_n ≡ 1 mod r′\_n;
-- (c) h(g\_n) ≥ n + 1.
-
-The moduli 2^(n+1), r\_n and r′\_n are pairwise coprime, so the Chinese remainder theorem gives a residue class satisfying (a) and (b). It contains arbitrarily large integers, and h is nondecreasing and unbounded, so (c) and g\_n > g\_(n−1) can also be met. Let E = {1} ∪ {g\_n : n ≥ 1}.
-
-*E is thin.* If N < g\_1, then |E ∩ \[1, N\]| = 1 ≤ h(N). If g\_n ≤ N < g\_(n+1), then |E ∩ \[1, N\]| = n + 1 ≤ h(g\_n) ≤ h(N).
-
-*E is pinned.* By (a), g\_n + 1 ≡ 2^n mod 2^(n+1), so v\_2(g\_n + 1) = n. Each g\_n is odd and greater than 1, so F₀ = {1}, and a ↦ v\_2(a + 1) is injective on E ∖ F₀. So condition (3) of the Proposition (sufficient conditions for pinned E) holds.
-
-*Profiles separate all primes.* E is pinned, so by Lemma 5 G\_E is the product of Sym(C) over the profile classes C, and it is enough that no two primes share a profile. Two distinct odd primes are {r\_n, r′\_n} for some n. By (b), r\_n divides g\_n ∈ D and r′\_n does not, so their profiles differ. The prime 2 divides 2 = 1 + 1 ∈ D, and no odd prime does. So every class is a singleton, and G\_E is trivial.
-
-*Finite sets.* If E is finite, so is D, and infinitely many primes divide no element of D. By Lemma 4, G\_E contains a copy of Sym(ℕ). ∎
-
-*Remark.* The powers of 2 and the Fibonacci numbers both grow exponentially, but only the second set is rigid. By the Proposition, rigidity needs no lower bound on the growth of E beyond E being infinite. Thinness does not decide it either way. A set of powers of 2 lies in the monoid generated by 2, so by the Corollary above it is never rigid. For h as above, E = {2^(k\_n) : n ≥ 1} with k\_1 < k\_2 < … and h(2^(k\_n)) ≥ n is just as thin. What decides rigidity, for every E, is whether E is pinned and whether the profiles in D separate the primes: G\_E is trivial exactly when both hold. If both hold, Lemma 5 gives G\_E = 1. If G\_E = 1, E is pinned, and Lemma 5 makes every profile class a singleton.
-
 ### Examples
 
 | E | G\_E | Reason |
 | --- | --- | --- |
 | {3, 5} | Z/2 × Sym(P ∖ {2, 3, 5}) | Lemma 4; the swap fixes 8 = 3 + 5 |
 | {1, …, N} | Sym(primes > 2N) | Lemma 4 |
-| Powers of 2 | Sym(Q′), Q′ = odd primes p with ord\_p(2) odd | Lemma 5 plus lifting the exponent (below) |
-| Fibonacci numbers | Trivial | Lemma 5 plus lifting the exponent (below) |
+| Powers of 2 | Sym(Q′), Q′ = odd primes p with ord\_p(2) odd | Lemma 5 plus lifting the exponent (Part A) |
+| Fibonacci numbers | Trivial | Lemma 5 plus lifting the exponent (Part A) |
 | Even perfect numbers (any nonempty set) | Product of Sym(C) over profile classes; contains (5 13), so ≠ 1 | Euclid–Euler, Lemmas 4 and 5 (below) |
-| Odd primes | Trivial | Chen–Chen Theorem 1 (below) |
+| Odd primes | Trivial | Chen–Chen Theorem 1 (Part A) |
 | Primes; triangular numbers; primes − 1 | Trivial | Transfer from Spiro; Chung–Phong; Park |
-| Squares | Trivial | Transfer: Chung (1996), Corollary: a completely multiplicative solution has f(q) = ±q for q ≡ 3 mod 4, so the only nonnegative one is the identity; also proved below (Squares up to N) |
+| Squares | Trivial | Transfer: Chung (1996), Corollary: a completely multiplicative solution has f(q) = ±q for q ≡ 3 mod 4, so the only nonnegative one is the identity; also proved in Part A (Squares up to N) |
 | {1} ∪ {p\_k q\_k} (constructed) | Has a factor (Z/2)^ℕ | Lemma 5 (below) |
 | {1} ∪ {f\_n} (constructed) | Exactly ∏\_k Sym(C\_k), e.g. (Z/2)^ℕ: infinite and profinite | Lemma 5 plus separation stages (below) |
-
-**Powers of 2.** Whether or not 1 ∈ E, the odd parts of D are the same. φ fixes 2, hence every 2^k, so E is pinned and Lemma 5 applies; φ must fix every 2^c + 1. An odd prime p divides some 2^c + 1 exactly when ord\_p(2) is even: if 2^c ≡ −1 then the order is even, and if ord\_p(2) = 2c then 2^c ≡ −1. So the free primes are exactly Q′. Q′ is infinite: for p ≡ 7 mod 8, 2 is a quadratic residue, so ord\_p(2) divides the odd number (p − 1)/2, and Dirichlet gives infinitely many such p. If ord\_p(2) = 2c, then v\_p(2^m + 1) > 0 exactly when m is an odd multiple of c, so the profile of p determines c.
-
-Lifting the exponent says that for an odd prime r dividing 2^c + 1 and odd k, v\_r(2^(ck) + 1) = v\_r(2^c + 1) + v\_r(k). Taking k = p raises the valuation for p but not for any other prime r with ord\_r(2) = 2c. So σ(p) = p, and G\_E = Sym(Q′). The set is exponentially sparse, yet G\_E contains a copy of Sym(ℕ).
-
-**Fibonacci numbers.** φ(1) = 1, and F\_(n+1) = F\_n + F\_(n−1) gives φ(F\_n) = F\_n by induction. Every prime divides some Fibonacci number (2 ∣ F\_3, 5 ∣ F\_5, and p ∣ F\_(p − (5/p)) otherwise), so no prime is free. Primes in one class share a rank of apparition z.
-
-For p ≠ 2, 5, Lengyel's theorem (§3, p. 236) gives v\_p(F\_n) = v\_p(n) + v\_p(F\_z) whenever z ∣ n. Taking n = z forces v\_p(z) = 0, so v\_p(F\_(zk)) = v\_p(F\_z) + v\_p(k), and k = p separates p from any other prime of rank z. The primes 2 and 5 are alone in their rank classes, since F\_3 = 2 and F\_5 = 5. Hence G\_E is trivial. Park's counterexample to additive uniqueness uses F\_31 = 557 · 2417, two primes of rank 31. Complete multiplicativity rules that out: v\_557(F\_(31·557)) = 2 but v\_2417(F\_(31·557)) = 1.
-
-**Lucas numbers.** Let E = {L\_n : n ≥ 0} = {2, 1, 3, 4, 7, 11, …}. φ(1) = 1, φ(2) = 2 by Lemma 3, and L\_(n+1) = L\_n + L\_(n−1) gives φ(L\_n) = L\_n by induction, so E is pinned. The identity L\_(n+1) + L\_(n−1) = 5F\_n puts 5F\_n in D for every n ≥ 1. Every prime divides some Fibonacci number, so no prime is free. The prime 5 is alone in its class, since 5 = L\_0 + L\_2 ∈ D. For p ≠ 5, v\_p(5F\_n) = v\_p(F\_n), so primes in one class share a rank of apparition, and the Fibonacci argument separates them, applied to the elements 5F\_(zk) of D. The prime 2 is alone in its rank class, since F\_3 = 2. Hence G\_E is trivial.
-
-The powers of 2 and the Fibonacci numbers both grow exponentially, yet one is far from rigid and the other is fully rigid. The difference is covering: every prime divides some Fibonacci number, but not every prime divides some 2^c + 1.
 
 **Even perfect numbers.** Let E be a nonempty set of even perfect numbers. By the Euclid–Euler theorem, each element is N\_p = 2^(p−1)(2^p − 1) with 2^p − 1 prime. Then p is prime: if p = ab with 1 < a, b, then 2^a − 1 divides 2^p − 1. We show that 5 and 13 lie outside P(E). So (5 13) ∈ G\_E by Lemma 4, and G\_E ≠ 1. Nothing here concerns odd perfect numbers.
 
@@ -432,32 +554,6 @@ The proof uses only that p is prime, not which primes are Mersenne exponents. It
 E is pinned. Every φ ∈ G\_E fixes 2 (Lemma 3), so it preserves 2-adic valuations. Distinct elements of E have distinct valuations v\_2(N\_p) = p − 1. Since φ(E) = E (Lemma 1), φ fixes each element of E. So Lemma 5 applies: G\_E is the product of Sym(C) over the profile classes, and 5 and 13 lie in the class of primes that divide no element of D.
 
 For the 52 known even perfect numbers, a computation over the primes 3 ≤ q ≤ 20000 finds 471 primes in P(E). Among these, the profile classes with more than one element are 25 pairs and one triple, {1511, 2711, 6691}. A class may also contain primes above 20000, so these are only the parts of the classes below 20000. Still, H\_E contains a subgroup isomorphic to (Z/2)^25 × S₃.
-
-**Odd primes.** By Lemma 1, G\_E ⊆ S\_E. Each φ ∈ S\_E is multiplicative, has φ(3) = σ(3) ≠ 0, and satisfies φ(p) + φ(q) = φ(p + q) for all odd primes p, q. Chen–Chen's Theorem 1 covers exactly the multiplicative f that do not vanish at some odd prime, so φ ∈ {g₁, g₂}, where g₁(n) = n and g₂(n) is 1 for odd n and 2 for even n. Since g₂(1) = g₂(3) = 1, g₂ is not injective, so φ = g₁ = id. The hypothesis matters: f(1) = 1, f(n) = 0 for n > 1 also solves the equation.
-
-**Primes up to N: collapse is immediate.** Let E be the set of primes up to N. Every prime dividing an element of D is fixed by every φ ∈ G\_E; for N ≥ 5, by every φ ∈ S\_E.
-
-*Proof.* Write φ(p) = σ(p). By Lemma 3, σ(2) = 2 when N ≥ 2.
-
-Suppose N ≥ 5. Since 5 = 2 + 3 and 7 = 2 + 5 with 2, 3, 5 ∈ E, φ(5) = σ(3) + 2 and φ(7) = σ(5) + 2 = σ(3) + 4. So σ(3), σ(3) + 2 and σ(3) + 4 are all prime. One of them is divisible by 3, hence equal to 3, and since σ(3) ≥ 2 this forces σ(3) = 3.
-
-Now let 5 ≤ p ≤ N be prime, and assume σ fixes every smaller prime. Write p + 3 = 2^a·m with m odd. Then m ≤ (p + 3)/2 < p, so every prime factor of p + 3 is fixed, and φ(p + 3) = p + 3. Additivity on (p, 3) gives φ(p + 3) = σ(p) + 3, so σ(p) = p.
-
-Let q > N be a prime dividing a + b, with a, b ∈ E. If a + b is even, q divides (a + b)/2 ≤ N, which is impossible. So one summand is 2, and q divides p′ + 2 ≤ N + 2 < 2q. Hence q = p′ + 2, and σ(q) = σ(p′) + 2 = q.
-
-For N < 2, D is empty. For N = 2, D = {2, 4} and only 2 is in reach. For N = 3 or 4 and φ ∈ G\_E, E = {2, 3}; φ(E) = E and σ fixes 2, so it fixes 3. The only other prime in reach is 5 = 2 + 3, and σ(5) = σ(2) + σ(3) = 5. ∎
-
-The bound N ≥ 5 is needed for S\_E. For E = {2, 3}, σ(3) = 5, σ(5) = 7 is additive on every pair.
-
-**Squares up to N: collapse is immediate.** Let E = {1², 2², …, K²} with K ≥ 1. Every prime dividing an element of D is fixed by every φ ∈ S\_E, hence by every φ ∈ G\_E.
-
-*Proof.* First, φ fixes every prime p ≤ K, by induction on p. Lemma 3 gives φ(2) = 2. Let p be odd, and assume φ fixes every smaller prime, hence every n < p. Put x = (p + 1)/2 and y = (p − 1)/2, so 1 ≤ y < x < p and p² + 1 = 2(x² + y²). Additivity on (x², y²) gives φ(x² + y²) = x² + y², so φ(p² + 1) = p² + 1. Additivity on (p², 1) gives φ(p² + 1) = φ(p)² + 1. So φ(p) = p.
-
-Hence φ fixes every n ≤ K, and by additivity every element of D.
-
-Now let q > K be a prime dividing an element of D. It divides no element of E, so q ∣ a² + b² with a, b ≤ K, and q ∤ ab. So −1 is a square mod q. Since q > K ≥ 1, either q = 2, which φ fixes, or q ≡ 1 mod 4. In the second case, q = x² + y² with x, y ≥ 1 by Fermat's two-square theorem. If q = a² + b², then q ∈ D. Otherwise q ≤ (a² + b²)/2 ≤ K², so x, y < √q ≤ K, and again q ∈ D. Either way φ(q) = q. ∎
-
-Let F be the set of all squares. For every K, G\_F ⊆ S\_E (Structure, Basic lemmas), so G\_F fixes every prime p ≤ K. So G\_F is trivial, without using Chung's theorem.
 
 **A profinite factor.** Choose distinct odd primes p\_n, q\_n inductively, by Dirichlet's theorem and the Chinese remainder theorem:
 
@@ -529,7 +625,7 @@ So the profile classes are {2}, the sets C\_k, and singletons, and Lemma 5 gives
 
 *Proof.* Apply the Theorem with c\_k = 1 for k > K; no step of its proof assumes c\_k ≥ 2. Each C\_k with k > K is then a singleton class, whose factor Sym(C\_k) is trivial. ∎
 
-K = 0 gives trivial G\_E, which the Fibonacci numbers and the odd primes already give (Examples). Every finite group is a whole G\_E (Theorem, every finite group is a whole G\_E), so the corollary adds no new abstract groups. What it adds is an elementary proof, without Maynard or Green–Tao, and explicit support: G\_E moves only the c\_1 + … + c\_K primes of C\_1, …, C\_K. The C\_k are chosen by the construction; whether prescribed classes occur is Question 3.
+K = 0 gives trivial G\_E, which the Fibonacci numbers and the odd primes already give (Natural families). Every finite group is a whole G\_E (Theorem, every finite group is a whole G\_E), so the corollary adds no new abstract groups. What it adds is an elementary proof, without Maynard or Green–Tao, and explicit support: G\_E moves only the c\_1 + … + c\_K primes of C\_1, …, C\_K. The C\_k are chosen by the construction; whether prescribed classes occur is Question 3.
 
 The construction realizes a specific closed subgroup of Sym(P), with the classes C\_k chosen fresh at each stage. A computed check of the case analysis on truncations of up to 41 terms passes. It tests the case list, not the infinite statement.
 
@@ -585,7 +681,7 @@ Julia Robinson asked whether successor and coprimality define all of arithmetic.
 
 ## Open questions
 
-1. **Triviality criterion.** Call E covering if every prime divides some element of D. By Lemma 4, a trivial G\_E leaves at most one prime uncovered. Answered: for pinned E, covering does not force G\_E to be trivial. The set of the Theorem (A profinite factor), with some c\_k ≥ 2, is pinned and covering and has a non-singleton profile class (Proposition, above). For pinned E, triviality means that profiles separate every pair of primes; covering only gives each prime a nonzero profile. Still open: for which natural families does covering imply separation? Every set inside a finitely generated monoid fails covering (above). The Fibonacci and Lucas numbers satisfy it (Examples). For other Lucas sequences, lifting the exponent suggests covering is the whole story.
+1. **Triviality criterion.** Call E covering if every prime divides some element of D. By Lemma 4, a trivial G\_E leaves at most one prime uncovered. Answered: for pinned E, covering does not force G\_E to be trivial. The set of the Theorem (A profinite factor), with some c\_k ≥ 2, is pinned and covering and has a non-singleton profile class (Proposition, above). For pinned E, triviality means that profiles separate every pair of primes; covering only gives each prime a nonzero profile. Still open: for which natural families does covering imply separation? Every set inside a finitely generated monoid fails covering (above). The Fibonacci and Lucas numbers satisfy it (Natural families). For other Lucas sequences, lifting the exponent suggests covering is the whole story.
 2. **The profinite regime.** Answered: for any sizes c\_k there is an E with G\_E = ∏\_k Sym(C\_k) exactly, so G\_E ≅ (Z/2)^ℕ occurs (Theorem, A profinite factor). Still open: can such an E also leave infinitely many primes free, giving ∏\_k Sym(C\_k) × Sym(ℕ)? The free primes would have to divide no element of D, which the congruence choices there do not control.
 3. **A Galois-style dictionary.** Which closed subgroups of Sym(P) occur as G\_E? Every G\_E is closed (Lemma 2) and, for nonempty E, fixes 2 (Lemma 3), and pinned sets give products of symmetric groups (Lemma 5). Every closed subgroup of Sym(P) is the automorphism group of some structure, so the question is whether partial addition tables are enough. (Z/2)^ℕ alone occurs, on pairs of primes the construction chooses (Theorem, A profinite factor). The test case is every partition of P ∖ {2}, with the classes prescribed in advance. For finite classes, the obstruction is that a prescribed class may divide an earlier element of D. Finite sets already give groups that are not products of symmetric groups (Diagonal symmetry, above). Every finite group occurs as the constrained part H\_E of some finite E (Theorem, above). Frucht-type theorems for general semigroups and semirings are classical (Goralčík–Koubek 1985; Sichler–Trnková 1992); the theorem here realizes each finite group inside Sym(P) by a partial addition table. Every finite group is also the whole of some G\_E, for infinite E (Theorem, above). So every finite group occurs up to isomorphism. Which finite subgroups of Sym(P) occur, as permutation groups, and which infinite closed ones? A true dictionary also needs a correspondence. The relation "φ is additive on the pair (a, b)" gives a Galois connection between sets of pairs and sets of automorphisms. Which of its closed sets are groups, and do they match the realizable G\_E? Two questions about finite E belong here:
     - **Does colour refinement find the orbits?** See Colour refinement (Structure) for the question, the refinement rule and what is proved. The rest follows here.
@@ -609,82 +705,6 @@ Julia Robinson asked whether successor and coprimality define all of arithmetic.
       *At least eight.* In the stable colouring E, the rest of D and the primes have different colours. Labels divide elements of E, and other primes do not. The prime 2 divides several elements of D ∖ E, and each q and q′ divides only one. So 2, the labels and the new primes q, q′ have different colours. Doubles are divisible by two labels, adjacent sums by one and disjoint sums by none, so these three have different colours, and hence so do the q and the q′. No class is empty, since d ≥ 2 and X has two disjoint edges.
 
       *The group.* As in the counterexample, each φ ∈ H\_E permutes the labels and induces an automorphism of X. If it fixes every label, it fixes E and E + E pointwise. It fixes 2 (Lemma 3), so it fixes every q and q′, and it is the identity. So H\_E embeds in Aut(X). Conversely, let τ ∈ Aut(X). Send p\_v to p\_τ(v), send the q or q′ of a pair of edges to that of its image under τ, and fix all other primes. This is a permutation of P, because the new primes are distinct, odd and not labels. It maps E onto E, and it is additive on E by the displayed forms of the sums, so it lies in G\_E (Lemma 1), and in H\_E because it fixes every prime outside P(E). ∎
-
-      **Proposition (refinement isolates 2).** Let E be finite and nonempty. Then 2 ∈ P(E), and no other prime of P(E) has the same stable colour as 2 (claim C54). No element of D has it either, since primes and elements of D start with different colours. So 2 is alone in its class.
-
-      This does not follow from Lemma 3. That lemma makes {2} an orbit, but a refinement class can contain several orbits, as the counterexample shows.
-
-      *Proof.* Let n = |E| ≥ 1. For a ∈ E, 2a ∈ D, so 2 ∈ P(E). For a prime p and k ≥ 1, let A\_p(k) be the number of a ∈ E with p^k ∣ a. Let U\_p(k) be the number of unordered pairs {a, b} from E, with a = b allowed, such that p^k ∣ a + b. Suppose an odd prime q ∈ P(E) has the same stable colour as 2.
-
-      *Step 1: A and U can be read off the stable colour.* The stable colour of d ∈ D determines whether d ∈ E, since it refines the starting colour. By stability it also determines U(d), the number of unordered pairs {a, b} from E, a = b allowed, with a + b = d, because there is one triple for each such pair. By stability again, the stable colour of a prime p determines the multiset of pairs (colour of d, v\_p(d)) over the d ∈ D that p divides. For k ≥ 1, A\_p(k) is the number of d in this multiset with v\_p(d) ≥ k and d ∈ E, and U\_p(k) is the sum of U(d) over the d in it with v\_p(d) ≥ k. So A\_2(k) = A\_q(k) and U\_2(k) = U\_q(k) for every k ≥ 1.
-
-      *Step 2: a common minimum.* Put A\_p(0) = n. The minimum of v\_p over E, which exists because E is nonempty, is the largest k ≥ 0 with A\_p(k) = n. By Step 1 it is the same number m for p = 2 and for p = q. Put k = m + 1, s = A\_2(k) = A\_q(k) and t = n − s. By the choice of m, s < n, so t ≥ 1.
-
-      *Step 3: ordered pairs.* Let p be 2 or q, and write a = p^m · a′ for each a ∈ E; the a′ depend on p. Then p ∣ a′ for exactly s elements a, and p^k ∣ a + b exactly when p ∣ a′ + b′. This holds for the s² ordered pairs (a, b) in which p divides both a′ and b′, and fails when p divides exactly one of them. Let T\_p be the number of ordered pairs (a, b) such that p divides neither a′ nor b′ but p ∣ a′ + b′. Then exactly s² + T\_p ordered pairs (a, b) have p^k ∣ a + b. For p = 2, the sum of two odd numbers is even, so T\_2 = t². For p = q, let n\_r be the number of a ∈ E with a′ ≡ r mod q, for each nonzero residue r mod q. These numbers add up to t, and T\_q is the sum of n\_r · n\_(−r) over the nonzero r. Since q is odd, r ≢ −r mod q, so the nonzero residues split into two-element sets {r, −r}. Each of them contributes 2 · n\_r · n\_(−r) ≤ (n\_r + n\_(−r))²/2. The squares of nonnegative numbers with sum t add up to at most t², so T\_q ≤ t²/2.
-
-      *Step 4: unordered pairs.* The ordered pairs count each {a, b} with a ≠ b twice and each {a, a} once. So 2U\_p(k) is s² + T\_p plus the number of a ∈ E with p^k ∣ 2a. This last term counts the doubles a + a. For p = 2 it is n, because v\_2(2a) = v\_2(a) + 1 ≥ m + 1 for every a ∈ E. For p = q it is s, because q is odd, so q^k ∣ 2a exactly when q^k ∣ a. Hence
-
-      2U\_2(k) = s² + t² + n and 2U\_q(k) = s² + T\_q + s ≤ s² + t²/2 + s.
-
-      Since n − s = t, the difference 2U\_2(k) − 2U\_q(k) is at least t²/2 + t > 0. This contradicts Step 1. ∎
-
-      The proof uses that q is odd twice: for r ≢ −r in Step 3, and for the doubles in Step 4. It needs the doubles: without them the difference would be t² − T\_q − t, which the bound on T\_q does not make positive when t ≤ 2. It does not separate two odd primes. For these, both sides have only the upper bound of Step 3, and in the counterexample eight odd primes in two orbits share one class.
-
-      *Lists read off a stable colour.* The next Lemma and Proposition show that the conditions of First observations make refinement separate the elements of E. From here to the end of the paragraph after their proofs, *colour* means stable colour, and a class is a set of all vertices of one colour. A vertex is *alone in its class* if no other vertex has its colour. Every colour refines a starting colour, so a class consists of primes only, of elements of E only, or of elements of D outside E only. By stability, two vertices of the same colour have the same lists, in the following sense:
-
-      - for a prime p, the *divisibility list*: the multiset of pairs (colour of d, v\_p(d)) over the d ∈ D that p divides;
-      - for d ∈ D, the *prime list*: the multiset of pairs (colour of p, v\_p(d)) over the primes p dividing d;
-      - for a ∈ E, the *summand list*: the multiset that contains the pair (colour of b, colour of a + b) once for each b ∈ E with b ≠ a, and the pair (colour of a, colour of 2a) twice, because the triple (a, a, 2a) is listed twice for a;
-      - for d ∈ D, the *sum list*: the multiset of unordered pairs {colour of a, colour of b} over the unordered pairs {a, b} from E, a = b allowed, with a + b = d.
-
-      **Lemma (doubles).** Let E be finite and nonempty. If a, a′ ∈ E have the same colour, then 2a and 2a′ have the same colour. In particular, 2a ∈ E if and only if 2a′ ∈ E.
-
-      *Proof.* Let Y be the class of a, and Y′ the class of 2a. Then Y ⊆ E and Y′ ⊆ D. For a finite nonempty set V of positive integers, let J(V) be its geometric mean, so that J(V)^(|V|) is the product of the elements of V.
-
-      *Step 1: geometric means of classes.* Let V ⊆ D be a class, and let Z be a class of primes. For d ∈ V, let s\_Z(V) be the sum of v\_p(d) over p ∈ Z. It does not depend on the choice of d ∈ V, because the prime list does not. For p ∈ Z, let w\_Z(V) be the sum of v\_p(d) over d ∈ V. It does not depend on the choice of p ∈ Z, because the divisibility list does not. Adding up v\_p(d) over all p ∈ Z and d ∈ V in both orders gives |Z| · w\_Z(V) = |V| · s\_Z(V). Every prime dividing an element of V lies in P(E), so it lies in one of the classes Z. In the product of the elements of V, each p ∈ Z has exponent w\_Z(V), so the primes of Z contribute the factor J(Z)^(|Z| · w\_Z(V)) = J(Z)^(|V| · s\_Z(V)). Taking the root of order |V|, we see that J(V) is the product of J(Z)^(s\_Z(V)) over all classes Z of primes.
-
-      *Step 2: J(Y′) = 2 · J(Y).* By the Proposition (refinement isolates 2), {2} is a class. The numbers v\_p(2a) and v\_p(a) agree for p ≠ 2, and v\_2(2a) = v\_2(a) + 1. Since a ∈ Y and 2a ∈ Y′, this gives s\_Z(Y′) = s\_Z(Y) for every class Z of primes other than {2}. For Z = {2} it gives s\_Z(Y′) = s\_Z(Y) + 1. Now apply Step 1 to Y and to Y′.
-
-      *Step 3: a sum of two elements of Y that lies in Y′ is a double.* Let W be the set of unordered pairs {b, b′} with b, b′ ∈ Y, b = b′ allowed, and b + b′ ∈ Y′. It contains {a, a}, so it is not empty. We compute two products over W.
-
-      - *The sums.* By stability, the sum list of d contains the pair {colour of a, colour of a} equally often for every d ∈ Y′, say t times. So every d ∈ Y′ is the sum of exactly t pairs in W. Hence |W| = t · |Y′|, and the product of b + b′ over the pairs in W is J(Y′)^(t · |Y′|) = J(Y′)^(|W|).
-      - *The summands.* By stability, the summand list of b contains the pair (colour of a, colour of 2a) equally often for every b ∈ Y, say k times. A pair {b, b′} ∈ W with b ≠ b′ gives one such entry to b and one to b′. A pair {b, b} ∈ W gives two to b, because (b, b, 2b) is listed twice. So in the product of b · b′ over the pairs in W, every b ∈ Y occurs exactly k times as a factor. Counting factors gives 2 · |W| = k · |Y|, and the product is J(Y)^(k · |Y|) = J(Y)^(2 · |W|).
-
-      For positive numbers, (b + b′)² ≥ 4 · b · b′, with equality only if b = b′. Multiplying over W gives J(Y′)^(2 · |W|) ≥ 4^(|W|) · J(Y)^(2 · |W|). By Step 2 the two sides are equal. All factors are positive, so equality holds for each pair in W. So b = b′ for every pair in W.
-
-      *Step 4: conclusion.* The summand list of a contains the pair (colour of a, colour of 2a). So the summand list of a′ contains it too, and there is a b ∈ Y with a′ + b ∈ Y′. Since a′ ∈ Y, the pair {a′, b} lies in W, so b = a′ by Step 3, and 2a′ ∈ Y′. The last sentence of the Lemma holds because a class lies inside E or outside it. ∎
-
-      **Corollary.** If a, a′ ∈ E have the same colour, then the multiset of pairs (colour of b, colour of a + b) over all b ∈ E equals the multiset of pairs (colour of b, colour of a′ + b) over all b ∈ E. Here b = a on the left and b = a′ on the right are counted once.
-
-      *Proof.* These multisets are the summand lists of a and a′ with one copy of (colour of a, colour of 2a) and one copy of (colour of a′, colour of 2a′) removed. The two lists are equal by stability, and the two removed pairs are equal by the Lemma (doubles). ∎
-
-      **Proposition (the conditions make refinement separate E).** Let E be finite and nonempty. If E satisfies one of the conditions (1)–(5) of the Proposition (sufficient conditions for pinned E), or passes S6, S7 or S8, then refinement separates the elements of E: each of them is alone in its class (claim C56).
-
-      *Proof.* States, data, keys, rules and runs are those defined before the Proposition (iterated conditions for pinned E). A set that satisfies one of (1)–(5) passes S6, as shown after the proof of that Proposition. So it is enough to treat S6, S7 and S8. Fix one of these versions. We show by induction on the number of steps that in every state (M, F) of every run, every prime in M and every element of F is alone in its class. This proves the Proposition: if E passes, some run ends with F = E. Every marked prime lies in P(E), so it has a colour: 2 ∈ P(E), and R2 only marks primes that divide an element of D.
-
-      *Start.* The prime 2 is alone in its class by the Proposition (refinement isolates 2). If 1 ∈ E, then 1 is the only element of D with an empty prime list, so it is alone. If 2^k ∈ E with k ≥ 1, its prime list has the single entry (colour of the prime 2, k). An element d ∈ D of the same colour has the same prime list. Since the prime 2 is alone, it is the only prime dividing d, with exponent k, so d = 2^k.
-
-      *What a colour determines.* Assume the statement for the state (M, F).
-
-      - (a) *The data.* If n, n′ ∈ D have the same colour, then h\_M(n) = h\_M(n′), g\_M(n) = g\_M(n′) and ε\_M(n) = ε\_M(n′). Indeed, n and n′ have the same prime list. Each q ∈ M is alone, so v\_q(n) is the exponent in the entry of this list with the colour of q, and it is 0 if there is no such entry. The other entries are those of the unmarked primes dividing n, and their exponents form the multiset in h\_M(n). For p ∈ P(E), deg(p) is the number of entries in the divisibility list of p, so the colour of p determines it. Replacing the colour of p by deg(p) in these other entries gives g\_M(n). Whether n ∈ E is determined by the colour of n.
-      - (b) *Sums with a marked summand.* If a, a′ ∈ E are unmarked and have the same colour, and b ∈ F, then a + b and a′ + b have the same colour. Indeed, b ≠ a, and b is alone. So the summand list of a contains exactly one entry with the colour of b in first place, namely (colour of b, colour of a + b). The same holds for a′, and the two lists are equal.
-      - (c) *Sums of two marked elements.* If a, b ∈ F, a = b allowed, then d = a + b is alone. Indeed, let d′ ∈ D have the colour of d. The sum list of d contains {colour of a, colour of b}, so the sum list of d′ contains it too. Hence d′ is a sum of two elements of E with these colours. As a and b are alone, these elements are a and b, and d′ = d.
-
-      *Rule R1.* Let R1 permit marking a, and let a′ have the same colour as a. Then a′ ∈ E. If a′ were in F, it would be alone, so a = a′ would be marked, but a is unmarked. So a′ is unmarked and has a key. We show that it is the key of a.
-
-      - By (a), h\_M(a) = h\_M(a′) and g\_M(a) = g\_M(a′).
-      - For b ∈ F, a + b and a′ + b have the same colour by (b). So by (a) they have the same h\_M and the same ε\_M.
-      - For S7 and S8, the last entry of the key runs over all b ∈ E. By the Corollary, the multiset of the colours of a + b over all b ∈ E equals that of the colours of a′ + b. By (a), the colour of a sum determines its h\_M and its ε\_M. So the last entries of the two keys are equal.
-
-      No other unmarked element of E has the key of a, so a′ = a. Hence a is alone.
-
-      *Rule R2.* Let R2 permit marking p, with d as in the rule. Then d is alone: by the induction hypothesis if d ∈ F, and by (c) if d = a + b with a, b ∈ F. Let p′ have the same colour as p. Then p′ is a prime in P(E). It is unmarked, since otherwise it would be alone and equal to p, which is unmarked. The divisibility list of p contains (colour of d, v\_p(d)), so that of p′ contains it too. As d is alone, p′ divides d and v\_(p′)(d) = v\_p(d). By the condition in R2, p′ = p. Hence p is alone.
-
-      *Rule R3.* In the first case, a = b + c with b, c ∈ F, and a is alone by (c). In the second case, a + b = c with b, c ∈ F, and b ≠ a because a is unmarked. Let a′ have the same colour as a. The summand list of a contains (colour of b, colour of c), so that of a′ contains it too. As b and c are alone, a′ + b = c. So a′ = c − b = a, and a is alone.
-
-      *Several marks in one step.* A step may mark several things at once. Each argument above uses only the statement for the state (M, F) before the step, never that something else marked in the same step is alone. So everything marked in the step is alone in its class, and the statement holds for the next state. ∎
-
-      The proof uses the Proposition (refinement isolates 2) twice: at the start, and in Step 2 of the Lemma (doubles). The proof applies the Lemma, through the Corollary, to S7 and S8, but only S8 needs it, because its key records whether 2a ∈ E. The key of S6 does not involve 2a. In S7, h\_M(2a) is h\_M(a) with v\_2 raised by 1, since 2 ∈ M. So by (a) in the proof the colour of a already determines it, and one copy of it can be removed from the data given by the summand list. The proof does not use claim C57 (that passing S6, S7 or S8 pins E), Conjecture C50, or that E is pinned. No converse is claimed: refinement may separate the elements of a set that satisfies none of these conditions.
 
       *The open case for pinned E.* Conjecture C50: every pinned finite nonempty E is separated by refinement. By the Lemma (refinement on pinned sets), this says exactly that for pinned E the classes on primes are the orbits. The counterexample above is not pinned, so it does not settle this. Under C50, pinning is decided by one refinement run on a structure of size polynomial in |E| and log max E. That is polynomial time given the factorisations of E ∪ (E + E) or a factoring oracle, polynomial in max E for unary input, and polynomial in the binary input length only if factoring is. Pinning of finite E is decidable anyway, by search; what C50 would add is the cost. No pinned set that refinement fails to separate turned up among 35,020 pinned sets of a fitting sample, 3,975 pinned held-out sets B and 360 pinned truncations of held-out set A (claim C50, computation). These are generic sets: their pairwise sums carry primes with irregular exponents, which break refinement’s blind spot. So they test C50 weakly.
 
@@ -721,12 +741,12 @@ Julia Robinson asked whether successor and coprimality define all of arithmetic.
       *What is open.* Two questions remain.
 
       - (a) Is there an unconditional counterexample to C50? The construction above needs one prime condition for each pair of edges, and this is why it needs H. A proof that avoids H needs a new idea, for example sums that are forced to coincide, or that share primes in a uniform way. An explicit labelling found by a larger search would also settle (a), and so might the second route.
-      - (b) Is there a positive statement for typical E? One direction is to show that sufficient conditions for E to be pinned also make refinement separate the elements of E. For the conditions (1)–(5) and S6–S8 of First observations this is proved, for every finite nonempty E (Proposition, the conditions make refinement separate E; claim C56). By the second proved part in Colour refinement, refinement is then exact for these sets. What is open is whether a typical finite E satisfies one of these conditions, or at least is separated by refinement. No density or probability statement of this kind is proved here. Nor does C56 settle C50. It gives that a pinned E that refinement does not separate must fail S8, and S8 is not necessary for E to be pinned: 32 of the 35,020 pinned sets of the fitting sample fail it (claim C49, computation).
+      - (b) Is there a positive statement for typical E? One direction is to show that sufficient conditions for E to be pinned also make refinement separate the elements of E. For the conditions (1)–(5) and S6–S8 of Certificates for pinned sets this is proved, for every finite nonempty E (Proposition, the conditions make refinement separate E; claim C56). By the second proved part in Colour refinement, refinement is then exact for these sets. What is open is whether a typical finite E satisfies one of these conditions, or at least is separated by refinement. No density or probability statement of this kind is proved here. Nor does C56 settle C50. It gives that a pinned E that refinement does not separate must fail S8, and S8 is not necessary for E to be pinned: 32 of the 35,020 pinned sets of the fitting sample fail it (claim C49, computation).
 
       *Remark (fractional isomorphism).* For graphs, colour refinement is known to be equivalent to fractional isomorphism (Ramana, Scheinerman and Ullman 1994, Theorem 2.2, which credits the equivalence to Tinhofer 1986). That is a statement about pairs of graphs. The remark needs a form for two vertices of one graph: they share a stable colour exactly when some fractional automorphism has a positive entry at that pair. This form follows from Theorem 4.1 of Grohe, Kersting, Mladenov and Selman (2014). By that theorem, every equitable partition gives a fractional automorphism that is positive exactly inside its classes, and the positive entries of any fractional automorphism stay inside the classes of some equitable partition. The stable colouring is the coarsest equitable partition. The refinement used here treats the addition triples as ternary relations, not as vertices of a graph. Carrying either form over to this structure, through the incidence graph with one vertex for each triple, is not checked here. If the form for two vertices carried over, C50 would read: no pinned finite E has a fractional automorphism that mixes two elements of E, that is, one with a positive entry at a pair of different elements of E.
     - **When is H\_E a product of symmetric groups?** By the Proposition (sets that are not pinned), this happens exactly when |ρ(H\_E)| · ∏ |C|! equals the product of |O|! over the orbits O. A criterion fitted to the computation: H\_E acts on E as a Young subgroup; each element of E that H\_E moves has exactly one prime factor that H\_E moves; and each moved prime that divides no element of E has a profile class that is a whole orbit. It matches all 2,920 sets that are not pinned in the search, but it was fitted to those sets, and every product case found has |E| ≤ 3. Does it hold in general? (Conjecture C47.)
 4. **Group versus equation.** Always G\_E ⊆ S\_E ∩ Aut, and the two can differ: for E = {3}, the right side is the stabilizer of 2, while G\_E also fixes 3. Is there an E with G\_E trivial but S\_E ∩ Aut nontrivial?
-5. **Rate of collapse.** Let ρ\_E(N) count the primes fixed by all of G\_(E ∩ \[1, N\]). Computation says that, within reach, collapse is immediate. For the primes up to N, every prime dividing some element of D was pinned at every N tested, up to 10⁴. The only prime above N in reach is a twin, such as 31 = 29 + 2 at N = 30. Squares behaved the same up to 10⁵. Sparse sets keep a few unpinned primes at the frontier: 29 and 113 from 2¹⁴ + 1 = 5·29·113 for powers of 2, and four primes for Fibonacci numbers at 10⁵. So the rate is governed by reach. For the primes and the squares it is now a theorem (Examples). How fast does reach grow for sparse sets?
+5. **Rate of collapse.** Let ρ\_E(N) count the primes fixed by all of G\_(E ∩ \[1, N\]). Computation says that, within reach, collapse is immediate. For the primes up to N, every prime dividing some element of D was pinned at every N tested, up to 10⁴. The only prime above N in reach is a twin, such as 31 = 29 + 2 at N = 30. Squares behaved the same up to 10⁵. Sparse sets keep a few unpinned primes at the frontier: 29 and 113 from 2¹⁴ + 1 = 5·29·113 for powers of 2, and four primes for Fibonacci numbers at 10⁵. So the rate is governed by reach. For the primes and the squares it is now a theorem (Natural families). How fast does reach grow for sparse sets?
 6. **Definability and decidability.** For E = primes, Fibonacci numbers, or powers of 2, is Th(ℕ, ·, R\_E) decidable? Does it define +? A rigid but decidable case would be a Maurin-type phenomenon inside this family.
 7. **Variants.** Asymmetric partial addition R\_(A,B) = {(a, b, a + b) : a ∈ A, b ∈ B}; successor is R\_(ℕ,{1}), which already defines + (Robinson). k-fold sums, matching k-additive uniqueness. Other unique-factorization monoids, such as the Gaussian integers or F\_q\[t\], where units add symmetry.
 8. **Random sets.** Put each n in E independently with probability p\_n. If Σ p\_n is finite, E is finite almost surely, and G\_E contains Sym(ℕ) by Lemma 4. Conjecture: if Σ p\_n diverges, G\_E is trivial almost surely. That includes p\_n = 1/n, which gives about log x members up to x, as thin as the Fibonacci numbers. Some rigid set exists at every rate, however slow (Proposition, rigid sets can be arbitrarily thin), but it is built by choice and says nothing about a typical set. Heuristic: each prime r should divide infinitely many sums a + b, roughly a fraction 1/r of them, and two primes should almost never share a profile. Both steps still need proof, since small elements of E can create early coincidences. The hardest step is pinning: ruling out symmetries that move E itself. By the Proposition (sets that are not pinned), this is the only step that is not bookkeeping: once E is pinned, Lemma 5 decides rigidity from the profiles. Evidence from 30 random sets per rate, truncated at N = 10² to 10⁶: the share of the 25 primes below 100 that get pinned stays at 0.07 for p\_n = 1/n², where E is finite. For p\_n = 1/n it climbs 0.35, 0.54, 0.65, 0.75, 0.80, and for p\_n = n^(−0.75) it reaches 1.00 by N = 10⁵. If the conjecture holds, the threshold is simply finite versus infinite, and infinite sets that keep symmetry, like the powers of 2, need arithmetic structure. A finer version compares the rate ρ\_E(N) of Question 5 for random E with the primes and the Fibonacci numbers. Questions 3 and 8 fit together: Question 8 asks what a typical set does, and Question 3 classifies the structured sets that escape it.
