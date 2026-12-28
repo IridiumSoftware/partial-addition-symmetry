@@ -1,0 +1,6976 @@
+{
+ "claim": "C67",
+ "draft": "drafts/2026-12-28-T1-weak.md",
+ "commit": "7d0cd4cabd2aa8ad500d2724817c8c224e0986aa",
+ "dirty": false,
+ "note": "sanity checks only, not evidence for the asymptotic statement",
+ "parameters": {
+  "seed": 2026122801,
+  "draws (k, N): count": {
+   "2,30": 100,
+   "2,1000": 100,
+   "3,100": 100,
+   "4,1000": 100,
+   "5,1000": 100
+  },
+  "edge cases": [
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    1,
+    2,
+    4,
+    8
+   ],
+   [
+    2,
+    6,
+    10
+   ],
+   [
+    6,
+    10,
+    14
+   ],
+   [
+    4,
+    12,
+    20
+   ],
+   [
+    1,
+    9,
+    25
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    15,
+    21
+   ],
+   [
+    45,
+    147
+   ],
+   [
+    45,
+    75
+   ],
+   [
+    2,
+    3,
+    5,
+    7
+   ]
+  ],
+  "Ns": [
+   1000,
+   10000,
+   100000,
+   1000000
+  ],
+  "Durkan constants": [
+   1.95,
+   4.096
+  ]
+ },
+ "part a": {
+  "sets": 513,
+  "sizes = omega_odd fails": 0,
+  "S5 disagrees with its key": 0,
+  "S5 fails, no omega_odd collision": 0,
+  "S5 holds, not pinned": 0,
+  "S5 holds, not C46d": 0,
+  "S5 holds": 398,
+  "no omega_odd collision": 106,
+  "omega_odd collision, S5 holds": 292
+ },
+ "part a rows": [
+  {
+   "E": [
+    17,
+    19
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": false,
+   "C46d": false
+  },
+  {
+   "E": [
+    6,
+    22
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": false,
+   "C46d": false
+  },
+  {
+   "E": [
+    1,
+    7
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    4,
+    11
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    14,
+    17
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    3,
+    12
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    4,
+    11
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    7,
+    18
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    8,
+    19
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    11,
+    13
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": false,
+   "C46d": false
+  },
+  {
+   "E": [
+    23,
+    26
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    12,
+    24
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    6,
+    7
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    6,
+    20
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    8,
+    13
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    3,
+    15
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    1,
+    2
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    3,
+    18
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    11,
+    24
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    14,
+    19
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    9,
+    22
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    5,
+    11
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": false,
+   "C46d": false
+  },
+  {
+   "E": [
+    1,
+    13
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    25,
+    27
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    20,
+    23
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    5,
+    23
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": false,
+   "C46d": false
+  },
+  {
+   "E": [
+    22,
+    28
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    22,
+    27
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    21,
+    30
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    15,
+    29
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    19,
+    28
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    24,
+    25
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    1,
+    7
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    10,
+    17
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    22,
+    25
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    5,
+    25
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    6,
+    27
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    6,
+    30
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    7,
+    9
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    16,
+    21
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    12,
+    14
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    7,
+    14
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    11,
+    21
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    17,
+    29
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": false,
+   "C46d": false
+  },
+  {
+   "E": [
+    8,
+    17
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    2,
+    4
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    1,
+    11
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    7,
+    14
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    4,
+    5
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    1,
+    2
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    11,
+    27
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    11,
+    22
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    15,
+    27
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    23,
+    27
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    3,
+    13
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": false,
+   "C46d": false
+  },
+  {
+   "E": [
+    10,
+    24
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    8,
+    18
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    17,
+    27
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    19,
+    29
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": false,
+   "C46d": false
+  },
+  {
+   "E": [
+    8,
+    26
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    6,
+    15
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    6,
+    28
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    12,
+    26
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    23,
+    29
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": false,
+   "C46d": false
+  },
+  {
+   "E": [
+    8,
+    30
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    9,
+    11
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    3,
+    16
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    11,
+    16
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    8,
+    13
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    4,
+    12
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    22,
+    28
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    23,
+    30
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    6,
+    16
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    9,
+    16
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    7,
+    12
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    4,
+    13
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    19,
+    30
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    13,
+    21
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    15,
+    25
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    5,
+    28
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    1,
+    20
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    9,
+    16
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    10,
+    15
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    3,
+    23
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": false,
+   "C46d": false
+  },
+  {
+   "E": [
+    20,
+    28
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": false,
+   "C46d": false
+  },
+  {
+   "E": [
+    13,
+    23
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": false,
+   "C46d": false
+  },
+  {
+   "E": [
+    12,
+    14
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    21,
+    24
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    3,
+    14
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    8,
+    10
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    14,
+    29
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    22,
+    23
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    14,
+    30
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    5,
+    6
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    11,
+    17
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": false,
+   "C46d": false
+  },
+  {
+   "E": [
+    12,
+    19
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    24,
+    25
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    18,
+    24
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    3,
+    4
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    13,
+    14
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    621,
+    637
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    737,
+    881
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    346,
+    396
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    510,
+    769
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    700,
+    783
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    274,
+    614
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": false,
+   "C46d": false
+  },
+  {
+   "E": [
+    276,
+    678
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    10,
+    54
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    37,
+    216
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    74,
+    706
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": false,
+   "C46d": false
+  },
+  {
+   "E": [
+    163,
+    190
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    190,
+    719
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    470,
+    584
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    147,
+    799
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    363,
+    591
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    162,
+    537
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    401,
+    785
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    125,
+    696
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    760,
+    795
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    585,
+    710
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    283,
+    406
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    238,
+    902
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": false,
+   "C46d": false
+  },
+  {
+   "E": [
+    288,
+    472
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    672,
+    769
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    114,
+    293
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    489,
+    863
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    373,
+    925
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    69,
+    229
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    410,
+    952
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    188,
+    366
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    179,
+    427
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    369,
+    436
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    86,
+    94
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": false,
+   "C46d": false
+  },
+  {
+   "E": [
+    641,
+    730
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    439,
+    997
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": false,
+   "C46d": false
+  },
+  {
+   "E": [
+    403,
+    659
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    22,
+    501
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    120,
+    222
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    439,
+    527
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    45,
+    670
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    560,
+    901
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    665,
+    985
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    675,
+    981
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    104,
+    510
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    167,
+    565
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    139,
+    393
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    254,
+    919
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    161,
+    713
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": false,
+   "C46d": false
+  },
+  {
+   "E": [
+    519,
+    743
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    257,
+    646
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    314,
+    755
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    686,
+    690
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    333,
+    623
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    694,
+    761
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    17,
+    421
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": false,
+   "C46d": false
+  },
+  {
+   "E": [
+    613,
+    905
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    475,
+    885
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    559,
+    671
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": false,
+   "C46d": false
+  },
+  {
+   "E": [
+    761,
+    1000
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    432,
+    651
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    153,
+    894
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    35,
+    797
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    462,
+    514
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    387,
+    781
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    750,
+    827
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    498,
+    912
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    243,
+    526
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    442,
+    673
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    155,
+    461
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    136,
+    982
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    483,
+    815
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    331,
+    894
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    209,
+    331
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    695,
+    724
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    326,
+    463
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    410,
+    921
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    365,
+    442
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    225,
+    340
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    143,
+    643
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    605,
+    784
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    683,
+    868
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    2,
+    817
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    312,
+    318
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    423,
+    830
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    147,
+    448
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    429,
+    542
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    262,
+    357
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    792,
+    833
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    6,
+    543
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    12,
+    112
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    401,
+    725
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    74,
+    93
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    214,
+    457
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    814,
+    846
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    574,
+    807
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    51,
+    77
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": false,
+   "C46d": false
+  },
+  {
+   "E": [
+    95,
+    957
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    201,
+    286
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    438,
+    778
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    496,
+    625
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    46,
+    55,
+    88
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    9,
+    61,
+    77
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    47,
+    48,
+    62
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    6,
+    95,
+    100
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    17,
+    85,
+    97
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    24,
+    32,
+    85
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    10,
+    64,
+    79
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    36,
+    59,
+    79
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    42,
+    55,
+    88
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    4,
+    30,
+    50
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    4,
+    5,
+    12
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    42,
+    79,
+    100
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    21,
+    28,
+    70
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    62,
+    69,
+    71
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    28,
+    63,
+    88
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    26,
+    32,
+    58
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    22,
+    46,
+    98
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    12,
+    15,
+    90
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    32,
+    36,
+    87
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    55,
+    61,
+    68
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    34,
+    41,
+    82
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    16,
+    58,
+    70
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    16,
+    31,
+    92
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    16,
+    51,
+    98
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    21,
+    32,
+    33
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    18,
+    55,
+    63
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    4,
+    13,
+    95
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    12,
+    65,
+    78
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    82,
+    87,
+    91
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    32,
+    39,
+    76
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    7,
+    8,
+    87
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    6,
+    26,
+    58
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    3,
+    32,
+    99
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    23,
+    79,
+    85
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    78,
+    86,
+    88
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    26,
+    58,
+    87
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    7,
+    48,
+    71
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    41,
+    64,
+    87
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    7,
+    11,
+    24
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    63,
+    80,
+    100
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    50,
+    71,
+    93
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    15,
+    21,
+    95
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    28,
+    51,
+    59
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    23,
+    53,
+    94
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    15,
+    30,
+    37
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    55,
+    72,
+    95
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": false,
+   "C46d": false
+  },
+  {
+   "E": [
+    19,
+    35,
+    88
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    35,
+    38,
+    74
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": false,
+   "C46d": false
+  },
+  {
+   "E": [
+    14,
+    18,
+    37
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    55,
+    73,
+    78
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    33,
+    36,
+    71
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    5,
+    28,
+    46
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    29,
+    45,
+    73
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": false,
+   "C46d": false
+  },
+  {
+   "E": [
+    53,
+    68,
+    76
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    12,
+    30,
+    49
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    37,
+    76,
+    84
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    32,
+    44,
+    83
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    37,
+    48,
+    57
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    57,
+    71,
+    88
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    19,
+    30,
+    40
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    18,
+    40,
+    93
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    5,
+    14,
+    82
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    24,
+    54,
+    93
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    14,
+    17,
+    63
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    40,
+    44,
+    73
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    41,
+    51,
+    69
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    22,
+    85,
+    97
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    52,
+    64,
+    76
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    11,
+    54,
+    99
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    15,
+    33,
+    55
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    51,
+    73,
+    94
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    14,
+    96,
+    99
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    10,
+    60,
+    93
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    1,
+    93,
+    99
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    25,
+    47,
+    65
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    1,
+    25,
+    44
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    49,
+    62,
+    93
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    18,
+    35,
+    82
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    57,
+    75,
+    83
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    52,
+    53,
+    97
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    27,
+    74,
+    83
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    79,
+    86,
+    100
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    58,
+    69,
+    79
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    18,
+    29,
+    92
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    11,
+    12,
+    82
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    6,
+    14,
+    45
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    21,
+    71,
+    84
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    17,
+    23,
+    80
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": false,
+   "C46d": false
+  },
+  {
+   "E": [
+    13,
+    16,
+    25
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    43,
+    61,
+    94
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    12,
+    33,
+    36
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    49,
+    63,
+    66
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    24,
+    27,
+    83
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    20,
+    67,
+    75
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    35,
+    60,
+    68
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    27,
+    57,
+    84
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    27,
+    64,
+    67
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    38,
+    89,
+    96
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    32,
+    57,
+    62
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    65,
+    79,
+    83
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    170,
+    302,
+    446,
+    752
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    65,
+    566,
+    581,
+    930
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    90,
+    561,
+    837,
+    870
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    72,
+    617,
+    696,
+    862
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    199,
+    734,
+    859,
+    942
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    36,
+    116,
+    698,
+    991
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    137,
+    238,
+    632,
+    912
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    194,
+    243,
+    443,
+    506
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    398,
+    523,
+    812,
+    917
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    681,
+    705,
+    862,
+    993
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    188,
+    191,
+    413,
+    705
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    278,
+    476,
+    543,
+    726
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    179,
+    547,
+    604,
+    737
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    194,
+    213,
+    236,
+    279
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    54,
+    204,
+    934,
+    948
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": false,
+   "C46d": false
+  },
+  {
+   "E": [
+    184,
+    188,
+    436,
+    858
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    335,
+    461,
+    634,
+    840
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    21,
+    475,
+    613,
+    660
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    239,
+    303,
+    346,
+    469
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    170,
+    374,
+    582,
+    933
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    14,
+    561,
+    572,
+    694
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    289,
+    294,
+    336,
+    679
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    227,
+    412,
+    467,
+    508
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    422,
+    630,
+    805,
+    906
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    299,
+    690,
+    741,
+    978
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    419,
+    595,
+    791,
+    852
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    36,
+    271,
+    495,
+    544
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    432,
+    723,
+    998,
+    1000
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    26,
+    44,
+    569,
+    683
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    197,
+    346,
+    390,
+    901
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    146,
+    219,
+    306,
+    811
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    274,
+    676,
+    757,
+    765
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    61,
+    332,
+    573,
+    705
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    142,
+    483,
+    814,
+    873
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    737,
+    818,
+    863,
+    916
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    39,
+    246,
+    462,
+    888
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    55,
+    302,
+    737,
+    743
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    141,
+    248,
+    588,
+    792
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    320,
+    551,
+    720,
+    817
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    29,
+    67,
+    575,
+    867
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    616,
+    792,
+    830,
+    908
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    30,
+    523,
+    837,
+    982
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    42,
+    85,
+    448,
+    614
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    133,
+    244,
+    546,
+    912
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    349,
+    488,
+    510,
+    578
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    49,
+    241,
+    505,
+    709
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    340,
+    356,
+    610,
+    834
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    240,
+    387,
+    548,
+    587
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    52,
+    56,
+    380,
+    476
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    4,
+    638,
+    683,
+    911
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    101,
+    502,
+    503,
+    510
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    62,
+    215,
+    284,
+    483
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    503,
+    625,
+    808,
+    895
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    195,
+    842,
+    930,
+    987
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    193,
+    231,
+    338,
+    872
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    21,
+    334,
+    350,
+    761
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    250,
+    405,
+    468,
+    503
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    314,
+    530,
+    622,
+    1000
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    21,
+    505,
+    514,
+    711
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    150,
+    333,
+    609,
+    892
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    110,
+    208,
+    312,
+    843
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    142,
+    447,
+    526,
+    923
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    466,
+    716,
+    749,
+    916
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    225,
+    429,
+    482,
+    602
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    127,
+    563,
+    618,
+    973
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    207,
+    709,
+    752,
+    979
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    364,
+    454,
+    585,
+    992
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    528,
+    553,
+    602,
+    642
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    14,
+    146,
+    362,
+    752
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    60,
+    620,
+    795,
+    900
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    264,
+    390,
+    741,
+    948
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    42,
+    397,
+    500,
+    525
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    233,
+    673,
+    762,
+    947
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    153,
+    358,
+    849,
+    973
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    353,
+    385,
+    727,
+    893
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    740,
+    743,
+    818,
+    829
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    38,
+    39,
+    94,
+    308
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    210,
+    349,
+    455,
+    609
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    313,
+    333,
+    462,
+    739
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    155,
+    447,
+    721,
+    928
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    367,
+    818,
+    864,
+    887
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    131,
+    382,
+    853,
+    858
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    63,
+    431,
+    579,
+    677
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    359,
+    546,
+    559,
+    612
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    255,
+    497,
+    531,
+    644
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    190,
+    348,
+    610,
+    728
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    111,
+    190,
+    619,
+    624
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    417,
+    651,
+    770,
+    794
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    132,
+    192,
+    534,
+    972
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    83,
+    132,
+    142,
+    364
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    469,
+    674,
+    724,
+    955
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    171,
+    262,
+    386,
+    952
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    123,
+    613,
+    644,
+    904
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    347,
+    742,
+    776,
+    877
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    394,
+    493,
+    805,
+    878
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    513,
+    683,
+    780,
+    890
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    326,
+    424,
+    635,
+    757
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    160,
+    166,
+    670,
+    985
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    492,
+    626,
+    690,
+    785
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    519,
+    670,
+    763,
+    880
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    9,
+    73,
+    369,
+    467,
+    530
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    23,
+    168,
+    328,
+    711,
+    728
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    57,
+    289,
+    311,
+    586,
+    619
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    267,
+    285,
+    777,
+    933,
+    963
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    100,
+    158,
+    324,
+    428,
+    673
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    35,
+    264,
+    690,
+    813,
+    944
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    35,
+    228,
+    371,
+    591,
+    838
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    232,
+    339,
+    397,
+    796,
+    922
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    41,
+    761,
+    798,
+    833,
+    899
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    36,
+    37,
+    516,
+    564,
+    832
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    51,
+    154,
+    320,
+    748,
+    861
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    75,
+    122,
+    242,
+    287,
+    832
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    283,
+    315,
+    603,
+    900,
+    961
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    282,
+    525,
+    788,
+    881,
+    972
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    57,
+    377,
+    392,
+    439,
+    498
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    247,
+    630,
+    632,
+    790,
+    999
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    93,
+    345,
+    639,
+    816,
+    873
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    285,
+    775,
+    912,
+    962,
+    992
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    16,
+    192,
+    259,
+    323,
+    805
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    10,
+    43,
+    674,
+    692,
+    988
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    50,
+    110,
+    455,
+    477,
+    732
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    433,
+    460,
+    721,
+    837,
+    866
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    209,
+    543,
+    716,
+    922,
+    950
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    485,
+    606,
+    765,
+    781,
+    804
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    41,
+    297,
+    316,
+    368,
+    394
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    310,
+    357,
+    417,
+    720,
+    963
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    5,
+    365,
+    709,
+    985,
+    997
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    390,
+    506,
+    638,
+    770,
+    882
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    162,
+    366,
+    463,
+    551,
+    557
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    355,
+    392,
+    657,
+    737,
+    861
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    444,
+    481,
+    657,
+    658,
+    958
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    156,
+    518,
+    594,
+    627,
+    864
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    462,
+    483,
+    500,
+    633,
+    968
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    55,
+    442,
+    555,
+    673,
+    943
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    89,
+    401,
+    446,
+    513,
+    775
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    151,
+    581,
+    582,
+    688,
+    994
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    157,
+    225,
+    247,
+    309,
+    634
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    314,
+    375,
+    444,
+    618,
+    827
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    4,
+    128,
+    167,
+    762,
+    944
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    494,
+    645,
+    761,
+    947,
+    999
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    112,
+    285,
+    612,
+    742,
+    810
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    165,
+    473,
+    642,
+    713,
+    970
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    168,
+    354,
+    414,
+    669,
+    965
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    19,
+    102,
+    403,
+    502,
+    931
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    183,
+    294,
+    362,
+    655,
+    950
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    56,
+    78,
+    628,
+    632,
+    914
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    390,
+    508,
+    551,
+    724,
+    857
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    97,
+    111,
+    274,
+    540,
+    975
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    20,
+    354,
+    385,
+    419,
+    992
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    196,
+    330,
+    406,
+    854,
+    862
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    92,
+    151,
+    217,
+    247,
+    634
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    295,
+    344,
+    585,
+    663,
+    859
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    111,
+    461,
+    528,
+    790,
+    837
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    17,
+    274,
+    797,
+    820,
+    983
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    46,
+    581,
+    691,
+    853,
+    941
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    116,
+    141,
+    436,
+    518,
+    659
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    26,
+    205,
+    356,
+    788,
+    889
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    27,
+    70,
+    212,
+    362,
+    723
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    342,
+    377,
+    521,
+    544,
+    716
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    289,
+    751,
+    875,
+    902,
+    995
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    181,
+    453,
+    466,
+    577,
+    955
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    128,
+    606,
+    704,
+    733,
+    778
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    386,
+    444,
+    667,
+    780,
+    971
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    226,
+    418,
+    848,
+    925,
+    932
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    228,
+    242,
+    383,
+    966,
+    982
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    16,
+    56,
+    142,
+    937,
+    949
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    177,
+    446,
+    484,
+    771,
+    836
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    34,
+    125,
+    279,
+    538,
+    613
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    14,
+    15,
+    270,
+    710,
+    765
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    380,
+    441,
+    724,
+    818,
+    908
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    259,
+    321,
+    356,
+    653,
+    673
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    3,
+    120,
+    442,
+    863,
+    992
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    274,
+    336,
+    692,
+    912,
+    914
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    50,
+    217,
+    276,
+    556,
+    751
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    286,
+    584,
+    756,
+    896,
+    900
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    41,
+    185,
+    656,
+    752,
+    909
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    43,
+    112,
+    189,
+    298,
+    679
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    249,
+    396,
+    462,
+    722,
+    947
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    1,
+    70,
+    241,
+    654,
+    787
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    375,
+    505,
+    895,
+    904,
+    915
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    269,
+    506,
+    782,
+    799,
+    825
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    156,
+    247,
+    393,
+    560,
+    876
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    186,
+    598,
+    662,
+    751,
+    772
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    76,
+    272,
+    475,
+    653,
+    997
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    78,
+    287,
+    567,
+    721,
+    962
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    221,
+    483,
+    709,
+    943,
+    959
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    228,
+    607,
+    621,
+    741,
+    937
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    120,
+    615,
+    777,
+    815,
+    977
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    141,
+    569,
+    748,
+    837,
+    940
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    35,
+    428,
+    451,
+    563,
+    624
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    87,
+    170,
+    387,
+    580,
+    990
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    24,
+    148,
+    151,
+    682,
+    877
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    204,
+    220,
+    489,
+    841,
+    890
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    165,
+    324,
+    452,
+    661,
+    895
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    42,
+    181,
+    378,
+    585,
+    983
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    226,
+    265,
+    849,
+    851,
+    948
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    251,
+    370,
+    487,
+    618,
+    930
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    316,
+    565,
+    786,
+    801,
+    995
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    288,
+    540,
+    744,
+    791,
+    820
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    306,
+    347,
+    471,
+    662,
+    918
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    1,
+    2
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    1,
+    3
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": false,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    2,
+    4
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    1,
+    2,
+    4,
+    8
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    2,
+    6,
+    10
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    6,
+    10,
+    14
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    4,
+    12,
+    20
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    1,
+    9,
+    25
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    3,
+    5
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": false,
+   "C46d": false
+  },
+  {
+   "E": [
+    15,
+    21
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": false,
+   "C46d": false
+  },
+  {
+   "E": [
+    45,
+    147
+   ],
+   "sizes = omega_odd": true,
+   "S5": true,
+   "S5 key collision": false,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  },
+  {
+   "E": [
+    45,
+    75
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": false,
+   "C46d": false
+  },
+  {
+   "E": [
+    2,
+    3,
+    5,
+    7
+   ],
+   "sizes = omega_odd": true,
+   "S5": false,
+   "S5 key collision": true,
+   "omega_odd collision": true,
+   "pinned": true,
+   "C46d": true
+  }
+ ],
+ "part b": [
+  {
+   "N": 1000,
+   "counts omega": [
+    1,
+    193,
+    508,
+    275,
+    23
+   ],
+   "counts omega_odd": [
+    10,
+    431,
+    482,
+    77
+   ],
+   "max_m P(omega = m)": 0.508,
+   "argmax omega": 2,
+   "max_m P(omega_odd = m)": 0.482,
+   "P(omega_odd(a) = omega_odd(b)), uniform 2-subset": 0.42353753753753753,
+   "1/sqrt(log log N)": 0.7193230650444256,
+   "derived bound on max_m P(omega = m)": 26.928987640721772,
+   "max_m count/Durkan bound": 0.6836906506890011,
+   "Durkan holds for all m": true
+  },
+  {
+   "N": 10000,
+   "counts omega": [
+    1,
+    1280,
+    4097,
+    3695,
+    894,
+    33
+   ],
+   "counts omega_odd": [
+    14,
+    2870,
+    5044,
+    1946,
+    126
+   ],
+   "max_m P(omega = m)": 0.4097,
+   "argmax omega": 2,
+   "max_m P(omega_odd = m)": 0.5044,
+   "P(omega_odd(a) = omega_odd(b)), uniform 2-subset": 0.3747557155715572,
+   "1/sqrt(log log N)": 0.6711066602007243,
+   "derived bound on max_m P(omega = m)": 26.30859023649402,
+   "max_m count/Durkan bound": 0.6045761885194623,
+   "Durkan holds for all m": true
+  },
+  {
+   "N": 100000,
+   "counts omega": [
+    1,
+    9700,
+    33759,
+    38844,
+    15855,
+    1816,
+    25
+   ],
+   "counts omega_odd": [
+    17,
+    21172,
+    46067,
+    27999,
+    4628,
+    117
+   ],
+   "max_m P(omega = m)": 0.38844,
+   "argmax omega": 3,
+   "max_m P(omega_odd = m)": 0.46067,
+   "P(omega_odd(a) = omega_odd(b)), uniform 2-subset": 0.3375732193321933,
+   "1/sqrt(log log N)": 0.6397296247091409,
+   "derived bound on max_m P(omega = m)": 25.85583604114443,
+   "max_m count/Durkan bound": 0.5726942410780063,
+   "Durkan holds for all m": true
+  },
+  {
+   "N": 1000000,
+   "counts omega": [
+    1,
+    78734,
+    288726,
+    379720,
+    208034,
+    42492,
+    2285,
+    8
+   ],
+   "counts omega_odd": [
+    20,
+    168406,
+    411975,
+    323862,
+    88977,
+    6702,
+    58
+   ],
+   "max_m P(omega = m)": 0.37972,
+   "argmax omega": 3,
+   "max_m P(omega_odd = m)": 0.411975,
+   "P(omega_odd(a) = omega_odd(b)), uniform 2-subset": 0.31093171453371454,
+   "1/sqrt(log log N)": 0.6171203199127706,
+   "derived bound on max_m P(omega = m)": 25.502769221415235,
+   "max_m count/Durkan bound": 0.5578207221901329,
+   "Durkan holds for all m": true
+  }
+ ]
+}
