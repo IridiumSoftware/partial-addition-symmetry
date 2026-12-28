@@ -4,7 +4,7 @@ Dec 3, 2026 · @Aaron
 
 ## Summary
 
-Allow addition only on a set E of positive integers, and let G\_E be the group of prime permutations that survive. It lies between Sym(P), with no addition, and the trivial group, with full addition. The thesis of this note has two halves: partial addition can express every finite symmetry, and we expect that a typical infinite E leaves none. The first half is proved. The second is proved here only for particular sets and families; for random sets it is a conjecture (C24). Colour refinement (1-WL) runs through both halves. It is exact on every finite set that our certificates cover, but not on every finite set.
+Allow addition only on a set E of positive integers, and let G\_E be the group of prime permutations that survive. It lies between Sym(P), with no addition, and the trivial group, with full addition. The thesis of this note has two halves: partial addition can express every finite group, up to isomorphism, and we expect that a typical infinite E leaves no symmetry. The first half is proved. The second is known only for particular sets and families, some of them by transfer from the literature; for random sets it is a conjecture (C24). Colour refinement (1-WL) runs through both halves. It is exact on every finite set that our certificates cover, but not on every finite set.
 
 *Rigidity.* G\_E is trivial exactly when E is pinned, meaning that no symmetry moves an element of E, and the valuation profiles separate the primes (C7, C45). Eight conditions, S1 to S8, each force a finite nonempty E to be pinned (C48, C57). For such E refinement isolates the prime 2 (C54) and separates the elements of E (C56), so its classes on primes are exactly the orbits (C64). G\_E is trivial for the primes, the odd primes, the squares, the triangular numbers, and the Fibonacci and Lucas numbers (C11–C13, C30, C31). No finite E is rigid, but rigid sets can be arbitrarily thin (C59).
 
@@ -46,11 +46,11 @@ Some terms are defined where they are first needed; this list collects them, wit
 - **Colour refinement, or 1-WL.** The procedure of the section Colour refinement (`refine.refine` in the repository). It runs on a structure with ternary addition triples, not on a plain graph, so results about 1-WL on graphs do not carry over without a check.
 - **Separates, exact.** Refinement *separates* E if each element of E gets its own stable colour. It is *exact* if its classes on primes are the orbits of H\_E on P(E).
 - **Conjecture C50 (K1).** Refinement separates every pinned finite nonempty E.
-- **Distinguishing cost.** An informal name for the trade-off between the size of E and the symmetry it leaves. The term may clash with an existing one (see Open checks).
+- **Distinguishing cost.** An informal name for the trade-off between the size of E and the symmetry it leaves. Size alone does not decide the symmetry (Thin rigid sets). The term may clash with an existing one (see Open checks).
 
 ## Structure
 
-This section holds what both parts use: how G\_E splits, what pinning means, and what colour refinement always gets right. Most of it is elementary, and the literature search behind this note did not turn it up. Most statements were sanity-checked by computer on small cases.
+This section holds what both parts use: how G\_E splits, what pinning means, and what colour refinement always gets right. The first three subsections are mostly elementary, and the literature search behind this note did not turn them up. That search did not cover the statements on colour refinement. Most statements were sanity-checked by computer on small cases.
 
 ### Basic lemmas
 
@@ -376,7 +376,7 @@ The proof is in Appendix C.
 
 E must be infinite here, by Lemma 4. Every nontrivial element of this G\_E moves infinitely many primes, the r\_(n,i).
 
-**Prior work on this theorem.** Step 1 is close to an argument of Banks, Freiberg and Turnage-Butterbaugh (2015), who also use maximality over subsets of an admissible tuple, within one residue class. The extension to all refinements is short and may be known, so we do not claim it as new. We have not found the theorem itself in the literature.
+**Prior work on this theorem.** Step 1 of the proof (Appendix C) is close to an argument of Banks, Freiberg and Turnage-Butterbaugh (2015), who also use maximality over subsets of an admissible tuple, within one residue class. The extension to all refinements is short and may be known, so we do not claim it as new. We have not found the theorem itself in the literature.
 
 ### Profinite products
 
@@ -566,7 +566,7 @@ Julia Robinson asked whether successor and coprimality define all of arithmetic.
 
 ## Open questions
 
-The labels Q1 to Q9 are those of earlier versions of this note and of the claim ledger.
+The labels Q1 to Q9 are those of earlier versions of this note.
 
 **Q1. Triviality criterion.** Call E covering if every prime divides some element of D. By Lemma 4, a trivial G\_E leaves at most one prime uncovered. Covering does not force G\_E to be trivial, even for pinned E (Proposition, covering does not force triviality). For pinned E, triviality means that profiles separate every pair of primes; covering only gives each prime a nonzero profile. For which natural families does covering imply separation? Every set inside a finitely generated monoid fails covering (Finitely generated sets). The Fibonacci and Lucas numbers satisfy it (Natural families). For other Lucas sequences, lifting the exponent suggests covering is the whole story.
 
@@ -579,9 +579,9 @@ A true dictionary also needs a correspondence. The relation "φ is additive on t
 **Q3, refinement on pinned sets.** Two questions about Conjecture C50 remain.
 
 - (a) Is there an unconditional counterexample to C50? The construction in Part B needs one prime condition for each pair of edges, and this is why it needs H. A proof that avoids H needs a new idea, for example sums that are forced to coincide, or that share primes in a uniform way. An explicit labelling found by a larger search would also settle (a), and so might the second route in Part B.
-- (b) Is there a positive statement for typical finite E? No finite E is rigid, so the question is about pinning: does a typical finite E satisfy one of S1–S8, or is it at least separated by refinement? For sets that satisfy one of them, refinement is proved to be exact (claim C56, with the second proved part in Colour refinement). No density or probability statement of this kind is proved here. Nor does C56 settle C50. It gives that a pinned E that refinement does not separate must fail S8, and S8 is not necessary for E to be pinned: 32 of the 35,020 pinned sets of the fitting sample fail it (claim C49, computation).
+- (b) Is there a positive statement for typical finite E? No finite E is rigid, so the question is about pinning: does a typical finite E satisfy one of S1–S8, or is it at least separated by refinement? For every finite nonempty E that satisfies one of them, refinement is proved to be exact (claim C56, with the second proved part in Colour refinement). No density or probability statement of this kind is proved here. Nor does C56 settle C50. It gives that a pinned E that refinement does not separate must fail S8, and S8 is not necessary for E to be pinned: 32 of the 35,020 pinned sets of the fitting sample fail it (claim C49, computation).
 
-**Q3, product criterion: when is H\_E a product of symmetric groups?** By the Proposition (sets that are not pinned), this happens exactly when |ρ(H\_E)| · ∏ |C|! equals the product of |O|! over the orbits O. The following is an observation fitted to data. H\_E acts on E as a Young subgroup; each element of E that H\_E moves has exactly one prime factor that H\_E moves; and each moved prime that divides no element of E has a profile class that is a whole orbit. This criterion matches all 2,920 sets that are not pinned in the search, but it was fitted to those sets, and every product case found has |E| ≤ 3. Does it hold in general? (Conjecture C47.)
+**Q3, product criterion: when is H\_E a product of symmetric groups?** By the Proposition (sets that are not pinned), this happens exactly when |ρ(H\_E)| · ∏ |C|! equals the product of |O|! over the orbits O. The following criterion is an observation fitted to data: for finite E that is not pinned, H\_E is such a product exactly when three conditions hold. H\_E acts on E as a Young subgroup; each element of E that H\_E moves has exactly one prime factor that H\_E moves; and each moved prime that divides no element of E has a profile class that is a whole orbit. This criterion matches all 2,920 sets that are not pinned in the search, but it was fitted to those sets, and every product case found has |E| ≤ 3. Does it hold in general? (Conjecture C47.)
 
 **Q4. Group versus equation.** Always G\_E ⊆ S\_E ∩ Aut, and the two can differ: for E = {3}, the right side is the stabilizer of 2, while G\_E also fixes 3. Is there an E with G\_E trivial but S\_E ∩ Aut nontrivial?
 
@@ -623,7 +623,7 @@ Beyond number theory, the note offers an exactly computable model of one phenome
 
 ## Open checks
 
-As of 28 December 2026. The claim ledger (`claims.md` in the repository) tracks these. Every main proof in the note has had an independent fresh-context review; a human read of each is still pending.
+As of 28 December 2026. The claim ledger (`claims.md` in the repository) tracks those with a claim ID. Every main proof in the note has had an independent fresh-context review; a human read of each is still pending.
 
 | Statement | Where | What is still open |
 | --- | --- | --- |
@@ -631,10 +631,9 @@ As of 28 December 2026. The claim ledger (`claims.md` in the repository) tracks 
 | The theorem that every finite group occurs is new (C18) | Part B (Every finite group as H\_E) | Searched zbMATH, arXiv and the web (not found); MathSciNet not checked |
 | The theorem that every finite group is a whole G\_E is new (C32) | Part B (Every finite group as G\_E) | Searched zbMATH, arXiv and the web (not found); MathSciNet not checked |
 | Rigid sets can be arbitrarily thin (C59) | Part A (Thin rigid sets) | No literature search made |
-| Maurin's structure is decidable (C25) | The logic thread | Checked against the abstract; the text of the theorem was not seen |
-| Hasse 1966 and Tinhofer 1986 | Part A (Finitely generated sets); Part B (Conjecture C50 under Hypothesis H) | Cited through other papers; the originals were not read |
+| Hasse 1966 (C21) and Tinhofer 1986 | Part A (Finitely generated sets); Part B (Conjecture C50 under Hypothesis H) | Cited through other papers; the originals were not read |
 | Fractional isomorphism for the structure used here | Part B (Conjecture C50 under Hypothesis H) | Known for graphs; carrying it over to the addition triples is not checked |
-| Computations C49, C52, C53 and C55 | Appendix B | Each has a test; an independent review is pending |
+| Computations C49, C52, C53 and C55 | Appendix B | Each has a test (for C55 up to N = 10⁴; the values at N = 10⁵ are in `results/pinning.json`); an independent review is pending |
 | Distinguishing number and base size of a permutation group | Glossary | To be checked: this literature has not been searched, and no result from it is used. It may already use "cost" of distinguishing in another, precise sense |
 
 ## Appendix A: Examples
@@ -726,11 +725,11 @@ E is pinned. Every φ ∈ G\_E fixes 2 (Lemma 3), so it preserves 2-adic valuati
 
 For the 52 known even perfect numbers, a computation over the primes 3 ≤ q ≤ 20000 finds 471 primes in P(E). Among these, the profile classes with more than one element are 25 pairs and one triple, {1511, 2711, 6691}. A class may also contain primes above 20000, so these are only the parts of the classes below 20000. Still, H\_E contains a subgroup isomorphic to (Z/2)^25 × S₃.
 
-For larger primes a one-sided residue test gives partial information: 632 primes q < 2·10⁶ with ord\_q(2) ≤ 20000 divide no element of D for any set E of even perfect numbers (claim C39, computation).
+A one-sided residue test gives partial information over a larger range: 632 primes q < 2·10⁶ with ord\_q(2) ≤ 20000, 5 and 13 among them, divide no element of D for any set E of even perfect numbers (claim C39, computation).
 
 ## Appendix B: Computations
 
-Everything here concerns finite sets or truncations. The results are exact for the sets named, and they say nothing about other sets. They are sanity checks for the proofs, not part of them. S1–S8 are the conditions of Certificates for pinned sets.
+Everything here concerns finite sets or truncations. The results are exact for the sets named, and they prove nothing about other sets. Some are sanity checks for proofs, but not part of them. The counts for refinement test Conjecture C50, weakly. Claim C55 is evidence only. S1–S8 are the conditions of Certificates for pinned sets.
 
 **Small sets (claims C43, C44, computation).** A search over every 2- and 3-element subset of \[1, 60\] and of the odd primes below 100, plus a seeded sample of 4- and 5-element sets (2,920 sets that are not pinned in all), confirmed the Proposition (sets that are not pinned) in every case, and found a product of symmetric groups only for 354 sets, all with |E| ≤ 3. In every set of the search the refinement classes were the orbits. The examples of claim C43 are in Appendix A, Diagonal symmetry.
 
