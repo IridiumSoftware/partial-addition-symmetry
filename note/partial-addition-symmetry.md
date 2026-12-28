@@ -4,9 +4,9 @@ Dec 3, 2026 · @Aaron
 
 ## Summary
 
-Allow addition only on a set E of positive integers, and let G\_E be the group of prime permutations that survive. It lies between Sym(P), with no addition, and the trivial group, with full addition. The thesis of this note has two halves: partial addition can express every finite group, up to isomorphism, and we expect that a typical infinite E leaves no symmetry. The first half is proved. The second is known only for particular sets and families, some of them by transfer from the literature; for random sets it is a conjecture (C24). Colour refinement (1-WL) runs through both halves. It is exact on every finite set that our certificates cover, but not on every finite set.
+Allow addition only on a set E of positive integers, and let G\_E be the group of prime permutations that survive. It lies between Sym(P), with no addition, and the trivial group, with full addition. The thesis of this note has two halves: partial addition can express every finite group, up to isomorphism, and we expect that a typical infinite E leaves no symmetry. The first half is proved. The second is known only for particular sets and families, some of them by transfer from the literature; for random infinite sets it is a conjecture (C24). Colour refinement (1-WL) runs through both halves. It is exact on every finite set that our certificates cover, but not on every finite set.
 
-*Rigidity.* G\_E is trivial exactly when E is pinned, meaning that no symmetry moves an element of E, and the valuation profiles separate the primes (C7, C45). Eight conditions, S1 to S8, each force a finite nonempty E to be pinned (C48, C57). For such E refinement isolates the prime 2 (C54) and separates the elements of E (C56), so its classes on primes are exactly the orbits (C64). G\_E is trivial for the primes, the odd primes, the squares, the triangular numbers, and the Fibonacci and Lucas numbers (C11–C13, C30, C31). No finite E is rigid, but rigid sets can be arbitrarily thin (C59).
+*Rigidity.* G\_E is trivial exactly when E is pinned, meaning that no symmetry moves an element of E, and the valuation profiles separate the primes (C7, C45). Eight conditions, S1 to S8, each force a finite nonempty E to be pinned (C48, C57). For such E refinement isolates the prime 2 (C54) and separates the elements of E (C56), so its classes on primes are exactly the orbits (C64). A random k-element subset of \[1, N\] satisfies S5, and so is pinned, with probability tending to 1 as N → ∞ for fixed k (C67); this concerns finite sets, and pinning rather than rigidity. G\_E is trivial for the primes, the odd primes, the squares, the triangular numbers, and the Fibonacci and Lucas numbers (C11–C13, C30, C31). No finite E is rigid, but rigid sets can be arbitrarily thin (C59).
 
 *Expressiveness.* Every finite group is, up to isomorphism, the constrained part H\_E of G\_E for some finite set E of primes (C18, C36), and the whole of G\_E for some infinite E (C32). Every countable product of finite symmetric groups occurs as well, for instance (Z/2)^ℕ (C40, C41). Every group that is not a product of symmetric groups comes from symmetries that move E itself (C45). Refinement can fail: for one explicit set of eight products it merges two orbits (C60, computed), and the reason is general (C62). Whether it can fail for a pinned finite E is open. Assuming Schinzel's Hypothesis H, it does (C66), and Conjecture C50 (K1) is then false.
 
@@ -124,7 +124,7 @@ Two vertices get the same new colour exactly when all of this agrees, so each ro
 
 ## Part A: generic rigidity
 
-A set E is rigid exactly when it is pinned and the profiles in D separate the primes. This part gives certificates for pinning, shows that refinement is exact on every finite set they certify, and proves rigidity for natural families and for arbitrarily thin sets. That a typical infinite set is rigid is a conjecture, not a theorem (claim C24, Question 8).
+A set E is rigid exactly when it is pinned and the profiles in D separate the primes. This part gives certificates for pinning, shows that refinement is exact on every finite set they certify, and proves rigidity for natural families and for arbitrarily thin sets. That a typical infinite set is rigid is a conjecture, not a theorem (claim C24, Question 8). What is proved for random sets here concerns finite ones, and pinning and refinement only (claim C67).
 
 ### Certificates for pinned sets
 
@@ -216,7 +216,7 @@ S6, S7 and S8 are not claimed to be necessary for E to be pinned. S7 and S8, and
 
 ### Refinement on certified sets
 
-Two results: refinement always isolates the prime 2, and it separates the elements of every certified set. With the second proved part in Colour refinement, it is then exact on these sets.
+Three results. Refinement always isolates the prime 2. It separates the elements of every certified set, so by the second proved part in Colour refinement it is exact on these sets. And a random k-element subset of \[1, N\] is certified with probability tending to 1 as N → ∞, for fixed k.
 
 **Proposition (refinement isolates 2).** Let E be finite and nonempty. Then 2 ∈ P(E), and no other prime of P(E) has the same stable colour as 2 (claim C54). No element of D has it either, since primes and elements of D start with different colours. So 2 is alone in its class.
 
@@ -241,6 +241,39 @@ The proof uses that q is odd twice: for r ≢ −r in Step 3, and for the double
 **Proposition (the conditions make refinement separate E).** Let E be finite and nonempty. If E satisfies one of the conditions (1)–(5) of the Proposition (sufficient conditions for pinned E), or passes S6, S7 or S8, then refinement separates the elements of E: each of them is alone in its class (claim C56).
 
 The proof is in Appendix C. Here *alone in its class* means that no other vertex has the same stable colour. No converse is claimed: refinement may separate the elements of a set that satisfies none of these conditions.
+
+**Proposition (random finite sets).** There is an absolute constant C with the following property. Let N ≥ 3 and 2 ≤ k ≤ N, and let E be a uniformly random k-element subset of \[1, N\]. Then E satisfies condition (5) of the Proposition (sufficient conditions for pinned E) with probability at least 1 − C·k²/√(log log N) (claim C67). When it does, E is pinned, refinement separates the elements of E, and its classes on primes are the orbits of H\_E. More explicitly, condition (5) fails with probability at most
+
+```latex
+k(k-1)\,\frac{C_0}{\sqrt{\log\log N + 4.096}}, \qquad C_0 = \frac{1.95\, e^{4.096}}{\sqrt{\pi}} \approx 66.12
+```
+
+So the probability that E is pinned and separated tends to 1 as N → ∞ when k is fixed, and also when k grows more slowly than (log log N)^(1/4).
+
+*Proof.* The three consequences of condition (5) are the Proposition (sufficient conditions for pinned E), the Proposition (the conditions make refinement separate E) and the second proved part in Colour refinement. It remains to bound the probability that (5) fails. Write ω(n) for the number of primes dividing n, and ω′(n) for the number of odd primes dividing n.
+
+*Step 1: reduction to ω′.* Suppose that (5) fails. Then two different elements a, b of E have the same multiset of pairs (v\_p(a), deg(p)). This multiset has one entry for each odd prime dividing a, so ω′(a) = ω′(b).
+
+*Step 2: pairs.* Let B\_m be the number of n ≤ N with ω′(n) = m, and let M be the largest B\_m. Each pair {x, y} from \[1, N\] lies in E with probability k(k − 1)/(N(N − 1)). The number of pairs with ω′(x) = ω′(y) is the sum of B\_m(B\_m − 1)/2 over m, which is at most N(M − 1)/2, because the B\_m add up to N. So (5) fails with probability at most (k(k − 1)/2)·(M − 1)/(N − 1), and (M − 1)/(N − 1) ≤ M/N.
+
+*Step 3: from ω′ to ω.* Let A\_m be the number of n ≤ N with ω(n) = m. Since ω′(n) = ω(n) for odd n and ω′(n) = ω(n) − 1 for even n, B\_m ≤ A\_m + A\_(m+1). So M is at most twice the largest A\_m.
+
+*Step 4: the largest A\_m.* Hardy and Ramanujan (1917, Lemma B) proved that there are absolute constants C₁ and C₂ such that, for all N ≥ 2 and m ≥ 1,
+
+```latex
+A_m \le C_1\, \frac{N}{\log N}\, \frac{(\log\log N + C_2)^{m-1}}{(m-1)!}
+```
+
+Their proof allows every sufficiently large C₂, so let C₂ ≥ 1. Durkan (2026, Theorem 1.2, a preprint) gives C₁ = 1.95 and C₂ = 4.096; only the explicit bound uses this. Put L = log log N + C₂, so L ≥ 1 for N ≥ 3, and let w\_j = e^(−L)·L^j/j! for j ≥ 0. Since e^L = e^(C₂)·log N, the bound says A\_m ≤ C₁·e^(C₂)·N·w\_(m−1). We show that w\_j ≤ 1/√(πL) for every j ≥ 0.
+
+- *If j ≥ L/2.* Then j ≥ 1, and j! ≥ √(2πj)·(j/e)^j (Robbins 1955). So w\_j is at most 1/√(2πj) times the exponential of j·(log(L/j) + 1 − L/j). This exponent is at most 0, because log t ≤ t − 1 for t > 0. So w\_j ≤ 1/√(2πj) ≤ 1/√(πL).
+- *If j < L/2.* Since L ≥ 1, there is an integer i ≥ 1 with L/2 ≤ i ≤ L. As w\_(j+1)/w\_j = L/(j + 1) ≥ 1 whenever j + 1 ≤ L, the numbers w\_0, …, w\_i do not decrease. So w\_j ≤ w\_i ≤ 1/√(πL), by the first case.
+
+So A\_m ≤ C₁·e^(C₂)·N/√(πL) for every m ≥ 1. This also bounds A\_0, since A\_0 = 1 ≤ A\_1.
+
+*Step 5: conclusion.* By Steps 2 to 4, (5) fails with probability at most k(k − 1)·C₁·e^(C₂)/√(πL). With Durkan's constants this is the explicit bound. In general L ≥ log log N > 0, so it is at most C·k²/√(log log N) with C = C₁·e^(C₂)/√π. ∎
+
+The proof uses only the number of odd primes dividing each element. It ignores v\_2, the exponents and the numbers deg(p), so the bound is weak. For k = 2 the explicit bound is below 1 only if log log N > 17,483, that is, N > exp(exp(17,483)), so it says nothing about any N within reach of computation. The Proposition is about finite sets, which are never rigid (Lemma 4). It does not bear on Conjecture C24, which is about the rigidity of infinite random sets.
 
 ### Natural families
 
@@ -541,6 +574,8 @@ There are many further variants: shifted equations f(p + q + n₀), k-fold sums,
 
 Three differences make G\_E a new object rather than a repackaging. The AU literature allows any multiplicative function, not only bijective, completely multiplicative ones. It drops the condition φ(E) = E, so its solution sets are not groups. And it asks only whether the identity is unique. The transfer lemma is the bridge: every AU result gives a trivial G\_E, but not conversely (odd primes, Fibonacci numbers).
 
+**Random structures.** For graphs, it is classical that a simple invariant separates the points of a typical finite structure. Babai, Erdős and Selkow (1980, Theorem 1.2) label almost all graphs canonically, using only the degrees and the adjacencies to a few vertices of highest degree. The Proposition (random finite sets) is an analogue, not a consequence: there the edges are random, while here only E is random and its structure is fixed by arithmetic.
+
 **Arithmetic topologies.** The nearest programme outside additive uniqueness asks the same kind of question about topologies on ℕ. The Golomb and Kirch spaces are topologically rigid (Banakh–Spirito–Turek 2021; Banakh–Stelmakh–Turek 2021). [Meng (2026)](https://arxiv.org/abs/2611.37289) interpolates between them with a height function on the primes. When all but finitely many primes have positive height, every self-homeomorphism is completely multiplicative, so it lies in Sym(P) (Proposition 4.19, Corollary 4.20), and the space is in fact rigid (Theorem 4.25). Both programmes switch arithmetic structure on step by step and ask which symmetries survive. They differ in the object (a topology, not the relation R\_E) and in the groups that survive: there, the groups determined so far are products of symmetric groups or trivial; here, every finite group occurs as a whole G\_E.
 
 **Noncommutative geometry.** Two of Connes's constructions start, as this note does, from the multiplicative structure of the integers. Bost and Connes (1995) built a quantum statistical system whose partition function is the Riemann zeta function. At inverse temperature 1 it has a phase transition that spontaneously breaks a symmetry group isomorphic to the Galois group of the maximal abelian extension of Q. Connes and Consani's arithmetic site (2014) is a topos dual to the multiplicative monoid of positive integers, with the tropical semiring as its structure sheaf; its points recover the adele class space behind their approach to the Riemann hypothesis.
@@ -579,13 +614,13 @@ A true dictionary also needs a correspondence. The relation "φ is additive on t
 **Q3, refinement on pinned sets.** Two questions about Conjecture C50 remain.
 
 - (a) Is there an unconditional counterexample to C50? The construction in Part B needs one prime condition for each pair of edges, and this is why it needs H. A proof that avoids H needs a new idea, for example sums that are forced to coincide, or that share primes in a uniform way. An explicit labelling found by a larger search would also settle (a), and so might the second route in Part B.
-- (b) Is there a positive statement for typical finite E? No finite E is rigid, so the question is about pinning: does a typical finite E satisfy one of S1–S8, or is it at least separated by refinement? For every finite nonempty E that satisfies one of them, refinement is proved to be exact (claim C56, with the second proved part in Colour refinement). No density or probability statement of this kind is proved here. Nor does C56 settle C50. It gives that a pinned E that refinement does not separate must fail S8, and S8 is not necessary for E to be pinned: 32 of the 35,020 pinned sets of the fitting sample fail it (claim C49, computation).
+- (b) Is there a positive statement for typical finite E? No finite E is rigid, so the question is about pinning: does a typical finite E satisfy one of S1–S8, or is it at least separated by refinement? For every finite nonempty E that satisfies one of them, refinement is proved to be exact (claim C56, with the second proved part in Colour refinement). For a random k-element subset of \[1, N\] the answer is yes if k is fixed and N → ∞, or if k grows more slowly than (log log N)^(1/4): S5 alone suffices (Proposition, random finite sets; claim C67). That proof counts odd prime factors and nothing else. The next question is how fast k may grow with N if one also uses v\_2, the exponents, the numbers deg(p), and the data of the sums that S6–S8 use. C56 does not settle C50. It gives that a pinned E that refinement does not separate must fail S8, and S8 is not necessary for E to be pinned: 32 of the 35,020 pinned sets of the fitting sample fail it (claim C49, computation).
 
 **Q3, product criterion: when is H\_E a product of symmetric groups?** By the Proposition (sets that are not pinned), this happens exactly when |ρ(H\_E)| · ∏ |C|! equals the product of |O|! over the orbits O. The following criterion is an observation fitted to data: for finite E that is not pinned, H\_E is such a product exactly when three conditions hold. H\_E acts on E as a Young subgroup; each element of E that H\_E moves has exactly one prime factor that H\_E moves; and each moved prime that divides no element of E has a profile class that is a whole orbit. This criterion matches all 2,920 sets that are not pinned in the search, but it was fitted to those sets, and every product case found has |E| ≤ 3. Does it hold in general? (Conjecture C47.)
 
 **Q4. Group versus equation.** Always G\_E ⊆ S\_E ∩ Aut, and the two can differ: for E = {3}, the right side is the stabilizer of 2, while G\_E also fixes 3. Is there an E with G\_E trivial but S\_E ∩ Aut nontrivial?
 
-**Q8. Random sets.** Put each n in E independently with probability p\_n. If Σ p\_n is finite, E is finite almost surely, and G\_E contains Sym(ℕ) by Lemma 4. Conjecture (claim C24): if Σ p\_n diverges, G\_E is trivial almost surely. That includes p\_n = 1/n, which gives about log x members up to x, as thin as the Fibonacci numbers. Some rigid set exists at every rate, however slow (Proposition, rigid sets can be arbitrarily thin), but it is built by choice and says nothing about a typical set.
+**Q8. Random sets.** Put each n in E independently with probability p\_n. If Σ p\_n is finite, E is finite almost surely, and G\_E contains Sym(ℕ) by Lemma 4. Conjecture (claim C24): if Σ p\_n diverges, G\_E is trivial almost surely. That includes p\_n = 1/n, which gives about log x members up to x, as thin as the Fibonacci numbers. Some rigid set exists at every rate, however slow (Proposition, rigid sets can be arbitrarily thin), but it is built by choice and says nothing about a typical set. The Proposition (random finite sets) is not a step towards the conjecture either. It concerns a uniformly random k-element subset of \[1, N\], with k fixed or growing very slowly, and shows that it is pinned with probability tending to 1 as N → ∞; a finite set is never rigid, and a set can fail to be pinned although a subset of it is pinned (Non-monotonicity).
 
 Heuristic: each prime r should divide infinitely many sums a + b, roughly a fraction 1/r of them, and two primes should almost never share a profile. Both steps still need proof, since small elements of E can create early coincidences. The hardest step is pinning. By the Proposition (sets that are not pinned), it is the only step that is not bookkeeping: once E is pinned, Lemma 5 decides rigidity from the profiles.
 
@@ -615,7 +650,7 @@ Beyond number theory, the note offers an exactly computable model of one phenome
 
 **Chemistry: equivalent atoms and canonical labelling** *(precise correspondence for the graph; for refinement, proved in part, with a computed counterexample).* For finite E, H\_E is the automorphism group, restricted to the primes, of a coloured graph: primes and elements of D as vertices, exponent-labelled edges, the addition triples, and E marked. Tools such as nauty or bliss could therefore push the Question 3 search far past brute force. Colour refinement, which the Morgan algorithm applies to atoms in a molecular graph, gives classes of primes that the orbits of H\_E always refine. They were exactly the orbits in every set of the search over small sets (claim C44, computation), but not for the graph set of a triangle and a pentagon in Part B (claim C60, computation). So refinement alone does not find the equivalent primes, just as it can fail to find the equivalent atoms in a graph; an exact method must also search. Exactness is proved when refinement separates the elements of E. Whether that covers every pinned E is open (Conjecture C50); assuming Hypothesis H, it does not (claim C66). For pinned E the orbits are the profile classes (Lemma 5). There exactness is proved for every finite nonempty E that satisfies one of S1–S8 (claim C56); for the other pinned sets in the computations it is only observed. The diagonal and dihedral examples do not show refinement failing: their refinement classes are the orbits. What fails there is that H\_E is not the product of the symmetric groups on those classes.
 
-**Measurement and sampling: identifiability and aliasing** *(strong analogy).* Lay out primes against elements of D, filled with valuations. For pinned E, G\_E is trivial exactly when all rows differ: a separating design, as in group testing and identifying codes. The powers of 2 are a structured design with a blind spot. Primes where 2 has odd order sit in its null space, much as regular sampling aliases some frequencies. Question 8 is the compressed-sensing lesson in arithmetic form: random designs identify generically, while structured ones can alias. That is why density does not decide the outcome.
+**Measurement and sampling: identifiability and aliasing** *(strong analogy).* Lay out primes against elements of D, filled with valuations. For pinned E, G\_E is trivial exactly when all rows differ: a separating design, as in group testing and identifying codes. The powers of 2 are a structured design with a blind spot. Primes where 2 has odd order sit in its null space, much as regular sampling aliases some frequencies. Question 8 is the compressed-sensing lesson in arithmetic form: if Conjecture C24 holds, random designs identify generically, while structured ones can alias. That is why density does not decide the outcome.
 
 **Logic, statistics and learning: identifiable versus tractable** *(precise in logic; analogy beyond).* Maurin's structure tells every element apart, yet its theory is decidable and cannot define addition. Statistics shows the same split: a model can be identifiable while estimation stays intractable. Likewise, removing parameter symmetries in a neural network does not make training easy. So "where arithmetic goes wild" concerns expressive power, meaning the ability to define addition, not symmetry. The family (ℕ, ·, R\_E) is a place to measure that gap.
 
@@ -631,6 +666,7 @@ As of 28 December 2026. The claim ledger (`claims.md` in the repository) tracks 
 | The theorem that every finite group occurs is new (C18) | Part B (Every finite group as H\_E) | Searched zbMATH, arXiv and the web (not found); MathSciNet not checked |
 | The theorem that every finite group is a whole G\_E is new (C32) | Part B (Every finite group as G\_E) | Searched zbMATH, arXiv and the web (not found); MathSciNet not checked |
 | Rigid sets can be arbitrarily thin (C59) | Part A (Thin rigid sets) | No literature search made |
+| Random finite sets (C67) | Part A (Refinement on certified sets) | The constant 66.12 rests on Durkan (2026), an unrefereed preprint whose proof was checked here, and through it on estimates of Rosser and Schoenfeld (1962), not read. The bound with an unspecified constant needs only Hardy and Ramanujan (1917) and Stirling's lower bound (Robbins 1955); both were read in retyped copies, not scans. Prior art: limited search (web and zbMATH, nothing found); MathSciNet not searched |
 | Hasse 1966 (C21) and Tinhofer 1986 | Part A (Finitely generated sets); Part B (Conjecture C50 under Hypothesis H) | Cited through other papers; the originals were not read |
 | Fractional isomorphism for the structure used here | Part B (Conjecture C50 under Hypothesis H) | Known for graphs; carrying it over to the addition triples is not checked |
 | Computations C49, C52, C53 and C55 | Appendix B | Each has a test (for C55 up to N = 10⁴; the values at N = 10⁵ are in `results/pinning.json`); an independent review is pending |
@@ -860,6 +896,7 @@ The proof uses the Proposition (refinement isolates 2) twice: at the start, and 
 ## References
 
 - Abrahão, F. S., Hernández-Orozco, S., Kiani, N. A., Tegnér, J., Zenil, H. (2024). [Assembly theory is an approximation to algorithmic complexity based on LZ compression that does not explain selection or evolution](https://arxiv.org/abs/2403.06629). arXiv:2403.06629.
+- Babai, L., Erdős, P., Selkow, S. M. (1980). [Random graph isomorphism](https://old.renyi.hu/~p_erdos/1980-35.pdf). *SIAM J. Comput.* 9(3), 628–635.
 - Balog, A. (1992). Linear equations in primes. *Mathematika* 39(2), 367–378. https://doi.org/10.1112/S0025579300015096
 - Banakh, T., Spirito, D., Turek, S. (2021). The Golomb space is topologically rigid. *Comment. Math. Univ. Carolin.* 62(3). https://doi.org/10.14712/1213-7243.2021.023
 - Banakh, T., Stelmakh, Ya., Turek, S. (2021). The Kirch space is topologically rigid. *Topology Appl.* 304, 107782. https://doi.org/10.1016/j.topol.2021.107782
@@ -874,6 +911,7 @@ The proof uses the Proposition (refinement isolates 2) twice: at the start, and 
 - Chung, P. V., Phong, B. M. (1999). Additive uniqueness sets for multiplicative functions. *Publ. Math. Debrecen* 55, 237–243.
 - Connes, A., Consani, C. (2014). [The arithmetic site](https://arxiv.org/abs/1405.4527). *C. R. Math. Acad. Sci. Paris* 352, 971–975.
 - Doignon, J.-P. (2016). [Any finite group is the group of some binary, convex polytope](https://arxiv.org/abs/1602.02987). arXiv:1602.02987.
+- Durkan, B. (2026). [On the Hardy–Ramanujan theorem](https://arxiv.org/abs/2310.14760v2). arXiv:2310.14760v2 (preprint).
 - Engler, M., Zayton, B. (2026). [Rigid theories](https://arxiv.org/abs/2611.16067). arXiv:2611.16067.
 - Frucht, R. (1939). Herstellung von Graphen mit vorgegebener abstrakter Gruppe. *Compositio Math.* 6, 239–250.
 - Goralčík, P., Koubek, V. (1985). Minimal group-universal varieties of semigroups. *Algebra Universalis* 21. https://doi.org/10.1007/BF01187561
@@ -882,6 +920,7 @@ The proof uses the Proposition (refinement isolates 2) twice: at the start, and 
 - Green, B., Tao, T. (2012). The Möbius function is strongly orthogonal to nilsequences. *Ann. of Math.* 175(2), 541–566. https://doi.org/10.4007/annals.2012.175.2.3
 - Green, B., Tao, T., Ziegler, T. (2012). An inverse theorem for the Gowers U^(s+1)\[N\]-norm. *Ann. of Math.* 176(2), 1231–1372. https://doi.org/10.4007/annals.2012.176.2.11
 - Grohe, M., Kersting, K., Mladenov, M., Selman, E. (2014). [Dimension reduction via colour refinement](https://arxiv.org/abs/1307.5697). In *Algorithms – ESA 2014*, Lecture Notes in Computer Science, Springer, 505–516. https://doi.org/10.1007/978-3-662-44777-2_42. (Theorem 4.1 is numbered as in arXiv:1307.5697v2.)
+- Hardy, G. H., Ramanujan, S. (1917). [The normal number of prime factors of a number n](https://ramanujan.sirinudi.org/Volumes/published/ram35.pdf). *Quart. J. Math.* 48, 76–92. (Read in a retyped copy of Ramanujan's *Collected Papers*, no. 35; not compared with a scan.)
 - Hasse, H. (1966). Über die Dichte der Primzahlen p, für die eine vorgegebene ganzrationale Zahl a ≠ 0 von gerader bzw. ungerader Ordnung mod p ist. *Math. Ann.* 166(1), 19–23. https://doi.org/10.1007/BF01361432
 - Kátai, I. (2000). [Continuous homomorphisms as arithmetical functions, and sets of uniqueness](https://rd.springer.com/chapter/10.1007/978-3-0348-7023-8_11). In *Number Theory*, Birkhäuser.
 - Lengyel, T. (1995). The order of the Fibonacci and Lucas numbers. *Fibonacci Quarterly* 33, 234–239. (The valuation formula used above.)
@@ -898,6 +937,7 @@ The proof uses the Proposition (refinement isolates 2) twice: at the start, and 
 - Park, P.-S. (2026). [The Fibonacci numbers are not an additive uniqueness set for multiplicative functions](https://arxiv.org/abs/2609.08137). arXiv:2609.08137 (preprint).
 - Perucca, A. (2010). On the problem of detecting linear dependence for products of abelian varieties and tori. *Acta Arith.* 142(2), 119–128. https://doi.org/10.4064/aa142-2-2; [arXiv:0811.1495](https://arxiv.org/abs/0811.1495).
 - Ramana, M. V., Scheinerman, E. R., Ullman, D. (1994). Fractional isomorphism of graphs. *Discrete Math.* 132, 247–265. https://doi.org/10.1016/0012-365X(94)90241-0
+- Robbins, H. (1955). A remark on Stirling's formula. *Amer. Math. Monthly* 62(1), 26–29.
 - Robinson, J. (1949). Definability and decision problems in arithmetic. *J. Symbolic Logic* 14, 98–114.
 - Schinzel, A., Sierpiński, W. (1958). [Sur certaines hypothèses concernant les nombres premiers](https://eudml.org/doc/206115). *Acta Arith.* 4(3), 185–208. https://doi.org/10.4064/aa-4-3-185-208. Correction: [*Acta Arith.* 5 (1959), 259](https://eudml.org/doc/206406).
 - Sharma, A., Czégel, D., Lachmann, M., Kempes, C. P., Walker, S. I., Cronin, L. (2023). [Assembly theory explains and quantifies selection and evolution](https://pmc.ncbi.nlm.nih.gov/articles/PMC10567559). *Nature*.
