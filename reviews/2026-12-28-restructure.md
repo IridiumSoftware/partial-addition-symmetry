@@ -37,6 +37,6 @@ The reviewer compared the moved proofs by eye. A word-level comparison of all co
 ## Noticed, not fixed
 
 1. C49, Status: it says only the count for S8 is cited in the note. Appendix B now also cites the counts for S6, S7 and refinement.
-2. C52, Claim: "4,588 pinned, 408 not" adds up to 4,996, not 4,999. By the reviewer, the test has 3 further pinned pairs, on which S2 fails, so 4,591 are pinned.
-3. Implications, chemistry paragraph: "exactness is observed, not proved" for pinned E is too weak since C56.
+2. C52, Claim: "4,588 pinned, 408 not" adds up to 4,996, not 4,999. By the reviewer, the test has 3 further pinned pairs, on which S2 fails, so 4,591 are pinned. Fixed 2026-12-28, at the author's request.
+3. Implications, chemistry paragraph: "exactness is observed, not proved" for pinned E is too weak since C56. Fixed 2026-12-28, at the author's request.
 4. "The bases theorem" is cited, but no statement in the note has that name.
