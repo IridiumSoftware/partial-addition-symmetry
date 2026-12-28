@@ -6,7 +6,7 @@ Which symmetries of (ℕ⁺, ·) survive when addition is allowed only on a set 
 
 | Path | Contents |
 | --- | --- |
-| `note/` | The research note (export the Claude doc as Markdown into this folder) |
+| `note/` | The research note, `partial-addition-symmetry.md` (its source is this file) |
 | `claims.md` | Every claim, its tier, and the check behind it |
 | `scripts/` | Solvers and experiment scripts; see `scripts/README.md` |
 | `tests/test_claims.py` | Checks for the COMPUTED claims, named by claim ID |
