@@ -1,14 +1,30 @@
 name: tests
 on: [push, pull_request]
+# The three slowest tests get a job each; "rest" runs everything else, so a new test needs no change here.
+# If one of the three is renamed, its own job fails (no such test) and "rest" picks it up.
+env:
+  SLOW_C33: tests/test_claims.py::test_C33_prime_certificates[E4-expected4]
+  SLOW_C34: tests/test_claims.py::test_C34_z5_prime_certificate
+  SLOW_C43: tests/test_claims.py::test_C43_non_pinned_examples_brute_slow[E0]
 jobs:
   test:
+    name: test (${{ matrix.part }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [rest, C33, C34, C43]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: sudo apt-get update && sudo apt-get install -y gap nauty
+      - if: matrix.part == 'rest'
+        run: sudo apt-get update && sudo apt-get install -y gap nauty
       - name: nauty programs are on PATH (without them the C65 minimality test is skipped, not failed)
+        if: matrix.part == 'rest'
         run: which nauty-geng nauty-countg nauty-pickg
       - run: pip install -r requirements.txt
-      - run: python -m pytest -q
+      - if: matrix.part == 'rest'
+        run: python -m pytest -q -rs --deselect "$SLOW_C33" --deselect "$SLOW_C34" --deselect "$SLOW_C43"
+      - if: matrix.part != 'rest'
+        run: python -m pytest -q "$SLOW_${{ matrix.part }}"
