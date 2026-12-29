@@ -282,7 +282,7 @@ def inequality_checks():
             ok &= 3 * L >= 4 ** (n // 2)
     out['lcm(1..2m) >= 4^m/3, m <= 200'] = ok
     out['y(N) <= log2(3N) + 2, N = 2..10^5'] = all(
-        y_of(N) <= math.log2(3 * N) + 2 for N in list(range(2, 2000)) + [10 ** e for e in range(4, 6)])
+        y_of(N) <= math.log2(3 * N) + 2 for N in range(2, 10 ** 5 + 1))
     return out
 
 

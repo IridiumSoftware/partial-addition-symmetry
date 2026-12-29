@@ -1660,7 +1660,7 @@ def _C68_check_rows(rows):
         # the residue read from colour data is right wherever it is available
         assert r['per-modulus readouts correct'] == r['per-modulus readouts'], r
         assert r['readout all correct'] == r['readout attempted'], r
-        # the proof's route (L1 isolation and L3) never fails to give separation
+        # where the full L4 readout runs it gives separation (vacuous on the stored rows: L3 never holds)
         assert r['readout attempted'] <= r['separated'], r
         # the order the L1 proof gives implies the separation it needs
         assert r['A order (A_r > A_p for p > r)'] <= r['A separates'], r
@@ -1679,8 +1679,13 @@ def test_C68_T1_strong_sanity():
     _C68_check_rows(fast)
     _C68_check_rows(stored['rows'])
     assert all(t1_strong.inequality_checks().values())
-    # L3 is the bottleneck at small N: it rarely holds, while refinement separates almost always
-    assert sum(r['L3 injective'] for r in stored['rows']) < sum(r['separated'] for r in stored['rows'])
+    # the counts quoted in the C68 row and the draft
+    rows = stored['rows']
+    assert sum(r['trials'] for r in rows) == 680 and sum(r['separated'] for r in rows) == 673
+    assert all(r['separated'] == r['trials'] for r in rows if r['k'] > 3)
+    assert sum(r['L3 injective'] for r in rows) == 0 and sum(r['readout attempted'] for r in rows) == 0
+    assert sum(r['per-modulus readouts'] for r in rows) == 138630
+    assert all(r['all r <= y isolated'] == r['trials'] for r in rows if r['k'] >= 20)
     # E = [1, N] (k = N, outside the claim): L3 fails, as the draft says
     full = [e for e in stored['edge cases'] if e['E'].startswith('[1, ')]
     assert full and all(not e['L3 injective'] for e in full)
