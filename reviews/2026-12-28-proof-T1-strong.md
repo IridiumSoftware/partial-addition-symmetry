@@ -33,3 +33,16 @@ Reviewed: drafts/2026-12-28-T1-strong.md (commit 9ed1480), the C68 row, `scripts
 (Findings 3–11 are the nine minor ones; 2 is counted as a gap.)
 
 Tier: unchanged, CONJECTURE.
+
+## Source check (integration session, 2026-12-28)
+
+Added by the integration session, not by the reviewer. The proof does not depend on any source: Lemma 0 is proved in the draft.
+
+| Source | Status |
+| --- | --- |
+| Nair, *On Chebyshev-type inequalities for primes*, Amer. Math. Monthly 89 (1982), 126–129 | **Not read.** No open copy found (two web searches; JSTOR returned a client challenge, and the publisher's page refused the download). The bibliographic data agree with the bibliographies of Farhi and of Jambriško–Vuković below |
+| P. Jambriško, M. Vuković, *Jedan neobičan dokaz* (in Croatian; the file name dates it to 2020; [PDF](https://www.pmf.unizg.hr/_download/repository/2020-MFL-Jedan-neobican-dokaz.pdf)) | Read (text extraction): the proof. It proves L_n · ∫₀¹ x^(m−1)(1 − x)^(n−m) dx ∈ ℤ and that the integral is 1/(m C(n, m)), so m·C(n, m) divides L_n, for all 1 ≤ m ≤ n: the identity and the argument of Lemma 0. It lists Nair in its bibliography; no sentence in the extracted text attributes the argument to Nair |
+| B. Farhi, [arXiv:0906.2295](https://arxiv.org/abs/0906.2295) | Read (text extraction): the introduction's sentence on Nair and the bibliography. It credits Nair with a proof of lcm(1, …, n) ≥ 2^(n−1) that uses ∫₀¹ x^n(1 − x)^n dx |
+| Rosser, Schoenfeld 1962 | **Not read.** Only in the draft's *Possible improvements*, from memory, unused; the remark stays in the draft and does not go into the note |
+
+So the identity and its proof are confirmed in a second written source. That Nair's paper contains the identity in this form remains from memory.
