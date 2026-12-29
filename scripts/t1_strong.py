@@ -30,11 +30,11 @@ from pinning import commit_info
 HERE = os.path.dirname(os.path.abspath(__file__))
 RESULTS = os.path.join(HERE, '..', 'results', 't1_strong.json')
 SEED = 2026122802
-TRIALS = 10
+TRIALS = 20
 GRID = {
-    10 ** 3: [5, 10, 20, 50, 100, 200, 400, 700, 900, 990],
-    10 ** 4: [5, 10, 20, 50, 100, 200, 400, 800],
-    10 ** 5: [10, 20, 50, 100, 200, 400],
+    10 ** 3: [2, 3, 4, 5, 10, 20, 50, 100, 200, 400, 700, 900, 990],
+    10 ** 4: [2, 3, 4, 5, 10, 20, 50, 100, 200, 400, 800],
+    10 ** 5: [2, 3, 4, 5, 10, 20, 50, 100, 200, 400],
 }
 FAST = {10 ** 3: [5, 20, 100]}          # rerun by the fast test
 EDGE_FULL = [10, 30, 60, 100]            # E = [1, N]: k = N, outside the claim
