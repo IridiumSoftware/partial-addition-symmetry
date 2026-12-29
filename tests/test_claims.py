@@ -1650,3 +1650,51 @@ def test_C67_T1_weak_sanity():
         assert r['P(omega_odd(a) = omega_odd(b)), uniform 2-subset'] <= r['max_m P(omega_odd = m)']
         assert r['max_m P(omega_odd = m)'] <= 2 * r['max_m P(omega = m)']
         assert sum(r['counts omega']) == sum(r['counts omega_odd']) == r['N']
+
+
+def _C68_check_rows(rows):
+    for r in rows:
+        t = r['trials']
+        # L2 against the code, and as a colour invariant, on every sampled set
+        assert r['L2 formula'] == t and r['L2 colour invariant'] == t, r
+        # the residue read from colour data is right wherever it is available
+        assert r['per-modulus readouts correct'] == r['per-modulus readouts'], r
+        assert r['readout all correct'] == r['readout attempted'], r
+        # the proof's route (L1 isolation and L3) never fails to give separation
+        assert r['readout attempted'] <= r['separated'], r
+        # the order the L1 proof gives implies the separation it needs
+        assert r['A order (A_r > A_p for p > r)'] <= r['A separates'], r
+
+
+def test_C68_T1_strong_sanity():
+    # Sanity checks for C68, not evidence for its asymptotic statement (drafts/2026-12-28-T1-strong.md).
+    # Seed 2026122802; the fast rows (N = 10^3) are recomputed, the rest are read from results/t1_strong.json.
+    import json
+    import t1_strong
+    with open(t1_strong.RESULTS) as fh:
+        stored = json.load(fh)
+    assert stored['parameters']['seed'] == t1_strong.SEED
+    fast = t1_strong.run(t1_strong.FAST)
+    assert fast == stored['fast rows']
+    _C68_check_rows(fast)
+    _C68_check_rows(stored['rows'])
+    assert all(t1_strong.inequality_checks().values())
+    # L3 is the bottleneck at small N: it rarely holds, while refinement separates almost always
+    assert sum(r['L3 injective'] for r in stored['rows']) < sum(r['separated'] for r in stored['rows'])
+    # E = [1, N] (k = N, outside the claim): L3 fails, as the draft says
+    full = [e for e in stored['edge cases'] if e['E'].startswith('[1, ')]
+    assert full and all(not e['L3 injective'] for e in full)
+    # the explicit bound is above 1 at N = 10^4, 10^5 and below 1 from N = 10^10 (k = N/2)
+    tab = {(r['N'], r['k']): r['total'] for r in t1_strong.bound_table()}
+    assert tab[('10^4', 'N/2')] > 1 and tab[('10^5', 'N/2')] > 1 and tab[('10^10', 'N/2')] < 1
+    assert t1_strong.y_of(10 ** 4) == 11 and t1_strong.y_of(10 ** 5) == 13
+
+
+@pytest.mark.slow
+def test_C68_T1_strong_sanity_full():
+    import json
+    import t1_strong
+    with open(t1_strong.RESULTS) as fh:
+        stored = json.load(fh)
+    assert t1_strong.run(t1_strong.GRID) == stored['rows']
+    assert t1_strong.edge_cases() == stored['edge cases']
