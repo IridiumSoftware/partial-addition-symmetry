@@ -1,0 +1,3744 @@
+{
+ "claim": "C72, C73",
+ "draft": "drafts/2026-12-29-Q5-reach.md",
+ "commit": "faf7e246e411b8365c5858b904637e026e324742",
+ "dirty": false,
+ "note": "truncations only; EVIDENCE for the rate, not a proof of any asymptotic statement",
+ "parameters": {
+  "KMAX": 60,
+  "NMAX": 60,
+  "CROSS_K": 20,
+  "PIN_K": 12,
+  "PIN_N": 14,
+  "powers of 2": "E_K = {2^0, ..., 2^K} (1 included, as in exp_rate.py)",
+  "Fibonacci": "E_n = {F_2, ..., F_n} = E n [1, F_n] (1 included)",
+  "randomness": "none (deterministic; no seed needed)"
+ },
+ "powers of 2": [
+  {
+   "K": 1,
+   "r2": 2,
+   "lower": 2,
+   "upper": 2.0,
+   "r2 / K": 2.0,
+   "r2 / (K log K)": null,
+   "rho2": 2,
+   "primes in non-singleton classes": 0,
+   "classes = LTE prediction": true,
+   "c_K": 1,
+   "order-2K primes": [
+    3
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 2,
+   "r2": 3,
+   "lower": 3,
+   "upper": 3.0,
+   "r2 / K": 1.5,
+   "r2 / (K log K)": 2.164,
+   "rho2": 3,
+   "primes in non-singleton classes": 0,
+   "classes = LTE prediction": true,
+   "c_K": 1,
+   "order-2K primes": [
+    5
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 3,
+   "r2": 3,
+   "lower": 3,
+   "upper": 4.1292,
+   "r2 / K": 1.0,
+   "r2 / (K log K)": 0.9102,
+   "rho2": 3,
+   "primes in non-singleton classes": 0,
+   "classes = LTE prediction": true,
+   "c_K": 0,
+   "order-2K primes": [],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 4,
+   "r2": 4,
+   "lower": 4,
+   "upper": 5.4186,
+   "r2 / K": 1.0,
+   "r2 / (K log K)": 0.7213,
+   "rho2": 4,
+   "primes in non-singleton classes": 0,
+   "classes = LTE prediction": true,
+   "c_K": 1,
+   "order-2K primes": [
+    17
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 5,
+   "r2": 5,
+   "lower": 5,
+   "upper": 6.8768,
+   "r2 / K": 1.0,
+   "r2 / (K log K)": 0.6213,
+   "rho2": 5,
+   "primes in non-singleton classes": 0,
+   "classes = LTE prediction": true,
+   "c_K": 1,
+   "order-2K primes": [
+    11
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 6,
+   "r2": 6,
+   "lower": 6,
+   "upper": 8.5042,
+   "r2 / K": 1.0,
+   "r2 / (K log K)": 0.5581,
+   "rho2": 6,
+   "primes in non-singleton classes": 0,
+   "classes = LTE prediction": true,
+   "c_K": 1,
+   "order-2K primes": [
+    13
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 7,
+   "r2": 7,
+   "lower": 7,
+   "upper": 10.2988,
+   "r2 / K": 1.0,
+   "r2 / (K log K)": 0.5139,
+   "rho2": 7,
+   "primes in non-singleton classes": 0,
+   "classes = LTE prediction": true,
+   "c_K": 1,
+   "order-2K primes": [
+    43
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 8,
+   "r2": 8,
+   "lower": 8,
+   "upper": 12.2574,
+   "r2 / K": 1.0,
+   "r2 / (K log K)": 0.4809,
+   "rho2": 8,
+   "primes in non-singleton classes": 0,
+   "classes = LTE prediction": true,
+   "c_K": 1,
+   "order-2K primes": [
+    257
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 9,
+   "r2": 9,
+   "lower": 9,
+   "upper": 14.3767,
+   "r2 / K": 1.0,
+   "r2 / (K log K)": 0.4551,
+   "rho2": 9,
+   "primes in non-singleton classes": 0,
+   "classes = LTE prediction": true,
+   "c_K": 1,
+   "order-2K primes": [
+    19
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 10,
+   "r2": 10,
+   "lower": 10,
+   "upper": 16.6538,
+   "r2 / K": 1.0,
+   "r2 / (K log K)": 0.4343,
+   "rho2": 10,
+   "primes in non-singleton classes": 0,
+   "classes = LTE prediction": true,
+   "c_K": 1,
+   "order-2K primes": [
+    41
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 11,
+   "r2": 11,
+   "lower": 11,
+   "upper": 19.0856,
+   "r2 / K": 1.0,
+   "r2 / (K log K)": 0.417,
+   "rho2": 11,
+   "primes in non-singleton classes": 0,
+   "classes = LTE prediction": true,
+   "c_K": 1,
+   "order-2K primes": [
+    683
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 12,
+   "r2": 12,
+   "lower": 12,
+   "upper": 21.6698,
+   "r2 / K": 1.0,
+   "r2 / (K log K)": 0.4024,
+   "rho2": 12,
+   "primes in non-singleton classes": 0,
+   "classes = LTE prediction": true,
+   "c_K": 1,
+   "order-2K primes": [
+    241
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 13,
+   "r2": 13,
+   "lower": 13,
+   "upper": 24.4038,
+   "r2 / K": 1.0,
+   "r2 / (K log K)": 0.3899,
+   "rho2": 13,
+   "primes in non-singleton classes": 0,
+   "classes = LTE prediction": true,
+   "c_K": 1,
+   "order-2K primes": [
+    2731
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 14,
+   "r2": 15,
+   "lower": 14,
+   "upper": 27.2857,
+   "r2 / K": 1.0714,
+   "r2 / (K log K)": 0.406,
+   "rho2": 13,
+   "primes in non-singleton classes": 2,
+   "classes = LTE prediction": true,
+   "c_K": 2,
+   "order-2K primes": [
+    29,
+    113
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": [
+    [
+     29,
+     113
+    ]
+   ]
+  },
+  {
+   "K": 15,
+   "r2": 16,
+   "lower": 15,
+   "upper": 30.3134,
+   "r2 / K": 1.0667,
+   "r2 / (K log K)": 0.3939,
+   "rho2": 14,
+   "primes in non-singleton classes": 2,
+   "classes = LTE prediction": true,
+   "c_K": 1,
+   "order-2K primes": [
+    331
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 16,
+   "r2": 17,
+   "lower": 16,
+   "upper": 33.4853,
+   "r2 / K": 1.0625,
+   "r2 / (K log K)": 0.3832,
+   "rho2": 15,
+   "primes in non-singleton classes": 2,
+   "classes = LTE prediction": true,
+   "c_K": 1,
+   "order-2K primes": [
+    65537
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 17,
+   "r2": 18,
+   "lower": 17,
+   "upper": 36.7996,
+   "r2 / K": 1.0588,
+   "r2 / (K log K)": 0.3737,
+   "rho2": 16,
+   "primes in non-singleton classes": 2,
+   "classes = LTE prediction": true,
+   "c_K": 1,
+   "order-2K primes": [
+    43691
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 18,
+   "r2": 20,
+   "lower": 18,
+   "upper": 40.2549,
+   "r2 / K": 1.1111,
+   "r2 / (K log K)": 0.3844,
+   "rho2": 16,
+   "primes in non-singleton classes": 4,
+   "classes = LTE prediction": true,
+   "c_K": 2,
+   "order-2K primes": [
+    37,
+    109
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 19,
+   "r2": 21,
+   "lower": 19,
+   "upper": 43.8497,
+   "r2 / K": 1.1053,
+   "r2 / (K log K)": 0.3754,
+   "rho2": 17,
+   "primes in non-singleton classes": 4,
+   "classes = LTE prediction": true,
+   "c_K": 1,
+   "order-2K primes": [
+    174763
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 20,
+   "r2": 22,
+   "lower": 20,
+   "upper": 47.5827,
+   "r2 / K": 1.1,
+   "r2 / (K log K)": 0.3672,
+   "rho2": 18,
+   "primes in non-singleton classes": 4,
+   "classes = LTE prediction": true,
+   "c_K": 1,
+   "order-2K primes": [
+    61681
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": [
+    [
+     29,
+     113
+    ],
+    [
+     37,
+     109
+    ]
+   ]
+  },
+  {
+   "K": 21,
+   "r2": 23,
+   "lower": 21,
+   "upper": 51.4528,
+   "r2 / K": 1.0952,
+   "r2 / (K log K)": 0.3597,
+   "rho2": 19,
+   "primes in non-singleton classes": 4,
+   "classes = LTE prediction": true,
+   "c_K": 1,
+   "order-2K primes": [
+    5419
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 22,
+   "r2": 25,
+   "lower": 22,
+   "upper": 55.4587,
+   "r2 / K": 1.1364,
+   "r2 / (K log K)": 0.3676,
+   "rho2": 19,
+   "primes in non-singleton classes": 6,
+   "classes = LTE prediction": true,
+   "c_K": 2,
+   "order-2K primes": [
+    397,
+    2113
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 23,
+   "r2": 26,
+   "lower": 23,
+   "upper": 59.5994,
+   "r2 / K": 1.1304,
+   "r2 / (K log K)": 0.3605,
+   "rho2": 20,
+   "primes in non-singleton classes": 6,
+   "classes = LTE prediction": true,
+   "c_K": 1,
+   "order-2K primes": [
+    2796203
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 24,
+   "r2": 28,
+   "lower": 24,
+   "upper": 63.8739,
+   "r2 / K": 1.1667,
+   "r2 / (K log K)": 0.3671,
+   "rho2": 20,
+   "primes in non-singleton classes": 8,
+   "classes = LTE prediction": true,
+   "c_K": 2,
+   "order-2K primes": [
+    97,
+    673
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 25,
+   "r2": 30,
+   "lower": 25,
+   "upper": 68.2812,
+   "r2 / K": 1.2,
+   "r2 / (K log K)": 0.3728,
+   "rho2": 20,
+   "primes in non-singleton classes": 10,
+   "classes = LTE prediction": true,
+   "c_K": 2,
+   "order-2K primes": [
+    251,
+    4051
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 26,
+   "r2": 33,
+   "lower": 26,
+   "upper": 72.8204,
+   "r2 / K": 1.2692,
+   "r2 / (K log K)": 0.3896,
+   "rho2": 20,
+   "primes in non-singleton classes": 13,
+   "classes = LTE prediction": true,
+   "c_K": 3,
+   "order-2K primes": [
+    53,
+    157,
+    1613
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 27,
+   "r2": 34,
+   "lower": 27,
+   "upper": 77.4906,
+   "r2 / K": 1.2593,
+   "r2 / (K log K)": 0.3821,
+   "rho2": 21,
+   "primes in non-singleton classes": 13,
+   "classes = LTE prediction": true,
+   "c_K": 1,
+   "order-2K primes": [
+    87211
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 28,
+   "r2": 35,
+   "lower": 28,
+   "upper": 82.2909,
+   "r2 / K": 1.25,
+   "r2 / (K log K)": 0.3751,
+   "rho2": 22,
+   "primes in non-singleton classes": 13,
+   "classes = LTE prediction": true,
+   "c_K": 1,
+   "order-2K primes": [
+    15790321
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 29,
+   "r2": 37,
+   "lower": 29,
+   "upper": 87.2207,
+   "r2 / K": 1.2759,
+   "r2 / (K log K)": 0.3789,
+   "rho2": 22,
+   "primes in non-singleton classes": 15,
+   "classes = LTE prediction": true,
+   "c_K": 2,
+   "order-2K primes": [
+    59,
+    3033169
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 30,
+   "r2": 39,
+   "lower": 30,
+   "upper": 92.2791,
+   "r2 / K": 1.3,
+   "r2 / (K log K)": 0.3822,
+   "rho2": 22,
+   "primes in non-singleton classes": 17,
+   "classes = LTE prediction": true,
+   "c_K": 2,
+   "order-2K primes": [
+    61,
+    1321
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": [
+    [
+     29,
+     113
+    ],
+    [
+     37,
+     109
+    ],
+    [
+     53,
+     157,
+     1613
+    ],
+    [
+     59,
+     3033169
+    ],
+    [
+     61,
+     1321
+    ],
+    [
+     97,
+     673
+    ],
+    [
+     251,
+     4051
+    ],
+    [
+     397,
+     2113
+    ]
+   ]
+  },
+  {
+   "K": 31,
+   "r2": 40,
+   "lower": 31,
+   "upper": 97.4654,
+   "r2 / K": 1.2903,
+   "r2 / (K log K)": 0.3758,
+   "rho2": 23,
+   "primes in non-singleton classes": 17,
+   "classes = LTE prediction": true,
+   "c_K": 1,
+   "order-2K primes": [
+    715827883
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 32,
+   "r2": 42,
+   "lower": 32,
+   "upper": 102.7789,
+   "r2 / K": 1.3125,
+   "r2 / (K log K)": 0.3787,
+   "rho2": 23,
+   "primes in non-singleton classes": 19,
+   "classes = LTE prediction": true,
+   "c_K": 2,
+   "order-2K primes": [
+    641,
+    6700417
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 33,
+   "r2": 44,
+   "lower": 33,
+   "upper": 108.219,
+   "r2 / K": 1.3333,
+   "r2 / (K log K)": 0.3813,
+   "rho2": 23,
+   "primes in non-singleton classes": 21,
+   "classes = LTE prediction": true,
+   "c_K": 2,
+   "order-2K primes": [
+    67,
+    20857
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 34,
+   "r2": 47,
+   "lower": 34,
+   "upper": 113.785,
+   "r2 / K": 1.3824,
+   "r2 / (K log K)": 0.392,
+   "rho2": 23,
+   "primes in non-singleton classes": 24,
+   "classes = LTE prediction": true,
+   "c_K": 3,
+   "order-2K primes": [
+    137,
+    953,
+    26317
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 35,
+   "r2": 49,
+   "lower": 35,
+   "upper": 119.4763,
+   "r2 / K": 1.4,
+   "r2 / (K log K)": 0.3938,
+   "rho2": 23,
+   "primes in non-singleton classes": 26,
+   "classes = LTE prediction": true,
+   "c_K": 2,
+   "order-2K primes": [
+    281,
+    86171
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 36,
+   "r2": 51,
+   "lower": 36,
+   "upper": 125.2923,
+   "r2 / K": 1.4167,
+   "r2 / (K log K)": 0.3953,
+   "rho2": 23,
+   "primes in non-singleton classes": 28,
+   "classes = LTE prediction": true,
+   "c_K": 2,
+   "order-2K primes": [
+    433,
+    38737
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 37,
+   "r2": 53,
+   "lower": 37,
+   "upper": 131.2324,
+   "r2 / K": 1.4324,
+   "r2 / (K log K)": 0.3967,
+   "rho2": 23,
+   "primes in non-singleton classes": 30,
+   "classes = LTE prediction": true,
+   "c_K": 2,
+   "order-2K primes": [
+    1777,
+    25781083
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 38,
+   "r2": 56,
+   "lower": 38,
+   "upper": 137.2961,
+   "r2 / K": 1.4737,
+   "r2 / (K log K)": 0.4051,
+   "rho2": 23,
+   "primes in non-singleton classes": 33,
+   "classes = LTE prediction": true,
+   "c_K": 3,
+   "order-2K primes": [
+    229,
+    457,
+    525313
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 39,
+   "r2": 57,
+   "lower": 39,
+   "upper": 143.4829,
+   "r2 / K": 1.4615,
+   "r2 / (K log K)": 0.3989,
+   "rho2": 24,
+   "primes in non-singleton classes": 33,
+   "classes = LTE prediction": true,
+   "c_K": 1,
+   "order-2K primes": [
+    22366891
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 40,
+   "r2": 58,
+   "lower": 40,
+   "upper": 149.7922,
+   "r2 / K": 1.45,
+   "r2 / (K log K)": 0.3931,
+   "rho2": 25,
+   "primes in non-singleton classes": 33,
+   "classes = LTE prediction": true,
+   "c_K": 1,
+   "order-2K primes": [
+    4278255361
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": [
+    [
+     29,
+     113
+    ],
+    [
+     37,
+     109
+    ],
+    [
+     53,
+     157,
+     1613
+    ],
+    [
+     59,
+     3033169
+    ],
+    [
+     61,
+     1321
+    ],
+    [
+     67,
+     20857
+    ],
+    [
+     97,
+     673
+    ],
+    [
+     137,
+     953,
+     26317
+    ],
+    [
+     229,
+     457,
+     525313
+    ],
+    [
+     251,
+     4051
+    ],
+    [
+     281,
+     86171
+    ],
+    [
+     397,
+     2113
+    ],
+    [
+     433,
+     38737
+    ],
+    [
+     641,
+     6700417
+    ],
+    [
+     1777,
+     25781083
+    ]
+   ]
+  },
+  {
+   "K": 41,
+   "r2": 60,
+   "lower": 41,
+   "upper": 156.2235,
+   "r2 / K": 1.4634,
+   "r2 / (K log K)": 0.3941,
+   "rho2": 25,
+   "primes in non-singleton classes": 35,
+   "classes = LTE prediction": true,
+   "c_K": 2,
+   "order-2K primes": [
+    83,
+    8831418697
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 42,
+   "r2": 62,
+   "lower": 42,
+   "upper": 162.7764,
+   "r2 / K": 1.4762,
+   "r2 / (K log K)": 0.3949,
+   "rho2": 25,
+   "primes in non-singleton classes": 37,
+   "classes = LTE prediction": true,
+   "c_K": 2,
+   "order-2K primes": [
+    1429,
+    14449
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 43,
+   "r2": 63,
+   "lower": 43,
+   "upper": 169.4503,
+   "r2 / K": 1.4651,
+   "r2 / (K log K)": 0.3895,
+   "rho2": 26,
+   "primes in non-singleton classes": 37,
+   "classes = LTE prediction": true,
+   "c_K": 1,
+   "order-2K primes": [
+    2932031007403
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 44,
+   "r2": 65,
+   "lower": 44,
+   "upper": 176.2449,
+   "r2 / K": 1.4773,
+   "r2 / (K log K)": 0.3904,
+   "rho2": 26,
+   "primes in non-singleton classes": 39,
+   "classes = LTE prediction": true,
+   "c_K": 2,
+   "order-2K primes": [
+    353,
+    2931542417
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 45,
+   "r2": 66,
+   "lower": 45,
+   "upper": 183.1597,
+   "r2 / K": 1.4667,
+   "r2 / (K log K)": 0.3853,
+   "rho2": 27,
+   "primes in non-singleton classes": 39,
+   "classes = LTE prediction": true,
+   "c_K": 1,
+   "order-2K primes": [
+    18837001
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 46,
+   "r2": 70,
+   "lower": 46,
+   "upper": 190.1943,
+   "r2 / K": 1.5217,
+   "r2 / (K log K)": 0.3975,
+   "rho2": 27,
+   "primes in non-singleton classes": 43,
+   "classes = LTE prediction": true,
+   "c_K": 4,
+   "order-2K primes": [
+    277,
+    1013,
+    1657,
+    30269
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 47,
+   "r2": 72,
+   "lower": 47,
+   "upper": 197.3482,
+   "r2 / K": 1.5319,
+   "r2 / (K log K)": 0.3979,
+   "rho2": 27,
+   "primes in non-singleton classes": 45,
+   "classes = LTE prediction": true,
+   "c_K": 2,
+   "order-2K primes": [
+    283,
+    165768537521
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 48,
+   "r2": 74,
+   "lower": 48,
+   "upper": 204.621,
+   "r2 / K": 1.5417,
+   "r2 / (K log K)": 0.3982,
+   "rho2": 27,
+   "primes in non-singleton classes": 47,
+   "classes = LTE prediction": true,
+   "c_K": 2,
+   "order-2K primes": [
+    193,
+    22253377
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 49,
+   "r2": 75,
+   "lower": 49,
+   "upper": 212.0123,
+   "r2 / K": 1.5306,
+   "r2 / (K log K)": 0.3933,
+   "rho2": 28,
+   "primes in non-singleton classes": 47,
+   "classes = LTE prediction": true,
+   "c_K": 1,
+   "order-2K primes": [
+    4363953127297
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 50,
+   "r2": 78,
+   "lower": 50,
+   "upper": 219.5219,
+   "r2 / K": 1.56,
+   "r2 / (K log K)": 0.3988,
+   "rho2": 28,
+   "primes in non-singleton classes": 50,
+   "classes = LTE prediction": true,
+   "c_K": 3,
+   "order-2K primes": [
+    101,
+    8101,
+    268501
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": [
+    [
+     29,
+     113
+    ],
+    [
+     37,
+     109
+    ],
+    [
+     53,
+     157,
+     1613
+    ],
+    [
+     59,
+     3033169
+    ],
+    [
+     61,
+     1321
+    ],
+    [
+     67,
+     20857
+    ],
+    [
+     83,
+     8831418697
+    ],
+    [
+     97,
+     673
+    ],
+    [
+     101,
+     8101,
+     268501
+    ],
+    [
+     137,
+     953,
+     26317
+    ],
+    [
+     193,
+     22253377
+    ],
+    [
+     229,
+     457,
+     525313
+    ],
+    [
+     251,
+     4051
+    ],
+    [
+     277,
+     1013,
+     1657,
+     30269
+    ],
+    [
+     281,
+     86171
+    ],
+    [
+     283,
+     165768537521
+    ],
+    [
+     353,
+     2931542417
+    ],
+    [
+     397,
+     2113
+    ],
+    [
+     433,
+     38737
+    ],
+    [
+     641,
+     6700417
+    ],
+    [
+     1429,
+     14449
+    ],
+    [
+     1777,
+     25781083
+    ]
+   ]
+  },
+  {
+   "K": 51,
+   "r2": 81,
+   "lower": 51,
+   "upper": 227.1492,
+   "r2 / K": 1.5882,
+   "r2 / (K log K)": 0.4039,
+   "rho2": 28,
+   "primes in non-singleton classes": 53,
+   "classes = LTE prediction": true,
+   "c_K": 3,
+   "order-2K primes": [
+    307,
+    2857,
+    6529
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 52,
+   "r2": 83,
+   "lower": 52,
+   "upper": 234.8939,
+   "r2 / K": 1.5962,
+   "r2 / (K log K)": 0.404,
+   "rho2": 28,
+   "primes in non-singleton classes": 55,
+   "classes = LTE prediction": true,
+   "c_K": 2,
+   "order-2K primes": [
+    858001,
+    308761441
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 53,
+   "r2": 85,
+   "lower": 53,
+   "upper": 242.7557,
+   "r2 / K": 1.6038,
+   "r2 / (K log K)": 0.4039,
+   "rho2": 28,
+   "primes in non-singleton classes": 57,
+   "classes = LTE prediction": true,
+   "c_K": 2,
+   "order-2K primes": [
+    107,
+    28059810762433
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 54,
+   "r2": 87,
+   "lower": 54,
+   "upper": 250.7342,
+   "r2 / K": 1.6111,
+   "r2 / (K log K)": 0.4039,
+   "rho2": 28,
+   "primes in non-singleton classes": 59,
+   "classes = LTE prediction": true,
+   "c_K": 2,
+   "order-2K primes": [
+    246241,
+    279073
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 55,
+   "r2": 89,
+   "lower": 55,
+   "upper": 258.8291,
+   "r2 / K": 1.6182,
+   "r2 / (K log K)": 0.4038,
+   "rho2": 28,
+   "primes in non-singleton classes": 61,
+   "classes = LTE prediction": true,
+   "c_K": 2,
+   "order-2K primes": [
+    2971,
+    48912491
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 56,
+   "r2": 91,
+   "lower": 56,
+   "upper": 267.04,
+   "r2 / K": 1.625,
+   "r2 / (K log K)": 0.4037,
+   "rho2": 28,
+   "primes in non-singleton classes": 63,
+   "classes = LTE prediction": true,
+   "c_K": 2,
+   "order-2K primes": [
+    5153,
+    54410972897
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 57,
+   "r2": 93,
+   "lower": 57,
+   "upper": 275.3667,
+   "r2 / K": 1.6316,
+   "r2 / (K log K)": 0.4036,
+   "rho2": 28,
+   "primes in non-singleton classes": 65,
+   "classes = LTE prediction": true,
+   "c_K": 2,
+   "order-2K primes": [
+    571,
+    160465489
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 58,
+   "r2": 95,
+   "lower": 58,
+   "upper": 283.8087,
+   "r2 / K": 1.6379,
+   "r2 / (K log K)": 0.4034,
+   "rho2": 28,
+   "primes in non-singleton classes": 67,
+   "classes = LTE prediction": true,
+   "c_K": 2,
+   "order-2K primes": [
+    107367629,
+    536903681
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 59,
+   "r2": 98,
+   "lower": 59,
+   "upper": 292.3659,
+   "r2 / K": 1.661,
+   "r2 / (K log K)": 0.4074,
+   "rho2": 28,
+   "primes in non-singleton classes": 70,
+   "classes = LTE prediction": true,
+   "c_K": 3,
+   "order-2K primes": [
+    2833,
+    37171,
+    1824726041
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": null
+  },
+  {
+   "K": 60,
+   "r2": 99,
+   "lower": 60,
+   "upper": 301.0378,
+   "r2 / K": 1.65,
+   "r2 / (K log K)": 0.403,
+   "rho2": 29,
+   "primes in non-singleton classes": 70,
+   "classes = LTE prediction": true,
+   "c_K": 1,
+   "order-2K primes": [
+    4562284561
+   ],
+   "reach = {2} u {ord_p(2) = 2c, c <= K}": true,
+   "non-singleton classes": [
+    [
+     29,
+     113
+    ],
+    [
+     37,
+     109
+    ],
+    [
+     53,
+     157,
+     1613
+    ],
+    [
+     59,
+     3033169
+    ],
+    [
+     61,
+     1321
+    ],
+    [
+     67,
+     20857
+    ],
+    [
+     83,
+     8831418697
+    ],
+    [
+     97,
+     673
+    ],
+    [
+     101,
+     8101,
+     268501
+    ],
+    [
+     107,
+     28059810762433
+    ],
+    [
+     137,
+     953,
+     26317
+    ],
+    [
+     193,
+     22253377
+    ],
+    [
+     229,
+     457,
+     525313
+    ],
+    [
+     251,
+     4051
+    ],
+    [
+     277,
+     1013,
+     1657,
+     30269
+    ],
+    [
+     281,
+     86171
+    ],
+    [
+     283,
+     165768537521
+    ],
+    [
+     307,
+     2857,
+     6529
+    ],
+    [
+     353,
+     2931542417
+    ],
+    [
+     397,
+     2113
+    ],
+    [
+     433,
+     38737
+    ],
+    [
+     571,
+     160465489
+    ],
+    [
+     641,
+     6700417
+    ],
+    [
+     1429,
+     14449
+    ],
+    [
+     1777,
+     25781083
+    ],
+    [
+     2833,
+     37171,
+     1824726041
+    ],
+    [
+     2971,
+     48912491
+    ],
+    [
+     5153,
+     54410972897
+    ],
+    [
+     246241,
+     279073
+    ],
+    [
+     858001,
+     308761441
+    ],
+    [
+     107367629,
+     536903681
+    ]
+   ]
+  }
+ ],
+ "powers of 2 checks": {
+  "c_m >= 1 for every m != 3, c_3 = 0": true,
+  "(2m+1)^c_m <= 2^m + 1 for every m": true,
+  "product of order-2m primes divides 2^m + 1": true,
+  "reach identity for every K": true,
+  "lower <= r2 <= upper for every K": true,
+  "profile classes = LTE prediction for every K": true,
+  "reach from all of D(E_K) agrees, K <= 20": true,
+  "without 1: P({2..2^K}) = P({1..2^(K-1)}) for 2 <= K <= 12": true
+ },
+ "Fibonacci": [
+  {
+   "n": 2,
+   "F_n": 1,
+   "|E_n|": 1,
+   "|D|": 2,
+   "r_F": 1,
+   "from E alone": 0,
+   "structured": 1,
+   "only from generic sums": 0,
+   "generic sums": 0,
+   "lower": null,
+   "lower with Lucas factors": null,
+   "upper |D| W(2F_n)": 2,
+   "max rank of a structured prime": 3,
+   "r_F / n": 0.5,
+   "r_F / (n^2 log n)": 0.3607,
+   "rho_F": 1,
+   "primes in non-singleton classes": 0,
+   "non-singleton classes": null
+  },
+  {
+   "n": 3,
+   "F_n": 2,
+   "|E_n|": 2,
+   "|D|": 4,
+   "r_F": 2,
+   "from E alone": 1,
+   "structured": 2,
+   "only from generic sums": 0,
+   "generic sums": 0,
+   "lower": null,
+   "lower with Lucas factors": null,
+   "upper |D| W(2F_n)": 4,
+   "max rank of a structured prime": 4,
+   "r_F / n": 0.6667,
+   "r_F / (n^2 log n)": 0.2023,
+   "rho_F": 2,
+   "primes in non-singleton classes": 0,
+   "non-singleton classes": null
+  },
+  {
+   "n": 4,
+   "F_n": 3,
+   "|E_n|": 3,
+   "|D|": 6,
+   "r_F": 3,
+   "from E alone": 2,
+   "structured": 3,
+   "only from generic sums": 0,
+   "generic sums": 0,
+   "lower": null,
+   "lower with Lucas factors": null,
+   "upper |D| W(2F_n)": 12,
+   "max rank of a structured prime": 5,
+   "r_F / n": 0.75,
+   "r_F / (n^2 log n)": 0.1353,
+   "rho_F": 3,
+   "primes in non-singleton classes": 0,
+   "non-singleton classes": null
+  },
+  {
+   "n": 5,
+   "F_n": 5,
+   "|E_n|": 4,
+   "|D|": 9,
+   "r_F": 4,
+   "from E alone": 3,
+   "structured": 4,
+   "only from generic sums": 0,
+   "generic sums": 0,
+   "lower": null,
+   "lower with Lucas factors": null,
+   "upper |D| W(2F_n)": 18,
+   "max rank of a structured prime": 8,
+   "r_F / n": 0.8,
+   "r_F / (n^2 log n)": 0.0994,
+   "rho_F": 4,
+   "primes in non-singleton classes": 0,
+   "non-singleton classes": null
+  },
+  {
+   "n": 6,
+   "F_n": 8,
+   "|E_n|": 5,
+   "|D|": 13,
+   "r_F": 6,
+   "from E alone": 3,
+   "structured": 6,
+   "only from generic sums": 0,
+   "generic sums": 0,
+   "lower": null,
+   "lower with Lucas factors": null,
+   "upper |D| W(2F_n)": 26,
+   "max rank of a structured prime": 10,
+   "r_F / n": 1.0,
+   "r_F / (n^2 log n)": 0.093,
+   "rho_F": 6,
+   "primes in non-singleton classes": 0,
+   "non-singleton classes": null
+  },
+  {
+   "n": 7,
+   "F_n": 13,
+   "|E_n|": 6,
+   "|D|": 18,
+   "r_F": 6,
+   "from E alone": 4,
+   "structured": 6,
+   "only from generic sums": 0,
+   "generic sums": 0,
+   "lower": null,
+   "lower with Lucas factors": null,
+   "upper |D| W(2F_n)": 36,
+   "max rank of a structured prime": 10,
+   "r_F / n": 0.8571,
+   "r_F / (n^2 log n)": 0.0629,
+   "rho_F": 6,
+   "primes in non-singleton classes": 0,
+   "non-singleton classes": null
+  },
+  {
+   "n": 8,
+   "F_n": 21,
+   "|E_n|": 7,
+   "|D|": 24,
+   "r_F": 9,
+   "from E alone": 5,
+   "structured": 8,
+   "only from generic sums": 1,
+   "generic sums": 1,
+   "lower": null,
+   "lower with Lucas factors": null,
+   "upper |D| W(2F_n)": 72,
+   "max rank of a structured prime": 14,
+   "r_F / n": 1.125,
+   "r_F / (n^2 log n)": 0.0676,
+   "rho_F": 9,
+   "primes in non-singleton classes": 0,
+   "non-singleton classes": null
+  },
+  {
+   "n": 9,
+   "F_n": 34,
+   "|E_n|": 8,
+   "|D|": 31,
+   "r_F": 11,
+   "from E alone": 6,
+   "structured": 9,
+   "only from generic sums": 2,
+   "generic sums": 2,
+   "lower": null,
+   "lower with Lucas factors": null,
+   "upper |D| W(2F_n)": 93,
+   "max rank of a structured prime": 16,
+   "r_F / n": 1.2222,
+   "r_F / (n^2 log n)": 0.0618,
+   "rho_F": 11,
+   "primes in non-singleton classes": 0,
+   "non-singleton classes": null
+  },
+  {
+   "n": 10,
+   "F_n": 55,
+   "|E_n|": 9,
+   "|D|": 39,
+   "r_F": 13,
+   "from E alone": 7,
+   "structured": 11,
+   "only from generic sums": 2,
+   "generic sums": 4,
+   "lower": null,
+   "lower with Lucas factors": null,
+   "upper |D| W(2F_n)": 117,
+   "max rank of a structured prime": 18,
+   "r_F / n": 1.3,
+   "r_F / (n^2 log n)": 0.0565,
+   "rho_F": 13,
+   "primes in non-singleton classes": 0,
+   "non-singleton classes": null
+  },
+  {
+   "n": 11,
+   "F_n": 89,
+   "|E_n|": 10,
+   "|D|": 48,
+   "r_F": 15,
+   "from E alone": 8,
+   "structured": 12,
+   "only from generic sums": 3,
+   "generic sums": 6,
+   "lower": null,
+   "lower with Lucas factors": null,
+   "upper |D| W(2F_n)": 144,
+   "max rank of a structured prime": 20,
+   "r_F / n": 1.3636,
+   "r_F / (n^2 log n)": 0.0517,
+   "rho_F": 15,
+   "primes in non-singleton classes": 0,
+   "non-singleton classes": null
+  },
+  {
+   "n": 12,
+   "F_n": 144,
+   "|E_n|": 11,
+   "|D|": 58,
+   "r_F": 20,
+   "from E alone": 8,
+   "structured": 14,
+   "only from generic sums": 6,
+   "generic sums": 9,
+   "lower": 8,
+   "lower with Lucas factors": 13,
+   "upper |D| W(2F_n)": 232,
+   "max rank of a structured prime": 22,
+   "r_F / n": 1.6667,
+   "r_F / (n^2 log n)": 0.0559,
+   "rho_F": 20,
+   "primes in non-singleton classes": 0,
+   "non-singleton classes": null
+  },
+  {
+   "n": 13,
+   "F_n": 233,
+   "|E_n|": 12,
+   "|D|": 69,
+   "r_F": 23,
+   "from E alone": 9,
+   "structured": 15,
+   "only from generic sums": 8,
+   "generic sums": 12,
+   "lower": 9,
+   "lower with Lucas factors": 15,
+   "upper |D| W(2F_n)": 276,
+   "max rank of a structured prime": 24,
+   "r_F / n": 1.7692,
+   "r_F / (n^2 log n)": 0.0531,
+   "rho_F": 23,
+   "primes in non-singleton classes": 0,
+   "non-singleton classes": null
+  },
+  {
+   "n": 14,
+   "F_n": 377,
+   "|E_n|": 13,
+   "|D|": 81,
+   "r_F": 28,
+   "from E alone": 10,
+   "structured": 17,
+   "only from generic sums": 11,
+   "generic sums": 16,
+   "lower": 10,
+   "lower with Lucas factors": 16,
+   "upper |D| W(2F_n)": 324,
+   "max rank of a structured prime": 26,
+   "r_F / n": 2.0,
+   "r_F / (n^2 log n)": 0.0541,
+   "rho_F": 28,
+   "primes in non-singleton classes": 0,
+   "non-singleton classes": null
+  },
+  {
+   "n": 15,
+   "F_n": 610,
+   "|E_n|": 14,
+   "|D|": 94,
+   "r_F": 32,
+   "from E alone": 11,
+   "structured": 18,
+   "only from generic sums": 14,
+   "generic sums": 20,
+   "lower": 11,
+   "lower with Lucas factors": 18,
+   "upper |D| W(2F_n)": 376,
+   "max rank of a structured prime": 28,
+   "r_F / n": 2.1333,
+   "r_F / (n^2 log n)": 0.0525,
+   "rho_F": 32,
+   "primes in non-singleton classes": 0,
+   "non-singleton classes": null
+  },
+  {
+   "n": 16,
+   "F_n": 987,
+   "|E_n|": 15,
+   "|D|": 108,
+   "r_F": 37,
+   "from E alone": 12,
+   "structured": 20,
+   "only from generic sums": 17,
+   "generic sums": 25,
+   "lower": 12,
+   "lower with Lucas factors": 19,
+   "upper |D| W(2F_n)": 432,
+   "max rank of a structured prime": 30,
+   "r_F / n": 2.3125,
+   "r_F / (n^2 log n)": 0.0521,
+   "rho_F": 37,
+   "primes in non-singleton classes": 0,
+   "non-singleton classes": null
+  },
+  {
+   "n": 17,
+   "F_n": 1597,
+   "|E_n|": 16,
+   "|D|": 123,
+   "r_F": 41,
+   "from E alone": 13,
+   "structured": 21,
+   "only from generic sums": 20,
+   "generic sums": 30,
+   "lower": 13,
+   "lower with Lucas factors": 21,
+   "upper |D| W(2F_n)": 615,
+   "max rank of a structured prime": 32,
+   "r_F / n": 2.4118,
+   "r_F / (n^2 log n)": 0.0501,
+   "rho_F": 41,
+   "primes in non-singleton classes": 0,
+   "non-singleton classes": null
+  },
+  {
+   "n": 18,
+   "F_n": 2584,
+   "|E_n|": 17,
+   "|D|": 139,
+   "r_F": 47,
+   "from E alone": 14,
+   "structured": 24,
+   "only from generic sums": 23,
+   "generic sums": 36,
+   "lower": 14,
+   "lower with Lucas factors": 22,
+   "upper |D| W(2F_n)": 695,
+   "max rank of a structured prime": 34,
+   "r_F / n": 2.6111,
+   "r_F / (n^2 log n)": 0.0502,
+   "rho_F": 47,
+   "primes in non-singleton classes": 0,
+   "non-singleton classes": null
+  },
+  {
+   "n": 19,
+   "F_n": 4181,
+   "|E_n|": 18,
+   "|D|": 156,
+   "r_F": 51,
+   "from E alone": 16,
+   "structured": 25,
+   "only from generic sums": 26,
+   "generic sums": 42,
+   "lower": 15,
+   "lower with Lucas factors": 24,
+   "upper |D| W(2F_n)": 780,
+   "max rank of a structured prime": 36,
+   "r_F / n": 2.6842,
+   "r_F / (n^2 log n)": 0.048,
+   "rho_F": 51,
+   "primes in non-singleton classes": 0,
+   "non-singleton classes": null
+  },
+  {
+   "n": 20,
+   "F_n": 6765,
+   "|E_n|": 19,
+   "|D|": 174,
+   "r_F": 58,
+   "from E alone": 17,
+   "structured": 27,
+   "only from generic sums": 31,
+   "generic sums": 49,
+   "lower": 16,
+   "lower with Lucas factors": 25,
+   "upper |D| W(2F_n)": 870,
+   "max rank of a structured prime": 38,
+   "r_F / n": 2.9,
+   "r_F / (n^2 log n)": 0.0484,
+   "rho_F": 56,
+   "primes in non-singleton classes": 2,
+   "non-singleton classes": null
+  },
+  {
+   "n": 21,
+   "F_n": 10946,
+   "|E_n|": 20,
+   "|D|": 193,
+   "r_F": 65,
+   "from E alone": 18,
+   "structured": 28,
+   "only from generic sums": 37,
+   "generic sums": 56,
+   "lower": 17,
+   "lower with Lucas factors": 27,
+   "upper |D| W(2F_n)": 965,
+   "max rank of a structured prime": 40,
+   "r_F / n": 3.0952,
+   "r_F / (n^2 log n)": 0.0484,
+   "rho_F": 65,
+   "primes in non-singleton classes": 0,
+   "non-singleton classes": null
+  },
+  {
+   "n": 22,
+   "F_n": 17711,
+   "|E_n|": 21,
+   "|D|": 213,
+   "r_F": 71,
+   "from E alone": 19,
+   "structured": 30,
+   "only from generic sums": 41,
+   "generic sums": 64,
+   "lower": 18,
+   "lower with Lucas factors": 28,
+   "upper |D| W(2F_n)": 1278,
+   "max rank of a structured prime": 42,
+   "r_F / n": 3.2273,
+   "r_F / (n^2 log n)": 0.0475,
+   "rho_F": 71,
+   "primes in non-singleton classes": 0,
+   "non-singleton classes": null
+  },
+  {
+   "n": 23,
+   "F_n": 28657,
+   "|E_n|": 22,
+   "|D|": 234,
+   "r_F": 79,
+   "from E alone": 20,
+   "structured": 32,
+   "only from generic sums": 47,
+   "generic sums": 72,
+   "lower": 19,
+   "lower with Lucas factors": 30,
+   "upper |D| W(2F_n)": 1404,
+   "max rank of a structured prime": 44,
+   "r_F / n": 3.4348,
+   "r_F / (n^2 log n)": 0.0476,
+   "rho_F": 77,
+   "primes in non-singleton classes": 2,
+   "non-singleton classes": null
+  },
+  {
+   "n": 24,
+   "F_n": 46368,
+   "|E_n|": 23,
+   "|D|": 256,
+   "r_F": 92,
+   "from E alone": 21,
+   "structured": 35,
+   "only from generic sums": 57,
+   "generic sums": 81,
+   "lower": 20,
+   "lower with Lucas factors": 31,
+   "upper |D| W(2F_n)": 1536,
+   "max rank of a structured prime": 46,
+   "r_F / n": 3.8333,
+   "r_F / (n^2 log n)": 0.0503,
+   "rho_F": 88,
+   "primes in non-singleton classes": 4,
+   "non-singleton classes": null
+  },
+  {
+   "n": 25,
+   "F_n": 75025,
+   "|E_n|": 24,
+   "|D|": 279,
+   "r_F": 99,
+   "from E alone": 22,
+   "structured": 36,
+   "only from generic sums": 63,
+   "generic sums": 90,
+   "lower": 21,
+   "lower with Lucas factors": 33,
+   "upper |D| W(2F_n)": 1674,
+   "max rank of a structured prime": 48,
+   "r_F / n": 3.96,
+   "r_F / (n^2 log n)": 0.0492,
+   "rho_F": 95,
+   "primes in non-singleton classes": 4,
+   "non-singleton classes": [
+    [
+     79,
+     587
+    ],
+    [
+     139,
+     461
+    ]
+   ]
+  },
+  {
+   "n": 26,
+   "F_n": 121393,
+   "|E_n|": 25,
+   "|D|": 303,
+   "r_F": 109,
+   "from E alone": 23,
+   "structured": 40,
+   "only from generic sums": 69,
+   "generic sums": 100,
+   "lower": 22,
+   "lower with Lucas factors": 34,
+   "upper |D| W(2F_n)": 1818,
+   "max rank of a structured prime": 50,
+   "r_F / n": 4.1923,
+   "r_F / (n^2 log n)": 0.0495,
+   "rho_F": 105,
+   "primes in non-singleton classes": 4,
+   "non-singleton classes": null
+  },
+  {
+   "n": 27,
+   "F_n": 196418,
+   "|E_n|": 26,
+   "|D|": 328,
+   "r_F": 119,
+   "from E alone": 25,
+   "structured": 41,
+   "only from generic sums": 78,
+   "generic sums": 110,
+   "lower": 23,
+   "lower with Lucas factors": 36,
+   "upper |D| W(2F_n)": 1968,
+   "max rank of a structured prime": 52,
+   "r_F / n": 4.4074,
+   "r_F / (n^2 log n)": 0.0495,
+   "rho_F": 117,
+   "primes in non-singleton classes": 2,
+   "non-singleton classes": null
+  },
+  {
+   "n": 28,
+   "F_n": 317811,
+   "|E_n|": 27,
+   "|D|": 354,
+   "r_F": 128,
+   "from E alone": 26,
+   "structured": 43,
+   "only from generic sums": 85,
+   "generic sums": 121,
+   "lower": 24,
+   "lower with Lucas factors": 37,
+   "upper |D| W(2F_n)": 2478,
+   "max rank of a structured prime": 54,
+   "r_F / n": 4.5714,
+   "r_F / (n^2 log n)": 0.049,
+   "rho_F": 126,
+   "primes in non-singleton classes": 2,
+   "non-singleton classes": null
+  },
+  {
+   "n": 29,
+   "F_n": 514229,
+   "|E_n|": 28,
+   "|D|": 381,
+   "r_F": 140,
+   "from E alone": 27,
+   "structured": 44,
+   "only from generic sums": 96,
+   "generic sums": 132,
+   "lower": 25,
+   "lower with Lucas factors": 39,
+   "upper |D| W(2F_n)": 2667,
+   "max rank of a structured prime": 56,
+   "r_F / n": 4.8276,
+   "r_F / (n^2 log n)": 0.0494,
+   "rho_F": 136,
+   "primes in non-singleton classes": 4,
+   "non-singleton classes": null
+  },
+  {
+   "n": 30,
+   "F_n": 832040,
+   "|E_n|": 29,
+   "|D|": 409,
+   "r_F": 155,
+   "from E alone": 28,
+   "structured": 48,
+   "only from generic sums": 107,
+   "generic sums": 144,
+   "lower": 26,
+   "lower with Lucas factors": 40,
+   "upper |D| W(2F_n)": 2863,
+   "max rank of a structured prime": 58,
+   "r_F / n": 5.1667,
+   "r_F / (n^2 log n)": 0.0506,
+   "rho_F": 145,
+   "primes in non-singleton classes": 10,
+   "non-singleton classes": [
+    [
+     139,
+     461
+    ],
+    [
+     331,
+     787
+    ],
+    [
+     337,
+     823
+    ],
+    [
+     557,
+     2417
+    ],
+    [
+     643,
+     647
+    ]
+   ]
+  },
+  {
+   "n": 31,
+   "F_n": 1346269,
+   "|E_n|": 30,
+   "|D|": 438,
+   "r_F": 171,
+   "from E alone": 30,
+   "structured": 49,
+   "only from generic sums": 122,
+   "generic sums": 156,
+   "lower": 27,
+   "lower with Lucas factors": 42,
+   "upper |D| W(2F_n)": 3066,
+   "max rank of a structured prime": 60,
+   "r_F / n": 5.5161,
+   "r_F / (n^2 log n)": 0.0518,
+   "rho_F": 153,
+   "primes in non-singleton classes": 18,
+   "non-singleton classes": null
+  },
+  {
+   "n": 32,
+   "F_n": 2178309,
+   "|E_n|": 31,
+   "|D|": 468,
+   "r_F": 188,
+   "from E alone": 31,
+   "structured": 51,
+   "only from generic sums": 137,
+   "generic sums": 169,
+   "lower": 28,
+   "lower with Lucas factors": 43,
+   "upper |D| W(2F_n)": 3276,
+   "max rank of a structured prime": 62,
+   "r_F / n": 5.875,
+   "r_F / (n^2 log n)": 0.053,
+   "rho_F": 166,
+   "primes in non-singleton classes": 22,
+   "non-singleton classes": null
+  },
+  {
+   "n": 33,
+   "F_n": 3524578,
+   "|E_n|": 32,
+   "|D|": 499,
+   "r_F": 202,
+   "from E alone": 32,
+   "structured": 53,
+   "only from generic sums": 149,
+   "generic sums": 182,
+   "lower": 29,
+   "lower with Lucas factors": 45,
+   "upper |D| W(2F_n)": 3493,
+   "max rank of a structured prime": 64,
+   "r_F / n": 6.1212,
+   "r_F / (n^2 log n)": 0.0531,
+   "rho_F": 178,
+   "primes in non-singleton classes": 24,
+   "non-singleton classes": null
+  },
+  {
+   "n": 34,
+   "F_n": 5702887,
+   "|E_n|": 33,
+   "|D|": 531,
+   "r_F": 215,
+   "from E alone": 33,
+   "structured": 55,
+   "only from generic sums": 160,
+   "generic sums": 196,
+   "lower": 30,
+   "lower with Lucas factors": 46,
+   "upper |D| W(2F_n)": 4248,
+   "max rank of a structured prime": 66,
+   "r_F / n": 6.3235,
+   "r_F / (n^2 log n)": 0.0527,
+   "rho_F": 193,
+   "primes in non-singleton classes": 22,
+   "non-singleton classes": null
+  },
+  {
+   "n": 35,
+   "F_n": 9227465,
+   "|E_n|": 34,
+   "|D|": 564,
+   "r_F": 227,
+   "from E alone": 34,
+   "structured": 57,
+   "only from generic sums": 170,
+   "generic sums": 210,
+   "lower": 31,
+   "lower with Lucas factors": 48,
+   "upper |D| W(2F_n)": 4512,
+   "max rank of a structured prime": 68,
+   "r_F / n": 6.4857,
+   "r_F / (n^2 log n)": 0.0521,
+   "rho_F": 203,
+   "primes in non-singleton classes": 24,
+   "non-singleton classes": null
+  },
+  {
+   "n": 36,
+   "F_n": 14930352,
+   "|E_n|": 35,
+   "|D|": 598,
+   "r_F": 246,
+   "from E alone": 35,
+   "structured": 62,
+   "only from generic sums": 184,
+   "generic sums": 225,
+   "lower": 32,
+   "lower with Lucas factors": 49,
+   "upper |D| W(2F_n)": 4784,
+   "max rank of a structured prime": 70,
+   "r_F / n": 6.8333,
+   "r_F / (n^2 log n)": 0.053,
+   "rho_F": 218,
+   "primes in non-singleton classes": 28,
+   "non-singleton classes": null
+  },
+  {
+   "n": 37,
+   "F_n": 24157817,
+   "|E_n|": 36,
+   "|D|": 633,
+   "r_F": 262,
+   "from E alone": 38,
+   "structured": 63,
+   "only from generic sums": 199,
+   "generic sums": 240,
+   "lower": 33,
+   "lower with Lucas factors": 51,
+   "upper |D| W(2F_n)": 5064,
+   "max rank of a structured prime": 72,
+   "r_F / n": 7.0811,
+   "r_F / (n^2 log n)": 0.053,
+   "rho_F": 230,
+   "primes in non-singleton classes": 32,
+   "non-singleton classes": null
+  },
+  {
+   "n": 38,
+   "F_n": 39088169,
+   "|E_n|": 37,
+   "|D|": 669,
+   "r_F": 282,
+   "from E alone": 39,
+   "structured": 65,
+   "only from generic sums": 217,
+   "generic sums": 256,
+   "lower": 34,
+   "lower with Lucas factors": 52,
+   "upper |D| W(2F_n)": 5352,
+   "max rank of a structured prime": 74,
+   "r_F / n": 7.4211,
+   "r_F / (n^2 log n)": 0.0537,
+   "rho_F": 242,
+   "primes in non-singleton classes": 40,
+   "non-singleton classes": null
+  },
+  {
+   "n": 39,
+   "F_n": 63245986,
+   "|E_n|": 38,
+   "|D|": 706,
+   "r_F": 300,
+   "from E alone": 40,
+   "structured": 66,
+   "only from generic sums": 234,
+   "generic sums": 272,
+   "lower": 35,
+   "lower with Lucas factors": 54,
+   "upper |D| W(2F_n)": 5648,
+   "max rank of a structured prime": 76,
+   "r_F / n": 7.6923,
+   "r_F / (n^2 log n)": 0.0538,
+   "rho_F": 256,
+   "primes in non-singleton classes": 44,
+   "non-singleton classes": null
+  },
+  {
+   "n": 40,
+   "F_n": 102334155,
+   "|E_n|": 39,
+   "|D|": 744,
+   "r_F": 317,
+   "from E alone": 41,
+   "structured": 70,
+   "only from generic sums": 247,
+   "generic sums": 289,
+   "lower": 36,
+   "lower with Lucas factors": 55,
+   "upper |D| W(2F_n)": 5952,
+   "max rank of a structured prime": 78,
+   "r_F / n": 7.925,
+   "r_F / (n^2 log n)": 0.0537,
+   "rho_F": 269,
+   "primes in non-singleton classes": 48,
+   "non-singleton classes": [
+    [
+     167,
+     4051
+    ],
+    [
+     257,
+     1381
+    ],
+    [
+     311,
+     126317
+    ],
+    [
+     337,
+     823
+    ],
+    [
+     409,
+     937
+    ],
+    [
+     439,
+     3067
+    ],
+    [
+     443,
+     1013
+    ],
+    [
+     557,
+     2417
+    ],
+    [
+     577,
+     1889
+    ],
+    [
+     641,
+     20543
+    ],
+    [
+     643,
+     647
+    ],
+    [
+     683,
+     2039
+    ],
+    [
+     743,
+     4019
+    ],
+    [
+     773,
+     1409
+    ],
+    [
+     839,
+     46589
+    ],
+    [
+     1087,
+     4481
+    ],
+    [
+     1571,
+     8329
+    ],
+    [
+     1637,
+     8677
+    ],
+    [
+     1699,
+     7529
+    ],
+    [
+     1777,
+     4201
+    ],
+    [
+     2053,
+     7309
+    ],
+    [
+     2789,
+     59369
+    ],
+    [
+     4253,
+     4957
+    ],
+    [
+     4987,
+     5011
+    ]
+   ]
+  },
+  {
+   "n": 41,
+   "F_n": 165580141,
+   "|E_n|": 40,
+   "|D|": 783,
+   "r_F": 338,
+   "from E alone": 43,
+   "structured": 72,
+   "only from generic sums": 266,
+   "generic sums": 306,
+   "lower": 37,
+   "lower with Lucas factors": 57,
+   "upper |D| W(2F_n)": 7047,
+   "max rank of a structured prime": 80,
+   "r_F / n": 8.2439,
+   "r_F / (n^2 log n)": 0.0541,
+   "rho_F": 280,
+   "primes in non-singleton classes": 58,
+   "non-singleton classes": null
+  },
+  {
+   "n": 42,
+   "F_n": 267914296,
+   "|E_n|": 41,
+   "|D|": 823,
+   "r_F": 361,
+   "from E alone": 44,
+   "structured": 74,
+   "only from generic sums": 287,
+   "generic sums": 324,
+   "lower": 38,
+   "lower with Lucas factors": 58,
+   "upper |D| W(2F_n)": 7407,
+   "max rank of a structured prime": 82,
+   "r_F / n": 8.5952,
+   "r_F / (n^2 log n)": 0.0548,
+   "rho_F": 297,
+   "primes in non-singleton classes": 64,
+   "non-singleton classes": null
+  },
+  {
+   "n": 43,
+   "F_n": 433494437,
+   "|E_n|": 42,
+   "|D|": 864,
+   "r_F": 385,
+   "from E alone": 45,
+   "structured": 76,
+   "only from generic sums": 309,
+   "generic sums": 342,
+   "lower": 39,
+   "lower with Lucas factors": 60,
+   "upper |D| W(2F_n)": 7776,
+   "max rank of a structured prime": 84,
+   "r_F / n": 8.9535,
+   "r_F / (n^2 log n)": 0.0554,
+   "rho_F": 309,
+   "primes in non-singleton classes": 76,
+   "non-singleton classes": null
+  },
+  {
+   "n": 44,
+   "F_n": 701408733,
+   "|E_n|": 43,
+   "|D|": 906,
+   "r_F": 415,
+   "from E alone": 47,
+   "structured": 79,
+   "only from generic sums": 336,
+   "generic sums": 361,
+   "lower": 40,
+   "lower with Lucas factors": 61,
+   "upper |D| W(2F_n)": 8154,
+   "max rank of a structured prime": 86,
+   "r_F / n": 9.4318,
+   "r_F / (n^2 log n)": 0.0566,
+   "rho_F": 325,
+   "primes in non-singleton classes": 90,
+   "non-singleton classes": null
+  },
+  {
+   "n": 45,
+   "F_n": 1134903170,
+   "|E_n|": 44,
+   "|D|": 949,
+   "r_F": 437,
+   "from E alone": 48,
+   "structured": 82,
+   "only from generic sums": 355,
+   "generic sums": 380,
+   "lower": 41,
+   "lower with Lucas factors": 63,
+   "upper |D| W(2F_n)": 8541,
+   "max rank of a structured prime": 88,
+   "r_F / n": 9.7111,
+   "r_F / (n^2 log n)": 0.0567,
+   "rho_F": 343,
+   "primes in non-singleton classes": 94,
+   "non-singleton classes": null
+  },
+  {
+   "n": 46,
+   "F_n": 1836311903,
+   "|E_n|": 45,
+   "|D|": 993,
+   "r_F": 461,
+   "from E alone": 50,
+   "structured": 85,
+   "only from generic sums": 376,
+   "generic sums": 400,
+   "lower": 42,
+   "lower with Lucas factors": 64,
+   "upper |D| W(2F_n)": 8937,
+   "max rank of a structured prime": 90,
+   "r_F / n": 10.0217,
+   "r_F / (n^2 log n)": 0.0569,
+   "rho_F": 357,
+   "primes in non-singleton classes": 104,
+   "non-singleton classes": null
+  },
+  {
+   "n": 47,
+   "F_n": 2971215073,
+   "|E_n|": 46,
+   "|D|": 1038,
+   "r_F": 487,
+   "from E alone": 51,
+   "structured": 87,
+   "only from generic sums": 400,
+   "generic sums": 420,
+   "lower": 43,
+   "lower with Lucas factors": 66,
+   "upper |D| W(2F_n)": 9342,
+   "max rank of a structured prime": 92,
+   "r_F / n": 10.3617,
+   "r_F / (n^2 log n)": 0.0573,
+   "rho_F": 375,
+   "primes in non-singleton classes": 112,
+   "non-singleton classes": null
+  },
+  {
+   "n": 48,
+   "F_n": 4807526976,
+   "|E_n|": 47,
+   "|D|": 1084,
+   "r_F": 517,
+   "from E alone": 52,
+   "structured": 90,
+   "only from generic sums": 427,
+   "generic sums": 441,
+   "lower": 44,
+   "lower with Lucas factors": 67,
+   "upper |D| W(2F_n)": 10840,
+   "max rank of a structured prime": 94,
+   "r_F / n": 10.7708,
+   "r_F / (n^2 log n)": 0.058,
+   "rho_F": 390,
+   "primes in non-singleton classes": 127,
+   "non-singleton classes": null
+  },
+  {
+   "n": 49,
+   "F_n": 7778742049,
+   "|E_n|": 48,
+   "|D|": 1131,
+   "r_F": 545,
+   "from E alone": 54,
+   "structured": 92,
+   "only from generic sums": 453,
+   "generic sums": 462,
+   "lower": 45,
+   "lower with Lucas factors": 69,
+   "upper |D| W(2F_n)": 11310,
+   "max rank of a structured prime": 96,
+   "r_F / n": 11.1224,
+   "r_F / (n^2 log n)": 0.0583,
+   "rho_F": 404,
+   "primes in non-singleton classes": 141,
+   "non-singleton classes": null
+  },
+  {
+   "n": 50,
+   "F_n": 12586269025,
+   "|E_n|": 49,
+   "|D|": 1179,
+   "r_F": 574,
+   "from E alone": 56,
+   "structured": 94,
+   "only from generic sums": 480,
+   "generic sums": 484,
+   "lower": 46,
+   "lower with Lucas factors": 70,
+   "upper |D| W(2F_n)": 11790,
+   "max rank of a structured prime": 98,
+   "r_F / n": 11.48,
+   "r_F / (n^2 log n)": 0.0587,
+   "rho_F": 419,
+   "primes in non-singleton classes": 155,
+   "non-singleton classes": [
+    [
+     163,
+     273941
+    ],
+    [
+     257,
+     1381
+    ],
+    [
+     419,
+     19219
+    ],
+    [
+     443,
+     1013
+    ],
+    [
+     457,
+     19697
+    ],
+    [
+     467,
+     9137
+    ],
+    [
+     491,
+     110441
+    ],
+    [
+     503,
+     78497
+    ],
+    [
+     557,
+     2417
+    ],
+    [
+     577,
+     1889
+    ],
+    [
+     641,
+     20543
+    ],
+    [
+     653,
+     1663
+    ],
+    [
+     683,
+     2039
+    ],
+    [
+     701,
+     11299
+    ],
+    [
+     743,
+     4019
+    ],
+    [
+     769,
+     3167
+    ],
+    [
+     773,
+     1409
+    ],
+    [
+     827,
+     855089
+    ],
+    [
+     839,
+     46589
+    ],
+    [
+     953,
+     15227
+    ],
+    [
+     1009,
+     4158001
+    ],
+    [
+     1033,
+     1882561
+    ],
+    [
+     1051,
+     1511
+    ],
+    [
+     1063,
+     1361,
+     3323
+    ],
+    [
+     1069,
+     808517
+    ],
+    [
+     1087,
+     4481
+    ],
+    [
+     1093,
+     40883
+    ],
+    [
+     1171,
+     13147
+    ],
+    [
+     1193,
+     72673
+    ],
+    [
+     1223,
+     35731
+    ],
+    [
+     1229,
+     114143
+    ],
+    [
+     1231,
+     100313
+    ],
+    [
+     1523,
+     2203
+    ],
+    [
+     1567,
+     12373
+    ],
+    [
+     1571,
+     8329
+    ],
+    [
+     1601,
+     3041
+    ],
+    [
+     1637,
+     8677
+    ],
+    [
+     1699,
+     7529
+    ],
+    [
+     1777,
+     4201
+    ],
+    [
+     1783,
+     30269
+    ],
+    [
+     1787,
+     32413
+    ],
+    [
+     2053,
+     7309
+    ],
+    [
+     2083,
+     5479
+    ],
+    [
+     2129,
+     2333
+    ],
+    [
+     2179,
+     352633
+    ],
+    [
+     2213,
+     103723
+    ],
+    [
+     2251,
+     6863
+    ],
+    [
+     2339,
+     3371
+    ],
+    [
+     2741,
+     5737
+    ],
+    [
+     2789,
+     59369
+    ],
+    [
+     3191,
+     753847
+    ],
+    [
+     3271,
+     358909
+    ],
+    [
+     3373,
+     14629
+    ],
+    [
+     3391,
+     13757
+    ],
+    [
+     3607,
+     7039
+    ],
+    [
+     3613,
+     20431
+    ],
+    [
+     4007,
+     5023
+    ],
+    [
+     4253,
+     4957
+    ],
+    [
+     4969,
+     275449
+    ],
+    [
+     4987,
+     5011
+    ],
+    [
+     5009,
+     9851
+    ],
+    [
+     5197,
+     417541
+    ],
+    [
+     5279,
+     5639
+    ],
+    [
+     6007,
+     11677
+    ],
+    [
+     6037,
+     9697
+    ],
+    [
+     6131,
+     317189
+    ],
+    [
+     6709,
+     144481
+    ],
+    [
+     7057,
+     65053
+    ],
+    [
+     7669,
+     11399
+    ],
+    [
+     8209,
+     10651
+    ],
+    [
+     8231,
+     50971
+    ],
+    [
+     10079,
+     44491
+    ],
+    [
+     10667,
+     15527
+    ],
+    [
+     10781,
+     12421
+    ],
+    [
+     17579,
+     39901
+    ],
+    [
+     21397,
+     28607
+    ],
+    [
+     35617,
+     218401
+    ]
+   ]
+  },
+  {
+   "n": 51,
+   "F_n": 20365011074,
+   "|E_n|": 50,
+   "|D|": 1228,
+   "r_F": 600,
+   "from E alone": 57,
+   "structured": 96,
+   "only from generic sums": 504,
+   "generic sums": 506,
+   "lower": 47,
+   "lower with Lucas factors": 72,
+   "upper |D| W(2F_n)": 12280,
+   "max rank of a structured prime": 100,
+   "r_F / n": 11.7647,
+   "r_F / (n^2 log n)": 0.0587,
+   "rho_F": 439,
+   "primes in non-singleton classes": 161,
+   "non-singleton classes": null
+  },
+  {
+   "n": 52,
+   "F_n": 32951280099,
+   "|E_n|": 51,
+   "|D|": 1278,
+   "r_F": 631,
+   "from E alone": 58,
+   "structured": 100,
+   "only from generic sums": 531,
+   "generic sums": 529,
+   "lower": 48,
+   "lower with Lucas factors": 73,
+   "upper |D| W(2F_n)": 12780,
+   "max rank of a structured prime": 102,
+   "r_F / n": 12.1346,
+   "r_F / (n^2 log n)": 0.0591,
+   "rho_F": 459,
+   "primes in non-singleton classes": 172,
+   "non-singleton classes": null
+  },
+  {
+   "n": 53,
+   "F_n": 53316291173,
+   "|E_n|": 52,
+   "|D|": 1329,
+   "r_F": 662,
+   "from E alone": 60,
+   "structured": 102,
+   "only from generic sums": 560,
+   "generic sums": 552,
+   "lower": 49,
+   "lower with Lucas factors": 75,
+   "upper |D| W(2F_n)": 13290,
+   "max rank of a structured prime": 104,
+   "r_F / n": 12.4906,
+   "r_F / (n^2 log n)": 0.0594,
+   "rho_F": 476,
+   "primes in non-singleton classes": 186,
+   "non-singleton classes": null
+  },
+  {
+   "n": 54,
+   "F_n": 86267571272,
+   "|E_n|": 53,
+   "|D|": 1381,
+   "r_F": 701,
+   "from E alone": 61,
+   "structured": 105,
+   "only from generic sums": 596,
+   "generic sums": 576,
+   "lower": 50,
+   "lower with Lucas factors": 76,
+   "upper |D| W(2F_n)": 13810,
+   "max rank of a structured prime": 106,
+   "r_F / n": 12.9815,
+   "r_F / (n^2 log n)": 0.0603,
+   "rho_F": 489,
+   "primes in non-singleton classes": 212,
+   "non-singleton classes": null
+  },
+  {
+   "n": 55,
+   "F_n": 139583862445,
+   "|E_n|": 54,
+   "|D|": 1434,
+   "r_F": 731,
+   "from E alone": 63,
+   "structured": 106,
+   "only from generic sums": 625,
+   "generic sums": 600,
+   "lower": 51,
+   "lower with Lucas factors": 78,
+   "upper |D| W(2F_n)": 15774,
+   "max rank of a structured prime": 108,
+   "r_F / n": 13.2909,
+   "r_F / (n^2 log n)": 0.0603,
+   "rho_F": 504,
+   "primes in non-singleton classes": 227,
+   "non-singleton classes": null
+  },
+  {
+   "n": 56,
+   "F_n": 225851433717,
+   "|E_n|": 55,
+   "|D|": 1488,
+   "r_F": 765,
+   "from E alone": 64,
+   "structured": 110,
+   "only from generic sums": 655,
+   "generic sums": 625,
+   "lower": 52,
+   "lower with Lucas factors": 79,
+   "upper |D| W(2F_n)": 16368,
+   "max rank of a structured prime": 110,
+   "r_F / n": 13.6607,
+   "r_F / (n^2 log n)": 0.0606,
+   "rho_F": 528,
+   "primes in non-singleton classes": 237,
+   "non-singleton classes": null
+  },
+  {
+   "n": 57,
+   "F_n": 365435296162,
+   "|E_n|": 56,
+   "|D|": 1543,
+   "r_F": 797,
+   "from E alone": 66,
+   "structured": 111,
+   "only from generic sums": 686,
+   "generic sums": 650,
+   "lower": 53,
+   "lower with Lucas factors": 81,
+   "upper |D| W(2F_n)": 16973,
+   "max rank of a structured prime": 112,
+   "r_F / n": 13.9825,
+   "r_F / (n^2 log n)": 0.0607,
+   "rho_F": 548,
+   "primes in non-singleton classes": 249,
+   "non-singleton classes": null
+  },
+  {
+   "n": 58,
+   "F_n": 591286729879,
+   "|E_n|": 57,
+   "|D|": 1599,
+   "r_F": 832,
+   "from E alone": 68,
+   "structured": 115,
+   "only from generic sums": 717,
+   "generic sums": 676,
+   "lower": 54,
+   "lower with Lucas factors": 82,
+   "upper |D| W(2F_n)": 17589,
+   "max rank of a structured prime": 114,
+   "r_F / n": 14.3448,
+   "r_F / (n^2 log n)": 0.0609,
+   "rho_F": 565,
+   "primes in non-singleton classes": 267,
+   "non-singleton classes": null
+  },
+  {
+   "n": 59,
+   "F_n": 956722026041,
+   "|E_n|": 58,
+   "|D|": 1656,
+   "r_F": 865,
+   "from E alone": 70,
+   "structured": 117,
+   "only from generic sums": 748,
+   "generic sums": 702,
+   "lower": 55,
+   "lower with Lucas factors": 84,
+   "upper |D| W(2F_n)": 18216,
+   "max rank of a structured prime": 116,
+   "r_F / n": 14.661,
+   "r_F / (n^2 log n)": 0.0609,
+   "rho_F": 587,
+   "primes in non-singleton classes": 278,
+   "non-singleton classes": null
+  },
+  {
+   "n": 60,
+   "F_n": 1548008755920,
+   "|E_n|": 59,
+   "|D|": 1714,
+   "r_F": 906,
+   "from E alone": 71,
+   "structured": 122,
+   "only from generic sums": 784,
+   "generic sums": 729,
+   "lower": 56,
+   "lower with Lucas factors": 85,
+   "upper |D| W(2F_n)": 18854,
+   "max rank of a structured prime": 118,
+   "r_F / n": 15.1,
+   "r_F / (n^2 log n)": 0.0615,
+   "rho_F": 609,
+   "primes in non-singleton classes": 297,
+   "non-singleton classes": [
+    [
+     229,
+     95419
+    ],
+    [
+     257,
+     1381
+    ],
+    [
+     373,
+     4293096641
+    ],
+    [
+     401,
+     570601
+    ],
+    [
+     419,
+     19219
+    ],
+    [
+     457,
+     19697
+    ],
+    [
+     467,
+     9137
+    ],
+    [
+     487,
+     1990559
+    ],
+    [
+     491,
+     110441
+    ],
+    [
+     499,
+     6973091
+    ],
+    [
+     509,
+     1459,
+     44371
+    ],
+    [
+     557,
+     2417
+    ],
+    [
+     577,
+     1889
+    ],
+    [
+     617,
+     183024269
+    ],
+    [
+     641,
+     20543
+    ],
+    [
+     653,
+     1663
+    ],
+    [
+     661,
+     474541
+    ],
+    [
+     673,
+     103702721
+    ],
+    [
+     683,
+     2039
+    ],
+    [
+     709,
+     8969,
+     336419
+    ],
+    [
+     733,
+     100833349
+    ],
+    [
+     739,
+     25391
+    ],
+    [
+     743,
+     4019
+    ],
+    [
+     769,
+     3167
+    ],
+    [
+     773,
+     1409
+    ],
+    [
+     827,
+     855089
+    ],
+    [
+     991,
+     4143329
+    ],
+    [
+     1009,
+     4158001
+    ],
+    [
+     1033,
+     1882561
+    ],
+    [
+     1051,
+     1511
+    ],
+    [
+     1063,
+     1361,
+     3323
+    ],
+    [
+     1087,
+     4481
+    ],
+    [
+     1093,
+     40883
+    ],
+    [
+     1117,
+     18231881
+    ],
+    [
+     1151,
+     123307
+    ],
+    [
+     1153,
+     1973
+    ],
+    [
+     1171,
+     13147
+    ],
+    [
+     1181,
+     95618729
+    ],
+    [
+     1193,
+     72673
+    ],
+    [
+     1229,
+     114143
+    ],
+    [
+     1231,
+     100313
+    ],
+    [
+     1283,
+     105533
+    ],
+    [
+     1297,
+     152254339
+    ],
+    [
+     1453,
+     669311
+    ],
+    [
+     1543,
+     93578347
+    ],
+    [
+     1567,
+     12373
+    ],
+    [
+     1571,
+     8329
+    ],
+    [
+     1601,
+     3041
+    ],
+    [
+     1637,
+     8677
+    ],
+    [
+     1699,
+     7529
+    ],
+    [
+     1753,
+     178939
+    ],
+    [
+     1777,
+     4201
+    ],
+    [
+     1783,
+     30269
+    ],
+    [
+     1787,
+     32413
+    ],
+    [
+     1801,
+     56821
+    ],
+    [
+     1879,
+     10839377
+    ],
+    [
+     2017,
+     30703
+    ],
+    [
+     2053,
+     7309
+    ],
+    [
+     2069,
+     80681
+    ],
+    [
+     2083,
+     5479
+    ],
+    [
+     2129,
+     2333
+    ],
+    [
+     2213,
+     103723
+    ],
+    [
+     2251,
+     6863
+    ],
+    [
+     2393,
+     327557
+    ],
+    [
+     2503,
+     1742711
+    ],
+    [
+     2671,
+     3912239
+    ],
+    [
+     2741,
+     5737
+    ],
+    [
+     2789,
+     59369
+    ],
+    [
+     2887,
+     42193199
+    ],
+    [
+     3191,
+     753847
+    ],
+    [
+     3209,
+     215417
+    ],
+    [
+     3271,
+     358909
+    ],
+    [
+     3373,
+     14629
+    ],
+    [
+     3391,
+     13757
+    ],
+    [
+     3539,
+     200797
+    ],
+    [
+     3607,
+     7039
+    ],
+    [
+     3613,
+     20431
+    ],
+    [
+     4007,
+     5023
+    ],
+    [
+     4099,
+     166297
+    ],
+    [
+     4153,
+     123979
+    ],
+    [
+     4253,
+     4957
+    ],
+    [
+     4513,
+     555003497
+    ],
+    [
+     4519,
+     6271
+    ],
+    [
+     4567,
+     2918563
+    ],
+    [
+     4639,
+     18307
+    ],
+    [
+     4969,
+     275449
+    ],
+    [
+     4987,
+     5011
+    ],
+    [
+     5009,
+     9851
+    ],
+    [
+     5197,
+     417541
+    ],
+    [
+     5279,
+     5639
+    ],
+    [
+     5413,
+     552317
+    ],
+    [
+     5783,
+     4972481
+    ],
+    [
+     5791,
+     4507429
+    ],
+    [
+     5897,
+     60737
+    ],
+    [
+     6007,
+     11677
+    ],
+    [
+     6037,
+     9697
+    ],
+    [
+     6131,
+     317189
+    ],
+    [
+     6217,
+     18164129
+    ],
+    [
+     6277,
+     11643629
+    ],
+    [
+     6353,
+     243665789
+    ],
+    [
+     6367,
+     272863
+    ],
+    [
+     6709,
+     144481
+    ],
+    [
+     7057,
+     65053
+    ],
+    [
+     7669,
+     11399
+    ],
+    [
+     7841,
+     87281
+    ],
+    [
+     8209,
+     10651
+    ],
+    [
+     8231,
+     50971
+    ],
+    [
+     9059,
+     117709
+    ],
+    [
+     9377,
+     104831
+    ],
+    [
+     9923,
+     19282919
+    ],
+    [
+     10079,
+     44491
+    ],
+    [
+     10667,
+     15527
+    ],
+    [
+     10781,
+     12421
+    ],
+    [
+     12437,
+     47837
+    ],
+    [
+     13763,
+     23833
+    ],
+    [
+     14683,
+     3076369
+    ],
+    [
+     15187,
+     5681947
+    ],
+    [
+     16529,
+     1052797
+    ],
+    [
+     16829,
+     164953
+    ],
+    [
+     17497,
+     581981
+    ],
+    [
+     17579,
+     39901
+    ],
+    [
+     19483,
+     25867
+    ],
+    [
+     20071,
+     165511
+    ],
+    [
+     21397,
+     28607
+    ],
+    [
+     21419,
+     27031
+    ],
+    [
+     21661,
+     22100167
+    ],
+    [
+     21893,
+     1970209
+    ],
+    [
+     26497,
+     92821
+    ],
+    [
+     28627,
+     71941
+    ],
+    [
+     31469,
+     80701
+    ],
+    [
+     33601,
+     10875727
+    ],
+    [
+     35603,
+     38461
+    ],
+    [
+     35617,
+     218401
+    ],
+    [
+     38861,
+     20179277
+    ],
+    [
+     40151,
+     1542187
+    ],
+    [
+     49789,
+     372269
+    ],
+    [
+     62981,
+     456587
+    ],
+    [
+     80489,
+     289033
+    ],
+    [
+     129631,
+     448379
+    ],
+    [
+     135131,
+     266921
+    ],
+    [
+     152753,
+     2026813
+    ],
+    [
+     160049,
+     2988841
+    ],
+    [
+     185593,
+     608459
+    ],
+    [
+     223919,
+     505283
+    ],
+    [
+     231551,
+     364801
+    ],
+    [
+     399277,
+     565651
+    ],
+    [
+     850133,
+     910453
+    ]
+   ]
+  }
+ ],
+ "Fibonacci checks": {
+  "lower n - 4 <= r_F for 12 <= n": true,
+  "lower 2n - 5 - floor(n/2) <= structured for 12 <= n": true,
+  "r_F <= |D| W(2F_n) for every n": true,
+  "identities, n <= NMAX": true,
+  "primitive divisor of F_k iff k not in {1, 2, 6, 12}, k <= NMAX": true,
+  "structured primes have rank <= max(2n - 2, n + 1)": true
+ },
+ "pinned_primes cross-check [|P|, pinned]": {
+  "2^1": [
+   2,
+   2
+  ],
+  "2^2": [
+   3,
+   3
+  ],
+  "2^3": [
+   3,
+   3
+  ],
+  "2^4": [
+   4,
+   4
+  ],
+  "2^5": [
+   5,
+   5
+  ],
+  "2^6": [
+   6,
+   6
+  ],
+  "2^7": [
+   7,
+   7
+  ],
+  "2^8": [
+   8,
+   8
+  ],
+  "2^9": [
+   9,
+   9
+  ],
+  "2^10": [
+   10,
+   10
+  ],
+  "2^11": [
+   11,
+   11
+  ],
+  "2^12": [
+   12,
+   12
+  ],
+  "F_3": [
+   2,
+   2
+  ],
+  "F_4": [
+   3,
+   3
+  ],
+  "F_5": [
+   4,
+   4
+  ],
+  "F_6": [
+   6,
+   6
+  ],
+  "F_7": [
+   6,
+   6
+  ],
+  "F_8": [
+   9,
+   9
+  ],
+  "F_9": [
+   11,
+   11
+  ],
+  "F_10": [
+   13,
+   13
+  ],
+  "F_11": [
+   15,
+   15
+  ],
+  "F_12": [
+   20,
+   20
+  ],
+  "F_13": [
+   23,
+   23
+  ],
+  "F_14": [
+   28,
+   28
+  ]
+ },
+ "pinned_primes agrees with (reach, rho) from Lemma 5": true
+}

@@ -1016,6 +1016,90 @@ def test_C69_control_residue_minus_one(monkeypatch):
     assert {b[1] for b in failures if b[0] == 'free'} >= set(free[:-1])
 
 
+# --- C70: eventual reach of the powers of 2; C72, C73: how fast reach grows (Q5) ---
+
+def test_C70_even_order_share_and_classes_mod_8():
+    # Sanity check for the density 17/24 (LITERATURE; Hasse via Moree and Pappalardi), not a proof.
+    # p = 3, 5 mod 8: 2 is a non-residue, so ord_p(2) is even; p = 7 mod 8: odd. The class p = 5 mod 8
+    # (2^2 || p - 1) alone has density 1/4, where Lagarias 1985, Lemma 2.1(2), gives 3/16 and so 2/3 in all.
+    from collections import Counter
+    ps = list(primerange(3, 10 ** 5))
+    cnt = Counter((p % 8, n_order(2, p) % 2) for p in ps)
+    assert cnt[(3, 1)] == cnt[(5, 1)] == cnt[(7, 0)] == 0
+    assert cnt == {(3, 0): 2409, (5, 0): 2399, (7, 1): 2399, (1, 0): 1986, (1, 1): 398}
+    reach_share = (1 + sum(n for (r, o), n in cnt.items() if o == 0)) / (1 + len(ps))   # 2 is in reach
+    assert abs(reach_share - 17 / 24) < 0.001 and abs(reach_share - 2 / 3) > 0.04
+
+
+# --- C72, C73: how fast reach grows for the powers of 2 and the Fibonacci numbers (Q5) ---
+
+def _reach_run():
+    import json
+    import reach
+    with open(reach.RESULTS) as fh:
+        stored = json.load(fh)
+    fresh = reach.run()
+    for k in fresh:
+        assert fresh[k] == stored[k], k   # the stored results are reproduced exactly
+    assert stored['parameters']['KMAX'] == 60 and stored['parameters']['NMAX'] == 60
+    return fresh
+
+
+def test_C72_reach_bounds_on_truncations():
+    # Sanity checks for the C72 bounds on E_K = {1, 2, ..., 2^K}, K <= 60, and E_n = {F_2, ..., F_n},
+    # n <= 60 (drafts/2026-12-29-Q5-reach.md). Not evidence for the proofs, which are in the draft.
+    d = _reach_run()
+    p, f = d['powers of 2'], d['Fibonacci']
+    assert [r['K'] for r in p] == list(range(1, 61)) and [r['n'] for r in f] == list(range(2, 61))
+    assert all(d['powers of 2 checks'].values()), d['powers of 2 checks']
+    assert all(d['Fibonacci checks'].values()), d['Fibonacci checks']
+    # (1) P(E_K) = {2} u {p : ord_p(2) = 2c, c <= K}; (2) K <= r2(K) <= 1 + sum log(2^m+1)/log(2m+1)
+    for r in p:
+        assert r['reach = {2} u {ord_p(2) = 2c, c <= K}']
+        assert r['lower'] <= r['r2'] <= r['upper'], r['K']
+        assert r['lower'] == (r['K'] if r['K'] >= 3 else r['K'] + 1)
+        assert (r['c_K'] == 0) == (r['K'] == 3)                      # Bang-Zsigmondy on the range
+        assert (2 * r['K'] + 1) ** r['c_K'] <= 2 ** r['K'] + 1        # primes of order 2K are >= 2K + 1
+    # (3) n - 4 <= r_F(n), and 2n - 5 - floor(n/2) with the Lucas factors (n >= 12); (4) the size bound
+    for r in f:
+        if r['n'] >= 12:
+            assert r['lower'] == r['n'] - 4 <= r['lower with Lucas factors'] <= r['structured'] <= r['r_F']
+        assert r['r_F'] <= r['upper |D| W(2F_n)'], r['n']
+    # the bounds are where the draft says they are at K = n = 60
+    assert (p[-1]['lower'], p[-1]['r2'], round(p[-1]['upper'])) == (60, 99, 301)
+    assert (f[-1]['lower'], f[-1]['lower with Lucas factors'], f[-1]['r_F'], f[-1]['upper |D| W(2F_n)']) == \
+        (56, 85, 906, 18854)
+
+
+def test_C73_reach_rate_evidence():
+    # The computed values behind C73 (EVIDENCE for the rate; truncations only).
+    d = _reach_run()
+    p = {r['K']: r for r in d['powers of 2']}
+    f = {r['n']: r for r in d['Fibonacci']}
+    # rho (primes fixed by G_(E_N), from Lemma 5) agrees with pinned.pinned_primes on small truncations
+    assert d['pinned_primes agrees with (reach, rho) from Lemma 5']
+    # powers of 2: r2(K) = K for 3 <= K <= 13; r2/(K log K) between 0.359 and 0.408 for 20 <= K <= 60
+    assert all(p[K]['r2'] == K for K in range(3, 14)) and p[14]['r2'] == 15
+    assert all(0.359 < p[K]['r2 / (K log K)'] < 0.408 for K in range(20, 61))
+    assert [p[K]['r2'] for K in (20, 30, 40, 50, 60)] == [22, 39, 58, 78, 99]
+    # rho2 < r2 from K = 14 on; Q5's frontier pair {29, 113} at K = 14
+    assert all(p[K]['rho2'] == p[K]['r2'] for K in range(1, 14))
+    assert all(p[K]['rho2'] < p[K]['r2'] for K in range(14, 61))
+    assert p[14]['non-singleton classes'] == [[29, 113]]
+    assert [p[K]['rho2'] for K in (20, 30, 40, 50, 60)] == [18, 22, 25, 28, 29]
+    assert all(r['classes = LTE prediction'] for r in p.values())
+    # Fibonacci: most of reach comes only from sums F_i + F_j with |i - j| odd >= 5, both indices >= 3
+    assert [f[n]['r_F'] for n in (20, 30, 40, 50, 60)] == [58, 155, 317, 574, 906]
+    assert (f[60]['from E alone'], f[60]['structured'], f[60]['only from generic sums']) == (71, 122, 784)
+    assert all(f[n]['only from generic sums'] > f[n]['structured'] for n in range(25, 61))
+    # Q5's "four primes for Fibonacci numbers at 10^5": F_25 = 75025 <= 10^5 < F_26
+    assert f[25]['F_n'] <= 10 ** 5 < f[26]['F_n'] and f[25]['primes in non-singleton classes'] == 4
+    assert [f[n]['rho_F'] for n in (20, 30, 40, 50, 60)] == [56, 145, 269, 419, 609]
+    # same N: F_60 ~ 1.5e12 lies between 2^40 and 2^41
+    assert 2 ** 40 <= f[60]['F_n'] < 2 ** 41
+    assert (p[40]['r2'], p[40]['rho2'], f[60]['r_F'], f[60]['rho_F']) == (58, 25, 906, 609)
+
+
 # --- C43, C44: sets that are not pinned (Research question 2 / Lemma 5) -------
 
 # E: (|H_E|, type, |image of H_E in Sym(E)|, nontrivial orbits on P(E),
