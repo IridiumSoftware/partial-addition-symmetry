@@ -2,7 +2,7 @@
 Fast suite: python -m pytest -q -m "not slow"   Full: python -m pytest -q"""
 import random
 from collections import Counter, defaultdict
-from itertools import combinations, combinations_with_replacement, permutations
+from itertools import chain, combinations, combinations_with_replacement, permutations
 from math import factorial, isqrt, prod
 
 import pytest
@@ -952,8 +952,9 @@ def test_C69_free_primes_truncation(N, sizes, pick, stages):
 
 
 def test_C69_residue_one_not_the_count():
-    # The count "r_i > number of forbidden residues" fails for r_1 = 17 from stage
-    # m = 16 on; residue 1 is allowed at every stage all the same.
+    # |E so far| + 1 bounds the number of forbidden residues. r_1 = 17 does not
+    # exceed this bound from stage m = 16 on, so counting does not show that a
+    # residue is left; residue 1 is allowed at every stage all the same.
     N = 41
     E, classes, pairs, des, free = _C69_build(N, lambda n: 2, 'least_free')
     assert free[0] == 17
@@ -973,6 +974,21 @@ def test_C69_C_n_must_avoid_free_primes():
     E0, classes0, _, _ = profinite.build(3)
     assert (E0[1], classes0[1]) == (E[1], classes[1])
     assert free[0] == 17 and 17 in classes0[2] and 17 not in classes[2]
+
+
+def test_C69_r_n_must_avoid_processed_pairs(monkeypatch):
+    # Dividing no element of D(E_n) is not enough for r_n. With pair 1 = {101, 3},
+    # 101 divides nothing in D(E_2), but r_2 = 101 clashes with (S) at stage 3.
+    import profinite
+    orig = profinite.odd_prime_pairs
+    monkeypatch.setattr(profinite, 'odd_prime_pairs', lambda: chain([(101, 3)], orig()))
+    E, classes, pairs, des, free = _C69_build(3, lambda n: 2, 'least_free')
+    assert classes[1] == [5, 7] and E[1] == 2485 and 101 not in des | set(free)
+    assert all(d % 101 for d in profinite.D_of(E[:3]))
+    assert E[3] % 101 == 100
+    with pytest.raises(AssertionError, match=r'^\(3, '):  # moduli not coprime at stage 3
+        profinite.build_free(3, pick=lambda E, avoid:
+                             101 if len(E) == 3 else profinite.least_free(E, avoid))
 
 
 @pytest.mark.parametrize('pick, stages', [('least_free', None), ('large_free', range(1, 5))])

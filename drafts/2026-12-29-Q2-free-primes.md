@@ -2,7 +2,7 @@
 
 Status: pre-registration. Claim: C69 (CONJECTURE). Discovery session: this draft adds a row to `claims.md`, a script extension and tests; it does not edit the note or raise any tier.
 
-*Status update, added after the pre-registration section was committed (5d3792c; this line is the only change above the proof):* proof and truncation checks below; not reviewed yet. C69 is at CONJECTURE.
+*Status update, added after the pre-registration section was committed (5d3792c; this line is the only change above the proof):* proof, truncation checks and a claim-reviewer review below (reviews/2026-12-29-proof-Q2.md: the proof is sound; one gap and three minor points in the text around it, all fixed). C69 stays at CONJECTURE; no human read yet.
 
 ## Pre-registration (written before the proof is written out or any computation is run)
 
@@ -72,7 +72,7 @@ All four points noticed on reading turned out to matter. The claimed result stan
 3. **The enumeration stays as in C40**, over all pairs of odd primes, and (S) skips a pair that contains a free prime. Every pair outside R is still handled, at its own index, and "pair j with j ≤ n" keeps its meaning in step 1.
 4. **Every prime outside R must be shown to be in reach.** This is a new step, C42's covering argument restricted to P ∖ R. Separation alone would leave room for one more prime in the class of the zero profile.
 
-The size condition r_n > 2·max(E so far) is stronger than needed. The proof uses only that r_n divides no element of D built so far (step 3); the sketch's choice is one way to get this (Remark 1).
+The size condition r_n > 2·max(E so far) is stronger than needed. Of the size of r_n, the proof uses only that r_n divides no element of D built so far; the sketch's choice is one way to get this (Remark 1). The other exclusions of step 3 are still needed: not designated, not free already, and in no pair j ≤ n.
 
 ### Statement
 
@@ -95,6 +95,8 @@ At stage n ≥ 1:
    - (R) f_n ≡ 1 mod ρ for every ρ ∈ R_(<n); **[new]**
    - (S) **[changed]** if n ∈ {2j, 2j + 1} with j ≥ 1, a condition for pair j. *If the pair contains a prime of R_(<2j), none.* Otherwise as in C40: if both primes lie in Δ_(<2j), none; if exactly one does, f_(2j) ≡ 1 and f_(2j+1) ≡ −1 modulo the other; if neither does, the same modulo r_j, and f_(2j) ≡ f_(2j+1) ≡ 1 modulo r′_j.
 3. **[new]** Choose an odd prime ρ_n that divides no element of D(E_n), is not in Δ_(<n+1) = C_1 ∪ … ∪ C_n, not in R_(<n), and not in a pair j with j ≤ n.
+
+The last exclusion in step 3 does not follow from the first. Take pair 1 = {101, 3} with r_1 = 101, C_1 = {5, 7} and f_1 = 2485 (≡ 1 mod 4 and ≡ 35 mod 35²). Then (S) gives f_2 ≡ 1 mod 101, and modulo 101 the elements 1, 2, f_1, 2f_1, f_1 + 1, f_2, 2f_2, f_2 + 1, f_1 + f_2 of D(E_2) are 1, 2, 61, 21, 62, 1, 2, 2, 62. So 101 divides none of them. With ρ_2 = 101, stage 3 would need f_3 ≡ 1 by (R) and f_3 ≡ −1 by (S), modulo 101. (The proof uses the exclusion of pair j from ρ_n only for n ≥ 2j; j ≤ n is kept to match step 1.)
 
 Let E = {1} ∪ {f_n : n ≥ 1} and R = {ρ_n : n ≥ 1}. Call a prime *designated* if it lies in some C_k and *free* if it lies in R.
 
@@ -170,7 +172,7 @@ G_E itself is not profinite, since Sym(ℕ) is not compact. It falls under the t
 
 ### Remarks
 
-1. **The sketch's choice is an instance.** Suppose ρ_n > 2·max E_n, with ρ_n neither designated nor in a pair j ≤ n. Every element of D(E_n) is positive and at most 2·max E_n, so ρ_n divides none of them. For n ≥ 2, f_n ≡ 1 mod ρ_(n−1) and f_n > 1 give f_n > ρ_(n−1), so the ρ_n increase and ρ_n ∉ R_(<n). So step 3 holds. The condition "not yet processed" has to include the pair that is being processed: if ρ_(2j) lay in pair j, (R) and (S) could ask for residues 1 and −1 at stage 2j + 1.
+1. **The sketch's choice, with the pair condition of step 3, is an instance.** Suppose ρ_n > 2·max E_n, with ρ_n neither designated nor in a pair j ≤ n. Every element of D(E_n) is positive and at most 2·max E_n, so ρ_n divides none of them. For n ≥ 2, f_n ≡ 1 mod ρ_(n−1) and f_n > 1 give f_n > ρ_(n−1), so the ρ_n increase and ρ_n ∉ R_(<n). So step 3 holds. The sketch excludes only primes already processed by (S), that is, pairs with 2j ≤ n, where step 3 excludes all pairs with j ≤ n. That is enough too, since the proof uses the exclusion of pair j from ρ_n only for n ≥ 2j. Under the size condition the clash described after step 3 cannot occur: a prime q constrained by (S) has f_(2j) ≡ 1 mod q and f_(2j) > 1, so q < f_(2j) < ρ_(2j).
 2. **Other residues.** The sketch allows any f_m with f_m ≢ 0 and f_m ≢ −a mod ρ_i. The invariant "ρ_i divides no element of D(E_n)" is then all that is needed, and the allowed set is never empty, because it contains 1. Fixing residue 1 loses nothing and makes (R) the same condition as (C).
 3. **Where the failure of covering matters.** E is not covering, by design: P(E) = P ∖ R.
    - C42 is about the C40 set, which has no free primes. It is not affected, and the present E is no example for Q1.
@@ -192,8 +194,8 @@ G_E itself is not profinite, since Sym(ℕ) is not compact. It falls under the t
 | c_1 ≥ 1 | Primes outside R in reach | Gives a designated partner q for every undesignated p. If every c_k were 0, this step would fail; the hypothesis excludes it |
 | Stage 1 | Steps 1–3 | Δ_(<1) = R_(<1) = ∅, so (C) and (R) are empty, and (S) starts at stage 2. f_1 ≡ 1 mod 4, and f_1 > 1 is required explicitly. ρ_1 avoids pair 1, C_1 and the prime divisors of D({1, f_1}) |
 | Small ρ_i, with ρ_i ≤ m + 1 at a later stage m | (R) | One residue is imposed, so nothing is counted. For example ρ_1 = 17 at the stages m ≥ 16 in the computed run with N = 41 |
-| ρ_i = 3 | (R) | Allowed if 3 divides no element of D(E_i). The residues 1 and 2 stay nonzero mod 3 |
-| ρ_(2j) against pair j, half processed | (S) at stage 2j + 1 | Step 3 at stage 2j excludes the pairs with index ≤ 2j, so pair j too |
+| ρ_i = 3 | (R) | Fine if step 3 allows it: 3 divides no element of D(E_i), lies in no pair j ≤ i, and is not in R_(<i). The residues 1 and 2 stay nonzero mod 3. In the script's enumeration 3 lies in pair 1, so it is never free there |
+| ρ_(2j) against pair j, half processed | (S) at stage 2j + 1 | Step 3 at stage 2j excludes the pairs with index ≤ 2j, so pair j too. The exclusion is needed (example after step 3) |
 | A pair with one or two free primes | (S) | Skipped. One free: separated by zero against nonzero profile. Two free: same class, as intended |
 | A prime of a skipped pair that is not free | Separation | It is still handled in its other pairs. It is in reach through a pair with a designated partner, which is never skipped |
 
@@ -208,6 +210,6 @@ Two ways to choose ρ_n:
 
 In all of them `check` finds no failure: tags v_2(f_n + 1) = n; each C_k private to f_k and 2f_k; no free prime divides an element of D(E_N); every processed pair j ≤ (N − 1)/2 is separated unless both primes lie in one C_k or both are free; and, for the pairs that (S) does not skip and that are not both designated before stage 2j, exactly one prime divides f_(2j) + f_(2j+1). In the three `least_free` runs the processed pairs include pairs with a free prime, so the skip is exercised. In the `large_free` runs they do not.
 
-Controls, with (R) dropped: `check` reports free primes that divide an element of D(E_31), in the `least_free` run and in the `large_free` run with stages 1 to 4. In the second only ρ_1 = 157 is caught, since an accidental divisor is unlikely for the larger ones; with N = 8 the same control finds nothing. With residue −1 in place of 1 in (R), every ρ_i with i < N divides f_(i+1) + 1.
+Controls, with (R) dropped: `check` reports free primes that divide an element of D(E_31), in the `least_free` run and in the `large_free` run with stages 1 to 4. In the second only ρ_1 = 157 is caught, since an accidental divisor is unlikely for the larger ones; with N = 8 the same control finds nothing. With residue −1 in place of 1 in (R), every ρ_i with i < N divides f_(i+1) + 1. Two more tests show that the exclusions are needed: C40's step 1 alone would put ρ_1 = 17 into C_2, and with ρ_2 = 101 in the example after step 3, the coprimality assertion fails at stage 3.
 
 What the truncations cannot show: that every prime outside R is in reach. In E_N this is checked for the primes of processed pairs only.
