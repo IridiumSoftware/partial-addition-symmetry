@@ -15,6 +15,14 @@ pairs 1..n, not designated before.
 Only finitely many stages can be built, so the checks here are about the
 truncation E_N = {1, f_1, ..., f_N}: they test the case analysis, not the
 infinite statement.
+
+`build_free` is the variant with free primes, for G_E = prod_k Sym(C_k) x Sym(R)
+(draft proof: drafts/2026-12-29-Q2-free-primes.md, claim C69). After f_n it also
+picks a prime r_n that divides no element of D({1, f_1, ..., f_n}), is not
+designated, not free already and not in pairs 1..n. Changes to the stages:
+  - C_n also avoids the free primes chosen so far;
+  - (R) f_n = 1 mod every free prime chosen so far;
+  - (S) imposes nothing on a pair that contains a free prime chosen so far.
 """
 from itertools import count
 from math import gcd, prod
@@ -40,19 +48,58 @@ def D_of(E):
 
 
 def build(N, size=lambda n: 2):
+    """Stages 1..N of C40: (E, classes, pairs, designated)."""
+    return _build(N, size, None)[:4]
+
+
+def least_free(E, avoid):
+    """Least odd prime outside `avoid` that divides no element of D(E)."""
+    D = D_of(E)
+    q = 3
+    while q in avoid or any(d % q == 0 for d in D):
+        q = nextprime(q)
+    return q
+
+
+def large_free(E, avoid):
+    """Least prime > 2 max E outside `avoid`; it exceeds every element of D(E)."""
+    q = nextprime(2 * max(E))
+    while q in avoid:
+        q = nextprime(q)
+    return q
+
+
+def free_conditions(free):
+    """(R): the residue imposed on f_n modulo each free prime chosen before stage n."""
+    return [(r, 1) for r in free]
+
+
+def build_free(N, size=lambda n: 2, pick=least_free, stages=None):
+    """Stages 1..N of C69: (E, classes, pairs, designated, free).
+
+    `pick(E, avoid)` chooses r_n; `stages` limits the stages n that choose one
+    (default: all). With `large_free` the number of digits of f_n roughly doubles
+    at every such stage, so use few of them."""
+    return _build(N, size, lambda n, E, avoid:
+                  pick(E, avoid) if stages is None or n in stages else None)
+
+
+def _build(N, size, choose_free):
     gen = odd_prime_pairs()
     pairs = [None] + [next(gen) for _ in range(N)]  # 1-indexed
     E = [1]
     classes = [None]          # classes[n] = C_n
     designated = set()
+    free = []                 # r_1, r_2, ... (stays empty for C40)
     sep = {}                  # stage -> list of (prime, residue)
-    undesignated = {}         # j -> primes of pair j outside Delta_{<2j}
+    undesignated = {}         # j -> primes of pair j neither designated nor free at 2j
     for n in range(1, N + 1):
         if n % 2 == 0:
             r, r2 = pairs[n // 2]
             a, b = r in designated, r2 in designated
-            undesignated[n // 2] = [x for x in (r, r2) if x not in designated]
-            if a and b:
+            undesignated[n // 2] = [x for x in (r, r2)
+                                    if x not in designated and x not in free]
+            if (a and b) or r in free or r2 in free:
                 pass
             elif a or b:
                 s = r2 if a else r
@@ -62,7 +109,7 @@ def build(N, size=lambda n: 2):
                 sep[n] = [(r, 1), (r2, 1)]
                 sep[n + 1] = [(r, -1), (r2, 1)]
         Dprev = D_of(E)
-        avoid = designated | {x for pr in pairs[1:n + 1] for x in pr}
+        avoid = designated | set(free) | {x for pr in pairs[1:n + 1] for x in pr}
         C = []
         q = 2
         while len(C) < size(n):
@@ -74,7 +121,7 @@ def build(N, size=lambda n: 2):
         res = [2 ** n - 1, prod(C)]
         for p in designated:
             mods.append(p); res.append(1)
-        for p, c in sep.get(n, []):
+        for p, c in free_conditions(free) + sep.get(n, []):
             mods.append(p); res.append(c % p)
         # sympy's crt silently accepts non-coprime moduli with compatible residues
         assert all(gcd(a, b) == 1 for i, a in enumerate(mods) for b in mods[i + 1:]), (n, mods)
@@ -84,10 +131,16 @@ def build(N, size=lambda n: 2):
         designated |= set(C)
         classes.append(C)
         E.append(f)
-    # (F1): a prime of pair j outside Delta_{<2j} is never designated later
+        if choose_free:
+            q = choose_free(n, E, avoid | set(C))
+            if q is not None:
+                free.append(int(q))
+    # (F1): a prime of pair j outside Delta_{<2j} is never designated later, and
+    # one that is not free at stage 2j never becomes free
     for j, xs in undesignated.items():
-        assert not designated & set(xs), (j, xs)
-    return E, classes, pairs, designated
+        assert not (designated | set(free)) & set(xs), (j, xs)
+    assert not designated & set(free) and len(free) == len(set(free))
+    return E, classes, pairs, designated, free
 
 
 def v(p, x):
@@ -97,8 +150,12 @@ def v(p, x):
     return k
 
 
-def check(E, classes, pairs, designated):
-    """Return a list of failures (empty means every truncation check passed)."""
+def check(E, classes, pairs, designated, free=()):
+    """Return a list of failures (empty means every truncation check passed).
+
+    With `free` (from build_free): no free prime divides an element of D(E_N);
+    a processed pair has equal profiles if both primes are free, different ones
+    if one is; (S) is checked on the pairs without a free prime."""
     N = len(E) - 1
     f = E
     D = sorted(D_of(E))
@@ -113,13 +170,20 @@ def check(E, classes, pairs, designated):
             prof = {d: v(p, d) for d in D if d % p == 0}
             if prof != {f[k]: 1, 2 * f[k]: 1}:
                 bad.append(('class', k, p, prof))
+    # free primes: valuation 0 on all of D(E_N)
+    for r in free:
+        hit = [d for d in D if d % r == 0]
+        if hit:
+            bad.append(('free', r, len(hit)))
     # separation of processed pairs
     for j in range(1, (N - 1) // 2 + 1):
         r, r2 = pairs[j]
-        same = any(r in C and r2 in C for C in classes[1:])
+        same = any(r in C and r2 in C for C in [*classes[1:], free])
         prof = [tuple(v(p, d) for d in D) for p in (r, r2)]
         if same == (prof[0] != prof[1]):
             bad.append(('sep', j, r, r2))
+        if r in free or r2 in free:
+            continue
         # (S) itself: unless both are designated before stage 2j, exactly one of
         # r, r2 divides s_j = f_(2j) + f_(2j+1) (the other sees s_j = 2). Without
         # this, accidental divisibilities in the truncation can separate the pair.

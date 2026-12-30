@@ -910,6 +910,96 @@ def test_C42_control_without_minus_one(monkeypatch):
     assert 13 in _C42_mechanism_failures(N, E, classes, pairs, des)
 
 
+# --- C69: G_E = prod Sym(C_k) x Sym(R), R infinite (drafts/2026-12-29-Q2-free-primes.md) ---
+
+def _C69_build(N, sizes, pick, stages=None):
+    import profinite
+    return profinite.build_free(N, sizes, getattr(profinite, pick), stages)
+
+
+@pytest.mark.parametrize('N, sizes, pick, stages', [
+    (41, lambda n: 2, 'least_free', None),
+    (31, lambda n: n % 3 + 1, 'least_free', None),
+    (31, lambda n: 1, 'least_free', None),
+    (6, lambda n: 2, 'large_free', None),          # r_n > 2 max E_n at every stage
+    (31, lambda n: 2, 'large_free', range(1, 5)),  # the same at stages 1 to 4 only
+])
+def test_C69_free_primes_truncation(N, sizes, pick, stages):
+    # Truncation E_N only, not the infinite statement.
+    import profinite
+    E, classes, pairs, des, free = _C69_build(N, sizes, pick, stages)
+    assert len(E) == N + 1 and len(set(free)) == len(stages or range(N))
+    assert not des & set(free)
+    # every free prime divides no element of D(E_N) (computed here, not by check)
+    D = {a + b for a in E for b in [0] + E}
+    assert D == profinite.D_of(E)
+    assert all(d % r for r in free for d in D)
+    # pinning tags, each C_k private to f_k and 2 f_k, processed pairs separated
+    assert profinite.check(E, classes, pairs, des, free) == []
+    processed = pairs[1:(N - 1) // 2 + 1]
+    skipped = [pr for pr in processed if set(pr) & set(free)]
+    if pick == 'large_free':
+        assert all(r > 2 * E[n] for n, r in enumerate(free, start=1))
+        assert skipped == []  # so C40's own check, without `free`, applies as it is
+        assert profinite.check(E, classes, pairs, des) == []
+    else:
+        assert skipped        # (S) really skips a pair with a free prime
+    if N >= 31:
+        # the primes of processed pairs that the mechanism of C42 does not reach
+        # are exactly the free ones
+        odd = {x for pr in processed for x in pr}
+        assert _C42_mechanism_failures(N, E, classes, pairs, des) == sorted(odd & set(free))
+
+
+def test_C69_residue_one_not_the_count():
+    # The count "r_i > number of forbidden residues" fails for r_1 = 17 from stage
+    # m = 16 on; residue 1 is allowed at every stage all the same.
+    N = 41
+    E, classes, pairs, des, free = _C69_build(N, lambda n: 2, 'least_free')
+    assert free[0] == 17
+    for m in range(2, N + 1):
+        before = E[:m]  # {1, f_1, ..., f_(m-1)}
+        assert (17 <= len(before) + 1) == (m >= 16)
+        for r in free[:m - 1]:
+            assert 1 not in {0} | {-a % r for a in before}
+            assert E[m] % r == 1
+
+
+def test_C69_C_n_must_avoid_free_primes():
+    # C40's step 1 does not keep C_2 away from r_1: with the same C_1 and f_1 it
+    # takes 17 = r_1 into C_2. So the exclusion has to be added.
+    import profinite
+    E, classes, _, _, free = _C69_build(3, lambda n: 2, 'least_free')
+    E0, classes0, _, _ = profinite.build(3)
+    assert (E0[1], classes0[1]) == (E[1], classes[1])
+    assert free[0] == 17 and 17 in classes0[2] and 17 not in classes[2]
+
+
+@pytest.mark.parametrize('pick, stages', [('least_free', None), ('large_free', range(1, 5))])
+def test_C69_control_dropped_free_congruences(monkeypatch, pick, stages):
+    # Control: without f_m = 1 mod r_i, some r_i divides an element of D(E_31).
+    import profinite
+    monkeypatch.setattr(profinite, 'free_conditions', lambda free: [])
+    E, classes, pairs, des, free = _C69_build(31, lambda n: 2, pick, stages)
+    D = profinite.D_of(E)
+    hit = [r for r in free if any(d % r == 0 for d in D)]
+    assert hit
+    failures = profinite.check(E, classes, pairs, des, free)
+    assert [b[1] for b in failures if b[0] == 'free'] == hit
+    if pick == 'large_free':
+        assert hit == [157]  # only r_1 is small enough for an accidental divisor
+
+
+def test_C69_control_residue_minus_one(monkeypatch):
+    # Control: residue -1 in place of 1 puts r_i into f_(i+1) + 1.
+    import profinite
+    monkeypatch.setattr(profinite, 'free_conditions', lambda free: [(r, -1) for r in free])
+    E, classes, pairs, des, free = _C69_build(15, lambda n: 2, 'least_free')
+    assert all((E[i + 1] + 1) % r == 0 for i, r in enumerate(free[:-1], start=1))
+    failures = profinite.check(E, classes, pairs, des, free)
+    assert {b[1] for b in failures if b[0] == 'free'} >= set(free[:-1])
+
+
 # --- C43, C44: sets that are not pinned (Research question 2 / Lemma 5) -------
 
 # E: (|H_E|, type, |image of H_E in Sym(E)|, nontrivial orbits on P(E),
