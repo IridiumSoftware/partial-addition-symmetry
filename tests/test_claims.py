@@ -1042,6 +1042,9 @@ def _reach_run():
     for k in fresh:
         assert fresh[k] == stored[k], k   # the stored results are reproduced exactly
     assert stored['parameters']['KMAX'] == 60 and stored['parameters']['NMAX'] == 60
+    assert stored['parameters']['PIN_K'] == 60 and stored['parameters']['PIN_N'] == 60
+    # written from a committed script on a clean tree
+    assert stored['dirty'] is False and len(stored['commit']) == 40 and int(stored['commit'], 16) >= 0
     return fresh
 
 
@@ -1064,6 +1067,7 @@ def test_C72_reach_bounds_on_truncations():
     for r in f:
         if r['n'] >= 12:
             assert r['lower'] == r['n'] - 4 <= r['lower with Lucas factors'] <= r['structured'] <= r['r_F']
+            assert r['from E alone'] >= r['n'] - 4                    # the n - 4 come from E_n itself
         assert r['r_F'] <= r['upper |D| W(2F_n)'], r['n']
     # the bounds are where the draft says they are at K = n = 60
     assert (p[-1]['lower'], p[-1]['r2'], round(p[-1]['upper'])) == (60, 99, 301)
@@ -1076,8 +1080,10 @@ def test_C73_reach_rate_evidence():
     d = _reach_run()
     p = {r['K']: r for r in d['powers of 2']}
     f = {r['n']: r for r in d['Fibonacci']}
-    # rho (primes fixed by G_(E_N), from Lemma 5) agrees with pinned.pinned_primes on small truncations
+    # (reach, rho) from Lemma 5 agrees with pinned.pinned_primes, which does not use Lemma 5, on every
+    # truncation, the non-singleton cases (K >= 14, n = 20, n >= 23) included
     assert d['pinned_primes agrees with (reach, rho) from Lemma 5']
+    assert len(d['pinned_primes cross-check [|P|, pinned]']) == 60 + 58
     # powers of 2: r2(K) = K for 3 <= K <= 13; r2/(K log K) between 0.359 and 0.408 for 20 <= K <= 60
     assert all(p[K]['r2'] == K for K in range(3, 14)) and p[14]['r2'] == 15
     assert all(0.359 < p[K]['r2 / (K log K)'] < 0.408 for K in range(20, 61))
@@ -1092,6 +1098,13 @@ def test_C73_reach_rate_evidence():
     assert [f[n]['r_F'] for n in (20, 30, 40, 50, 60)] == [58, 155, 317, 574, 906]
     assert (f[60]['from E alone'], f[60]['structured'], f[60]['only from generic sums']) == (71, 122, 784)
     assert all(f[n]['only from generic sums'] > f[n]['structured'] for n in range(25, 61))
+    # r_F/(n^2 log n) between 0.0475 (n = 22) and 0.0615 (n = 60) on 22 <= n <= 60, not monotone
+    ratio = [f[n]['r_F / (n^2 log n)'] for n in range(22, 61)]
+    assert min(ratio) == f[22]['r_F / (n^2 log n)'] == 0.0475 and max(ratio) == f[60]['r_F / (n^2 log n)'] == 0.0615
+    assert f[24]['r_F / (n^2 log n)'] > f[25]['r_F / (n^2 log n)']
+    # rho = r exactly for K <= 13 and for n <= 19, n = 21, 22 (the computed range)
+    assert [K for K in p if p[K]['rho2'] == p[K]['r2']] == list(range(1, 14))
+    assert [n for n in f if f[n]['rho_F'] == f[n]['r_F']] == list(range(2, 20)) + [21, 22]
     # Q5's "four primes for Fibonacci numbers at 10^5": F_25 = 75025 <= 10^5 < F_26
     assert f[25]['F_n'] <= 10 ** 5 < f[26]['F_n'] and f[25]['primes in non-singleton classes'] == 4
     assert [f[n]['rho_F'] for n in (20, 30, 40, 50, 60)] == [56, 145, 269, 419, 609]
