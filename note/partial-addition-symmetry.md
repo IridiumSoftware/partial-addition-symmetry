@@ -160,7 +160,7 @@ For (4), every element of F is reached from F₀ in finitely many steps, so we u
 
 For (5), φ(D) = D, and p divides d exactly when σ(p) divides φ(d), so deg(σ(p)) = deg(p). Hence φ(a) has the same value as a, and φ(a) = a. ∎
 
-The pinning steps in the examples below are instances. The powers of 2 and the even perfect numbers satisfy (1). The sets {1} ∪ {m\_n} and {1} ∪ {f\_n} of Part B (Profinite products) satisfy (3) with F₀ = {1}, since v\_2(m\_n + 1) = v\_2(f\_n + 1) = n. So do the set of the Proposition (rigid sets can be arbitrarily thin) and that of the Theorem (profinite times Sym(ℕ)) in Appendix C. The Fibonacci and Lucas numbers satisfy (4), through their recurrences. The instances of (3) and (4) use 1 ∈ E. No condition here is claimed to be necessary: {45, 147} is pinned but fails (2), since both elements are odd with exponents 1 and 2.
+The pinning steps in the examples below are instances. The powers of 2 and the even perfect numbers satisfy (1). The sets {1} ∪ {m\_n} of Part B (Profinite products) and {1} ∪ {f\_n} of Appendix C (Profinite products) satisfy (3) with F₀ = {1}, since v\_2(m\_n + 1) = v\_2(f\_n + 1) = n. So do the set of the Proposition (rigid sets can be arbitrarily thin) and that of the Theorem (profinite times Sym(ℕ)), also in Appendix C. The Fibonacci and Lucas numbers satisfy (4), through their recurrences. The instances of (3) and (4) use 1 ∈ E. No condition here is claimed to be necessary: {45, 147} is pinned but fails (2), since both elements are odd with exponents 1 and 2.
 
 These conditions can be iterated: whatever is known to be fixed helps to fix more. The next Proposition does this for finite nonempty E, with D, F₀ and deg(p) as above. It has three versions, called S6, S7 and S8. These are names of conditions, not symmetric groups. The definitions come first. The word *marked* has the meaning given here only in this Proposition, its proof and the remarks on it, and in the Proposition (the conditions make refinement separate E) below and its proof.
 
@@ -461,59 +461,9 @@ The other classes are not controlled. In a computed four-term truncation, extra 
 
 **Theorem (G\_E can be infinite and profinite).** For any sizes c\_1, c\_2, … ≥ 1 there are an infinite set E and disjoint sets C\_k of c\_k odd primes with G\_E = ∏\_k Sym(C\_k), fixing every other prime. With every c\_k = 2, G\_E ≅ (Z/2)^ℕ.
 
-The proof uses only the Chinese remainder theorem and the infinitude of primes. Here G\_E fixes E pointwise, so the f\_n below need not be prime; their extra prime factors are separated later.
+The proof is in Appendix C (Profinite products: proofs and the answer to Question 2). The same section has two consequences, the Corollary (finite products; claim C41) and the Proposition (covering does not force triviality; claim C42).
 
-*Construction.* Fix an enumeration {r\_j, r′\_j}, j ≥ 1, of the unordered pairs of distinct odd primes. Write D\_(<n) = D({1, f\_1, …, f\_(n−1)}) and Δ\_(<n) = C\_1 ∪ … ∪ C\_(n−1), the primes *designated* so far. At stage n ≥ 1:
-
-1. Choose a set C\_n of c\_n odd primes, none dividing an element of D\_(<n), none in Δ\_(<n), and none in a pair {r\_j, r′\_j} with j ≤ n.
-2. Choose an integer f\_n > 1 with
-    - (A) f\_n ≡ 2^n − 1 mod 2^(n+1);
-    - (B) f\_n ≡ ∏C\_n mod (∏C\_n)²;
-    - (C) f\_n ≡ 1 mod p for every p ∈ Δ\_(<n);
-    - (S) if n ∈ {2j, 2j + 1} with j ≥ 1, a condition for the pair {r, r′} = {r\_j, r′\_j}, set by which of r, r′ lie in Δ\_(<2j). If both, none. If exactly one lies in Δ\_(<2j), f\_(2j) ≡ 1 and f\_(2j+1) ≡ −1 modulo the other. If neither, the same modulo r\_j, and f\_(2j) ≡ f\_(2j+1) ≡ 1 modulo r′\_j.
-
-The moduli are pairwise coprime. 2^(n+1) is the only even one, and C\_n and Δ\_(<n) are disjoint by step 1. A prime constrained in (S) lies in pair j ≤ n, so it is not in C\_n (step 1). By the case split it is not in Δ\_(<2j), and it is not in C\_(2j) or C\_(2j+1), which avoid pairs with index ≤ 2j. So the Chinese remainder theorem gives a residue class, and it contains infinitely many f\_n > 1. Let E = {1} ∪ {f\_n}.
-
-Two facts are used below. (F1) A prime of pair j that is not in Δ\_(<2j) is never designated, since C\_n avoids pair j for n ≥ 2j. (F2) By (A), the f\_n are odd and distinct, and none is 1, so D = {1, 2} ∪ {f\_n, 2f\_n, f\_n + 1 : n ≥ 1} ∪ {f\_l + f\_n : l < n}.
-
-*E is pinned.* Let φ ∈ G\_E. Then φ(1) = 1 and φ(E) = E (Lemma 1). φ is injective, so φ(f\_n) = f\_j for some j. φ fixes 2 (Lemma 3), so it preserves v\_2, and φ(f\_n + 1) = f\_j + 1. So j = v\_2(f\_j + 1) = v\_2(f\_n + 1) = n. By Lemma 5, G\_E is the product of Sym(K) over the profile classes K.
-
-*Each C\_k lies in one class.* Let p ∈ C\_k. By step 1, p divides no element of D\_(<k), which contains 1 and 2. The rest of D, mod p:
-
-- f\_k and 2f\_k: valuation 1, by (B).
-- f\_n and 2f\_n, n > k: f\_n ≡ 1, by (C).
-- f\_n + 1: ≡ 1 for n = k, and ≡ 2 for n > k.
-- f\_l + f\_n, l < n, n ≥ k: if n = k, ≡ f\_l, and f\_l ∈ D\_(<k). If l < k < n, ≡ f\_l + 1 ∈ D\_(<k). If l = k, ≡ 1. If l > k, ≡ 2.
-
-So every prime of C\_k has valuation 1 at f\_k and 2f\_k, and 0 elsewhere.
-
-*Every other pair of primes is separated.*
-
-- 2 and an odd prime: 2 ∈ D.
-- p ∈ C\_k and p′ ∈ C\_l with k ≠ l: p divides f\_k, and p′ does not.
-- Any other pair of odd primes is {r\_j, r′\_j} for some j. By step 1 and (F1), a prime of the pair is designated exactly when it lies in Δ\_(<2j). At most one of the two is designated, since both would be one of the cases above. Let s = f\_(2j) + f\_(2j+1) ∈ D. If exactly one is designated, the other divides s by (S), while the designated one does not, by the case list above. If neither is, r\_j ∣ s by (S), while s ≡ 2 mod r′\_j.
-
-So the profile classes are {2}, the sets C\_k, and singletons, and Lemma 5 gives G\_E = ∏\_k Sym(C\_k). The C\_k are finite and disjoint, so Sym(P) induces the product topology on this subgroup. So G\_E ≅ ∏\_k S\_(c\_k) is compact and totally disconnected, hence profinite. It is infinite when infinitely many c\_k ≥ 2. ∎
-
-**Corollary (finite products).** For any K ≥ 0 and sizes c\_1, …, c\_K ≥ 1 there are an infinite set E and disjoint sets C\_1, …, C\_K of c\_1, …, c\_K odd primes with G\_E = ∏\_(k≤K) Sym(C\_k), fixing every other prime. So G\_E ≅ S\_(c\_1) × … × S\_(c\_K).
-
-*Proof.* Apply the Theorem with c\_k = 1 for k > K; no step of its proof assumes c\_k ≥ 2. Each C\_k with k > K is then a singleton class, whose factor Sym(C\_k) is trivial. ∎
-
-K = 0 gives trivial G\_E, which the Fibonacci numbers and the odd primes already give (Natural families). Every finite group is a whole G\_E (Theorem, every finite group is a whole G\_E), so the corollary adds no new abstract groups. What it adds is an elementary proof, without Maynard or Green–Tao, and explicit support: G\_E moves only the c\_1 + … + c\_K primes of C\_1, …, C\_K. The C\_k are chosen by the construction; whether prescribed classes occur is Question 3.
-
-The construction realizes a specific closed subgroup of Sym(P), with the classes C\_k chosen fresh at each stage. A computed check of the case analysis on truncations of up to 41 terms passes. It tests the case list, not the infinite statement.
-
-**Proposition (covering does not force triviality).** Let E be the set of the Theorem, built with c\_k ≥ 2 for some k. Then E is pinned and covering: every prime divides some element of D. Yet G\_E = ∏\_k Sym(C\_k) is nontrivial.
-
-*Proof.* E is pinned and G\_E = ∏\_k Sym(C\_k) by the Theorem. Call a prime designated if it lies in some C\_k. Let p be a prime.
-
-- p = 2: 2 = 1 + 1 ∈ D, since 1 ∈ E.
-- p ∈ C\_k: by (B), v\_p(f\_k) = 1, so p divides f\_k ∈ D.
-- p odd and undesignated: pick a designated prime q, say q ∈ C\_k; one exists since c\_1 ≥ 1. Then {p, q} is pair j for some j. Step 1 at stage k excludes the pairs with index ≤ k, so j ≥ k + 1, hence k < 2j and q ∈ Δ\_(<2j). As p is undesignated, p ∉ Δ\_(<2j). So the exactly-one case of (S) applies, with p the other prime: f\_(2j) ≡ 1 and f\_(2j+1) ≡ −1 mod p, and p ∣ f\_(2j) + f\_(2j+1) ∈ D.
-
-So E is pinned and covering, with G\_E = ∏\_k Sym(C\_k), which is nontrivial because some c\_k ≥ 2. ∎
-
-A variant of the construction also leaves an infinite set Λ of primes free and gives G\_E = ∏\_k Sym(C\_k) × Sym(Λ), again for any sizes c\_k ≥ 1 (Theorem, profinite times Sym(ℕ), stated and proved in Appendix C; claim C69). That E is not covering, by design: no prime of Λ divides an element of D, and the Proposition above is about a different set, the one built in this section.
+A variant of the construction also leaves an infinite set Λ of primes free and gives G\_E = ∏\_k Sym(C\_k) × Sym(Λ), again for any sizes c\_k ≥ 1 (Theorem, profinite times Sym(ℕ), stated and proved in the same section; claim C69). That E is not covering, by design: no prime of Λ divides an element of D, and the Proposition (covering does not force triviality) is about a different set, that of the Theorem above.
 
 ### Where refinement fails
 
@@ -621,7 +571,7 @@ Julia Robinson asked whether successor and coprimality define all of arithmetic.
 
 The labels Q1 to Q9 are those of earlier versions of this note.
 
-**Q1. Triviality criterion.** Call E covering if every prime divides some element of D. By Lemma 4, a trivial G\_E leaves at most one prime uncovered. Covering does not force G\_E to be trivial, even for pinned E (Proposition, covering does not force triviality). For pinned E, triviality means that profiles separate every pair of primes; covering only gives each prime a nonzero profile. For which natural families does covering imply separation? Every set inside a finitely generated monoid fails covering (Finitely generated sets). The Fibonacci and Lucas numbers satisfy it (Natural families). For other Lucas sequences, lifting the exponent suggests covering is the whole story.
+**Q1. Triviality criterion.** Call E covering if every prime divides some element of D. By Lemma 4, a trivial G\_E leaves at most one prime uncovered. Covering does not force G\_E to be trivial, even for pinned E (Proposition, covering does not force triviality, in Appendix C). For pinned E, triviality means that profiles separate every pair of primes; covering only gives each prime a nonzero profile. For which natural families does covering imply separation? Every set inside a finitely generated monoid fails covering (Finitely generated sets). The Fibonacci and Lucas numbers satisfy it (Natural families). For other Lucas sequences, lifting the exponent suggests covering is the whole story.
 
 **Q2. Profinite times Sym(ℕ).** Every ∏\_k Sym(C\_k) with finite C\_k of chosen sizes occurs (Theorem, G\_E can be infinite and profinite). The question was whether such an E can also leave infinitely many primes free, giving ∏\_k Sym(C\_k) × Sym(ℕ). Yes, for any prescribed sizes c\_k ≥ 1 (Theorem, profinite times Sym(ℕ), in Appendix C; claim C69). The construction chooses the sets C\_k and the free primes. Whether prescribed classes occur is still open, and belongs to Question 3.
 
@@ -707,7 +657,7 @@ As of 29 December 2026. The claim ledger (`claims.md` in the repository) tracks 
 | Primes; triangular numbers; primes − 1 | Trivial | Transfer from Spiro; Chung–Phong; Park |
 | Squares | Trivial | Transfer: Chung (1996), Corollary: a completely multiplicative solution has f(q) = ±q for q ≡ 3 mod 4, so the only nonnegative one is the identity; also proved in Part A (Squares up to N) |
 | {1} ∪ {p\_k q\_k} (constructed) | Has a factor (Z/2)^ℕ | Lemma 5 (Part B) |
-| {1} ∪ {f\_n} (constructed) | Exactly ∏\_k Sym(C\_k), e.g. (Z/2)^ℕ: infinite and profinite | Lemma 5 plus separation stages (Part B) |
+| {1} ∪ {f\_n} (constructed) | Exactly ∏\_k Sym(C\_k), e.g. (Z/2)^ℕ: infinite and profinite | Lemma 5 plus separation stages (Part B; proof in Appendix C) |
 | {1} ∪ {f\_n}, with free primes z\_n (constructed) | Exactly ∏\_k Sym(C\_k) × Sym(Λ), Λ = {z\_n} infinite, e.g. (Z/2)^ℕ × Sym(ℕ) | Lemma 5; the separation stages skip pairs with a free prime (Appendix C) |
 
 ### Diagonal symmetry
@@ -975,15 +925,69 @@ There are π(y) moduli q\_r, each at most y, and each has at most q²/2 pairs of
 
 The hypothesis k < N is used only in Step 3, where κ > 0. The proof does not use that refinement isolates 2, only Step 1 of the proof of that Proposition; the prime 2 is treated like the others, except for the correction in Step 2. An element 1 ∈ E needs no special treatment. The draft `drafts/2026-12-28-T1-strong.md` in the repository compares this route with two others, one that uses deg(p) in Step 1 and one that uses powers of 2 as moduli, and it describes sanity checks on small N, which are not evidence for the asymptotic statement.
 
-### The answer to Question 2: statement and proof
+### Profinite products: proofs and the answer to Question 2
 
-The statement is here, and not in Part B, because the construction is a variant of the one there (Profinite products).
+**Proof of the Theorem (G\_E can be infinite and profinite).** The statement is in Part B (Profinite products).
+
+The proof uses only the Chinese remainder theorem and the infinitude of primes. Here G\_E fixes E pointwise, so the f\_n below need not be prime; their extra prime factors are separated later.
+
+*Construction.* Fix an enumeration {r\_j, r′\_j}, j ≥ 1, of the unordered pairs of distinct odd primes. Write D\_(<n) = D({1, f\_1, …, f\_(n−1)}) and Δ\_(<n) = C\_1 ∪ … ∪ C\_(n−1), the primes *designated* so far. At stage n ≥ 1:
+
+1. Choose a set C\_n of c\_n odd primes, none dividing an element of D\_(<n), none in Δ\_(<n), and none in a pair {r\_j, r′\_j} with j ≤ n.
+2. Choose an integer f\_n > 1 with
+    - (A) f\_n ≡ 2^n − 1 mod 2^(n+1);
+    - (B) f\_n ≡ ∏C\_n mod (∏C\_n)²;
+    - (C) f\_n ≡ 1 mod p for every p ∈ Δ\_(<n);
+    - (S) if n ∈ {2j, 2j + 1} with j ≥ 1, a condition for the pair {r, r′} = {r\_j, r′\_j}, set by which of r, r′ lie in Δ\_(<2j). If both, none. If exactly one lies in Δ\_(<2j), f\_(2j) ≡ 1 and f\_(2j+1) ≡ −1 modulo the other. If neither, the same modulo r\_j, and f\_(2j) ≡ f\_(2j+1) ≡ 1 modulo r′\_j.
+
+The moduli are pairwise coprime. 2^(n+1) is the only even one, and C\_n and Δ\_(<n) are disjoint by step 1. A prime constrained in (S) lies in pair j ≤ n, so it is not in C\_n (step 1). By the case split it is not in Δ\_(<2j), and it is not in C\_(2j) or C\_(2j+1), which avoid pairs with index ≤ 2j. So the Chinese remainder theorem gives a residue class, and it contains infinitely many f\_n > 1. Let E = {1} ∪ {f\_n}.
+
+Two facts are used below. (F1) A prime of pair j that is not in Δ\_(<2j) is never designated, since C\_n avoids pair j for n ≥ 2j. (F2) By (A), the f\_n are odd and distinct, and none is 1, so D = {1, 2} ∪ {f\_n, 2f\_n, f\_n + 1 : n ≥ 1} ∪ {f\_l + f\_n : l < n}.
+
+*E is pinned.* Let φ ∈ G\_E. Then φ(1) = 1 and φ(E) = E (Lemma 1). φ is injective, so φ(f\_n) = f\_j for some j. φ fixes 2 (Lemma 3), so it preserves v\_2, and φ(f\_n + 1) = f\_j + 1. So j = v\_2(f\_j + 1) = v\_2(f\_n + 1) = n. By Lemma 5, G\_E is the product of Sym(K) over the profile classes K.
+
+*Each C\_k lies in one class.* Let p ∈ C\_k. By step 1, p divides no element of D\_(<k), which contains 1 and 2. The rest of D, mod p:
+
+- f\_k and 2f\_k: valuation 1, by (B).
+- f\_n and 2f\_n, n > k: f\_n ≡ 1, by (C).
+- f\_n + 1: ≡ 1 for n = k, and ≡ 2 for n > k.
+- f\_l + f\_n, l < n, n ≥ k: if n = k, ≡ f\_l, and f\_l ∈ D\_(<k). If l < k < n, ≡ f\_l + 1 ∈ D\_(<k). If l = k, ≡ 1. If l > k, ≡ 2.
+
+So every prime of C\_k has valuation 1 at f\_k and 2f\_k, and 0 elsewhere.
+
+*Every other pair of primes is separated.*
+
+- 2 and an odd prime: 2 ∈ D.
+- p ∈ C\_k and p′ ∈ C\_l with k ≠ l: p divides f\_k, and p′ does not.
+- Any other pair of odd primes is {r\_j, r′\_j} for some j. By step 1 and (F1), a prime of the pair is designated exactly when it lies in Δ\_(<2j). At most one of the two is designated, since both would be one of the cases above. Let s = f\_(2j) + f\_(2j+1) ∈ D. If exactly one is designated, the other divides s by (S), while the designated one does not, by the case list above. If neither is, r\_j ∣ s by (S), while s ≡ 2 mod r′\_j.
+
+So the profile classes are {2}, the sets C\_k, and singletons, and Lemma 5 gives G\_E = ∏\_k Sym(C\_k). The C\_k are finite and disjoint, so Sym(P) induces the product topology on this subgroup. So G\_E ≅ ∏\_k S\_(c\_k) is compact and totally disconnected, hence profinite. It is infinite when infinitely many c\_k ≥ 2. ∎
+
+**Corollary (finite products).** For any K ≥ 0 and sizes c\_1, …, c\_K ≥ 1 there are an infinite set E and disjoint sets C\_1, …, C\_K of c\_1, …, c\_K odd primes with G\_E = ∏\_(k≤K) Sym(C\_k), fixing every other prime. So G\_E ≅ S\_(c\_1) × … × S\_(c\_K).
+
+*Proof.* Apply the Theorem with c\_k = 1 for k > K; no step of its proof assumes c\_k ≥ 2. Each C\_k with k > K is then a singleton class, whose factor Sym(C\_k) is trivial. ∎
+
+K = 0 gives trivial G\_E, which the Fibonacci numbers and the odd primes already give (Natural families). Every finite group is a whole G\_E (Theorem, every finite group is a whole G\_E), so the corollary adds no new abstract groups. What it adds is an elementary proof, without Maynard or Green–Tao, and explicit support: G\_E moves only the c\_1 + … + c\_K primes of C\_1, …, C\_K. The C\_k are chosen by the construction; whether prescribed classes occur is Question 3.
+
+The construction realizes a specific closed subgroup of Sym(P), with the classes C\_k chosen fresh at each stage. A computed check of the case analysis on truncations of up to 41 terms passes. It tests the case list, not the infinite statement.
+
+**Proposition (covering does not force triviality).** Let E be the set of the Theorem, built with c\_k ≥ 2 for some k. Then E is pinned and covering: every prime divides some element of D. Yet G\_E = ∏\_k Sym(C\_k) is nontrivial.
+
+*Proof.* E is pinned and G\_E = ∏\_k Sym(C\_k) by the Theorem. Call a prime designated if it lies in some C\_k. Let p be a prime.
+
+- p = 2: 2 = 1 + 1 ∈ D, since 1 ∈ E.
+- p ∈ C\_k: by (B), v\_p(f\_k) = 1, so p divides f\_k ∈ D.
+- p odd and undesignated: pick a designated prime q, say q ∈ C\_k; one exists since c\_1 ≥ 1. Then {p, q} is pair j for some j. Step 1 at stage k excludes the pairs with index ≤ k, so j ≥ k + 1, hence k < 2j and q ∈ Δ\_(<2j). As p is undesignated, p ∉ Δ\_(<2j). So the exactly-one case of (S) applies, with p the other prime: f\_(2j) ≡ 1 and f\_(2j+1) ≡ −1 mod p, and p ∣ f\_(2j) + f\_(2j+1) ∈ D.
+
+So E is pinned and covering, with G\_E = ∏\_k Sym(C\_k), which is nontrivial because some c\_k ≥ 2. ∎
+
+The next Theorem is stated here, and not in Part B, because its construction is a variant of the one above.
 
 **Theorem (profinite times Sym(ℕ)).** For any sizes c\_1, c\_2, … ≥ 1 there are an infinite pinned set E, disjoint sets C\_k of c\_k odd primes, and an infinite set Λ of odd primes, disjoint from every C\_k, with G\_E = ∏\_k Sym(C\_k) × Sym(Λ), fixing every other prime (claim C69). With every c\_k = 2, G\_E ≅ (Z/2)^ℕ × Sym(ℕ).
 
-The proof changes the construction of the Theorem (G\_E can be infinite and profinite). After each f\_n it chooses one more prime z\_n, which divides no element of D so far, and every later f\_m is ≡ 1 mod z\_n. This keeps z\_n out of D for good. Like the proof there, it uses only the Chinese remainder theorem and the infinitude of primes. The sets C\_k and Λ are chosen by the construction; whether prescribed classes occur is Question 3.
+The proof changes the construction and the proof of the Theorem (G\_E can be infinite and profinite), called the *first construction* and the *first proof* from here on. After each f\_n it chooses one more prime z\_n, which divides no element of D so far, and every later f\_m is ≡ 1 mod z\_n. This keeps z\_n out of D for good. Like the first proof, it uses only the Chinese remainder theorem and the infinitude of primes. The sets C\_k and Λ are chosen by the construction; whether prescribed classes occur is Question 3.
 
-*Construction.* As in Part B, fix an enumeration {r\_j, r′\_j}, j ≥ 1, of the unordered pairs of distinct odd primes, and call {r\_j, r′\_j} pair j. Also as there, D\_(<n) = D({1, f\_1, …, f\_(n−1)}) and Δ\_(<n) = C\_1 ∪ … ∪ C\_(n−1). Write Λ\_(<n) = {z\_1, …, z\_(n−1)}. Conditions (A), (B) and (C) below are those of Part B; (L) is new, and step 1, (S) and step 3 are changed or new. At stage n ≥ 1:
+*Construction.* As in the first construction, fix an enumeration {r\_j, r′\_j}, j ≥ 1, of the unordered pairs of distinct odd primes, and call {r\_j, r′\_j} pair j. Also as there, D\_(<n) = D({1, f\_1, …, f\_(n−1)}) and Δ\_(<n) = C\_1 ∪ … ∪ C\_(n−1). Write Λ\_(<n) = {z\_1, …, z\_(n−1)}. Conditions (A), (B) and (C) are those of the first construction; (L) is new, and step 1, (S) and step 3 are changed or new. From here on, a step or condition is meant as stated below, unless the first construction is named. At stage n ≥ 1:
 
 1. Choose a set C\_n of c\_n odd primes, none dividing an element of D\_(<n), none in Δ\_(<n), none in a pair j with j ≤ n, and none in Λ\_(<n).
 2. Choose an integer f\_n > 1 with
@@ -991,10 +995,10 @@ The proof changes the construction of the Theorem (G\_E can be infinite and prof
     - (B) f\_n ≡ ∏C\_n mod (∏C\_n)²;
     - (C) f\_n ≡ 1 mod p for every p ∈ Δ\_(<n);
     - (L) f\_n ≡ 1 mod z for every z ∈ Λ\_(<n);
-    - (S) if n ∈ {2j, 2j + 1} with j ≥ 1, a condition for pair j. If the pair contains a prime of Λ\_(<2j), none. Otherwise it is the condition of Part B, set by which of the two primes lie in Δ\_(<2j). If both, none. If exactly one, f\_(2j) ≡ 1 and f\_(2j+1) ≡ −1 modulo the other. If neither, the same modulo r\_j, and f\_(2j) ≡ f\_(2j+1) ≡ 1 modulo r′\_j.
+    - (S) if n ∈ {2j, 2j + 1} with j ≥ 1, a condition for pair j. If the pair contains a prime of Λ\_(<2j), none. Otherwise it is the condition of the first construction, set by which of the two primes lie in Δ\_(<2j). If both, none. If exactly one, f\_(2j) ≡ 1 and f\_(2j+1) ≡ −1 modulo the other. If neither, the same modulo r\_j, and f\_(2j) ≡ f\_(2j+1) ≡ 1 modulo r′\_j.
 3. Choose an odd prime z\_n that divides no element of D\_(<n+1), is not in Δ\_(<n+1), is not in Λ\_(<n), and is in no pair j with j ≤ n.
 
-Let E = {1} ∪ {f\_n : n ≥ 1} and Λ = {z\_n : n ≥ 1}. As in Part B, a prime is *designated* if it lies in some C\_k. Call it *free* if it lies in Λ. The proof shows that Λ = P ∖ P(E), so these are the free primes of Lemma 4.
+Let E = {1} ∪ {f\_n : n ≥ 1} and Λ = {z\_n : n ≥ 1}. As before, a prime is *designated* if it lies in some C\_k. Call it *free* if it lies in Λ. The proof shows that Λ = P ∖ P(E), so these are the free primes of Lemma 4.
 
 *Steps 1 and 3 are possible.* Each excludes only finitely many primes.
 
@@ -1010,12 +1014,12 @@ Let E = {1} ∪ {f\_n : n ≥ 1} and Λ = {z\_n : n ≥ 1}. As in Part B, a prim
 
 So the Chinese remainder theorem gives a residue class, and it contains infinitely many f\_n > 1.
 
-*Two facts.* (F1) of Part B becomes (F1′): a prime of pair j that is in neither Δ\_(<2j) nor Λ\_(<2j) is never designated and never free, since C\_n and z\_n avoid pair j for n ≥ 2j. So a prime of pair j is designated exactly when it lies in Δ\_(<2j), and free exactly when it lies in Λ\_(<2j). No prime is both, because Δ\_(<n) and Λ\_(<n) are disjoint for every n. (F2) holds as in Part B, since it uses only (A) and f\_n > 1: the f\_n are odd and distinct, none is 1, and D = {1, 2} ∪ {f\_n, 2f\_n, f\_n + 1 : n ≥ 1} ∪ {f\_l + f\_n : l < n}.
+*Two facts.* (F1) of the first proof becomes (F1′): a prime of pair j that is in neither Δ\_(<2j) nor Λ\_(<2j) is never designated and never free, since C\_n and z\_n avoid pair j for n ≥ 2j. So a prime of pair j is designated exactly when it lies in Δ\_(<2j), and free exactly when it lies in Λ\_(<2j). No prime is both, because Δ\_(<n) and Λ\_(<n) are disjoint for every n. (F2) holds as in the first proof, since it uses only (A) and f\_n > 1: the f\_n are odd and distinct, none is 1, and D = {1, 2} ∪ {f\_n, 2f\_n, f\_n + 1 : n ≥ 1} ∪ {f\_l + f\_n : l < n}.
 
-*What carries over from Part B.* Two parts of the proof there apply word for word.
+*What carries over from the first proof.* Two parts of it apply word for word.
 
 - *E is pinned.* That argument uses Lemmas 1 and 3, 1 ∈ E, f\_n > 1 and (A), and none of these has changed. So G\_E is the product of Sym(K) over the profile classes K, by Lemma 5.
-- *Each C\_k lies in one class.* For p ∈ C\_k, the case list there uses (F2), that p is odd and divides no element of D\_(<k) (step 1), (B) at stage k, and (C) at the stages n > k. Step 1 still gives this; it only excludes more primes. (L) and (S) concern other primes, since C\_k is disjoint from Λ and (S) constrains no designated prime. So every prime of C\_k has valuation 1 at f\_k and 2f\_k, and 0 elsewhere in D.
+- *Each C\_k lies in one class.* For p ∈ C\_k, the case list of the first proof uses (F2), that p is odd and divides no element of D\_(<k) (step 1), (B) at stage k, and (C) at the stages n > k. Step 1 still gives this; it only excludes more primes. (L) and (S) concern other primes, since C\_k is disjoint from Λ and (S) constrains no designated prime. So every prime of C\_k has valuation 1 at f\_k and 2f\_k, and 0 elsewhere in D.
 
 *Every free prime has the zero profile.* Let z = z\_i; it is odd. By step 3, z divides no element of D\_(<i+1). This set contains 1, 2, all f\_n, 2f\_n and f\_n + 1 with n ≤ i, and all f\_l + f\_n with l < n ≤ i. By (F2), the rest of D is as follows, mod z:
 
@@ -1024,7 +1028,7 @@ So the Chinese remainder theorem gives a residue class, and it contains infinite
 
 So z divides no element of D. The residue 1 in (L) is always allowed because 1 ∈ E: at stage n > i, a new sum a + f\_n with an earlier a ∈ E is ≡ a + 1, which already lies in D\_(<n), and z divides no element of D\_(<n).
 
-*Every prime outside Λ is in reach.* This is the argument of the Proposition (covering does not force triviality) in Part B, for the primes outside Λ.
+*Every prime outside Λ is in reach.* This is the argument of the Proposition (covering does not force triviality) above, for the primes outside Λ.
 
 - 2 = 1 + 1 ∈ D.
 - p ∈ C\_k divides f\_k, by (B).

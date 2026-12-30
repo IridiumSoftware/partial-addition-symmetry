@@ -4,7 +4,7 @@ Status: pre-registration. Claim: C69 (CONJECTURE). Discovery session: this draft
 
 *Status update, added after the pre-registration section was committed (5d3792c; this line is the only change above the proof):* proof, truncation checks and a claim-reviewer review below (reviews/2026-12-29-proof-Q2.md: the proof is sound; one gap and three minor points in the text around it, all fixed). C69 stays at CONJECTURE; no human read yet.
 
-*Update 2026-12-29 (integration):* the Theorem and its proof are in the note, Appendix C (The answer to Question 2: statement and proof), with a pointer in Part B, and C69 is raised to PROOF after a second claim-reviewer review (reviews/2026-12-29-C69-integration.md: no gap). The note renames R to Λ, ρ_n to z_n and condition (R) to (L). Where this draft and the note differ, the note is current. No literature search; human read pending.
+*Update 2026-12-29 (integration):* the Theorem and its proof are in the note, Appendix C (Profinite products: proofs and the answer to Question 2), with a pointer in Part B, and C69 is raised to PROOF after a second claim-reviewer review (reviews/2026-12-29-C69-integration.md: no gap). The note renames R to Λ, ρ_n to z_n and condition (R) to (L). Where this draft and the note differ, the note is current. No literature search; human read pending.
 
 ## Pre-registration (written before the proof is written out or any computation is run)
 
