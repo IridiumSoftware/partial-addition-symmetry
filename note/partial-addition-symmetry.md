@@ -652,7 +652,7 @@ As of 30 December 2026. The claim ledger (`claims.md` in the repository) tracks 
 | {3, 5} | Z/2 × Sym(P ∖ {2, 3, 5}) | Lemma 4; the swap fixes 8 = 3 + 5 |
 | {1, …, N} | Sym(primes > 2N) | Lemma 4 |
 | Powers of 2 | Sym(Q′), Q′ = odd primes p with ord\_p(2) odd | Lemma 5 plus lifting the exponent (Part A) |
-| Fibonacci numbers | Trivial | Lemma 5 plus lifting the exponent (Part A) |
+| Fibonacci numbers | Trivial | Lemma 5 plus Lengyel's valuation formula (Part A, Natural families) |
 | Even perfect numbers (any nonempty set) | Product of Sym(C) over profile classes; contains (5 13), so ≠ 1 | Euclid–Euler, Lemmas 4 and 5 (below) |
 | Odd primes | Trivial | Chen–Chen Theorem 1 (Part A) |
 | Primes; triangular numbers; primes − 1 | Trivial | Transfer from Spiro; Chung–Phong; Park |

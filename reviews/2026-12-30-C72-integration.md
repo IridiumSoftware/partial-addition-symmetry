@@ -171,7 +171,7 @@ There are two small points (finding 11):
   - His formula gives 17/24 for ⟨2⟩ and m = 2: `test_C21_field_degree_count_matches_pappalardi` asserts `pappalardi_rho(2, [2]) == 17/24`, which matches his introduction, p. 385.
   - Row C70 now records this, together with the fact that Hasse's own statement is a Dirichlet density.
   - The point rests on material already in the repository. No source was re-read.
-- **Not changed.** The Appendix A entry "Fibonacci numbers | Lemma 5 plus lifting the exponent" predates this integration, which does not contradict it. It is left for another session.
+- **Not changed.** The Appendix A entry "Fibonacci numbers | Lemma 5 plus lifting the exponent" predates this integration, which does not contradict it. It is left for another session. *Update, same day:* fixed in a separate commit, at the author's request. The entry now reads "Lemma 5 plus Lengyel's valuation formula (Part A, Natural families)".
 - **After the review.** The proofs in Appendix C changed only by the renames (8), the words "and distinct" (7) and the sentence of the Remarks (4). These fixes were not sent back for a second read.
 - **Also changed, not reviewed.** In `scripts/note_to_latex.py`, a one-line change lets the reading copy escape α and β in References, for the title of Carmichael 1913. Without it the PDF build stopped. The `.tex` and `.pdf` are git-ignored.
 - **Tiers.**
