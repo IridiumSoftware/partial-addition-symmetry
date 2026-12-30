@@ -17,7 +17,7 @@ Fibonacci, E_n = {F_2, ..., F_n} = E n [1, F_n], n = 2 .. 60:
   r_F(n) <= |D(E_n)| * W(2 F_n), W(X) = largest w with p_1 ... p_w <= X (C72);
   rho_F(n) from the profile classes (E_n is pinned);
   the identities used to sort the sums, checked on the whole range.
-Small truncations: rho cross-checked against pinned.pinned_primes (no use of Lemma 5).
+Every truncation: (reach, rho) cross-checked against pinned.pinned_primes, which finds moving symmetries directly (no use of Lemma 5).
 
 Run from scripts/:  python reach.py      (writes results/reach.json)
 """
@@ -34,8 +34,8 @@ RESULTS = os.path.join(HERE, '..', 'results', 'reach.json')
 KMAX = 60
 NMAX = 60
 CROSS_K = 20          # all of D(E_K) factorized up to this K
-PIN_K = 12            # pinned.pinned_primes cross-check, powers of 2
-PIN_N = 14            # pinned.pinned_primes cross-check, Fibonacci
+PIN_K = 60            # pinned.pinned_primes cross-check, powers of 2 (every K)
+PIN_N = 60            # pinned.pinned_primes cross-check, Fibonacci (every n >= 3)
 
 
 @lru_cache(maxsize=None)
