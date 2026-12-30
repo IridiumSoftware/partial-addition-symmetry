@@ -12,8 +12,8 @@ Powers of 2, E_K = {1, 2, ..., 2^K}, K = 1 .. 60:
   rho2(K) = number of primes in reach alone in their profile class (Lemma 5; E_K is pinned).
 Fibonacci, E_n = {F_2, ..., F_n} = E n [1, F_n], n = 2 .. 60:
   every element of D(E_n) factorized; r_F(n) = |P(E_n)|; the primes reached only through
-  "generic" sums F_i + F_j (|i - j| odd and >= 5, both indices >= 3), which have no product
-  formula; the lower bound n - 4 (Carmichael, n >= 12) and the size bound
+  "generic" sums F_i + F_j (|i - j| odd and >= 5, both indices >= 3), for which no product
+  formula is known to us; the lower bound n - 4 (Carmichael, n >= 12) and the size bound
   r_F(n) <= |D(E_n)| * W(2 F_n), W(X) = largest w with p_1 ... p_w <= X (C72);
   rho_F(n) from the profile classes (E_n is pinned);
   the identities used to sort the sums, checked on the whole range.

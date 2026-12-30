@@ -1050,7 +1050,7 @@ def _reach_run():
 
 def test_C72_reach_bounds_on_truncations():
     # Sanity checks for the C72 bounds on E_K = {1, 2, ..., 2^K}, K <= 60, and E_n = {F_2, ..., F_n},
-    # n <= 60 (drafts/2026-12-29-Q5-reach.md). Not evidence for the proofs, which are in the draft.
+    # n <= 60 (drafts/2026-12-29-Q5-reach.md). Not evidence for the proofs, which are in the note (Appendix C).
     d = _reach_run()
     p, f = d['powers of 2'], d['Fibonacci']
     assert [r['K'] for r in p] == list(range(1, 61)) and [r['n'] for r in f] == list(range(2, 61))
@@ -1111,6 +1111,40 @@ def test_C73_reach_rate_evidence():
     # same N: F_60 ~ 1.5e12 lies between 2^40 and 2^41
     assert 2 ** 40 <= f[60]['F_n'] < 2 ** 41
     assert (p[40]['r2'], p[40]['rho2'], f[60]['r_F'], f[60]['rho_F']) == (58, 25, 906, 609)
+
+
+def test_C74_reach_values_quoted_in_note():
+    # The exact values on the truncations E_K = {1, 2, ..., 2^K} and E_n = {F_2, ..., F_n}, K, n <= 60, that the
+    # note states as facts (Q5; Appendix B). COMPUTED: finite statements, split from C73 at integration.
+    from math import log
+    d = _reach_run()
+    p = {r['K']: r for r in d['powers of 2']}
+    f = {r['n']: r for r in d['Fibonacci']}
+    assert sorted(p) == list(range(1, 61)) and sorted(f) == list(range(2, 61))
+    # Q5 and Appendix B: 29 of the 99 primes in reach fixed at N = 2^60
+    assert (p[60]['r2'], p[60]['rho2']) == (99, 29)
+    # 784 of the 906 primes in reach at n = 60 divide only generic sums; 609 fixed at N = F_60
+    assert (f[60]['r_F'], f[60]['only from generic sums'], f[60]['rho_F']) == (906, 784, 609)
+    # the same N ~ 1.5 * 10^12: F_60 lies between 2^40 and 2^41, where the powers of 2 reach 58 primes and fix 25
+    assert 1.5e12 < f[60]['F_n'] < 1.56e12 and 2 ** 40 <= f[60]['F_n'] < 2 ** 41
+    assert (p[40]['r2'], p[40]['rho2']) == (58, 25)
+    # r2(K)/(K log K) between 0.359 and 0.408 for 20 <= K <= 60, computed here from r2, not from the rounded ratios
+    ratio = {K: p[K]['r2'] / (K * log(K)) for K in range(20, 61)}
+    assert 0.359 < min(ratio.values()) and max(ratio.values()) < 0.408
+    # Appendix B: within the range, rho < r exactly for K >= 14, and for n = 20 and n >= 23
+    assert [K for K in p if p[K]['rho2'] < p[K]['r2']] == list(range(14, 61))
+    assert [n for n in f if f[n]['rho_F'] < f[n]['r_F']] == [20] + list(range(23, 61))
+    # Q5's frontier: {29, 113} from 2^14 + 1 = 5 * 29 * 113 at K = 14; four primes at 10^5 (F_25 <= 10^5 < F_26)
+    assert 2 ** 14 + 1 == 5 * 29 * 113 and p[14]['non-singleton classes'] == [[29, 113]]
+    assert f[25]['F_n'] <= 10 ** 5 < f[26]['F_n'] and f[25]['primes in non-singleton classes'] == 4
+    # the upper bound of C72(2) at K = 60, quoted in Appendix B as "about 301"
+    assert round(p[60]['upper']) == 301 and p[60]['lower'] == 60
+    # Appendix B: pinned.pinned_primes, which does not use Lemma 5, gives the same (reach, fixed primes) on all
+    # 118 truncations with K >= 1 and n >= 3
+    pc = d['pinned_primes cross-check [|P|, pinned]']
+    assert sorted(pc) == sorted([f'2^{K}' for K in range(1, 61)] + [f'F_{n}' for n in range(3, 61)])
+    assert all(pc[f'2^{K}'] == [p[K]['r2'], p[K]['rho2']] for K in range(1, 61))
+    assert all(pc[f'F_{n}'] == [f[n]['r_F'], f[n]['rho_F']] for n in range(3, 61))
 
 
 # --- C43, C44: sets that are not pinned (Research question 2 / Lemma 5) -------

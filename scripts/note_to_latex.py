@@ -463,7 +463,7 @@ def refs(b):
             if x.get('t') == 'Str':
                 t = x['c']
                 return {'t': 'RawInline', 'c': ['latex', tex_escape(t)]} if any(
-                    k in t for k in '²≠−') else x
+                    k in t for k in '²≠−αβ') else x
             return {k: walk(v) for k, v in x.items()}
         return x
     return walk(b)
