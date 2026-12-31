@@ -1542,6 +1542,35 @@ def test_C52_exact_answer_without_refinement():
                       'fitting': {(True, True): 1568, (False, False): 358}}
 
 
+def test_C76_refinement_separates_pinned_sets_of_size_1_and_2():
+    # A sanity check, not evidence for the proof. Which pairs are pinned comes from K2 (C51,
+    # proved), which uses only the two factorisations; C52 checks K2 against brute.py on the
+    # second sample (~2 s in all). S5 holds on every pinned pair of both samples, so there C56
+    # proves the separation too
+    import pinning
+    for a in range(1, 301):
+        c = pinning.Ctx((a,))
+        assert Counter(c.col.values())[c.col['n', a]] == 1, a
+    rand, fam = pinning.sample_C()
+    fit = [E for E in pinning.exhaustive_small() if len(E) == 2]
+    for sample, want in ((list(combinations(range(1, 301), 2)), {True: 40336, False: 4514}),
+                         (rand + fam + fit, {True: 7167, False: 766})):
+        seen = Counter()
+        for E in sample:
+            c, pinned = pinning.Ctx(E), pinning.K2(E)
+            assert pinning.C46d(c) == pinned, E
+            assert pinning.S5(c) or not pinned, E
+            seen[pinned] += 1
+        assert seen == want
+    # {3^3 * 5 * 7^2, 3^2 * 5^3 * 7} is pinned and fails all of S1-S8: here only C76 applies
+    E = (6615, 7875)
+    c = pinning.Ctx(E)
+    _, G = brute.H(set(E))
+    assert all(prod(g[p] ** e for p, e in factorint(a).items()) == a for g in G for a in E)
+    assert pinning.K2(E) and pinning.C46d(c)
+    assert not any(pinning.CONDITIONS[f'S{i}'](c) for i in range(1, 9))
+
+
 # Set A, for each rate and N: the number of the 30 truncations with H_E = 1, then the sums over
 # the 30 truncations of the number of primes < 100 that are fixed, and that are in reach
 # (divided by 25 * 30 = 750, these are the mean shares in row C75 and in Appendix B)
