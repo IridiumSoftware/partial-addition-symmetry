@@ -10,7 +10,7 @@ Each of the two operations on the positive integers is simple by itself. Additio
 
 There are three groups of results.
 
-**Rigidity.** G\_E is trivial exactly when E is pinned and the valuations separate the primes. Eight conditions, S1 to S8, each force a finite nonempty E to be pinned (C48, C57). G\_E is trivial for the primes, the odd primes, the squares, the triangular numbers, and the Fibonacci and Lucas numbers (C11–C13, C30, C31). It is never trivial for a set inside a finitely generated multiplicative monoid, such as the powers of 2 (C19, C20). No finite E is rigid, but rigid sets can be arbitrarily thin (C59).
+**Rigidity.** G\_E is trivial exactly when E is pinned and the valuations separate the primes. Eight conditions, S1 to S8, each force a finite nonempty E to be pinned (C48, C57). G\_E is trivial for the primes, the odd primes, the squares, the triangular numbers, and the Fibonacci and Lucas numbers (C11–C13, C30, C31); for the primes and the triangular numbers this is transferred from the literature on additive uniqueness (C13). It is never trivial for a set inside a finitely generated multiplicative monoid, such as the powers of 2 (C19, C20). No finite E is rigid, but rigid sets can be arbitrarily thin (C59).
 
 **Realisation.** Every finite group is, up to isomorphism, H\_E for some finite set E of primes (C18, C36), and G\_E for some infinite E (C32). Every countable product of finite symmetric groups of prescribed sizes occurs as G\_E, with its action, on primes that the construction chooses (C40, C41). So does every such product times Sym(ℕ) (C69). A set can reach every prime and still have a nontrivial G\_E (C42).
 
@@ -97,17 +97,19 @@ Whether ρ splits, so that H\_E is a semidirect product, was checked only in two
 
 **Why the relation, not the equation.** The number-theory literature uses the functional equation alone, without φ(E) = E. The sets S\_E need not be closed under composition, so they are not groups in general. They still matter here because G\_F ⊆ S\_E whenever E ⊆ F.
 
-**The Galois connection.** The relation “φ is additive on the pair (a, b)”, that is, φ(a + b) = φ(a) + φ(b), gives a Galois connection between sets of pairs and sets of automorphisms. For a set Q of pairs of positive integers, let Add(Q) be the set of automorphisms of (ℕ⁺, ·) that are additive on every pair in Q. For a set Φ of automorphisms, let Pairs(Φ) be the set of pairs on which every φ ∈ Φ is additive. Then Φ ⊆ Add(Q) if and only if Q ⊆ Pairs(Φ). So both maps reverse inclusion, and their two composites are closure operators. Call the sets of the form Add(Q) *Galois-closed*. The following is immediate:
+**The Galois connection.** The relation “φ is additive on the pair (a, b)”, that is, φ(a + b) = φ(a) + φ(b), gives a Galois connection between sets of pairs and sets of automorphisms. For a set Q of pairs of positive integers, let Add(Q) be the set of automorphisms of (ℕ⁺, ·) that are additive on every pair in Q. For a set Φ of automorphisms, let Pairs(Φ) be the set of pairs on which every φ ∈ Φ is additive. Then Φ ⊆ Add(Q) if and only if Q ⊆ Pairs(Φ). So both maps reverse inclusion, and their two composites are closure operators. Call the sets of the form Add(Q) *Galois-closed*. The first two points are immediate, and the third repeats what was said above:
 
 - S\_E = Add(E × E), so S\_E is Galois-closed, and by Lemma 1 G\_E consists of the φ ∈ S\_E with φ(E) = E;
 - every Add(Q) is closed in Sym(P), by the argument of Lemma 2;
-- Add(Q) need not be a group, since S\_E need not be one.
+- Add(Q) need not be a group, since the sets S\_E are not groups in general.
 
 Which Galois-closed sets are groups, and how they relate to the groups G\_E, is not answered here (Section 6.1).
 
 ### 2.5 Monotonicity and transfer
 
-**Theorem (non-monotonicity; C8).** E ↦ G\_E is not order-reversing. For E = {3}, Lemma 1 forces φ(3) = 3, and the only sum, 6 = 3 + 3, adds nothing beyond Lemma 3; so G\_{3} = Sym(P ∖ {2, 3}). For E = {3, 5}, φ may fix or swap 3 and 5, and the sums 6, 8 and 10 add nothing more, since the swap fixes 8 = 3 + 5. So (3 5) lies in G\_{3,5} but not in G\_{3}, although {3} ⊆ {3, 5}. It does lie in S\_{3}, which drops the condition φ(E) = E; question Q4 (Section 7.3) is about that gap. On pinned sets, E ↦ G\_E is order-reversing.
+**Theorem (non-monotonicity; C8).** E ↦ G\_E is not order-reversing. For E = {3}, Lemma 1 forces φ(3) = 3, and the only sum, 6 = 3 + 3, adds nothing beyond Lemma 3; so G\_{3} = Sym(P ∖ {2, 3}). For E = {3, 5}, φ may fix or swap 3 and 5, and the sums 6, 8 and 10 add nothing more, since the swap fixes 8 = 3 + 5. So (3 5) lies in G\_{3,5} but not in G\_{3}, although {3} ⊆ {3, 5}. It does lie in S\_{3}, which drops the condition φ(E) = E; question Q4 (Section 7.3) is about that gap.
+
+On pinned sets, E ↦ G\_E is order-reversing.
 
 **Theorem (transfer; C9).** Call E an additive uniqueness (AU) set for a class 𝓕 of functions if the identity is the only f ∈ 𝓕 with f(a + b) = f(a) + f(b) for all a, b ∈ E. If E is AU for a class containing every φ\_σ, then G\_F is trivial for every F ⊇ E, because G\_F ⊆ S\_F ⊆ S\_E = {id}. Only two-term results transfer this way. A k-additive uniqueness result for k ≥ 3 says nothing about R\_E, which records only two-term sums.
 
@@ -117,13 +119,13 @@ A set E can realise a group Γ as the whole group G\_E or as its constrained par
 
 - *Abstract level.* Γ is isomorphic to G\_E, or to H\_E, as a group.
 - *Permutation level.* Γ is a permutation group on a countable set Ω, and an injection of Ω into P carries Γ, with its action, to G\_E, or to H\_E, which fixes every prime outside the image. The action is prescribed; the construction may choose the injection. In the *strong form* the injection is given in advance, so a given subgroup of Sym(P) is realised as it stands.
-- *Topological level.* Γ is a topological group, and it is isomorphic to G\_E as a topological group.
+- *Topological level.* Γ is a topological group, and it is isomorphic to G\_E, or to H\_E, as a topological group.
 
 The permutation level implies the topological one, if Γ carries the topology of pointwise convergence on Ω, and the topological level implies the abstract one. The theorems of Section 4 do not reach the strong form, which is the subject of Section 6.4.
 
 ## 3. Rigidity
 
-A set E is rigid exactly when it is pinned and the profiles in D separate the primes. If both hold, Lemma 5 gives G\_E = 1. If G\_E = 1, E is pinned, and Lemma 5 makes every profile class a singleton. This section gives certificates for pinning, and proves rigidity for natural families and for arbitrarily thin sets. That a typical infinite set is rigid is a conjecture, not a theorem (C24, Section 7.3).
+A set E is rigid exactly when it is pinned and the profiles in D separate the primes. If both hold, Lemma 5 gives G\_E = 1. If G\_E = 1, E is pinned, and Lemma 5 makes every profile class a singleton. This section gives certificates for pinning, and proves rigidity for natural families, some of them by transfer from the literature, and for arbitrarily thin sets. That a typical infinite set is rigid is a conjecture, not a theorem (C24, Section 7.3).
 
 ### 3.1 Certificates for pinned sets
 
@@ -149,7 +151,7 @@ For (4), every element of F is reached from F₀ in finitely many steps, so we u
 
 For (5), φ(D) = D, and p divides d exactly when σ(p) divides φ(d), so deg(σ(p)) = deg(p). Hence φ(a) has the same value as a, and φ(a) = a. ∎
 
-The pinning steps in the examples of this paper are instances. The powers of 2 and the even perfect numbers satisfy (1). The sets {1} ∪ {m\_n} of Appendix C.6 (a profinite factor) and {1} ∪ {f\_n} of Section 4.3 satisfy (3) with F₀ = {1}, since v\_2(m\_n + 1) = v\_2(f\_n + 1) = n. So do the set of the Proposition (rigid sets can be arbitrarily thin) and that of the Theorem (profinite times Sym(ℕ)) (Section 4.4). The Fibonacci and Lucas numbers satisfy (4), through their recurrences. The instances of (3) and (4) use 1 ∈ E. No condition here is claimed to be necessary: {45, 147} is pinned but fails (2), since both elements are odd with exponents 1 and 2.
+The pinning steps in the following examples are instances. The powers of 2 and the even perfect numbers satisfy (1). The sets {1} ∪ {m\_n} of Appendix C.6 (a profinite factor) and {1} ∪ {f\_n} of the same section (the Theorem of Section 4.3) satisfy (3) with F₀ = {1}, since v\_2(m\_n + 1) = v\_2(f\_n + 1) = n. So do the set of the Proposition (rigid sets can be arbitrarily thin) and that of the Theorem (profinite times Sym(ℕ)) (Section 4.4). The Fibonacci and Lucas numbers satisfy (4), through their recurrences. The instances of (3) and (4) use 1 ∈ E. No condition here is claimed to be necessary: {45, 147} is pinned but fails (2), since both elements are odd with exponents 1 and 2.
 
 These conditions can be iterated: whatever is known to be fixed helps to fix more. The next Proposition does this for finite nonempty E, with D, F₀ and deg(p) as above. It has three versions, called S6, S7 and S8. These are names of conditions, not symmetric groups. The definitions come first. The word *marked* has the meaning given here only in this Proposition, its proof and the remarks on it, and in the Proposition (the conditions make refinement separate E) of Section 5.3 and its proof.
 
@@ -185,7 +187,7 @@ S6 contains the conditions (1)–(5) of the Proposition before it: a finite none
 
 S6, S7 and S8 are not claimed to be necessary for E to be pinned. S7 and S8, and R3 as a separate rule, were added after fitting, that is, after the conditions had been tried on a computed sample of sets. The proof does not depend on how the conditions were found. Nothing is claimed here for infinite E.
 
-**Computation (what each condition captures; C49).** The counts are for the fitting set: the 2- and 3-element subsets of \[1, 60\] and of the odd primes below 100, of which 35,020 are pinned (Appendix B). The sets named in the last column are those of this paper whose pinning step uses the condition.
+**Computation (what each condition captures; C49).** The counts are for the fitting set: the 2- and 3-element subsets of \[1, 60\] and of the odd primes below 100, of which 35,020 are pinned (Appendix B). The sets named in the last column are not part of the computation: they are those of this paper for which a proof uses the condition.
 
 | Condition | What it uses | What it captures |
 | --- | --- | --- |
@@ -193,14 +195,14 @@ S6, S7 and S8 are not claimed to be necessary for E to be pinned. S7 and S8, and
 | S2 | adds the odd exponents of a | 25,496 sets |
 | S3 | v\_2(a), and v\_2(a + b) for b ∈ F₀ | 13,722 sets; the constructions of C14, C40, C59 and C69 |
 | S4 | sums and differences inside E, starting from F₀ | 60 sets; the Fibonacci and Lucas numbers |
-| S5 | v\_2(a), and each odd exponent of a with deg(p) | 28,678 sets; random k-element sets for fixed k (C67) |
+| S5 | v\_2(a), and each odd exponent of a with deg(p) | 28,678 sets; random k-element sets for fixed k, with probability tending to 1 (C67) |
 | S6 | iterates S1–S5, and also fixes primes | 33,104 sets |
 | S7 | adds the sums of a with every element of E | 34,561 sets |
 | S8 | adds deg(p) and membership in E for the sums | 34,988 sets |
 
-**Example (S6 fails, S7 succeeds).** Let E = {3, 5, 11}. F₀ is empty, and each of 3, 5 and 11 is an odd prime that divides two elements of D. So at the start all three have the same key K₆, no rule permits anything, and S6 fails. The keys of S7 also record the sums with every element of E. These are 6, 8, 14 for 3; 8, 10, 16 for 5; and 14, 16, 22 for 11. Their values of v\_2 are 1, 3, 1, then 3, 1, 4, then 1, 4, 1. So the three keys K₇ are different, one step with R1 marks all of E, and E passes S7.
+**Example (S6 fails, S7 succeeds; a set of C49, worked by hand).** Let E = {3, 5, 11}. F₀ is empty, and each of 3, 5 and 11 is an odd prime that divides two elements of D. So at the start all three have the same key K₆, no rule permits anything, and S6 fails. The keys of S7 also record the sums with every element of E. These are 6, 8, 14 for 3; 8, 10, 16 for 5; and 14, 16, 22 for 11. Their values of v\_2 are 1, 3, 1, then 3, 1, 4, then 1, 4, 1. So the three keys K₇ are different, one step with R1 marks all of E, and E passes S7.
 
-**Example (S7 fails, S8 succeeds).** Let E = {2, 3, 5}, so F₀ = {2}. The sums with the marked element 2 are 5 for 3 and 7 for 5, both odd primes. The sums with every element of E are 5, 6, 8 for 3 and 7, 8, 10 for 5, and as multisets they give the same data h\_M. Both 3 and 5 divide two elements of D. So 3 and 5 have the same key K₇, R2 and R3 permit nothing, and S7 fails. The keys of S8 also record whether a sum lies in E: 3 + 2 = 5 does, and 5 + 2 = 7 does not. So the keys K₈ are different, one step marks 3 and 5, and E passes S8.
+**Example (S7 fails, S8 succeeds; a set of C49, worked by hand).** Let E = {2, 3, 5}, so F₀ = {2}. The sums with the marked element 2 are 5 for 3 and 7 for 5, both odd primes. The sums with every element of E are 5, 6, 8 for 3 and 7, 8, 10 for 5, and as multisets they give the same data h\_M. Both 3 and 5 divide two elements of D. So 3 and 5 have the same key K₇, R2 and R3 permit nothing, and S7 fails. The keys of S8 also record whether a sum lies in E: 3 + 2 = 5 does, and 5 + 2 = 7 does not. So the keys K₈ are different, one step marks 3 and 5, and E passes S8.
 
 ### 3.2 Natural families
 
@@ -232,11 +234,11 @@ Not every natural set is rigid. A set inside a finitely generated multiplicative
 
 *Proof.* If E = ∅, G\_E = Sym(P). Otherwise, if only finitely many primes divide elements of E, E lies in the monoid they generate, and the bases theorem with Lemma 4 gives G\_E ⊇ Sym(ℕ). ∎
 
-**Computation (free shares; C21).** A computer check matched the predicted free primes exactly, for every prime below 3000 and eight base sets. Below 10⁶, the share of primes left free is 0.292 for powers of 2, close to the density 7/24 (via Hasse 1966, cited through Moree's survey and Pappalardi 2015), and about 1/3 for powers of 3, 5, 6 or 10. For the bases {2, 3}, {2, 3, 5} and {2, 3, 5, 7} it is 0.130, 0.063 and 0.031. For prime bases these shares match the densities given by Pappalardi's (2015) formula: 7/24 for powers of 2, 1/3 for powers of 3 or 5, and 29/224 ≈ 0.129, 121/1920 ≈ 0.063 and 497/15872 ≈ 0.031 for the three base sets.
+**Computation (free primes, C19; free shares, C21).** A computer check matched the predicted free primes exactly, for every prime below 3000 and eight base sets. Below 10⁶, the share of primes left free is 0.292 for powers of 2, close to the density 7/24 (via Hasse 1966, cited through Moree's survey and Pappalardi 2015), and about 1/3 for powers of 3, 5, 6 or 10. For the bases {2, 3}, {2, 3, 5} and {2, 3, 5, 7} it is 0.130, 0.063 and 0.031. For prime bases these shares match the densities given by Pappalardi's (2015) formula: 7/24 for powers of 2, 1/3 for powers of 3 or 5, and 29/224 ≈ 0.129, 121/1920 ≈ 0.063 and 497/15872 ≈ 0.031 for the three base sets.
 
-**Prior work.** The divisibility step is classical in spirit (C26). A prime p not dividing ab divides some a^k + b^k exactly when a/b has even order mod p, and Moree and Sury (2007) compute densities of such primes. Pappalardi (2015) computes, for any finitely generated group of rationals, the density of primes at which the reduction's order is divisible by a given m; m = 2 gives the complement of the free share here. The qualitative part, that infinitely many primes divide no element of D, is also a special case of a known local-global principle: if −1 lay in the reduction of ⟨b₁, …, b\_k⟩ modulo almost every prime, it would lie in ⟨b₁, …, b\_k⟩ itself (Schinzel's theorem on detecting linear dependence in the multiplicative group; see Perucca 2010, Theorem 9 in the arXiv numbering). What appears new is the consequence for G\_E.
+**Prior work.** The divisibility step is classical in spirit (C26). A prime p not dividing ab divides some a^k + b^k exactly when a/b has even order mod p, and Moree and Sury (2007) compute densities of such primes. Pappalardi (2015) computes, for any finitely generated group of rationals, the density of primes at which the reduction's order is divisible by a given m; m = 2 gives the complement of the free share here. The qualitative part, that infinitely many primes divide no element of D, is also a special case of a known local-global principle: if −1 lay in the reduction of ⟨b₁, …, b\_k⟩ modulo almost every prime, it would lie in ⟨b₁, …, b\_k⟩ itself (Schinzel's theorem on detecting linear dependence in the multiplicative group; see Perucca 2010, Theorem 9 in the arXiv numbering). What appears new is the consequence for G\_E (C28; the limits of the search are in Section 7.1).
 
-**Theorem (powers of 2; C10).** Let E be the set of powers of 2, with or without 1, and let Q′ be the set of odd primes p for which ord\_p(2) is odd. Then G\_E = Sym(Q′), and Q′ is infinite.
+**Theorem (powers of 2; via Dirichlet's theorem; C10).** Let E be the set of powers of 2, with or without 1, and let Q′ be the set of odd primes p for which ord\_p(2) is odd. Then G\_E = Sym(Q′), and Q′ is infinite.
 
 *Proof.* Whether or not 1 ∈ E, the odd parts of D are the same. φ fixes 2, hence every 2^k, so E is pinned and Lemma 5 applies; φ must fix every 2^c + 1. An odd prime p divides some 2^c + 1 exactly when ord\_p(2) is even: if 2^c ≡ −1 then the order is even, and if ord\_p(2) = 2c then 2^c ≡ −1. So the free primes are exactly Q′, and reach is P ∖ Q′, of density 17/24 among the primes, the complement of the 7/24 above (this density via Hasse 1966, through Moree's survey and Pappalardi 2015; C70). Q′ is infinite: for p ≡ 7 mod 8, 2 is a quadratic residue, so ord\_p(2) divides the odd number (p − 1)/2, and Dirichlet gives infinitely many such p. If ord\_p(2) = 2c, then v\_p(2^m + 1) > 0 exactly when m is an odd multiple of c, so the profile of p determines c.
 
@@ -274,7 +276,7 @@ For random sets, what is proved concerns finite sets, and pinning rather than ri
 
 ## 4. Realisation
 
-Designed sets behave differently from the families of Section 3. They realise every finite group, every countable product of finite symmetric groups, and every such product times Sym(ℕ). The theorems on finite groups are not elementary: they use deep results on primes and build on known constructions. The theorems on products are elementary. The levels are defined in Section 2.6. Explicit sets for small groups are in Appendix A.4.
+Designed sets behave differently from the families of Section 3. Up to isomorphism, they realise every finite group, every countable product of finite symmetric groups, and every such product times Sym(ℕ). The theorems on finite groups are not elementary: they use deep results on primes and build on known constructions. The theorems on products are elementary. The levels are defined in Section 2.6. Explicit sets for small groups are in Appendix A.4.
 
 ### 4.1 Every finite group as H\_E
 
@@ -309,7 +311,7 @@ The proof uses three results as black boxes.
 *Idea, in two stages.* E = {e\_1, …, e\_m} ∪ {f\_1, f\_2, …}.
 
 - *Stage 1, a finite encoding of the group.* The e\_i are primes that Γ permutes, one for each vertex of X, and e\_i + e\_j = 2q\_ij with q\_ij prime. The element f\_1 records the graph: q\_ij divides f\_1 exactly when ij is an edge.
-- *Stage 2, an infinite completion.* The f\_n are composite and fixed, and they reach every prime. Pairs of them separate the primes that Γ does not move, and this removes the extra symmetry. Each mixed sum is f\_n + e\_i = d·r\_(n,i), with d fixed and r\_(n,i) a new prime, so φ can permute the r\_(n,i) along with the e\_i. Asking for m such primes in a fixed pattern, infinitely often, is a demand of the kind made in Dickson's conjecture. Maynard's theorem meets it, but does not let us choose the pattern.
+- *Stage 2, an infinite completion.* The f\_n are composite and fixed, and they reach every prime. Pairs of them separate the primes that neither move with Γ nor divide d (the d of the next sentence), and this removes the extra symmetry. Each mixed sum is f\_n + e\_i = d·r\_(n,i), with d fixed and r\_(n,i) a new prime, so φ can permute the r\_(n,i) along with the e\_i. Asking for m such primes in a fixed pattern, infinitely often, is a demand of the kind made in Dickson's conjecture. Maynard's theorem meets it, but does not let us choose the pattern.
 
 Nothing is claimed about the group of the first stage alone. The proof is in Appendix C.5.
 
@@ -329,7 +331,7 @@ The proof is in Appendix C.6. It uses only the Chinese remainder theorem and the
 
 K = 0 gives trivial G\_E, which the Fibonacci numbers and the odd primes already give (Section 3.2). Every finite group is a whole G\_E (Theorem, every finite group is a whole G\_E), so the corollary adds no new abstract groups. What it adds is an elementary proof, without Maynard or Green–Tao, and explicit support: G\_E moves only the c\_1 + … + c\_K primes of C\_1, …, C\_K. The C\_k are chosen by the construction; whether prescribed classes occur is open (Section 6.4).
 
-**Proposition (covering does not force triviality; C42).** Let E be the set of the Theorem (G\_E can be infinite and profinite), built with c\_k ≥ 2 for some k. Then E is pinned and covering: every prime divides some element of D. Yet G\_E = ∏\_k Sym(C\_k) is nontrivial.
+**Proposition (covering does not force triviality; C42).** Let E be the set constructed in the proof of the Theorem (G\_E can be infinite and profinite) in Appendix C.6, with c\_k ≥ 2 for some k. Then E is pinned and covering: every prime divides some element of D. Yet G\_E = ∏\_k Sym(C\_k) is nontrivial.
 
 The proof is in Appendix C.6.
 
@@ -341,7 +343,7 @@ The proof is in Appendix C.7. It varies the construction of Section 4.3, and it 
 
 ## 5. Colour refinement
 
-For finite E, colour refinement (1-WL) partitions the primes in reach without a search. This section asks what that partition says about G\_E. Sections 2 to 4 do not use refinement. The procedure runs on a structure with ternary addition triples, not on a plain graph, so results about 1-WL on graphs do not carry over without a check.
+For finite E, colour refinement (1-WL) partitions the primes in reach without a search. This section asks what that partition says about G\_E. Sections 2 to 4 do not use refinement, except that Section 3.5 quotes the results of Section 5.4. The procedure runs on a structure with ternary addition triples, not on a plain graph, so results about 1-WL on graphs do not carry over without a check.
 
 ### 5.1 Definition
 
@@ -409,7 +411,7 @@ So the probability that E is pinned and separated tends to 1 as N → ∞ when k
 
 The proof is in Appendix C.11. It uses only the number of odd primes dividing each element. It ignores v\_2, the exponents and the numbers deg(p), so the bound is weak.
 
-**Remark (an explicit constant; via Durkan 2026, a preprint).** The proof uses two constants C₁ and C₂ from a bound of Hardy and Ramanujan. Durkan (2026, Theorem 1.2) gives C₁ = 1.95 and C₂ = 4.096. With these, condition (5) fails with probability at most
+**Remark (an explicit constant for C67; via Durkan 2026, a preprint).** The proof uses two constants C₁ and C₂ from a bound of Hardy and Ramanujan. Durkan (2026, Theorem 1.2) gives C₁ = 1.95 and C₂ = 4.096. With these, condition (5) fails with probability at most
 
 ```latex
 k(k-1)\,\frac{C_0}{\sqrt{\log\log N + 4.096}}, \qquad C_0 = \frac{1.95\, e^{4.096}}{\sqrt{\pi}} \approx 66.12
@@ -467,7 +469,7 @@ Under C50, pinning would be decided by one refinement run on a structure of size
 
 *Proof.* If v₁v₂v₃v₄ is a 4-cycle, then {v₁v₂, v₂v₃} and {v₃v₄, v₄v₁} are two different pairs of adjacent edges, and for both the prime q is the odd part of p\_(v₁) + p\_(v₃). So the primes q are not distinct. ∎
 
-**Computation (a triangle and a 4-cycle; C61).** For a triangle and a 4-cycle, three labellings that are uniform except for these forced coincidences were computed. In each, refinement separates the two components and its classes are the orbits.
+**Computation (a triangle and a 4-cycle; C61).** For a triangle and a 4-cycle, three labellings that are uniform except for these forced coincidences were found by a seeded search over vertex primes below 500, stopped at three. In each, refinement separates the two components and its classes are the orbits.
 
 **Conjecture (uniform labellings; C63).** Every finite d-regular graph, d ≥ 2, without 4-cycles has a uniform labelling.
 
@@ -477,7 +479,7 @@ C63 rests on a heuristic for prime patterns, not a theorem. It asks for one prim
 
 **Hypothesis H.** Schinzel’s Hypothesis H (Schinzel and Sierpiński 1958, p. 188, with the correction of 1959, which adds the missing word “irreducible”) is an open conjecture. It says the following. Let f₁, …, f\_k be irreducible polynomials in t with integer coefficients and positive leading coefficients, and suppose that no prime divides the product f₁(t) · … · f\_k(t) for every integer t. Then for infinitely many positive integers t, all the f\_i(t) are prime.
 
-**Theorem (a pinned counterexample; assuming Hypothesis H, with a computed certificate; C66).** Assume H. Then there is a pinned finite E whose elements all have one stable colour. So C50 is false, and C46 fails for this pinned E too.
+**Theorem (a pinned counterexample; assuming Hypothesis H, with a computed certificate; C66).** Assume H. Then there is a pinned set E with 21 elements, all of one stable colour. So C50 is false, and C46 fails for this pinned E too.
 
 The proof is in Appendix C.14. This does not refute C50 unconditionally, and no labelling is exhibited.
 
@@ -512,13 +514,13 @@ The following is proved for every E.
 | Abstract, as G\_E with E infinite | every finite group | C32 (Section 4.2) |
 | Permutation and topological, as G\_E | every countable product of finite symmetric groups, on disjoint sets of prescribed sizes | C40, C41 (Section 4.3) |
 | Permutation and topological, as G\_E | every such product times Sym(ℕ) | C69 (Section 4.4) |
-| Permutation, strong form | none of these | open |
+| Permutation, strong form | no family of groups | open |
 
-In the third and fourth rows the construction chooses the primes. In particular (Z/2)^ℕ occurs, on pairs of primes that the construction chooses.
+In the third and fourth rows the construction chooses the primes. In particular (Z/2)^ℕ occurs, on pairs of primes that the construction chooses. A few single subgroups are known to occur as they stand: the trivial group (C11, for example), Sym(primes > 2N) (C6) and Sym(Q′) (C10).
 
 ### 6.4 Prescribed partitions
 
-The first concrete case of the strong form is a product of symmetric groups. Prescribe a partition of P ∖ {2}. Is there a set E for which G\_E is the product of the groups Sym(C) over its classes C? The theorems of Section 4.3 and Section 4.4 prescribe the sizes of the classes, not the classes.
+The first concrete case of the strong form is a product of symmetric groups. Prescribe a partition of P ∖ {2}. Is there a set E for which G\_E is the product of the groups Sym(C) over its classes C? The theorems of Section 4.3 and Section 4.4 prescribe the sizes of finite classes, with at most one infinite class besides, but not the classes. The answer is yes for the partition into singletons, since rigid sets exist (Section 3), and for the one whose only class with more than one element is Q′ (C10).
 
 *Proved constraints.* We know only those of Section 6.2. No partition of P ∖ {2} is shown here to be impossible.
 
@@ -526,17 +528,16 @@ The first concrete case of the strong form is a product of symmetric groups. Pre
 
 ### 6.5 Extensions
 
-For sets that are not pinned, the question is about extensions. Which extensions of a product ∏ Sym(C) by a permutation group on E occur as H\_E? The cases in this paper are these.
+If E is pinned, H\_E = ∏ Sym(C). For sets that are not pinned, the question is about extensions. Which extensions of a product ∏ Sym(C) by a permutation group on E occur as H\_E? Two kinds occur in this paper.
 
-- *Trivial quotient.* If E is pinned, H\_E = ∏ Sym(C).
-- *Trivial kernel.* In the constructions behind C18, C36 and C32, a symmetry is determined by how it permutes E.
-- *Both nontrivial.* For {21, 55}, the kernel Sym{3, 7} × Sym{5, 11} is extended by the swap of 21 and 55, giving the dihedral group of order 8. For {17, 29, 48}, the kernel Sym{5, 13} × Sym{7, 11} is extended by the swap of 17 and 29 (C16 and C43, computation; Appendix A.2).
+- *Trivial kernel.* In the constructions behind C18, C36 and C32, a symmetry is determined by how it permutes E, and so for {5, 6, 7} (C43).
+- *Both nontrivial.* For {21, 55}, the kernel Sym{3, 7} × Sym{5, 11} is extended by the swap of 21 and 55, giving the dihedral group of order 8. For {17, 29, 48}, the kernel Sym{5, 13} × Sym{7, 11} is extended by the swap of 17 and 29 (C16 and C43, computation; Appendix A.2). The sets {33, 35} (Section 2.3) and the Z/6 set of Appendix A.4 are two more.
 
-Whether the extension splits was checked only in two examples (Section 2.3).
+Whether the extension splits was checked only for {33, 35} and the Z/6 set (Section 2.3).
 
 ### 6.6 A direction: rings of integers
 
-*This is a direction, not a result.* The definition of G\_E can be tried in a ring of integers O\_K. Take the nonzero elements under multiplication, with the addition triples on a set E, and a convention for sums equal to 0. Units then add symmetry, and where elements do not factor uniquely, prime ideals take the place of primes. With full addition the group is the automorphism group of the ring O\_K, which is Gal(K/Q) when K/Q is Galois. None of the results above is claimed in this setting.
+*This is a direction, not a result.* The definition of G\_E can be tried in a ring of integers O\_K. Take the nonzero elements under multiplication, with the addition triples on a set E, and a convention for sums equal to 0. Units then add symmetry, and where elements do not factor uniquely, prime ideals would have to take the place of primes. It is a standard fact, not used here, that the automorphisms of the ring O\_K, the case of full addition, form Gal(K/Q) when K/Q is Galois. None of the results above is claimed in this setting.
 
 ## 7. Related work, logic and open questions
 
@@ -557,7 +558,7 @@ There are many further variants: shifted equations f(p + q + n₀), k-fold sums,
 
 Three differences make G\_E a new object rather than a repackaging. The AU literature allows any multiplicative function, not only bijective, completely multiplicative ones. It drops the condition φ(E) = E, so its solution sets are not groups. And it asks only whether the identity is unique. The Theorem (transfer) is the bridge: every AU result gives a trivial G\_E, but not conversely (odd primes, Fibonacci numbers).
 
-This rests on a focused search, not an exhaustive one: zbMATH was searched and no prior study of G\_E was found, and MathSciNet was not searched (C28). The search did not cover the statements on colour refinement. Frucht-type theorems for general semigroups and semirings are classical (Goralčík–Koubek 1985; Sichler–Trnková 1992); the theorems of Section 4 realise each finite group inside Sym(P) by a partial addition table. In the language of distinguishing group actions, E is rigid if only the identity of Sym(P) preserves R\_E. The literature on distinguishing numbers and base sizes of permutation groups was not searched, and no result from it is used.
+This rests on a focused search, not an exhaustive one: zbMATH was searched and no prior study of G\_E was found, and MathSciNet was not searched (C28). The same search did not turn up the reading of the bases theorem as a statement about G\_E (Section 3.3), whose arithmetic is known, or the results of Section 2, which are mostly elementary. It did not cover the statements on colour refinement. Frucht-type theorems for general semigroups and semirings are classical (Goralčík–Koubek 1985; Sichler–Trnková 1992); the theorems of Section 4 realise each finite group inside Sym(P) by a partial addition table. In the language of distinguishing group actions, E is rigid if only the identity of Sym(P) preserves R\_E. The literature on distinguishing numbers and base sizes of permutation groups was not searched, and no result from it is used.
 
 **Random structures.** For graphs, it is classical that a simple invariant separates the points of a typical finite structure. Babai, Erdős and Selkow (1980, Theorem 1.2) label almost all graphs canonically, using only the degrees and the adjacencies to a few vertices of highest degree. The two Theorems on random finite sets are analogues, not consequences: there the edges are random, while here only E is random and its structure is fixed by arithmetic. The closer analogue is the one at the dense end, for (log N)^c ≤ k ≤ N − (log N)^c with a fixed c > 7. It too starts from a count, the number of elements of E that a prime divides, which singles out a few vertices, here the small primes. The other elements are then told apart by how they are related to these.
 
@@ -606,13 +607,15 @@ Heuristic: each prime r should divide infinitely many sums a + b, roughly a frac
 
 **Evidence (for C24).** From 30 random sets per rate, truncated at N = 10² to 10⁶: the share of the 25 primes below 100 that get pinned stays at 0.07 for p\_n = 1/n², where E is finite. For p\_n = 1/n it climbs 0.35, 0.54, 0.65, 0.75, 0.80, and for p\_n = n^(−0.75) it reaches 1.00 by N = 10⁵. Appendix B splits the same measure, on a second sample, into reach, separation and pinning (C55, evidence; the exact values are C75).
 
-**Q1. Triviality criterion.** Call E covering if every prime divides some element of D. By Lemma 4, a trivial G\_E leaves at most one prime uncovered. Covering does not force G\_E to be trivial, even for pinned E (Proposition, covering does not force triviality, in Section 4.3). For pinned E, triviality means that profiles separate every pair of primes; covering only gives each prime a nonzero profile. For which natural families does covering imply separation? Every set inside a finitely generated monoid fails covering (Section 3.3). The Fibonacci and Lucas numbers satisfy it (Section 3.2). For other Lucas sequences, lifting the exponent suggests covering is the whole story.
+**Q1. Triviality criterion.** Call E covering if every prime divides some element of D. By Lemma 4, a trivial G\_E leaves at most one prime uncovered. Covering does not force G\_E to be trivial, even for pinned E (Proposition, covering does not force triviality, in Section 4.3). For pinned E, triviality means that profiles separate every pair of primes; covering only gives each prime a nonzero profile. For which natural families does covering imply separation? Every set inside a finitely generated monoid fails covering (Section 3.3). The Fibonacci and Lucas numbers satisfy it (Appendix C.3). For other Lucas sequences, lifting the exponent suggests covering is the whole story.
 
 **Q4. Group versus equation.** Always G\_E ⊆ S\_E ∩ Aut, and the two can differ: for E = {3}, the right side is the stabilizer of 2, while G\_E also fixes 3. Is there an E with G\_E trivial but S\_E ∩ Aut nontrivial?
 
 ## Appendix A: Examples
 
 ### A.1 Table
+
+The table collects results stated elsewhere; each has the status given at the place it names, or in Section 3.2.
 
 | E | G\_E | Reason |
 | --- | --- | --- |
@@ -648,7 +651,7 @@ Some more examples, computed exactly and checked by brute force (claim C43, comp
 
 ### A.3 Chiral sets and cyclic groups
 
-*Computation, exact for the finite sets named (claim C17). Level: abstract, for H\_E.*
+*Computation, exact for the finite sets named (claim C17, for the three sets E written out below; the other triples and the test runs mentioned have no claim of their own). Level: abstract, for H\_E.*
 
 Odd order does occur. Read rᵢrⱼ² as an arrow from rᵢ to rⱼ. Then E = {147, 847, 99} = {3·7², 7·11², 11·3²} is a directed triangle on 3, 7 and 11, whose only symmetries are its rotations. A swap such as 3 ↔ 7 sends 147 to 3²·7 = 63, which is not in E.
 
@@ -712,7 +715,7 @@ E is pinned. Every φ ∈ G\_E fixes 2 (Lemma 3), so it preserves 2-adic valuati
 
 Everything here concerns finite sets or truncations. The results are exact for the sets named, and they prove nothing about other sets. Some are sanity checks for proofs, but not part of them. Of the pinned sets counted below as separated by refinement, only 57 test Conjecture C50, and weakly: the pinned sets that fail S8, 32 in the fitting set and 25 in the seeded sample of claim C44 (claim C77). They have at most 5 elements, none above 193, and none was built to defeat refinement. None is held out either: C50 was read off the fitting set, and the seeded sample had been run before C50 was stated. The others satisfy S6 or S8, which proves the separation (claim C56). Claim C55 is evidence only, about infinite random sets; the exact values quoted with it are claim C75, computation. S1–S8 are the conditions of Section 3.1.
 
-**Computation (small sets; C43, C44, C77).** A search over every 2- and 3-element subset of \[1, 60\] and of the odd primes below 100, plus a seeded sample of 4- and 5-element sets (2,920 sets that are not pinned in all), confirmed the Proposition (sets that are not pinned) in every case, and found a product of symmetric groups only for 354 sets, all with |E| ≤ 3. In every set of the search the refinement classes were the orbits. The seeded sample has 30,639 pinned sets with 4 or 5 elements. Refinement separates all of them, and S8 certifies all but 25, for example {10, 13, 34, 37} (claim C77). The examples of claim C43 are in Appendix A.2.
+**Computation (small sets; C43, C44, C77).** A search over every 2- and 3-element subset of \[1, 60\] and of the odd primes below 100, plus a seeded sample of 4- and 5-element sets (2,920 sets that are not pinned in all), confirmed the Proposition (sets that are not pinned) in every case, and found a product of symmetric groups only for 354 sets, all with |E| ≤ 3. In every set of the search the refinement classes were the orbits. The seeded sample has 30,639 pinned sets with 4 or 5 elements. Refinement separates all of them, and S8 certifies all but 25, for example {10, 13, 34, 37} (claim C77). Examples from claim C43 are in Appendix A.2.
 
 **Computation (fitting set; C49).** The exhaustive part of that search has 37,610 sets, of which 35,020 are pinned. S6 certifies 33,104 of the pinned sets, S7 34,561 and S8 34,988, and no set that is not pinned is certified. So 32 pinned sets fail S8, for example {2, 37, 53}. Refinement separates all 35,020. S7 and S8 were added after this sample had been tried (recorded under claim C57, not part of the computation).
 
@@ -726,7 +729,7 @@ For the rate 1/n, the mean share of the 25 primes below 100 that are fixed is 0.
 
 These values are exact for the truncations (claim C75). What they suggest about Conjecture C24 is evidence only (claim C55): pinning is not monotone in N (Section 2.5), so they settle nothing about the infinite random set. That the set was held out, that is, not used until the conditions were fixed, is recorded under claim C75 and is not part of the computation.
 
-**When H\_E is a product of symmetric groups.** For finite E, H\_E is the product of the groups Sym(O) over its orbits O on P(E) exactly when |ρ(H\_E)| · ∏ |C|! equals ∏ |O|!, where C runs over the profile classes in P(E). This is part (2) of the Proposition (sets that are not pinned; C45), because H\_E always lies in that product.
+**Corollary (when H\_E is a product of symmetric groups; C45).** For finite E, H\_E is the product of the groups Sym(O) over its orbits O on P(E) exactly when |ρ(H\_E)| · ∏ |C|! equals ∏ |O|!, where C runs over the profile classes in P(E). This is part (2) of the Proposition (sets that are not pinned; C45), because H\_E always lies in that product.
 
 **Conjecture (a product criterion; C47), refuted by C78.** Let E be finite and not pinned. Then H\_E is the product of the groups Sym(O) exactly when three things hold: H\_E acts on E as a Young subgroup of Sym(E); each element of E that H\_E moves has exactly one prime factor that H\_E moves; and each moved prime that divides no element of E lies in a profile class that is an orbit.
 
@@ -904,7 +907,7 @@ So G\_E ≅ Aut(X) ≅ Γ. ∎
 
 We begin with a simpler construction, which gives less than the Theorem (G\_E can be infinite and profinite; C40) of Section 4.3.
 
-**Theorem (a profinite factor; C14).** *Level: abstract, for a direct factor of G\_E.* There is an infinite set E for which (Z/2)^ℕ is a direct factor of G\_E.
+**Theorem (a profinite factor; via Dirichlet's theorem; C14).** *Level: abstract, for a direct factor of G\_E.* There is an infinite set E for which (Z/2)^ℕ is a direct factor of G\_E.
 
 *Proof.* Choose distinct odd primes p\_n, q\_n inductively, by Dirichlet's theorem and the Chinese remainder theorem:
 
@@ -1093,7 +1096,7 @@ Let E = {a, b} with a ≠ b, and suppose that a and b have the same stable colou
 - for a ∈ E, the *summand list*: the multiset that contains the pair (colour of b, colour of a + b) once for each b ∈ E with b ≠ a, and the pair (colour of a, colour of 2a) twice, because the triple (a, a, 2a) is listed twice for a;
 - for d ∈ D, the *sum list*: the multiset of unordered pairs {colour of a, colour of b} over the unordered pairs {a, b} from E, a = b allowed, with a + b = d.
 
-**Lemma (doubles).** Let E be finite and nonempty. If a, a′ ∈ E have the same colour, then 2a and 2a′ have the same colour. In particular, 2a ∈ E if and only if 2a′ ∈ E.
+**Lemma (doubles; for C56).** Let E be finite and nonempty. If a, a′ ∈ E have the same colour, then 2a and 2a′ have the same colour. In particular, 2a ∈ E if and only if 2a′ ∈ E.
 
 *Proof.* Let Y be the class of a, and Y′ the class of 2a. Then Y ⊆ E and Y′ ⊆ D. For a finite nonempty set V of positive integers, let J(V) be its geometric mean, so that J(V)^(|V|) is the product of the elements of V.
 
@@ -1110,13 +1113,13 @@ For positive numbers, (b + b′)² ≥ 4 · b · b′, with equality only if b =
 
 *Step 4: conclusion.* The summand list of a contains the pair (colour of a, colour of 2a). So the summand list of a′ contains it too, and there is a b ∈ Y with a′ + b ∈ Y′. Since a′ ∈ Y, the pair {a′, b} lies in W, so b = a′ by Step 3, and 2a′ ∈ Y′. The last sentence of the Lemma holds because a class lies inside E or outside it. ∎
 
-**Corollary.** If a, a′ ∈ E have the same colour, then the multiset of pairs (colour of b, colour of a + b) over all b ∈ E equals the multiset of pairs (colour of b, colour of a′ + b) over all b ∈ E. Here b = a on the left and b = a′ on the right are counted once.
+**Corollary (sums; for C56).** If a, a′ ∈ E have the same colour, then the multiset of pairs (colour of b, colour of a + b) over all b ∈ E equals the multiset of pairs (colour of b, colour of a′ + b) over all b ∈ E. Here b = a on the left and b = a′ on the right are counted once.
 
 *Proof.* These multisets are the summand lists of a and a′ with one copy of (colour of a, colour of 2a) and one copy of (colour of a′, colour of 2a′) removed. The two lists are equal by stability, and the two removed pairs are equal by the Lemma (doubles). ∎
 
 **Proof of the Proposition (the conditions make refinement separate E).** The statement is in Section 5.3.
 
-*Proof.* States, data, keys, rules and runs are those defined before the Proposition (iterated conditions for pinned E). A set that satisfies one of (1)–(5) passes S6, as shown after the proof of that Proposition. So it is enough to treat S6, S7 and S8. Fix one of these versions. We show by induction on the number of steps that in every state (M, F) of every run, every prime in M and every element of F is alone in its class. This proves the Proposition: if E passes, some run ends with F = E. Every marked prime lies in P(E), so it has a colour: 2 ∈ P(E), and R2 only marks primes that divide an element of D.
+*Proof.* States, data, keys, rules and runs are those defined before the Proposition (iterated conditions for pinned E). A set that satisfies one of (1)–(5) passes S6, as shown after that Proposition in Section 3.1. So it is enough to treat S6, S7 and S8. Fix one of these versions. We show by induction on the number of steps that in every state (M, F) of every run, every prime in M and every element of F is alone in its class. This proves the Proposition: if E passes, some run ends with F = E. Every marked prime lies in P(E), so it has a colour: 2 ∈ P(E), and R2 only marks primes that divide an element of D.
 
 *Start.* The prime 2 is alone in its class by the Proposition (refinement isolates 2). If 1 ∈ E, then 1 is the only element of D with an empty prime list, so it is alone. If 2^k ∈ E with k ≥ 1, its prime list has the single entry (colour of the prime 2, k). An element d ∈ D of the same colour has the same prime list. Since the prime 2 is alone, it is the only prime dividing d, with exponent k, so d = 2^k.
 
@@ -1175,7 +1178,7 @@ This proves the Theorem (random finite sets, dense end; C68) of Section 5.4.
 
 The statement is in Section 5.4. Let N, k, E, κ and y be as there, and let r and p always denote primes. For r ≤ y let q\_r be the largest power of r that is at most y. The product of the q\_r is lcm(1, …, y) ≥ N. For q ≥ 2 and a residue j mod q, let X\_q(j) be the number of a ∈ E with a ≡ j mod q. For a prime p, let A\_p = X\_p(0) be the number of a ∈ E that p divides; this is A\_p(1) in the proof of the Proposition (refinement isolates 2). A colour is a stable colour, and \[S\] is 1 if the statement S holds and 0 otherwise. Steps 1 and 3 are about the random set E; Step 2 holds for every finite nonempty E.
 
-**Lemma (least common multiples).** For 1 ≤ m ≤ n, m·C(n, m) divides lcm(1, …, n), where C(n, m) is the binomial coefficient. Hence lcm(1, …, 2m) ≥ 4^m/3 for m ≥ 1, and y ≤ log₂(3N) + 2. If N ≥ 112, then N ≥ 2y(y + 1).
+**Lemma (least common multiples; for C68).** For 1 ≤ m ≤ n, m·C(n, m) divides lcm(1, …, n), where C(n, m) is the binomial coefficient. Hence lcm(1, …, 2m) ≥ 4^m/3 for m ≥ 1, and y ≤ log₂(3N) + 2. If N ≥ 112, then N ≥ 2y(y + 1).
 
 *Proof.* The argument is credited to Nair (1982). Let I be the integral of x^(m−1)·(1 − x)^(n−m) over \[0, 1\]. Expanding the power of 1 − x shows that I is a sum of terms ±C(n − m, i)/(m + i) with 0 ≤ i ≤ n − m. Every m + i lies in \[m, n\], so lcm(1, …, n)·I is an integer. Also I is a beta integral, equal to (m − 1)!·(n − m)!/n! = 1/(m·C(n, m)). This proves the first claim. Now let n = 2m. The number C(2m, m) is the largest of the 2m + 1 binomial coefficients that add up to 4^m, so lcm(1, …, 2m) ≥ m·4^m/(2m + 1) ≥ 4^m/3. Take the least integer m with 4^m ≥ 3N. Then lcm(1, …, 2m) ≥ N, so y ≤ 2m ≤ log₂(3N) + 2.
 
@@ -1343,7 +1346,7 @@ Equality in (6) holds at every N for the primes and the squares, where every pri
 
 At K = 14, the primes 29 and 113, from 2¹⁴ + 1 = 5·29·113, are in reach but not fixed. For the Fibonacci numbers up to 10⁵ there are four such primes.
 
-We found no source that settles which end of the bounds is the truth. The search was limited: four web searches found no result on the order of the number of primes p with ord\_p(2) ≤ x.
+We found no source that settles which end of the bounds is the truth. No literature search on the rate of reach was made beyond four web searches, which found no result on the order of the number of primes p with ord\_p(2) ≤ x.
 
 ## References
 
@@ -1378,7 +1381,7 @@ We found no source that settles which end of the bounds is the truth. The search
 - Meng, Y. (2026). [Rigidity and homeomorphism groups of arithmetic progression topologies](https://arxiv.org/abs/2611.37289). arXiv:2611.37289.
 - Moree, P. [Artin's primitive root conjecture – a survey](https://arxiv.org/abs/math/0412262). arXiv:math/0412262. (§9.2 and §9.4.3, for Hasse's densities 7/24 and 17/24.)
 - Moree, P., Sury, B. (2007). [Primes in a prescribed arithmetic progression dividing the sequence a^k + b^k](https://arxiv.org/abs/math/0703925). *Int. J. Number Theory* 5 (2009), 641–665; arXiv:math/0703925.
-- Nair, M. (1982). On Chebyshev-type inequalities for primes. *Amer. Math. Monthly* 89(2), 126–129. (Not read; the argument credited to it is given in full in Appendix C.)
+- Nair, M. (1982). On Chebyshev-type inequalities for primes. *Amer. Math. Monthly* 89(2), 126–129. (Not read; the credit is from memory. The argument is given in full in Appendix C.12.)
 - Nieuwveld, J. (2026). [On Presburger arithmetic expanded with prime numbers](https://arxiv.org/abs/2611.32977). arXiv:2611.32977 (preprint).
 - Pappalardi, F. (2015). [Divisibility of reduction in groups of rational numbers](https://www.ams.org/mcom/2015-84-291/S0025-5718-2014-02872-X/). *Math. Comp.* 84, 385–407.
 - Park, P.-S. (2016). [k-additive uniqueness of the set of squares for multiplicative functions](https://arxiv.org/abs/1612.00897). arXiv:1612.00897.
