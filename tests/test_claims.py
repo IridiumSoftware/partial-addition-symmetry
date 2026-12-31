@@ -1284,7 +1284,7 @@ def test_C44_seeded_sample_and_graph_probe():
     assert len(probe) == 32 and all(f['refinement_eq_orbits'] for f in probe)
 
 
-# --- C48-C55: when is E pinned? (drafts/2026-12-14-pinning.md) ----------------
+# --- C48-C55, C75: when is E pinned? (drafts/2026-12-14-pinning.md) ----------------
 
 def _note_example_truncations():
     import profinite
@@ -1544,7 +1544,7 @@ def test_C52_exact_answer_without_refinement():
 
 # Set A, for each rate and N: the number of the 30 truncations with H_E = 1, then the sums over
 # the 30 truncations of the number of primes < 100 that are fixed, and that are in reach
-# (divided by 25 * 30 = 750, these are the mean shares in row C55 and in Appendix B)
+# (divided by 25 * 30 = 750, these are the mean shares in row C75 and in Appendix B)
 C55_WANT = {
     ('1/n^2', 10 ** 2): (29, 65, 67), ('1/n^2', 10 ** 3): (29, 65, 67),
     ('1/n^2', 10 ** 4): (29, 65, 67), ('1/n^2', 10 ** 5): (29, 65, 67),
@@ -1556,7 +1556,7 @@ C55_WANT = {
 
 
 def _C55_check(a, Ns):
-    # the output of pinning.heldout_A for these N against the row. heldout_A itself asserts
+    # the output of pinning.heldout_A for these N against row C75. heldout_A itself asserts
     # is_pinned == refine.solve, unless solve was capped or ran out of stack (both excluded
     # here), and that the primes fixed (pinned.pinned_primes) are those alone in their profile
     # class (Lemma 5)
@@ -1617,7 +1617,7 @@ def _C55_truncations():
             for rate, sample in pinning.sample_A().items() for N in (10 ** 2, 10 ** 3, 10 ** 4, 10 ** 5)}
 
 
-def test_C55_sample():
+def test_C75_sample():
     # set A is the sample that the row and Appendix B describe: one generator, the rates in
     # order, 30 sets for each, n = 1, ..., 10^5 put in with probability p_n; and how many of
     # the 360 truncations are different sets
@@ -1636,7 +1636,7 @@ def test_C55_sample():
     assert len(set(T['1/n^2', 10 ** 2])) == 13 and T['1/n^2', 10 ** 2].count((1,)) == 11
 
 
-def test_C55_exact_answer_without_refinement():
+def test_C75_exact_answer_without_refinement():
     # Refinement separates E on every truncation, so is_pinned returned before searching, and
     # refine.solve tries images only inside the refinement classes. Here nothing uses
     # refinement (~4 s in all). Each of the 247 different truncations is pinned: S6 certifies it
