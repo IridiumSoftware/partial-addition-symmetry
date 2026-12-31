@@ -93,7 +93,7 @@ When E is pinned, ρ is trivial, and (1) with Lemma 4 gives Lemma 5: P ∖ P(E) 
 
 *Proof.* ρ is well defined, because φ(E) = E by Lemma 1 and φ is injective, and it is a homomorphism. For (1), if φ\_σ fixes E pointwise, it fixes E + E too, so it fixes D. As in Lemma 5, σ then preserves every profile, so σ and σ⁻¹ map each class into itself. Conversely, let σ be the identity off P(E) and map each class onto itself. Then φ\_σ fixes D pointwise, so it maps E onto E and is additive on E. It lies in G\_E by Lemma 1, and in H\_E because it fixes P ∖ P(E). (2) is the first isomorphism theorem, and (3) holds because each Sym(C) lies in H\_E. For (4), Lemma 4 gives G\_E = H\_E × Sym(P ∖ P(E)), whose second factor fixes D pointwise, so E is pinned exactly when ρ is trivial. If E is pinned, H\_E = ∏ Sym(C), whose orbits are the classes. If not, take φ\_σ ∈ H\_E moving some a ∈ E. By the converse half of (1), σ moves some prime p to a prime with a different profile. Here p lies in P(E), since σ is the identity off P(E). So p and σ(p) share an orbit but not a class, and by (3) the classes strictly refine the orbits. ∎
 
-Whether ρ splits, so that H\_E is a semidirect product, was checked only in two examples: {33, 35}, where (3 5)(7 11) lifts the swap of 33 and 35, and the Z/6 set of the explicit certificates (Appendix A).
+Whether ρ splits, so that H\_E is a semidirect product, was checked only in two examples: {33, 35}, where (3 5)(7 11) lifts the swap of 33 and 35, and the Z/6 set of the explicit certificates (Appendix A.4).
 
 ### Monotonicity and transfer
 
@@ -405,7 +405,7 @@ Let φ ∈ H\_E. It permutes E, so φ(q\_s) = q\_π(s) for a permutation π of S
 
 *Step 3.* By Frucht (1939), every finite group is Aut(X) for some finite graph X. ∎
 
-**A second proof, without Green and Tao.** Step 1 needs a long progression of primes, which is where Green and Tao enter. A different construction needs only primes that satisfy a system of linear equations of complexity 1, the case the circle method handles (Green and Tao 2010, §1). For |Γ| = 1 or 2 take E = {3} or {3, 5} (Explicit certificates, Appendix A); let Γ have order n ≥ 3. Fix a bijection i from Γ ∖ {1} to {1, …, n − 1}, and distinct primes ℓ\_g ≥ 5, one for each g ∈ Γ. For u ≠ v put D\_uv = ℓ\_u^i(u⁻¹v) · ℓ\_v^i(v⁻¹u). Suppose there are primes p\_g and c\_uv with
+**A second proof, without Green and Tao.** Step 1 needs a long progression of primes, which is where Green and Tao enter. A different construction needs only primes that satisfy a system of linear equations of complexity 1, the case the circle method handles (Green and Tao 2010, §1). For |Γ| = 1 or 2 take E = {3} or {3, 5} (Appendix A.4); let Γ have order n ≥ 3. Fix a bijection i from Γ ∖ {1} to {1, …, n − 1}, and distinct primes ℓ\_g ≥ 5, one for each g ∈ Γ. For u ≠ v put D\_uv = ℓ\_u^i(u⁻¹v) · ℓ\_v^i(v⁻¹u). Suppose there are primes p\_g and c\_uv with
 
 p\_u + p\_v = 2 · D\_uv · c\_uv for all u ≠ v,
 
@@ -658,7 +658,7 @@ As of 30 December 2026. The claim ledger (`claims.md` in the repository) tracks 
 
 ## Appendix A: Examples
 
-### Table
+### A.1 Table
 
 | E | G\_E | Reason |
 | --- | --- | --- |
@@ -666,7 +666,7 @@ As of 30 December 2026. The claim ledger (`claims.md` in the repository) tracks 
 | {1, …, N} | Sym(primes > 2N) | Lemma 4 |
 | Powers of 2 | Sym(Q′), Q′ = odd primes p with ord\_p(2) odd | Lemma 5 plus lifting the exponent (Part A) |
 | Fibonacci numbers | Trivial | Lemma 5 plus Lengyel's valuation formula (Part A, Natural families) |
-| Even perfect numbers (any nonempty set) | Product of Sym(C) over profile classes; contains (5 13), so ≠ 1 | Euclid–Euler, Lemmas 4 and 5 (below) |
+| Even perfect numbers (any nonempty set) | Product of Sym(C) over profile classes; contains (5 13), so ≠ 1 | Euclid–Euler, Lemmas 4 and 5 (Appendix A.5) |
 | Odd primes | Trivial | Chen–Chen Theorem 1 (Part A) |
 | Primes; triangular numbers; primes − 1 | Trivial | Transfer from Spiro; Chung–Phong; Park |
 | Squares | Trivial | Transfer: Chung (1996), Corollary: a completely multiplicative solution has f(q) = ±q for q ≡ 3 mod 4, so the only nonnegative one is the identity; also proved in Part A (Squares up to N) |
@@ -674,9 +674,11 @@ As of 30 December 2026. The claim ledger (`claims.md` in the repository) tracks 
 | {1} ∪ {f\_n} (constructed) | Exactly ∏\_k Sym(C\_k), e.g. (Z/2)^ℕ: infinite and profinite | Lemma 5 plus separation stages (Part B; proof in Appendix C) |
 | {1} ∪ {f\_n}, with free primes z\_n (constructed) | Exactly ∏\_k Sym(C\_k) × Sym(Λ), Λ = {z\_n} infinite, e.g. (Z/2)^ℕ × Sym(ℕ) | Lemma 5; the separation stages skip pairs with a free prime (Appendix C) |
 
-### Diagonal symmetry
+### A.2 Diagonal symmetry
 
-**Diagonal symmetry.** Pinned sets give products of symmetric groups, but other sets need not. Take E = {5, 6, 7}. φ must map 6 into E, so it fixes 3. Swapping 5 and 7 is allowed, but it swaps the sums 11 = 5 + 6 and 13 = 6 + 7, so 11 and 13 must swap too. The constrained part is {id, (5 7)(11 13)}: one diagonal swap, not a product of symmetric groups.
+*Computation, exact for the finite sets named (claims C15, C16 and C43). Level: abstract, for H\_E.*
+
+Pinned sets give products of symmetric groups, but other sets need not. Take E = {5, 6, 7}. φ must map 6 into E, so it fixes 3. Swapping 5 and 7 is allowed, but it swaps the sums 11 = 5 + 6 and 13 = 6 + 7, so 11 and 13 must swap too. The constrained part is {id, (5 7)(11 13)}: one diagonal swap, not a product of symmetric groups.
 
 An exact computer search over small finite sets found more of these. E = {21, 55} gives the dihedral group of order 8 on {3, 5, 7, 11}. E = {3, 7, 19} gives S₃ acting on two triples at once, {3, 7, 19} and {5, 11, 13}, through the sums 10, 22 and 26.
 
@@ -690,21 +692,25 @@ Some more examples, computed exactly and checked by brute force (claim C43, comp
 
 {9, 15, 25} has three elements, yet H\_E = Sym{3, 5}. In {17, 29, 48} the kernel of the action on E is Sym{5, 13} × Sym{7, 11}, and the swap of 17 and 29 merges these two classes into one orbit. In {3, 11, 23, 71} the full S₄ on E is coupled to the six primes that the six pairwise sums carry privately.
 
-### Chiral sets and cyclic groups
+### A.3 Chiral sets and cyclic groups
 
-**Chiral sets and cyclic groups.** Odd order does occur. Read rᵢrⱼ² as an arrow from rᵢ to rⱼ. Then E = {147, 847, 99} = {3·7², 7·11², 11·3²} is a directed triangle on 3, 7 and 11, whose only symmetries are its rotations. A swap such as 3 ↔ 7 sends 147 to 3²·7 = 63, which is not in E.
+*Computation, exact for the finite sets named (claim C17). Level: abstract, for H\_E.*
+
+Odd order does occur. Read rᵢrⱼ² as an arrow from rᵢ to rⱼ. Then E = {147, 847, 99} = {3·7², 7·11², 11·3²} is a directed triangle on 3, 7 and 11, whose only symmetries are its rotations. A swap such as 3 ↔ 7 sends 147 to 3²·7 = 63, which is not in E.
 
 The sums are 246 = 2·3·41, 994 = 2·7·71 and 946 = 2·11·43. So the rotation 3→7→11 extends by 41→71→43. Each sum has exactly one private prime, which pins it, so the constrained part is exactly Z/3. Other triples work the same way, such as (3, 7, 19) and (3, 11, 19).
 
 A directed 4-cycle gives Z/4 the same way. For 3→7→19→23→3, E = {147, 2527, 10051, 207}. Every pairwise sum has exactly one prime outside the cycle and 2, and the constrained part is exactly Z/4, checked by computer. A directed 5-cycle gives Z/5: for 3→67→271→367→71→3, E = {13467, 4920547, 36500719, 1850047, 639}.
 
-The encoding also explains the earlier examples: {21, 55} = {3·7, 5·11} is two undirected edges, whose symmetry group has order 8. It suggests a Frucht-type statement: every finite group is the constrained part of some finite E. This is proved in Part B.
+The encoding also explains the earlier examples: {21, 55} = {3·7, 5·11} is two undirected edges, whose symmetry group has order 8.
 
-The obstacle is a kernel effect. When two elements share no prime, their sum usually has several private primes, and two with equal exponents can be swapped freely. Unfiltered tests of directed 4- and 6-cycles gave Z/2 × Z/2 and S₃, not Z/4 and Z/6. The fix is a shape condition. Each sum of neighbouring arrows should be 2^e × (their shared prime) × one new prime, and each other sum 2^f × one new prime, with e and f constant around the cycle. Every 5-cycle found with this shape gave exactly Z/5. The theorem in Part B avoids the problem by taking E inside an arithmetic progression of primes.
+Longer cycles meet an obstacle, a kernel effect. When two elements share no prime, their sum usually has several private primes, and two with equal exponents can be swapped freely. Unfiltered tests of directed 4- and 6-cycles gave Z/2 × Z/2 and S₃, not Z/4 and Z/6. The fix is a shape condition. Each sum of neighbouring arrows should be 2^e × (their shared prime) × one new prime, and each other sum 2^f × one new prime, with e and f constant around the cycle. Every 5-cycle found with this shape gave exactly Z/5. The theorem in Part B avoids the problem by taking E inside an arithmetic progression of primes.
 
-### Explicit certificates
+### A.4 Explicit certificates
 
-**Explicit certificates.** For small groups a computer finds explicit sets of primes. Each H\_E below was computed exactly and checked independently (claims C16, C33–C36).
+*Computation, exact for the finite sets named (claims C16 and C33–C36). Level: abstract, for H\_E.*
+
+For small groups a computer finds explicit sets of primes. Each H\_E below was computed exactly and checked independently.
 
 | Γ | E with H\_E ≅ Γ |
 | --- | --- |
@@ -729,9 +735,9 @@ The usual solvers do not finish on this set. Since φ fixes 2, it is determined 
 
 The construction of the second proof (Part B) also gives explicit sets: {32164377478001, 136252719920129, 202848083553149} has H\_E ≅ Z/3, and sets of 22 digits give Z/4 and V₄.
 
-### Even perfect numbers
+### A.5 Even perfect numbers
 
-**Even perfect numbers.** Let E be a nonempty set of even perfect numbers. By the Euclid–Euler theorem, each element is N\_p = 2^(p−1)(2^p − 1) with 2^p − 1 prime. Then p is prime: if p = ab with 1 < a, b, then 2^a − 1 divides 2^p − 1. We show that 5 and 13 lie outside P(E). So (5 13) ∈ G\_E by Lemma 4, and G\_E ≠ 1. Nothing here concerns odd perfect numbers.
+**Theorem (even perfect numbers; via the Euclid–Euler theorem; C37).** Let E be a nonempty set of even perfect numbers. By the Euclid–Euler theorem, each element is N\_p = 2^(p−1)(2^p − 1) with 2^p − 1 prime. Then p is prime: if p = ab with 1 < a, b, then 2^a − 1 divides 2^p − 1. We show that 5 and 13 lie outside P(E). So (5 13) ∈ G\_E by Lemma 4, and G\_E ≠ 1. Nothing here concerns odd perfect numbers.
 
 *Proof.* Let q be an odd prime and m = ord\_q(2). For p ≥ 2 the exponents p − 1 and p are nonnegative, and 2^k mod q depends only on k mod m. So N\_p mod q depends only on p mod m. Every prime p either divides m or lies in a class r mod m with gcd(r, m) = 1.
 
@@ -744,15 +750,15 @@ The proof uses only that p is prime, not which primes are Mersenne exponents. It
 
 E is pinned. Every φ ∈ G\_E fixes 2 (Lemma 3), so it preserves 2-adic valuations. Distinct elements of E have distinct valuations v\_2(N\_p) = p − 1. Since φ(E) = E (Lemma 1), φ fixes each element of E. So Lemma 5 applies: G\_E is the product of Sym(C) over the profile classes, and 5 and 13 lie in the class of primes that divide no element of D.
 
-For the 52 known even perfect numbers, a computation over the primes 3 ≤ q ≤ 20000 finds 471 primes in P(E). Among these, the profile classes with more than one element are 25 pairs and one triple, {1511, 2711, 6691}. A class may also contain primes above 20000, so these are only the parts of the classes below 20000. Still, H\_E contains a subgroup isomorphic to (Z/2)^25 × S₃.
+**Computation (the 52 known even perfect numbers; C38).** For the 52 known even perfect numbers, a computation over the primes 3 ≤ q ≤ 20000 finds 471 primes in P(E). Among these, the profile classes with more than one element are 25 pairs and one triple, {1511, 2711, 6691}. A class may also contain primes above 20000, so these are only the parts of the classes below 20000. Still, H\_E contains a subgroup isomorphic to (Z/2)^25 × S₃.
 
-A one-sided residue test gives partial information over a larger range: 632 primes q < 2·10⁶ with ord\_q(2) ≤ 20000, 5 and 13 among them, divide no element of D for any set E of even perfect numbers (claim C39, computation).
+**Computation (residue test; C39).** A one-sided residue test gives partial information over a larger range: 632 primes q < 2·10⁶ with ord\_q(2) ≤ 20000, 5 and 13 among them, divide no element of D for any set E of even perfect numbers.
 
 ## Appendix B: Computations
 
 Everything here concerns finite sets or truncations. The results are exact for the sets named, and they prove nothing about other sets. Some are sanity checks for proofs, but not part of them. Of the pinned sets counted below as separated by refinement, only 57 test Conjecture C50, and weakly: the pinned sets that fail S8, 32 in the fitting set and 25 in the seeded sample of claim C44 (claim C77). The others satisfy S6 or S8, which proves the separation (claim C56). Claim C55 is evidence only, about infinite random sets; the exact values quoted with it are claim C75, computation. S1–S8 are the conditions of Certificates for pinned sets.
 
-**Small sets (claims C43, C44, C77, computation).** A search over every 2- and 3-element subset of \[1, 60\] and of the odd primes below 100, plus a seeded sample of 4- and 5-element sets (2,920 sets that are not pinned in all), confirmed the Proposition (sets that are not pinned) in every case, and found a product of symmetric groups only for 354 sets, all with |E| ≤ 3. In every set of the search the refinement classes were the orbits. The seeded sample has 30,639 pinned sets with 4 or 5 elements. Refinement separates all of them, and S8 certifies all but 25, for example {10, 13, 34, 37} (claim C77). The examples of claim C43 are in Appendix A, Diagonal symmetry.
+**Small sets (claims C43, C44, C77, computation).** A search over every 2- and 3-element subset of \[1, 60\] and of the odd primes below 100, plus a seeded sample of 4- and 5-element sets (2,920 sets that are not pinned in all), confirmed the Proposition (sets that are not pinned) in every case, and found a product of symmetric groups only for 354 sets, all with |E| ≤ 3. In every set of the search the refinement classes were the orbits. The seeded sample has 30,639 pinned sets with 4 or 5 elements. Refinement separates all of them, and S8 certifies all but 25, for example {10, 13, 34, 37} (claim C77). The examples of claim C43 are in Appendix A.2.
 
 **Fitting set (claim C49, computation).** The exhaustive part of that search has 37,610 sets, of which 35,020 are pinned. S6 certifies 33,104 of the pinned sets, S7 34,561 and S8 34,988, and no set that is not pinned is certified. So 32 pinned sets fail S8, for example {2, 37, 53}. Refinement separates all 35,020. S7 and S8 were added after this sample had been tried (recorded under claim C57, not part of the computation).
 
