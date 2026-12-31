@@ -20,6 +20,9 @@ import time
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 from itertools import combinations
+from math import prod
+
+from sympy import nextprime
 
 import brute
 import wide
@@ -102,6 +105,45 @@ def k2(E, bound=BOUND):
     return out
 
 
+def run_k2(bound, sets=None, workers=4):
+    with ProcessPoolExecutor(max_workers=workers) as ex:
+        return list(ex.map(partial(k2, bound=bound), sets or k2_sets(), chunksize=5))
+
+
+def summary_k1(rows):
+    return {'sets': len(rows), 'sets with nonidentity phi': sum(r['nonidentity'] > 0 for r in rows), **total(rows)}
+
+
+def summary_k2(rows):
+    return {'sets': len(rows), 'sets without a solution': sum(r['solutions'] == 0 for r in rows), **total(rows)}
+
+
+def thin(N, floor):
+    """Theorem 6 (C89), stages 1..N: g_n = c_n mod p_n over all classes modulo all primes p >= 5,
+    g_n >= floor(n) (an integer x with h(x) >= n). Classes are listed prime by prime."""
+    E, classes = [], []
+    p = 5
+    while len(E) < N:
+        for c in range(p):
+            if len(E) == N:
+                break
+            low = max(floor(len(E) + 1), E[-1] + 1 if E else 1)
+            E.append(low + (c - low) % p)
+            classes.append((p, c))
+        p = nextprime(p)
+    return E, classes
+
+
+def prescribed(classes, N):
+    """Theorem 9 (C90): [A_0, A_1, ..., A_K] cut off at N, for disjoint finite sets of odd primes."""
+    ms = [prod(C) for C in classes]
+    M = prod(ms)
+    A = [[n for n in range(1, N + 1) if n % M == 1 % M]]
+    for m in ms:
+        A.append([n for n in range(m, N + 1, m) if n % (m * m) == m and n % (M // m) == 1 % (M // m)])
+    return A
+
+
 def total(rows):
     t = {}
     for r in rows:
@@ -116,9 +158,8 @@ def main():
     a = [k1(E) for E in k1_sets()]
     print('K1', len(a), total(a), round(time.time() - t0, 1), 's', file=sys.stderr)
     t0 = time.time()
-    with ProcessPoolExecutor(max_workers=4) as ex:
-        b = {B: list(ex.map(partial(k2, bound=B), k2_sets(), chunksize=5)) for B in (BOUND, BOUND_2)}
-    print('K2/K3', {B: total(r) for B, r in b.items()}, round(time.time() - t0, 1), 's', file=sys.stderr)
+    b = {B: summary_k2(run_k2(B)) for B in (BOUND, BOUND_2)}
+    print('K2/K3', b, round(time.time() - t0, 1), 's', file=sys.stderr)
     data = {
         'claims': 'C82-C90', 'draft': 'drafts/2026-12-31-residue-classes.md',
         'commit': commit, 'dirty': dirty,
@@ -126,9 +167,8 @@ def main():
         'parameters': {'seed': SEED, 'K1 sets': '2- and 3-subsets of [1, 24]; 60 random 4-subsets of [1, 60]',
                        'K2 sets': '{11, 15, 49}; 3-subsets of [1, 20]; 60 random 5-subsets of [1, 40]',
                        'K2 bounds on images': [BOUND, BOUND_2]},
-        'K1': {'sets': len(a), 'sets with nonidentity phi': sum(r['nonidentity'] > 0 for r in a), **total(a)},
-        **{f'K2 and K3, bound {B}': {'sets': len(r), 'sets without a solution': sum(x['solutions'] == 0 for x in r),
-                                      **total(r)} for B, r in b.items()},
+        'K1': summary_k1(a),
+        **{f'K2 and K3, bound {B}': r for B, r in b.items()},
         'K4 {11, 15, 49}': k2((11, 15, 49)),
     }
     with open(RESULTS, 'w') as fh:
