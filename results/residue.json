@@ -1,7 +1,7 @@
 {
  "claims": "C82-C90",
  "draft": "drafts/2026-12-31-residue-classes.md",
- "commit": "d84d167b18a25bed9a7bce1743639eb966cf7667",
+ "commit": "0ea76ca75a1e2a8fba954d2c25397fb7ddf478de",
  "dirty": false,
  "note": "sanity checks on finite sets, not evidence for the proof",
  "parameters": {
@@ -11,7 +11,8 @@
   "K2 bounds on images": [
    60,
    100
-  ]
+  ],
+  "K5": "60 permutations of the primes 3..19 (6 fixed, 54 random), 20 greedy maximal sets in [1, 150] each, seed 2026123103"
  },
  "K1": {
   "sets": 2360,
@@ -26,6 +27,7 @@
   "sets without a solution": 13,
   "solutions": 3198,
   "full class pairs": 3211,
+  "full class pairs, p >= 5": 2,
   "full class, moved": 109,
   "full class, sigma(p) < p": 0,
   "nu_m > phi(m)": 0,
@@ -36,6 +38,7 @@
   "sets without a solution": 0,
   "solutions": 6089,
   "full class pairs": 5789,
+  "full class pairs, p >= 5": 3,
   "full class, moved": 251,
   "full class, sigma(p) < p": 0,
   "nu_m > phi(m)": 0,
@@ -44,9 +47,22 @@
  "K4 {11, 15, 49}": {
   "solutions": 2,
   "full class pairs": 2,
+  "full class pairs, p >= 5": 0,
   "full class, moved": 1,
   "full class, sigma(p) < p": 0,
   "nu_m > phi(m)": 0,
   "missed class, sigma(p) < p": 1
+ },
+ "K5 (added after the review)": {
+  "permutations": 60,
+  "sets": 1200,
+  "largest set": 34,
+  "cases sigma(p) < p": 3500,
+  "could fail": 685,
+  "nu_p > sigma(p)": 0,
+  "nu_(p^2) > sigma(p)^2": 0,
+  "nu_p = sigma(p), could fail": 4,
+  "every class met": 0,
+  "control: nu_p > sigma(p)": 210
  }
 }
