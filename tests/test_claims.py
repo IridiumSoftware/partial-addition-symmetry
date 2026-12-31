@@ -1636,6 +1636,48 @@ def test_C76_refinement_separates_pinned_sets_of_size_1_and_2():
     assert not any(pinning.CONDITIONS[f'S{i}'](c) for i in range(1, 9))
 
 
+def test_C78_young_criterion_on_pairs():
+    import pinning
+    # C47's criterion on the pairs that are not pinned in [1, 300] and among the random pairs of
+    # C52 (~2 s). H_E from brute.py, no refinement; Young, Ya, Yb, Yc from young_pairs.py, written
+    # from C47's statement; nonpinned.features, the code behind C44 and C47, must agree on each
+    import young_pairs
+    want = {'all pairs in [1, 300]': (
+                4514, {'young True, criterion True': 3422, 'young False, criterion False': 1080,
+                       'young True, criterion False': 12},
+                [[45, 75], [63, 147], [90, 150], [105, 231], [105, 285], [126, 294], [165, 255],
+                 [165, 285], [175, 245], [180, 300], [195, 255], [195, 285]]),
+            'random pairs of C52 (seed 2026121403)': (
+                408, {'young True, criterion True': 152, 'young False, criterion False': 255,
+                      'young True, criterion False': 1},
+                [[4830, 9870]])}
+    samples = young_pairs.samples()
+    assert sorted(samples) == sorted(want)
+    for name, (n, table, exceptions) in want.items():
+        r = young_pairs.run(samples[name])
+        assert (r['not pinned'], r['table']) == (n, table), name
+        assert [x['E'] for x in r['exceptions']] == exceptions, name
+        assert all((x['young'], x['Ya'], x['Yb'], x['Yc']) == (True, True, False, True)
+                   for x in r['exceptions']), name
+        assert r['nonpinned.features disagrees'] == [], name
+        # on pairs Ya always holds (every subgroup of Sym(E) is Young when |E| = 2), and Yc holds
+        # on every pair here, also on those with a moved prime outside E: the criterion is Yb alone
+        seen = Counter()
+        for E in samples[name]:
+            if not pinning.K2(E):
+                x = young_pairs.criterion(E)
+                assert x['Ya'] and x['Yc'], E
+                seen[bool(set(chain(*x['orbits'])) - {p for a in E for p in brute.fac(a)})] += 1
+        assert seen[True] == {'all pairs in [1, 300]': 1332, 'random pairs of C52 (seed 2026121403)': 219}[name]
+    # {45, 75} = {3^2 * 5, 3 * 5^2}: H_E = Sym({3, 5}), and both elements have two moved primes
+    P, G = brute.H({45, 75})
+    assert P == [2, 3, 5] and sorted(tuple(g[p] for p in P) for g in G) == [(2, 3, 5), (2, 5, 3)]
+    x = young_pairs.criterion((45, 75))
+    assert x['orbits'] == [[3, 5]] and x['moved primes of each moved element'] == {45: [3, 5], 75: [3, 5]}
+    y = young_pairs.criterion((4830, 9870))
+    assert (y['order'], y['orbits'], y['profile classes']) == (4, [[5, 7], [23, 47]], [(5, 7)])
+
+
 # Set A, for each rate and N: the number of the 30 truncations with H_E = 1, then the sums over
 # the 30 truncations of the number of primes < 100 that are fixed, and that are in reach
 # (divided by 25 * 30 = 750, these are the mean shares in row C75 and in Appendix B)

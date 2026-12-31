@@ -1,0 +1,474 @@
+{
+ "commit": "e076bd00c5c8364659edc83a25b98414833ff1de",
+ "dirty": false,
+ "script": "scripts/young_pairs.py",
+ "parameters": {
+  "pairs": "all 2-subsets of [1, 300]",
+  "random pairs": "pinning.sample_C()[0]",
+  "pinned": "K2 (C51)",
+  "H_E": "brute.H"
+ },
+ "all pairs in [1, 300]": {
+  "not pinned": 4514,
+  "table": {
+   "young True, criterion True": 3422,
+   "young False, criterion False": 1080,
+   "young True, criterion False": 12
+  },
+  "exceptions": [
+   {
+    "E": [
+     45,
+     75
+    ],
+    "order": 2,
+    "orbits": [
+     [
+      3,
+      5
+     ]
+    ],
+    "profile classes": [],
+    "moved primes of each moved element": {
+     "45": [
+      3,
+      5
+     ],
+     "75": [
+      3,
+      5
+     ]
+    },
+    "young": true,
+    "Ya": true,
+    "Yb": false,
+    "Yc": true
+   },
+   {
+    "E": [
+     63,
+     147
+    ],
+    "order": 2,
+    "orbits": [
+     [
+      3,
+      7
+     ]
+    ],
+    "profile classes": [],
+    "moved primes of each moved element": {
+     "63": [
+      3,
+      7
+     ],
+     "147": [
+      3,
+      7
+     ]
+    },
+    "young": true,
+    "Ya": true,
+    "Yb": false,
+    "Yc": true
+   },
+   {
+    "E": [
+     90,
+     150
+    ],
+    "order": 2,
+    "orbits": [
+     [
+      3,
+      5
+     ]
+    ],
+    "profile classes": [],
+    "moved primes of each moved element": {
+     "90": [
+      3,
+      5
+     ],
+     "150": [
+      3,
+      5
+     ]
+    },
+    "young": true,
+    "Ya": true,
+    "Yb": false,
+    "Yc": true
+   },
+   {
+    "E": [
+     105,
+     231
+    ],
+    "order": 4,
+    "orbits": [
+     [
+      3,
+      7
+     ],
+     [
+      5,
+      11
+     ]
+    ],
+    "profile classes": [
+     [
+      3,
+      7
+     ]
+    ],
+    "moved primes of each moved element": {
+     "105": [
+      3,
+      5,
+      7
+     ],
+     "231": [
+      3,
+      7,
+      11
+     ]
+    },
+    "young": true,
+    "Ya": true,
+    "Yb": false,
+    "Yc": true
+   },
+   {
+    "E": [
+     105,
+     285
+    ],
+    "order": 4,
+    "orbits": [
+     [
+      3,
+      5
+     ],
+     [
+      7,
+      19
+     ]
+    ],
+    "profile classes": [
+     [
+      3,
+      5
+     ]
+    ],
+    "moved primes of each moved element": {
+     "105": [
+      3,
+      5,
+      7
+     ],
+     "285": [
+      3,
+      5,
+      19
+     ]
+    },
+    "young": true,
+    "Ya": true,
+    "Yb": false,
+    "Yc": true
+   },
+   {
+    "E": [
+     126,
+     294
+    ],
+    "order": 2,
+    "orbits": [
+     [
+      3,
+      7
+     ]
+    ],
+    "profile classes": [],
+    "moved primes of each moved element": {
+     "126": [
+      3,
+      7
+     ],
+     "294": [
+      3,
+      7
+     ]
+    },
+    "young": true,
+    "Ya": true,
+    "Yb": false,
+    "Yc": true
+   },
+   {
+    "E": [
+     165,
+     255
+    ],
+    "order": 4,
+    "orbits": [
+     [
+      3,
+      5
+     ],
+     [
+      11,
+      17
+     ]
+    ],
+    "profile classes": [
+     [
+      3,
+      5
+     ]
+    ],
+    "moved primes of each moved element": {
+     "165": [
+      3,
+      5,
+      11
+     ],
+     "255": [
+      3,
+      5,
+      17
+     ]
+    },
+    "young": true,
+    "Ya": true,
+    "Yb": false,
+    "Yc": true
+   },
+   {
+    "E": [
+     165,
+     285
+    ],
+    "order": 4,
+    "orbits": [
+     [
+      3,
+      5
+     ],
+     [
+      11,
+      19
+     ]
+    ],
+    "profile classes": [
+     [
+      3,
+      5
+     ]
+    ],
+    "moved primes of each moved element": {
+     "165": [
+      3,
+      5,
+      11
+     ],
+     "285": [
+      3,
+      5,
+      19
+     ]
+    },
+    "young": true,
+    "Ya": true,
+    "Yb": false,
+    "Yc": true
+   },
+   {
+    "E": [
+     175,
+     245
+    ],
+    "order": 2,
+    "orbits": [
+     [
+      5,
+      7
+     ]
+    ],
+    "profile classes": [],
+    "moved primes of each moved element": {
+     "175": [
+      5,
+      7
+     ],
+     "245": [
+      5,
+      7
+     ]
+    },
+    "young": true,
+    "Ya": true,
+    "Yb": false,
+    "Yc": true
+   },
+   {
+    "E": [
+     180,
+     300
+    ],
+    "order": 2,
+    "orbits": [
+     [
+      3,
+      5
+     ]
+    ],
+    "profile classes": [],
+    "moved primes of each moved element": {
+     "180": [
+      3,
+      5
+     ],
+     "300": [
+      3,
+      5
+     ]
+    },
+    "young": true,
+    "Ya": true,
+    "Yb": false,
+    "Yc": true
+   },
+   {
+    "E": [
+     195,
+     255
+    ],
+    "order": 4,
+    "orbits": [
+     [
+      3,
+      5
+     ],
+     [
+      13,
+      17
+     ]
+    ],
+    "profile classes": [
+     [
+      3,
+      5
+     ]
+    ],
+    "moved primes of each moved element": {
+     "195": [
+      3,
+      5,
+      13
+     ],
+     "255": [
+      3,
+      5,
+      17
+     ]
+    },
+    "young": true,
+    "Ya": true,
+    "Yb": false,
+    "Yc": true
+   },
+   {
+    "E": [
+     195,
+     285
+    ],
+    "order": 4,
+    "orbits": [
+     [
+      3,
+      5
+     ],
+     [
+      13,
+      19
+     ]
+    ],
+    "profile classes": [
+     [
+      3,
+      5
+     ]
+    ],
+    "moved primes of each moved element": {
+     "195": [
+      3,
+      5,
+      13
+     ],
+     "285": [
+      3,
+      5,
+      19
+     ]
+    },
+    "young": true,
+    "Ya": true,
+    "Yb": false,
+    "Yc": true
+   }
+  ],
+  "nonpinned.features disagrees": []
+ },
+ "random pairs of C52 (seed 2026121403)": {
+  "not pinned": 408,
+  "table": {
+   "young True, criterion True": 152,
+   "young False, criterion False": 255,
+   "young True, criterion False": 1
+  },
+  "exceptions": [
+   {
+    "E": [
+     4830,
+     9870
+    ],
+    "order": 4,
+    "orbits": [
+     [
+      5,
+      7
+     ],
+     [
+      23,
+      47
+     ]
+    ],
+    "profile classes": [
+     [
+      5,
+      7
+     ]
+    ],
+    "moved primes of each moved element": {
+     "4830": [
+      5,
+      7,
+      23
+     ],
+     "9870": [
+      5,
+      7,
+      47
+     ]
+    },
+    "young": true,
+    "Ya": true,
+    "Yb": false,
+    "Yc": true
+   }
+  ],
+  "nonpinned.features disagrees": []
+ }
+}
