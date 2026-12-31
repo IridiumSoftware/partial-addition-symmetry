@@ -358,7 +358,7 @@ def test_C30_lucas_identity_and_pinning():
         assert set(pin) == set(P), N
 
 
-# --- C23: collapse within reach is immediate (Q5), regression at small N ----
+# --- C23: collapse within reach is immediate (Section 3.2), regression at small N ----
 
 @pytest.mark.parametrize('N', [2, 3, 4, 10, 30, 100, 300, 1000])
 def test_C23_primes_every_prime_in_reach_is_pinned(N):
@@ -836,7 +836,7 @@ def test_C41_finite_products():
     assert profinite.check(E, classes, pairs, des) == []
 
 
-# --- C42: the C40 set is pinned and covering, yet G_E is nontrivial (Open question 1) ---
+# --- C42: the C40 set is pinned and covering, yet G_E is nontrivial (Section 4.3) ---
 
 def _C42_mechanism_failures(N, E, classes, pairs, des):
     """Odd primes of processed pairs not covered by the proof's own mechanism:
@@ -1018,7 +1018,7 @@ def test_C69_control_residue_minus_one(monkeypatch):
     assert {b[1] for b in failures if b[0] == 'free'} >= set(free[:-1])
 
 
-# --- C70: eventual reach of the powers of 2; C72, C73: how fast reach grows (Q5) ---
+# --- C70: eventual reach of the powers of 2; C72, C73: how fast reach grows (Appendix D) ---
 
 def test_C70_even_order_share_and_classes_mod_8():
     # Sanity check for the density 17/24 (LITERATURE; Hasse via Moree and Pappalardi), not a proof.
@@ -1033,7 +1033,7 @@ def test_C70_even_order_share_and_classes_mod_8():
     assert abs(reach_share - 17 / 24) < 0.001 and abs(reach_share - 2 / 3) > 0.04
 
 
-# --- C72, C73: how fast reach grows for the powers of 2 and the Fibonacci numbers (Q5) ---
+# --- C72, C73: how fast reach grows for the powers of 2 and the Fibonacci numbers (Appendix D) ---
 
 def _reach_run():
     import json
@@ -1052,7 +1052,7 @@ def _reach_run():
 
 def test_C72_reach_bounds_on_truncations():
     # Sanity checks for the C72 bounds on E_K = {1, 2, ..., 2^K}, K <= 60, and E_n = {F_2, ..., F_n},
-    # n <= 60 (drafts/2026-12-29-Q5-reach.md). Not evidence for the proofs, which are in the note (Appendix C).
+    # n <= 60 (drafts/2026-12-29-Q5-reach.md). Not evidence for the proofs, which are in the note (Appendix D).
     d = _reach_run()
     p, f = d['powers of 2'], d['Fibonacci']
     assert [r['K'] for r in p] == list(range(1, 61)) and [r['n'] for r in f] == list(range(2, 61))
@@ -1090,7 +1090,7 @@ def test_C73_reach_rate_evidence():
     assert all(p[K]['r2'] == K for K in range(3, 14)) and p[14]['r2'] == 15
     assert all(0.359 < p[K]['r2 / (K log K)'] < 0.408 for K in range(20, 61))
     assert [p[K]['r2'] for K in (20, 30, 40, 50, 60)] == [22, 39, 58, 78, 99]
-    # rho2 < r2 from K = 14 on; Q5's frontier pair {29, 113} at K = 14
+    # rho2 < r2 from K = 14 on; the frontier pair {29, 113} at K = 14
     assert all(p[K]['rho2'] == p[K]['r2'] for K in range(1, 14))
     assert all(p[K]['rho2'] < p[K]['r2'] for K in range(14, 61))
     assert p[14]['non-singleton classes'] == [[29, 113]]
@@ -1107,7 +1107,7 @@ def test_C73_reach_rate_evidence():
     # rho = r exactly for K <= 13 and for n <= 19, n = 21, 22 (the computed range)
     assert [K for K in p if p[K]['rho2'] == p[K]['r2']] == list(range(1, 14))
     assert [n for n in f if f[n]['rho_F'] == f[n]['r_F']] == list(range(2, 20)) + [21, 22]
-    # Q5's "four primes for Fibonacci numbers at 10^5": F_25 = 75025 <= 10^5 < F_26
+    # Appendix D.3, four such primes for the Fibonacci numbers up to 10^5: F_25 = 75025 <= 10^5 < F_26
     assert f[25]['F_n'] <= 10 ** 5 < f[26]['F_n'] and f[25]['primes in non-singleton classes'] == 4
     assert [f[n]['rho_F'] for n in (20, 30, 40, 50, 60)] == [56, 145, 269, 419, 609]
     # same N: F_60 ~ 1.5e12 lies between 2^40 and 2^41
@@ -1117,13 +1117,13 @@ def test_C73_reach_rate_evidence():
 
 def test_C74_reach_values_quoted_in_note():
     # The exact values on the truncations E_K = {1, 2, ..., 2^K} and E_n = {F_2, ..., F_n}, K, n <= 60, that the
-    # note states as facts (Q5; Appendix B). COMPUTED: finite statements, split from C73 at integration.
+    # note states as facts (Appendix D.3). COMPUTED: finite statements, split from C73 at integration.
     from math import log
     d = _reach_run()
     p = {r['K']: r for r in d['powers of 2']}
     f = {r['n']: r for r in d['Fibonacci']}
     assert sorted(p) == list(range(1, 61)) and sorted(f) == list(range(2, 61))
-    # Q5 and Appendix B: 29 of the 99 primes in reach fixed at N = 2^60
+    # Appendix D.3: 29 of the 99 primes in reach fixed at N = 2^60
     assert (p[60]['r2'], p[60]['rho2']) == (99, 29)
     # 784 of the 906 primes in reach at n = 60 divide only generic sums; 609 fixed at N = F_60
     assert (f[60]['r_F'], f[60]['only from generic sums'], f[60]['rho_F']) == (906, 784, 609)
@@ -1133,15 +1133,15 @@ def test_C74_reach_values_quoted_in_note():
     # r2(K)/(K log K) between 0.359 and 0.408 for 20 <= K <= 60, computed here from r2, not from the rounded ratios
     ratio = {K: p[K]['r2'] / (K * log(K)) for K in range(20, 61)}
     assert 0.359 < min(ratio.values()) and max(ratio.values()) < 0.408
-    # Appendix B: within the range, rho < r exactly for K >= 14, and for n = 20 and n >= 23
+    # Appendix D.3: within the range, rho < r exactly for K >= 14, and for n = 20 and n >= 23
     assert [K for K in p if p[K]['rho2'] < p[K]['r2']] == list(range(14, 61))
     assert [n for n in f if f[n]['rho_F'] < f[n]['r_F']] == [20] + list(range(23, 61))
-    # Q5's frontier: {29, 113} from 2^14 + 1 = 5 * 29 * 113 at K = 14; four primes at 10^5 (F_25 <= 10^5 < F_26)
+    # the frontier in Appendix D.3: {29, 113} from 2^14 + 1 = 5 * 29 * 113 at K = 14; four primes at 10^5 (F_25 <= 10^5 < F_26)
     assert 2 ** 14 + 1 == 5 * 29 * 113 and p[14]['non-singleton classes'] == [[29, 113]]
     assert f[25]['F_n'] <= 10 ** 5 < f[26]['F_n'] and f[25]['primes in non-singleton classes'] == 4
-    # the upper bound of C72(2) at K = 60, quoted in Appendix B as "about 301"
+    # the upper bound of C72(2) at K = 60, quoted in Appendix D.3 as "about 301"
     assert round(p[60]['upper']) == 301 and p[60]['lower'] == 60
-    # Appendix B: pinned.pinned_primes, which does not use Lemma 5, gives the same (reach, fixed primes) on all
+    # Appendix D.3: pinned.pinned_primes, which does not use Lemma 5, gives the same (reach, fixed primes) on all
     # 118 truncations with K >= 1 and n >= 3
     pc = d['pinned_primes cross-check [|P|, pinned]']
     assert sorted(pc) == sorted([f'2^{K}' for K in range(1, 61)] + [f'F_{n}' for n in range(3, 61)])
@@ -1442,7 +1442,7 @@ def test_C77_seeded_sample_of_C44():
 
 def test_C77_pinned_sets_that_fail_S8():
     # the 57 sets of the two samples on which C50 is not already proved by C56 (that there are no
-    # others: the test above, and test_C49_fitting_set_coverage), as rows C77 and C50, Part B
+    # others: the test above, and test_C49_fitting_set_coverage), as rows C77 and C50, Section 5.5
     # and Appendix B describe them. brute.py, which uses no refinement, finds each of them pinned
     import nonpinned
     import pinning

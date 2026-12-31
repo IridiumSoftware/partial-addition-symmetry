@@ -312,8 +312,8 @@ LEFT = []
 FOUND = []
 
 
-# list labels, abbreviations, and the letter in "Part B" or "Appendix C"
-LABEL = re.compile(r'\((?:[a-e]|i{1,3})\)|e\.g\.|i\.e\.|(?<=Part )[A-C]\b|(?<=Appendix )[A-D]\b')
+# list labels, abbreviations, and the letter in "Appendix C"
+LABEL = re.compile(r'\((?:[a-e]|i{1,3})\)|e\.g\.|i\.e\.|(?<=Appendix )[A-D]\b')
 
 
 def convert(s):
@@ -405,11 +405,7 @@ def para(b):
             toc = r'\phantomsection\addcontentsline{toc}{subsection}{%s}' % name
             return [raw(toc + '\n' + r'\begin{statement}'), {'t': 'Para', 'c': inlines(xs)}, raw(r'\end{statement}')]
         head = ''.join(y['c'][1] for y in inlines(title['c']) if y['t'] == 'RawInline').rstrip('.')
-        tag = []
-        if rest and rest[0]['t'] == 'Emph' and state['sec'] == 'Implications':
-            tag = [rest[0]]
-            rest = rest[1:]
-        return [raw(r'\runhead{%s}' % head), {'t': 'Para', 'c': inlines(tag + rest)}]
+        return [raw(r'\runhead{%s}' % head), {'t': 'Para', 'c': inlines(rest)}]
     if xs and xs[0]['t'] == 'Emph' and b['t'] == 'Para':
         lead = plain(xs[0]['c'])
         if re.match(r'(Step \d[:.]|Idea|Dictionary|Claim|Proof)', lead):
