@@ -7,8 +7,9 @@ and let nu_m(E) be the number of different sets N_m(a). The draft proves
 The checks here are sanity checks on finite sets (pre-registered as K1-K4), not evidence for the proof.
   K1  phi in H_E, from brute.H:              nu_m = nu_phi(m), m = p, p^2, p*r
   K2  phi in truncated S_E, from wide.search: sigma(p) >= p if E meets every class mod p; nu_m <= phi(m)
-  K3  control: how often sigma(p) < p when a class is missed
+  K3  how often sigma(p) < p when a class is missed
 Neither solver uses refinement or the counting argument.
+K2 has almost no power for p >= 5 (review, finding 1): its sets are too small. K5, added after the review, does.
 
 Run from scripts/:  python residue.py      (writes results/residue.json)
 """
@@ -88,7 +89,7 @@ def k1(E):
 def k2(E, bound=BOUND):
     """Counts for one E over the truncated S_E: images of the primes in reach are <= bound."""
     P, S = wide.search(E, bound, invariant=False)
-    out = {'solutions': len(S), 'full class pairs': 0, 'full class, moved': 0, 'full class, sigma(p) < p': 0,
+    out = {'solutions': len(S), 'full class pairs': 0, 'full class pairs, p >= 5': 0, 'full class, moved': 0, 'full class, sigma(p) < p': 0,
            'nu_m > phi(m)': 0, 'missed class, sigma(p) < p': 0}
     full = {p: meets_every_class(E, p) for p in P}
     cnt = {m: nu(E, m) for p in P for m in (p, p * p)}
@@ -97,6 +98,7 @@ def k2(E, bound=BOUND):
             q = s[p]
             if full[p]:
                 out['full class pairs'] += 1
+                out['full class pairs, p >= 5'] += p >= 5
                 out['full class, moved'] += q != p
                 out['full class, sigma(p) < p'] += q < p
             else:
@@ -116,6 +118,62 @@ def summary_k1(rows):
 
 def summary_k2(rows):
     return {'sets': len(rows), 'sets without a solution': sum(r['solutions'] == 0 for r in rows), **total(rows)}
+
+
+def additive_set(sigma, N, rng):
+    """A random maximal E in [1, N] on which phi_sigma is additive (greedy, from the definition)."""
+    order = list(range(1, N + 1))
+    rng.shuffle(order)
+    phi = {n: apply_ext(sigma, n) for n in range(1, 2 * N + 1)}
+    E = []
+    for n in order:
+        if phi[2 * n] == 2 * phi[n] and all(phi[n + b] == phi[n] + phi[b] for b in E):
+            E.append(n)
+    return sorted(E)
+
+
+def apply_ext(sigma, n):
+    """phi_sigma(n), sigma the identity off the keys of the dict."""
+    r = 1
+    for p, e in brute.fac(n).items():
+        r *= sigma.get(p, p) ** e
+    return r
+
+
+def k5(seed=SEED + 2, perms=60, tries=20, N=150):
+    """Added after the review: a check with power for p >= 5. sigma permutes the primes 3..19 (seeded),
+    E is a maximal set in [1, N] with phi_sigma in S_E. For every p with sigma(p) < p the count must
+    give nu_p(E) <= sigma(p) and nu_(p^2)(E) <= sigma(p)^2. 'could fail' counts the cases with
+    |E| > sigma(p), where the size of E alone does not give the bound. Control: a random subset of
+    [1, N] of the same size, with no condition of additivity."""
+    rng = random.Random(seed)
+    ps = [3, 5, 7, 11, 13, 17, 19]
+    sigmas = [{3: 5, 5: 3}, {3: 7, 7: 3}, {5: 7, 7: 5}, {3: 5, 5: 7, 7: 3}, {3: 7, 7: 5, 5: 3}, {11: 13, 13: 11}]
+    while len(sigmas) < perms:
+        im = ps[:]
+        rng.shuffle(im)
+        sigmas.append(dict(zip(ps, im)))
+    out = {'permutations': len(sigmas), 'sets': 0, 'largest set': 0, 'cases sigma(p) < p': 0, 'could fail': 0,
+           'nu_p > sigma(p)': 0, 'nu_(p^2) > sigma(p)^2': 0, 'nu_p = sigma(p), could fail': 0,
+           'every class met': 0, 'control: nu_p > sigma(p)': 0}
+    for sigma in sigmas:
+        for _ in range(tries):
+            E = additive_set(sigma, N, rng)
+            F = rng.sample(range(1, N + 1), len(E))
+            out['sets'] += 1
+            out['largest set'] = max(out['largest set'], len(E))
+            for p, q in sigma.items():
+                if q >= p:
+                    continue
+                out['cases sigma(p) < p'] += 1
+                v = nu(E, p)
+                out['could fail'] += len(E) > q
+                out['nu_p = sigma(p), could fail'] += len(E) > q and v == q
+                out['nu_p > sigma(p)'] += v > q
+                out['nu_(p^2) > sigma(p)^2'] += nu(E, p * p) > q * q
+                out['every class met'] += meets_every_class(E, p)
+                out['control: nu_p > sigma(p)'] += len(E) > q and nu(F, p) > q
+    return out
 
 
 def thin(N, floor):
@@ -166,10 +224,12 @@ def main():
         'note': 'sanity checks on finite sets, not evidence for the proof',
         'parameters': {'seed': SEED, 'K1 sets': '2- and 3-subsets of [1, 24]; 60 random 4-subsets of [1, 60]',
                        'K2 sets': '{11, 15, 49}; 3-subsets of [1, 20]; 60 random 5-subsets of [1, 40]',
-                       'K2 bounds on images': [BOUND, BOUND_2]},
+                       'K2 bounds on images': [BOUND, BOUND_2],
+                       'K5': '60 permutations of the primes 3..19 (6 fixed, 54 random), 20 greedy maximal sets in [1, 150] each, seed 2026123103'},
         'K1': summary_k1(a),
         **{f'K2 and K3, bound {B}': r for B, r in b.items()},
         'K4 {11, 15, 49}': k2((11, 15, 49)),
+        'K5 (added after the review)': k5(),
     }
     with open(RESULTS, 'w') as fh:
         json.dump(data, fh, indent=1)

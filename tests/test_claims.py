@@ -2468,7 +2468,9 @@ def test_C82_truncated_S_E():
     import residue
     s = residue.summary_k2([residue.k2(E, residue.BOUND) for E in residue.k2_sets()[::10]])
     assert s['full class, sigma(p) < p'] == 0 and s['nu_m > phi(m)'] == 0
-    assert s['full class, moved'] > 0 and s['missed class, sigma(p) < p'] > 0      # the check can fail
+    # Weak for p >= 5: a set of 3 elements meets every class mod p only for p = 2, 3, where
+    # sigma(p) >= p is clear without the count. The check with power is test_C82_count_on_additive_sets.
+    assert s['full class, moved'] > 0 and s['missed class, sigma(p) < p'] > 0
     for B in (residue.BOUND, residue.BOUND_2):
         t = _stored_residue()[f'K2 and K3, bound {B}']
         assert t['full class, sigma(p) < p'] == 0 and t['nu_m > phi(m)'] == 0
@@ -2480,6 +2482,17 @@ def test_C82_truncated_S_E_full():
     stored = _stored_residue()
     for B in (residue.BOUND, residue.BOUND_2):
         assert residue.summary_k2(residue.run_k2(B)) == stored[f'K2 and K3, bound {B}']
+
+
+def test_C82_count_on_additive_sets():
+    # K5: sigma with sigma(p) < p, and maximal sets on which phi_sigma is additive (from the
+    # definition). There nu_p <= sigma(p) must hold; random sets of the same size break it often.
+    import residue
+    s = residue.k5()
+    assert s == _stored_residue()['K5 (added after the review)']
+    assert s['nu_p > sigma(p)'] == 0 and s['nu_(p^2) > sigma(p)^2'] == 0 and s['every class met'] == 0
+    assert s['could fail'] > 500 and s['control: nu_p > sigma(p)'] > 100
+    assert s['nu_p = sigma(p), could fail'] > 0                             # the bound is attained
 
 
 def test_C82_finite_set_with_all_classes_can_move_the_prime():
@@ -2519,7 +2532,8 @@ def test_C85_few_missed_classes():
 
 
 def test_C82_sets_with_nontrivial_G_E_miss_a_class():
-    # Task 2: the classes named in the draft's table, on truncations of the constructions
+    # Task 2: classes named in the draft's table, on truncations, for C10, C14, C19 (one monoid), C37,
+    # C40-C42 and C69. Not tested: C32, whose missed class is read off from its proof.
     import perfect
     import profinite
     assert all(pow(2, k, 5) for k in range(4))                              # C10: 0 mod 5
@@ -2527,6 +2541,16 @@ def test_C82_sets_with_nontrivial_G_E_miss_a_class():
     E, classes, _, _ = profinite.build(31)                                  # C40, C41, C42: -1 mod p
     big = [p for C in classes[1:] for p in C if p >= 5]
     assert big and all((a + 1) % p for p in big for a in E)
+    # C14: -1 mod p_k, q_k, on the first three terms that scripts/pairs.py finds
+    pq = [(5, 13), (521, 131), (212943121, 8872631)]
+    for n, (p, q) in enumerate(pq, 1):
+        assert isprime(p) and isprime(q) and (p * q + 1) % 2 ** (n + 1) == 2 ** n
+        assert all(x % y == 1 for x in (p, q) for old in pq[:n - 1] for y in old)
+    assert all((a + 1) % r for r in chain.from_iterable(pq) for a in [1] + [p * q for p, q in pq])
+    assert all(2 ** i * 3 ** j % 5 for i in range(4) for j in range(4))     # C19: 0 mod 5
+    E, classes, _, _, free = profinite.build_free(15)                       # C69: -1 mod p, 0 mod z
+    assert all((a + 1) % p for C in classes[1:] for p in C for a in E)
+    assert free and all(a % z for z in free for a in E)
 
 
 def test_C82_no_prime_can_be_dropped():

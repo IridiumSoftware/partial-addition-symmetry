@@ -2,6 +2,8 @@
 
 Status: pre-registration. Claims from C82 on (CONJECTURE). Discovery session: this draft adds rows to `claims.md`, a script and tests; it does not edit the note or raise any tier, C24's included.
 
+*Status update, added after the pre-registration section was committed (03e80f9; this paragraph is the only change above the notation):* the proofs, checks and extensions are below, as rows C82–C90, all CONJECTURE. A claim-reviewer review (reviews/2026-12-31-proof-C82-C90.md) derived Theorem 1 independently from the note's definitions and found Theorems 1–9 sound. Its nine findings concern one check without power and the text; all are fixed. The fixes have not been re-read by the reviewer. No human read yet.
+
 ## Pre-registration
 
 This section is not edited after its commit. Later sections may only add to it.
@@ -85,7 +87,7 @@ E ⊆ ℕ⁺ is nonempty, φ = φ_σ ∈ S_E, and D = E ∪ (E + E). S_E require
 
 (c) N_m(a) = {b ∈ E : b ≡ −a mod m} depends only on the class c of a. It is nonempty iff c ∈ R*_m. For different c ∈ R*_m the sets are nonempty and disjoint, so they are different; for c ∈ R_m ∖ R*_m they are all empty. If ν_m = m, then either |R*_m| = m, or |R*_m| = m − 1 and R*_m ≠ R_m. The second is impossible: then R_m would be all of Z/m, which gives R*_m = R_m. ∎
 
-**Lemma I.** Let σ be a permutation of the primes and x ≥ 1 with σ(p) ≥ p for every prime p > x. Then σ fixes every prime p > x, and maps {p ≤ x} onto itself. In particular (x = 1), if σ(p) ≥ p for every p, then σ = id.
+**Lemma I.** Let σ be a permutation of the primes and x ≥ 1 an integer with σ(p) ≥ p for every prime p > x. Then σ fixes every prime p > x, and maps {p ≤ x} onto itself. In particular (x = 1), if σ(p) ≥ p for every p, then σ = id.
 
 *Proof.* Let y ≥ x. If σ(q) ≤ y, then q ≤ y: otherwise q > y ≥ x gives σ(q) ≥ q > y. So σ⁻¹ maps the finite set {p ≤ y} into itself, hence onto itself. For a prime p > x, take y = p and y = p − 1 ≥ x: σ preserves {≤ p} and {≤ p − 1}, so σ(p) = p. ∎
 
@@ -99,7 +101,7 @@ The lemma uses that σ is onto: a shift of the primes, σ(p) = the next prime, s
 
 This is the candidate theorem with "odd prime" weakened to "prime p ≥ 5".
 
-**Theorem 1′ (C82).** If E ≠ ∅ meets every class modulo every prime p > x, for some x ≥ 1, then every φ_σ ∈ S_E fixes every prime p > x. So S_E is finite. (Lemma R and Lemma I.) ∎
+**Theorem 1′ (C82).** If E ≠ ∅ meets every class modulo every prime p > x, for some integer x ≥ 1, then every φ_σ ∈ S_E fixes every prime p > x. So S_E is finite. (Lemma R and Lemma I.) ∎
 
 **No prime p ≥ 5 can be left out (C82).** Let q ≥ 5 be prime and E = {n ≥ 1 : n ≡ 1 mod 3q}. For a prime p ∉ {3, q}, 3q is invertible mod p, so E meets every class mod p. Elements of D are ≡ 1 or 2 mod 3q, so 3 and q divide none of them, and (3 q) ∈ G_E by Lemma 4. So the hypothesis at q alone cannot be dropped.
 
@@ -113,7 +115,7 @@ This is the candidate theorem with "odd prime" weakened to "prime p ≥ 5".
 - *φ(E) ≠ E.* Only Lemma R (b) uses φ(E) = E; the theorem does not use (b).
 - *Infinitely many primes.* Lemma I uses the inequality at every prime. For finite E there are always primes with a missed class (every p > |E|), and a prime with no missed class can move: for E = {11, 15, 49}, which meets every class mod 3, (3 5) ∈ S_E. The inequality σ(3) ≥ 3 holds there and gives no more.
 
-**The sets in the repo with nontrivial G_E.** For each, a class modulo a prime p ≥ 5 that it misses, read off from its construction, without Theorem 1:
+**The sets in the repo with nontrivial G_E.** For each of the sets named in the task, a class modulo a prime p ≥ 5 that it misses, read off from its construction, without Theorem 1:
 
 | Claim | E | Missed class |
 | --- | --- | --- |
@@ -125,7 +127,7 @@ This is the candidate theorem with "odd prime" weakened to "prime p ≥ 5".
 | C40, C41, C42 | {1} ∪ {f_n} | −1 mod p, for p ∈ C_k, p ≥ 5. By the case list, p divides no f_n + 1, and 1 + 1 = 2 ≢ 0. If some c_k ≥ 2, such a p exists |
 | C69 | {1} ∪ {f_n} | the same; also 0 mod z for z ∈ Λ |
 
-Other sets with nontrivial G_E in the note are finite (C6, C8, C16–C18, C36, …) and miss a class mod every p > |E|. So none refutes the theorem. The table also shows that the theorem has no converse: the C40 set with every c_k = 1 is rigid and misses −1 mod p for every p ∈ ⋃C_k; the squares, the triangular numbers and the Fibonacci numbers are rigid and miss classes too (Section 5).
+Other sets with nontrivial G_E in the note are finite (C6, C8, C16–C18, C36, …) and miss a class mod every p > |E|. Two more infinite examples are in drafts/2026-12-22-thin-rigid-sets.md, {n ≡ 1 mod 15} and {1} ∪ {2^(k_n)}; both miss 0 mod 5. So none refutes the theorem. The table also shows that the theorem has no converse: the C40 set with every c_k = 1 is rigid and misses −1 mod p for every p ∈ ⋃C_k; the squares, the triangular numbers and the Fibonacci numbers are rigid and miss classes too (the squares and the triangular numbers meet (p + 1)/2 classes mod p, and the Fibonacci numbers miss 4 mod 11).
 
 ## 3. Corollary A: random sets (C83)
 
@@ -188,7 +190,7 @@ Two ways to get (2) (also C85):
 
 - **Triangular numbers: proved** (Theorem 5, s = 3). Counting mod p alone is not enough. For an odd prime p, E meets (p + 1)/2 classes, and ν_p(E) = 2j + 2 for p = 8j + 1, 8j + 3, 8j + 5 and 2j + 4 for p = 8j + 7 (checked for p < 200 in `test_C86_families`; not used). So this gives an elementary proof of the triangular part of C13, without Chung–Phong.
 - **Squares: proved, with one more step.** If p ≡ 1 mod 4, −1 is a square in Z_p, so cl_p(E) = −cl_p(E). It has positive measure, and σ(p) ≥ p. If p ≡ 3 mod 4, −1 is not a square mod p, so p^k ∣ a² + b² iff p^k divides both squares. Then N_(p^k)(a²) is ∅ or the set of all squares divisible by p^k, so ν_(p^k) = 2, and the count says nothing. But p² + 1 is 2 times a product of primes q ≡ 1 mod 4 (−1 is a square mod every odd q ∣ p² + 1, and p² + 1 ≡ 2 mod 4), so φ(p² + 1) ≥ p² + 1 by the first case and φ(2) = 2. Since 1, p² ∈ E, φ(p² + 1) = σ(p)² + 1. So σ(p) ≥ p. By Lemma I, S_E = {id}. This is C31's statement for all squares, by another route; C31's proof is as short and also covers the squares up to N. No row.
-- **Powers of 2: the count recovers C10.** Let p be odd, d = ord_p(2). If d is even, ord_(p^k)(2) is even for every k, so −1, the only element of order 2 in the cyclic group (Z/p^k)^×, is a power of 2 and R*_(p^k) = R_(p^k). So ν_(p^k)(E) = ord_(p^k)(2) = d·p^max(0, k − w), with w = v_p(2^d − 1), and (2) holds for large k: σ(p) ≥ p. If d is odd, −1 is no power of 2 mod p, and ν_p(E) = 1. For φ ∈ G_E, Lemma R (b) shows that σ preserves Q′ = {p : d odd}, so it permutes the odd primes outside Q′ with σ(p) ≥ p, and fixes them. So G_E ⊆ Sym(Q′), and equality is Lemma 4. It still uses the order of 2 mod p^k, which is lifting the exponent. No row.
+- **Powers of 2: the count recovers C10.** Let p be odd, d = ord_p(2). If d is even, ord_(p^k)(2) is even for every k, so −1, the only element of order 2 in the cyclic group (Z/p^k)^×, is a power of 2 and R*_(p^k) = R_(p^k). So ν_(p^k)(E) = ord_(p^k)(2) = d·p^max(0, k − w), with w = v_p(2^d − 1), and (2) holds for large k: σ(p) ≥ p. If d is odd, −1 is no power of 2 mod p, and ν_p(E) = 1. For φ ∈ G_E, Lemma R (b) shows that σ preserves Q′ = {p : d odd}, so it permutes the odd primes outside Q′ with σ(p) ≥ p, and fixes them (Lemma I, applied to the permutation that equals σ off Q′ and the identity on Q′). So G_E ⊆ Sym(Q′), and equality is Lemma 4. It still uses the order of 2 mod p^k, which is lifting the exponent. No row.
 - **Fibonacci numbers: the count works but saves nothing.** For n even, F_(−n) = −F_n, and F is periodic mod p^k, so F_n mod p^k ∈ R*_(p^k) for even n. Let z be the rank of apparition of p. From F_(m+h) − F_(m−h) = F_h L_m for even h, F_(4zs) − F_(4zt) = F_(2z(s−t)) L_(2z(s+t)), and p ∤ L_(2z(s+t)), because L_m² ≡ 4 mod p when p ∣ F_m, m even. Lengyel's formula gives v_p(F_(2zu)) = v_p(F_(2z)) + v_p(u). So the F_(4zs) take at least p^(k−e) values mod p^k, e = v_p(F_(2z)), and (2) holds for large k. This uses the same input as C11. No row.
 
 ## 6. Thin rigid sets (C89)
@@ -250,7 +252,7 @@ This is the strong form of Section 2.6 for partitions with finitely many classes
 
 ## 10. Found on the side: not from the counting lemma, no rows
 
-These two answer points of Section 6.4 by other means. They are recorded for a session of their own and are not claimed here.
+The first answers a point of Section 6.4 by other means; the second is a plan, not a proof. They are recorded for a session of their own and are not claimed here.
 
 - *Two infinite classes are impossible.* If Sym(C) ⊆ G_E for an infinite set C of primes, then no prime of C divides an element of D. *Sketch.* Suppose p ∈ C divides a ∈ E, a = p^e n, p ∤ n. The transpositions (p q), q ∈ C, q ∤ a, give q^e n ∈ E. Take two such q ≠ q′ and s = n(q^e + q′^e) ∈ D. Then q ∤ s. Choose q″ ∈ C dividing neither a nor s, q″ ≠ q, q′. The transposition (q q″) fixes s, but additivity asks for n(q″^e + q′^e) ≠ s. So C-primes divide no element of E, and a transposition with one prime dividing a + b then breaks additivity. So C ⊆ P ∖ P(E), and with Lemma 4 a G_E of the form ∏Sym(C_i) has at most one infinite class. Section 6.4 says that no partition is shown there to be impossible.
 - *Sparse support.* Let a partition of the odd primes have at most one infinite class, and let B be the union of the classes with more than one element. If Σ_(p∈B) 1/p < ∞, a variant of the C40 construction seems to give a pinned E with G_E = ∏Sym(C): E = {1} ∪ {f_n} with v_2(f_n + 1) = n, each finite class dividing one f_n exactly once, f_n ≡ 1 mod the small primes of B, and the large primes of B kept out of the f_n and their sums by a sieve, for which Σ 1/p < ∞ is what is needed. Not written out.
@@ -264,16 +266,29 @@ These two answer points of Section 6.4 by other means. They are recorded for a s
 | K1 | 2,360 sets, 324 of them with a nonidentity φ; 354 such φ, moving 1,018 primes | 9,604 comparisons ν_m = ν_φ(m), no failure |
 | K2, bound 60 (pre-registered) | 1,201 sets, 3,198 solutions | 3,211 pairs (φ, p) with every class mod p met: σ(p) < p never, σ(p) > p 109 times. ν_m ≤ φ(m) never fails |
 | K2, bound 100 | the same sets, 6,089 solutions | 5,789 pairs: σ(p) < p never, σ(p) > p 251 times. ν_m ≤ φ(m) never fails |
-| K3 (control) | the same runs | σ(p) < p with a missed class: 1,860 times (bound 60), 3,509 times (bound 100). So K2 can fail |
+| K3 | the same runs | σ(p) < p with a missed class: 1,860 times (bound 60), 3,509 times (bound 100) |
 | K4 | {11, 15, 49} | every class mod 3 is met, and (3 5) ∈ S_E |
+| K5 (added after the review) | 60 permutations σ of the primes 3 to 19; for each, 20 random maximal sets E ⊆ [1, 150] on which φ_σ is additive | 3,500 cases σ(p) < p. In 685 of them |E| > σ(p), so that the size of E does not already give the bound: ν_p ≤ σ(p) and ν_(p²) ≤ σ(p)² never fail, and no E meets every class mod p. Control: a random set of the same size has ν_p > σ(p) in 210 of the 685 |
 
-*Deviation from the pre-registration.* The bound 60 on images was too small: 13 of the 1,201 sets have a prime above 60 in reach, so that not even the identity is found and the check is empty on them. The run at bound 100, at least max D for every set, was added after the first smoke run. The pre-registered run is kept.
+*What K2 is worth.* Little, for p ≥ 5 (review, finding 1). A set of three elements can meet every class only mod 2 and mod 3, and there σ(p) ≥ p follows from Lemma 3 and injectivity. Of the 1,201 sets only the 60 with five elements can test p = 5, and only 2 of the 3,211 pairs (bound 60) and 3 of the 5,789 (bound 100) have p ≥ 5. K3 does not repair this, since its cases have p ≥ 5 and the others have p ≤ 3. The pre-registration did not see this. K5 is the check with power: φ_σ is not the identity by design, and the control shows that the bound is not automatic. Its design was fixed after the review, and after one trial with 8 permutations and 5 sets each.
+
+*Deviation from the pre-registration.* The bound 60 on images was too small: when a prime above 60 is in reach, the identity is not found, and on 13 of the 1,201 sets the search finds no solution at all, so that the check is empty on them. The run at bound 100, at least max D for every set, was added after the first smoke run. The pre-registered run is kept. K5 was not pre-registered.
 
 ## 12. Literature
 
-*Searched, 2026-12-31:* six web searches (additive uniqueness with residue classes modulo primes; with "completely multiplicative" and arithmetic progressions; polygonal numbers, twice; random sets and positive density; prime permutations and partial addition), one for Indlekofer and Phong 2006. Not searched: zbMATH, MathSciNet. This is a limited search, and **nothing here is called new on this basis**.
+*Searched, 2026-12-31:* seven web searches, with these queries:
 
-Found and read:
+1. additive uniqueness set multiplicative functions residue classes modulo primes completely multiplicative f(a+b)=f(a)+f(b) for a, b in E
+2. "additive uniqueness" set "completely multiplicative" function identity "arithmetic progression" OR "residue class" Spiro theorem generalization arXiv
+3. multiplicative functions additive on polygonal numbers "additive uniqueness" triangular pentagonal numbers identity function
+4. multiplicative functions additive on random set of integers OR "positive density" set "f(a+b)=f(a)+f(b)" multiplicative identity function uniqueness
+5. permutation of primes completely multiplicative bijection preserving addition on a subset of positive integers automorphism of multiplicative semigroup partial addition
+6. Kim Kim Lee Park "Multiplicative functions additive on polygonal numbers" Aequationes Mathematicae 2021 abstract pentagonal hexagonal "additive uniqueness" m-gonal
+7. Phong Indlekofer "Additive uniqueness sets for multiplicative functions" 2006 Annales Univ. Sci. Budapest completely multiplicative set theorem
+
+Not searched: zbMATH, MathSciNet. This is a limited search, and **nothing here is called new on this basis**.
+
+Found and read (the last two in their introductions and main statements only):
 
 - C. Bujold, I. Taylor-Daoust, *Playing with additivity conditions in multiplicative functions*, arXiv:2607.22363 (Comb. Number Th. 15 (2026) 217–226); read in the arXiv HTML version by a reading agent, not in the PDF. Theorem 1: for d odd, a, d > 1, (a, d) = 1 and f multiplicative with f(a) ≠ 0, f is additive on the progression a mod d iff f(n) = nχ(n) for all n prime to d, χ a Dirichlet character mod d with χ(2) = 1. For φ_σ, whose values are positive, χ = 1 and φ_σ fixes every n prime to d. So for sets that are one progression to an odd modulus this already gives what Theorem 1′ gives: for {n ≡ 1 mod 15} (its elements from 16 on), S_E ⊆ {id, (3 5)}, and so, with the scaling remark, the upper bound in Theorem 8. (The paper writes its progressions with k ∈ Z; that only positive terms are meant is my reading.) The paper has no counting argument and no general, random or thin sets.
 - M. Kim, P.-S. Park, *An additive uniqueness pair of sets for multiplicative functions*, Integers 26 (2026), A103. Its introduction lists what is known for sums of two: for all multiplicative functions, the triangular, pentagonal and hexagonal numbers are additive uniqueness sets and the squares are not. No result for all s-gonal numbers was found. Theorem 5 covers every s ≠ 4, but only for the bijections φ_σ.
