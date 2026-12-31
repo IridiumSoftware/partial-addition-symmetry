@@ -10,7 +10,7 @@ Each of the two operations on the positive integers is simple by itself. Additio
 
 There are three groups of results.
 
-**Rigidity.** G\_E is trivial exactly when E is pinned and the valuations separate the primes. Eight conditions, S1 to S8, each force a finite nonempty E to be pinned (C48, C57). G\_E is trivial for the primes, the odd primes, the squares, the triangular numbers, and the Fibonacci and Lucas numbers (C11–C13, C30, C31); for the primes and the triangular numbers this is transferred from the literature on additive uniqueness (C13). It is never trivial for a set inside a finitely generated multiplicative monoid, such as the powers of 2 (C19, C20). No finite E is rigid, but rigid sets can be arbitrarily thin (C59).
+**Rigidity.** G\_E is trivial exactly when E is pinned and the valuations separate the primes. Eight conditions, S1 to S8, each force a finite nonempty E to be pinned (C48, C57). G\_E is trivial for the primes, the odd primes, the squares, the triangular numbers, and the Fibonacci and Lucas numbers (C11–C13, C30, C31). Several of these rest on results from the literature, such as those on additive uniqueness (C12, C13). It is never trivial for a set inside a finitely generated multiplicative monoid, such as the powers of 2 (C19, C20). No finite E is rigid, but rigid sets can be arbitrarily thin (C59).
 
 **Realisation.** Every finite group is, up to isomorphism, H\_E for some finite set E of primes (C18, C36), and G\_E for some infinite E (C32). Every countable product of finite symmetric groups of prescribed sizes occurs as G\_E, with its action, on primes that the construction chooses (C40, C41). So does every such product times Sym(ℕ) (C69). A set can reach every prime and still have a nontrivial G\_E (C42).
 
@@ -187,7 +187,7 @@ S6 contains the conditions (1)–(5) of the Proposition before it: a finite none
 
 S6, S7 and S8 are not claimed to be necessary for E to be pinned. S7 and S8, and R3 as a separate rule, were added after fitting, that is, after the conditions had been tried on a computed sample of sets. The proof does not depend on how the conditions were found. Nothing is claimed here for infinite E.
 
-**Computation (what each condition captures; C49).** The counts are for the fitting set: the 2- and 3-element subsets of \[1, 60\] and of the odd primes below 100, of which 35,020 are pinned (Appendix B). The sets named in the last column are not part of the computation: they are those of this paper for which a proof uses the condition.
+**Computation (what each condition captures; C49).** The counts are for the fitting set: the 2- and 3-element subsets of \[1, 60\] and of the odd primes below 100, of which 35,020 are pinned (Appendix B). The sets named in the last column are not part of the computation: they are examples from this paper that satisfy the condition.
 
 | Condition | What it uses | What it captures |
 | --- | --- | --- |
@@ -311,7 +311,7 @@ The proof uses three results as black boxes.
 *Idea, in two stages.* E = {e\_1, …, e\_m} ∪ {f\_1, f\_2, …}.
 
 - *Stage 1, a finite encoding of the group.* The e\_i are primes that Γ permutes, one for each vertex of X, and e\_i + e\_j = 2q\_ij with q\_ij prime. The element f\_1 records the graph: q\_ij divides f\_1 exactly when ij is an edge.
-- *Stage 2, an infinite completion.* The f\_n are composite and fixed, and they reach every prime. Pairs of them separate the primes that neither move with Γ nor divide d (the d of the next sentence), and this removes the extra symmetry. Each mixed sum is f\_n + e\_i = d·r\_(n,i), with d fixed and r\_(n,i) a new prime, so φ can permute the r\_(n,i) along with the e\_i. Asking for m such primes in a fixed pattern, infinitely often, is a demand of the kind made in Dickson's conjecture. Maynard's theorem meets it, but does not let us choose the pattern.
+- *Stage 2, an infinite completion.* The f\_n are composite and fixed, and they reach every prime. Each mixed sum is f\_n + e\_i = d·r\_(n,i), with d fixed and r\_(n,i) a new prime, so φ can permute the r\_(n,i) along with the e\_i. Asking for m such primes in a fixed pattern, infinitely often, is a demand of the kind made in Dickson's conjecture. Maynard's theorem meets it, but does not let us choose the pattern. Pairs of the f\_n separate the remaining primes, those that do not divide d and are not an e\_i, a q\_ij or an r\_(n,i), and this removes the extra symmetry.
 
 Nothing is claimed about the group of the first stage alone. The proof is in Appendix C.5.
 
@@ -514,9 +514,9 @@ The following is proved for every E.
 | Abstract, as G\_E with E infinite | every finite group | C32 (Section 4.2) |
 | Permutation and topological, as G\_E | every countable product of finite symmetric groups, on disjoint sets of prescribed sizes | C40, C41 (Section 4.3) |
 | Permutation and topological, as G\_E | every such product times Sym(ℕ) | C69 (Section 4.4) |
-| Permutation, strong form | no family of groups | open |
+| Permutation, strong form | some examples, named below; no general theorem | open |
 
-In the third and fourth rows the construction chooses the primes. In particular (Z/2)^ℕ occurs, on pairs of primes that the construction chooses. A few single subgroups are known to occur as they stand: the trivial group (C11, for example), Sym(primes > 2N) (C6) and Sym(Q′) (C10).
+In the third and fourth rows the construction chooses the primes. In particular (Z/2)^ℕ occurs, on pairs of primes that the construction chooses. Some subgroups do occur as they stand, for example the trivial group (C11), Sym(primes > 2N) for every N (C6) and Sym(Q′) (C10).
 
 ### 6.4 Prescribed partitions
 
@@ -537,7 +537,7 @@ Whether the extension splits was checked only for {33, 35} and the Z/6 set (Sect
 
 ### 6.6 A direction: rings of integers
 
-*This is a direction, not a result.* The definition of G\_E can be tried in a ring of integers O\_K. Take the nonzero elements under multiplication, with the addition triples on a set E, and a convention for sums equal to 0. Units then add symmetry, and where elements do not factor uniquely, prime ideals would have to take the place of primes. It is a standard fact, not used here, that the automorphisms of the ring O\_K, the case of full addition, form Gal(K/Q) when K/Q is Galois. None of the results above is claimed in this setting.
+*This is a direction, not a result.* The definition of G\_E can be tried in a ring of integers O\_K. Take the nonzero elements under multiplication, with the addition triples on a set E, and a convention for sums equal to 0. Units then add symmetry, and where elements do not factor uniquely, the description by permutations of primes no longer applies as it stands; prime ideals are a natural substitute. It is a standard fact, not used here, that the automorphisms of the ring O\_K, the case of full addition, form Gal(K/Q) when K/Q is Galois. None of the results above is claimed in this setting.
 
 ## 7. Related work, logic and open questions
 
@@ -558,7 +558,7 @@ There are many further variants: shifted equations f(p + q + n₀), k-fold sums,
 
 Three differences make G\_E a new object rather than a repackaging. The AU literature allows any multiplicative function, not only bijective, completely multiplicative ones. It drops the condition φ(E) = E, so its solution sets are not groups. And it asks only whether the identity is unique. The Theorem (transfer) is the bridge: every AU result gives a trivial G\_E, but not conversely (odd primes, Fibonacci numbers).
 
-This rests on a focused search, not an exhaustive one: zbMATH was searched and no prior study of G\_E was found, and MathSciNet was not searched (C28). The same search did not turn up the reading of the bases theorem as a statement about G\_E (Section 3.3), whose arithmetic is known, or the results of Section 2, which are mostly elementary. It did not cover the statements on colour refinement. Frucht-type theorems for general semigroups and semirings are classical (Goralčík–Koubek 1985; Sichler–Trnková 1992); the theorems of Section 4 realise each finite group inside Sym(P) by a partial addition table. In the language of distinguishing group actions, E is rigid if only the identity of Sym(P) preserves R\_E. The literature on distinguishing numbers and base sizes of permutation groups was not searched, and no result from it is used.
+This rests on a focused search, not an exhaustive one: zbMATH was searched and no prior study of G\_E was found, and MathSciNet was not searched (C28). The same search did not turn up the reading of the bases theorem as a statement about G\_E (Section 3.3), whose arithmetic is known. Nor did it turn up Lemmas 1 to 5 and the results of Section 2.3 and Section 2.5, which are mostly elementary. It did not cover the statements on colour refinement. Frucht-type theorems for general semigroups and semirings are classical (Goralčík–Koubek 1985; Sichler–Trnková 1992); the theorems of Section 4 realise each finite group inside Sym(P) by a partial addition table. In the language of distinguishing group actions, E is rigid if only the identity of Sym(P) preserves R\_E. The literature on distinguishing numbers and base sizes of permutation groups was not searched, and no result from it is used.
 
 **Random structures.** For graphs, it is classical that a simple invariant separates the points of a typical finite structure. Babai, Erdős and Selkow (1980, Theorem 1.2) label almost all graphs canonically, using only the degrees and the adjacencies to a few vertices of highest degree. The two Theorems on random finite sets are analogues, not consequences: there the edges are random, while here only E is random and its structure is fixed by arithmetic. The closer analogue is the one at the dense end, for (log N)^c ≤ k ≤ N − (log N)^c with a fixed c > 7. It too starts from a count, the number of elements of E that a prime divides, which singles out a few vertices, here the small primes. The other elements are then told apart by how they are related to these.
 
@@ -615,7 +615,7 @@ Heuristic: each prime r should divide infinitely many sums a + b, roughly a frac
 
 ### A.1 Table
 
-The table collects results stated elsewhere; each has the status given at the place it names, or in Section 3.2.
+The table collects results stated elsewhere, where their status is given: {3, 5} in Section 2.5, {1, …, N} in Section 2.2, the natural families in Section 3.2, and the others at the place named.
 
 | E | G\_E | Reason |
 | --- | --- | --- |
