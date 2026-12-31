@@ -95,13 +95,15 @@ Whether ρ splits, so that H\_E is a semidirect product, was checked only in two
 
 ### 2.4 Additivity on pairs
 
-**Why the relation, not the equation.** The number-theory literature uses the functional equation alone, without φ(E) = E. The sets S\_E need not be closed under composition, so they are not groups in general. They still matter here because G\_F ⊆ S\_E whenever E ⊆ F.
+**Why the relation, not the equation.** The number-theory literature uses the functional equation alone, without φ(E) = E. The sets S\_E need not be closed under composition, so they are not groups in general (the example below, C79). They still matter here because G\_F ⊆ S\_E whenever E ⊆ F.
 
-**The Galois connection.** The relation “φ is additive on the pair (a, b)”, that is, φ(a + b) = φ(a) + φ(b), gives a Galois connection between sets of pairs and sets of automorphisms. For a set Q of pairs of positive integers, let Add(Q) be the set of automorphisms of (ℕ⁺, ·) that are additive on every pair in Q. For a set Φ of automorphisms, let Pairs(Φ) be the set of pairs on which every φ ∈ Φ is additive. Then Φ ⊆ Add(Q) if and only if Q ⊆ Pairs(Φ). So both maps reverse inclusion, and their two composites are closure operators. Call the sets of the form Add(Q) *Galois-closed*. The first two points are immediate, and the third repeats what was said above:
+**Example (S\_E need not be a group; C79).** Let E = {3, 11}, and let σ map 7 to 5, 5 to 11 and 11 to 7, and fix every other prime. The sums are 6, 14 and 22, and φ = φ\_σ is additive on every pair: φ(6) = 6 = 3 + 3, φ(14) = 10 = 3 + 7 and φ(22) = 14 = 7 + 7. So φ ∈ S\_E. But φ² maps 11 to 5 and 7 to 11, so φ²(14) = 22, while φ²(3) + φ²(11) = 3 + 5 = 8. So φ² ∉ S\_E.
+
+**The Galois connection.** The relation “φ is additive on the pair (a, b)”, that is, φ(a + b) = φ(a) + φ(b), gives a Galois connection between sets of pairs and sets of automorphisms. For a set Q of pairs of positive integers, let Add(Q) be the set of automorphisms of (ℕ⁺, ·) that are additive on every pair in Q. For a set Φ of automorphisms, let Pairs(Φ) be the set of pairs on which every φ ∈ Φ is additive. Then Φ ⊆ Add(Q) if and only if Q ⊆ Pairs(Φ). So both maps reverse inclusion, and their two composites are closure operators. Call the sets of the form Add(Q) *Galois-closed*. The first two points are immediate, and the third is the example above:
 
 - S\_E = Add(E × E), so S\_E is Galois-closed, and by Lemma 1 G\_E consists of the φ ∈ S\_E with φ(E) = E;
 - every Add(Q) is closed in Sym(P), by the argument of Lemma 2;
-- Add(Q) need not be a group, since the sets S\_E are not groups in general.
+- Add(Q) need not be a group: for E = {3, 11}, Add(E × E) = S\_E is not one.
 
 Which Galois-closed sets are groups, and how they relate to the groups G\_E, is not answered here (Section 6.1).
 
@@ -554,9 +556,9 @@ The closest literature is on additive uniqueness (AU) sets. It asks a yes-or-no 
 | [Park 2020](https://arxiv.org/abs/1708.03037) | Primes − 1 | AU for all multiplicative functions, at the density of the primes |
 | [Park 2026](https://arxiv.org/abs/2609.08137) | Fibonacci numbers | Not AU, even with positive integer values; answers another Spiro question |
 
-There are many further variants: shifted equations f(p + q + n₀), k-fold sums, and pentagonal and hexagonal numbers. Kátai's older notion of [sets of uniqueness](https://rd.springer.com/chapter/10.1007/978-3-0348-7023-8_11) is the analogue for additive functions.
+There are many further variants: shifted equations f(p + q + n₀), k-fold sums (Park 2017, for the triangular numbers), and pentagonal and hexagonal numbers. Kátai's older notion of [sets of uniqueness](https://rd.springer.com/chapter/10.1007/978-3-0348-7023-8_11) is the analogue for additive functions.
 
-Three differences make G\_E a new object rather than a repackaging. The AU literature allows any multiplicative function, not only bijective, completely multiplicative ones. It drops the condition φ(E) = E, so its solution sets are not groups. And it asks only whether the identity is unique. The Theorem (transfer) is the bridge: every AU result gives a trivial G\_E, but not conversely (odd primes, Fibonacci numbers).
+Three differences make G\_E a new object rather than a repackaging. The AU literature allows any multiplicative function, not only bijective, completely multiplicative ones. It drops the condition φ(E) = E, so its solution sets need not be groups. And it asks only whether the identity is unique. The Theorem (transfer) is the bridge: every AU result gives a trivial G\_E, but not conversely (odd primes, Fibonacci numbers).
 
 This rests on a focused search, not an exhaustive one: zbMATH was searched and no prior study of G\_E was found, and MathSciNet was not searched (C28). The same search did not turn up the reading of the bases theorem as a statement about G\_E (Section 3.3), whose arithmetic is known. Nor did it turn up Lemmas 1 to 5 and the results of Section 2.3 and Section 2.5, which are mostly elementary. It did not cover the statements on colour refinement. Frucht-type theorems for general semigroups and semirings are classical (Goralčík–Koubek 1985; Sichler–Trnková 1992); the theorems of Section 4 realise each finite group inside Sym(P) by a partial addition table. In the language of distinguishing group actions, E is rigid if only the identity of Sym(P) preserves R\_E. The literature on distinguishing numbers and base sizes of permutation groups was not searched, and no result from it is used.
 
@@ -576,7 +578,7 @@ Rigidity is a weaker threshold than defining addition. Any expansion of (ℕ, ·
 
 *Proof.* Maurin's structure is rigid, since an order-automorphism of the primes is the identity. It cannot define +, because its theory is decidable and arithmetic's is not. ∎
 
-So a trivial G\_E is necessary for (ℕ, ·, R\_E) to define addition, but not sufficient.
+So a trivial G\_E is necessary for (ℕ, ·, R\_E) to define addition. The Theorem shows that rigidity is not sufficient for expansions of (ℕ, ·) in general. It does not decide the case of the structures (ℕ, ·, R\_E), because Maurin's structure is not given as one of them. Question Q6 asks about that case.
 
 | Structure | Automorphisms | Defines +? | Theory | Source |
 | --- | --- | --- | --- | --- |
@@ -609,7 +611,7 @@ Heuristic: each prime r should divide infinitely many sums a + b, roughly a frac
 
 **Q1. Triviality criterion.** Call E covering if every prime divides some element of D. By Lemma 4, a trivial G\_E leaves at most one prime uncovered. Covering does not force G\_E to be trivial, even for pinned E (Proposition, covering does not force triviality, in Section 4.3). For pinned E, triviality means that profiles separate every pair of primes; covering only gives each prime a nonzero profile. For which natural families does covering imply separation? Every set inside a finitely generated monoid fails covering (Section 3.3). The Fibonacci and Lucas numbers satisfy it (Appendix C.3). For other Lucas sequences, lifting the exponent suggests covering is the whole story.
 
-**Q4. Group versus equation.** Always G\_E ⊆ S\_E ∩ Aut, and the two can differ: for E = {3}, the right side is the stabilizer of 2, while G\_E also fixes 3. Is there an E with G\_E trivial but S\_E ∩ Aut nontrivial?
+**Q4. Group versus equation.** Always G\_E ⊆ S\_E, and the two can differ: for E = {3}, S\_E is the stabilizer of 2, while G\_E also fixes 3. Is there an E with G\_E trivial but S\_E ≠ {id}?
 
 ## Appendix A: Examples
 
@@ -651,17 +653,17 @@ Some more examples, computed exactly and checked by brute force (claim C43, comp
 
 ### A.3 Chiral sets and cyclic groups
 
-*Computation, exact for the finite sets named (claim C17, for the three sets E written out below; the other triples and the test runs mentioned have no claim of their own). Level: abstract, for H\_E.*
+*Computation, exact for the finite sets named (claim C17 for the directed triangle, 4-cycle and 5-cycle whose groups are Z/3, Z/4 and Z/5; claim C80 for the other two triples, the 4-cycle and 6-cycle with a larger kernel, and the count of 5-cycles). Level: abstract, for H\_E.*
 
 Odd order does occur. Read rᵢrⱼ² as an arrow from rᵢ to rⱼ. Then E = {147, 847, 99} = {3·7², 7·11², 11·3²} is a directed triangle on 3, 7 and 11, whose only symmetries are its rotations. A swap such as 3 ↔ 7 sends 147 to 3²·7 = 63, which is not in E.
 
-The sums are 246 = 2·3·41, 994 = 2·7·71 and 946 = 2·11·43. So the rotation 3→7→11 extends by 41→71→43. Each sum has exactly one private prime, which pins it, so the constrained part is exactly Z/3. Other triples work the same way, such as (3, 7, 19) and (3, 11, 19).
+The sums are 246 = 2·3·41, 994 = 2·7·71 and 946 = 2·11·43. So the rotation 3→7→11 extends by 41→71→43. Each sum has exactly one private prime, which pins it, so the constrained part is exactly Z/3. Other triples work the same way: (3, 7, 19) and (3, 11, 19) give E = {147, 2527, 171} and E = {363, 3971, 171}, again with constrained part exactly Z/3 (C80).
 
 A directed 4-cycle gives Z/4 the same way. For 3→7→19→23→3, E = {147, 2527, 10051, 207}. Every pairwise sum has exactly one prime outside the cycle and 2, and the constrained part is exactly Z/4, checked by computer. A directed 5-cycle gives Z/5: for 3→67→271→367→71→3, E = {13467, 4920547, 36500719, 1850047, 639}.
 
 The encoding also explains the earlier examples: {21, 55} = {3·7, 5·11} is two undirected edges, whose symmetry group has order 8.
 
-Longer cycles meet an obstacle, a kernel effect. When two elements share no prime, their sum usually has several private primes, and two with equal exponents can be swapped freely. Unfiltered tests of directed 4- and 6-cycles gave Z/2 × Z/2 and S₃, not Z/4 and Z/6. The fix is a shape condition. Each sum of neighbouring arrows should be 2^e × (their shared prime) × one new prime, and each other sum 2^f × one new prime, with e and f constant around the cycle. Every 5-cycle found with this shape gave exactly Z/5. The theorem in Section 4.1 avoids the problem by taking E inside an arithmetic progression of primes.
+Longer cycles meet an obstacle, a kernel effect. When two elements share no prime, their sum usually has several private primes, and two with equal exponents can be swapped freely. For 3→7→11→23→3, E = {147, 847, 5819, 207} gives Z/2 × Z/2, not Z/4: it is generated by the swaps (17 31) and (19 157), from the sums 847 + 207 = 2·17·31 and 147 + 5819 = 2·19·157. For 3→5→17→31→29→13→3, E = {75, 1445, 16337, 26071, 4901, 117} gives S₃, not Z/6: it permutes 7, 37 and 41, from the sum 16337 + 4901 = 2·7·37·41. Both groups fix E pointwise (C80). The fix is a shape condition. Each sum of neighbouring arrows should be 2^e × (their shared prime) × one new prime, and each other sum 2^f × one new prime, with e and f constant around the cycle and the new primes all different. Exactly three directed 5-cycles on odd primes below 400 have this shape, the one above among them, and each gives exactly Z/5 (C80). The theorem in Section 4.1 avoids the problem by taking E inside an arithmetic progression of primes.
 
 ### A.4 Explicit certificates
 
@@ -1381,6 +1383,7 @@ We found no source that settles which end of the bounds is the truth. No literat
 - Meng, Y. (2026). [Rigidity and homeomorphism groups of arithmetic progression topologies](https://arxiv.org/abs/2611.37289). arXiv:2611.37289.
 - Moree, P. [Artin's primitive root conjecture – a survey](https://arxiv.org/abs/math/0412262). arXiv:math/0412262. (§9.2 and §9.4.3, for Hasse's densities 7/24 and 17/24.)
 - Moree, P., Sury, B. (2007). [Primes in a prescribed arithmetic progression dividing the sequence a^k + b^k](https://arxiv.org/abs/math/0703925). *Int. J. Number Theory* 5 (2009), 641–665; arXiv:math/0703925.
+- Mostowski, A. (1952). On direct products of theories. *J. Symbolic Logic* 17(1), 1–31. https://doi.org/10.2307/2267454. (Cited through the Wikipedia article linked in Section 7.2.)
 - Nair, M. (1982). On Chebyshev-type inequalities for primes. *Amer. Math. Monthly* 89(2), 126–129. (Not read; the credit is from memory. The argument is given in full in Appendix C.12.)
 - Nieuwveld, J. (2026). [On Presburger arithmetic expanded with prime numbers](https://arxiv.org/abs/2611.32977). arXiv:2611.32977 (preprint).
 - Pappalardi, F. (2015). [Divisibility of reduction in groups of rational numbers](https://www.ams.org/mcom/2015-84-291/S0025-5718-2014-02872-X/). *Math. Comp.* 84, 385–407.
@@ -1392,6 +1395,7 @@ We found no source that settles which end of the bounds is the truth. No literat
 - Ramana, M. V., Scheinerman, E. R., Ullman, D. (1994). Fractional isomorphism of graphs. *Discrete Math.* 132, 247–265. https://doi.org/10.1016/0012-365X(94)90241-0
 - Robbins, H. (1955). A remark on Stirling's formula. *Amer. Math. Monthly* 62(1), 26–29. (Read in a retyped copy, not a scan.)
 - Robinson, J. (1949). Definability and decision problems in arithmetic. *J. Symbolic Logic* 14, 98–114.
+- Rosser, J. B., Schoenfeld, L. (1962). Approximate formulas for some functions of prime numbers. *Illinois J. Math.* 6(1), 64–94. https://doi.org/10.1215/ijm/1255631807. (Not read; its estimates are used through Durkan 2026.)
 - Schinzel, A., Sierpiński, W. (1958). [Sur certaines hypothèses concernant les nombres premiers](https://eudml.org/doc/206115). *Acta Arith.* 4(3), 185–208. https://doi.org/10.4064/aa-4-3-185-208. Correction: [*Acta Arith.* 5 (1959), 259](https://eudml.org/doc/206406).
 - Sichler, J., Trnková, V. (1992). Automorphisms of semirings and of their reducts. *Period. Math. Hungar.* 24. https://doi.org/10.1007/BF02330876
 - Spiro, C. A. (1992). Additive uniqueness sets for arithmetic functions. *J. Number Theory* 42, 232–246.

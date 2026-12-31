@@ -1685,6 +1685,101 @@ def test_C78_young_criterion_on_pairs():
     assert y['moved primes of each moved element'] == {4830: [5, 7, 23], 9870: [5, 7, 47]}
 
 
+def test_C79_S_E_not_closed_under_composition():
+    # E = {3, 11}: phi_s is additive on every pair of E, phi_s^2 is not. Only the definition of S_E
+    E, s = (3, 11), {7: 5, 5: 11, 11: 7}
+    s2 = {p: s[s[p]] for p in s}
+    phi = lambda n, g: prod(g.get(p, p) ** e for p, e in factorint(n).items())
+    failing = lambda g: [(a, b) for a, b in combinations_with_replacement(E, 2)
+                         if phi(a + b, g) != phi(a, g) + phi(b, g)]
+    assert set(s) == set(s.values()) and s2 == {7: 11, 11: 5, 5: 7}
+    assert failing(s) == [] and (3, 11) in failing(s2)
+    assert (phi(14, s2), phi(3, s2) + phi(11, s2)) == (22, 8)
+
+
+def _directed_cycle(r):
+    return tuple(r[i] * r[(i + 1) % len(r)] ** 2 for i in range(len(r)))
+
+
+def test_C80_directed_cycles():
+    # Appendix A.3 beyond C17. H_E from refine.solve and, for the sets named, from brute.py
+    # (which uses no refinement) as well
+    moved = lambda G: {frozenset((p, q) for p, q in g.items() if p != q) for g in G}
+    named = {(3, 7, 19): ((147, 2527, 171), {1: 1, 3: 2}),
+             (3, 11, 19): ((363, 3971, 171), {1: 1, 3: 2}),
+             (3, 7, 11, 23): ((147, 847, 5819, 207), {1: 1, 2: 3}),
+             (3, 5, 17, 31, 29, 13): ((75, 1445, 16337, 26071, 4901, 117), {1: 1, 2: 3, 3: 2})}
+    for r, (E, want) in named.items():
+        assert _directed_cycle(r) == E
+        G = solve(E)['H']
+        assert orders(G) == Counter(want), E
+        assert moved(G) == moved(brute.H(set(E))[1]), E
+    # the two larger kernels: E is fixed pointwise, and only these primes move
+    for r, primes in (((3, 7, 11, 23), [{17, 31}, {19, 157}]),
+                      ((3, 5, 17, 31, 29, 13), [{7, 37, 41}])):
+        P, G = brute.H(set(_directed_cycle(r)))
+        assert [set(o) for o in brute.orbits(P, G)] == primes
+        assert not set(chain(*primes)) & {p for a in _directed_cycle(r) for p in factorint(a)}
+    assert (847 + 207, 147 + 5819, 16337 + 4901) == (2 * 17 * 31, 2 * 19 * 157, 2 * 7 * 37 * 41)
+
+
+def test_C80_five_cycles_with_the_shape():
+    # every directed 5-cycle (up to rotation) on odd primes < 400 with the shape of A.3:
+    # a_i + a_(i+1) = 2^e * r_(i+1) * new prime, a_i + a_(i+2) = 2^f * new prime, e and f
+    # constant, the ten new primes different and none on the cycle (~1 s)
+    def split(x):
+        e = (x & -x).bit_length() - 1
+        return (e, x >> e) if isprime(x >> e) else None
+    memo = {}
+    def near(a, b, c):         # (a b^2 + b c^2) / b
+        if (a, b, c) not in memo:
+            memo[a, b, c] = split(a * b + c * c)
+        return memo[a, b, c]
+    def far(a, b, c, d):       # a b^2 + c d^2
+        if (a, b, c, d) not in memo:
+            memo[a, b, c, d] = split(a * b * b + c * d * d)
+        return memo[a, b, c, d]
+    found, ps = [], list(primerange(3, 400))
+    def extend_path(c):
+        # prune on the sums that the partial path determines
+        if len(c) >= 3 and (near(*c[-3:]) is None or near(*c[-3:])[0] != near(*c[:3])[0]):
+            return
+        if len(c) >= 4 and (far(*c[-4:]) is None or far(*c[-4:])[0] != far(*c[:4])[0]):
+            return
+        if len(c) < 5:
+            for p in ps:
+                if p > c[0] and p not in c:
+                    extend_path(c + (p,))
+            return
+        w = c + c
+        sums = [[near(*w[i:i + 3]) for i in range(5)], [far(*w[i:i + 4]) for i in range(5)]]
+        if any(None in s or len({e for e, _ in s}) != 1 for s in sums):
+            return
+        new = {q for s in sums for _, q in s}
+        if len(new) == 10 and not new & set(c):
+            found.append(c)
+    for p in ps:
+        extend_path((p,))
+    assert found == [(3, 67, 271, 367, 71), (5, 101, 269, 17, 89), (19, 163, 127, 151, 271)]
+    for c in found:
+        assert orders(solve(_directed_cycle(c))['H']) == Counter({1: 1, 5: 4}), c
+
+
+def test_C81_young_criterion_does_not_imply_product():
+    # the other direction of C47: Ya, Yb and Yc hold, and H_E is not a product. H_E from brute.py
+    # in young_pairs.criterion, from refine.solve in nonpinned.features
+    import nonpinned
+    import young_pairs
+    E = (143, 1867, 2555, 2671)
+    x = young_pairs.criterion(E)
+    assert (x['young'], x['Ya'], x['Yb'], x['Yc']) == (False, True, True, True)
+    assert x['order'] == 8 and x['profile classes'] == [(3, 67), (19, 71)]
+    assert x['orbits'] == [[3, 67], [5, 7], [11, 13], [19, 71], [1867, 2671]]
+    assert x['moved primes of each moved element'] == {1867: [1867], 2671: [2671]}
+    f = nonpinned.features(E)
+    assert [f[k] for k in ('young', 'Ya', 'Yb', 'Yc')] == [False, True, True, True]
+
+
 # Set A, for each rate and N: the number of the 30 truncations with H_E = 1, then the sums over
 # the 30 truncations of the number of primes < 100 that are fixed, and that are in reach
 # (divided by 25 * 30 = 750, these are the mean shares in row C75 and in Appendix B)
