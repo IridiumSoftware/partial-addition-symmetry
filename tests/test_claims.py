@@ -1429,6 +1429,50 @@ def test_C52_two_element_checks():
     assert not pinning.K2((45, 75)) and not pinning.is_pinned((45, 75))
 
 
+def test_C52_samples():
+    # the pairs of held-out set C are the ones the row and Appendix B describe, and no pair
+    # is counted twice, there or in the fitting set
+    import pinning
+    rand, fam = pinning.sample_C()
+    rng = random.Random(2026121403)
+    draws = [tuple(sorted(rng.sample(range(1, 10 ** 4 + 1), 2))) for _ in range(5000)]
+    assert len(rand) == 4999 and set(rand) == set(draws)
+    # the whole family: the bound max <= 10^5 in sample_C excludes nothing
+    assert len(fam) == 1008 and set(fam) == {
+        tuple(sorted((2 ** k * p * p * q, 2 ** k * p * r * r)))
+        for k in (0, 1) for p, q, r in permutations(primerange(3, 30), 3)}
+    assert (45, 147) in fam
+    fit = [E for E in pinning.exhaustive_small() if len(E) == 2]
+    assert len(fit) == 1926 and set(combinations(range(1, 61), 2)) <= set(fit)
+    assert len(set(rand) | set(fam) | set(fit)) == 4999 + 1008 + 1926
+
+
+def test_C52_exact_answer_without_refinement():
+    # is_pinned and refine.solve both prune by refinement colours, and is_pinned also by S2's
+    # key (v_2, pat). brute.py uses neither, nor K2: it settles all 7,933 pairs here (~4 s).
+    # The search of is_pinned is also run with one colour for all of D
+    import pinning
+    rand, fam = pinning.sample_C()
+    fit = [E for E in pinning.exhaustive_small() if len(E) == 2]
+    counts = {}
+    for name, sample in (('random', rand), ('family', fam), ('fitting', fit)):
+        seen = Counter()
+        for E in sample:
+            _, G = brute.H(set(E))
+            want = all(prod(g[p] ** e for p, e in factorint(a).items()) == a for g in G for a in E)
+            c = pinning.Ctx(E)
+            assert pinning.K2(E) == pinning.is_pinned(c) == want, E
+            assert (pinning.find_moving(_C49_one_colour(E)) is None) == want, E
+            if not want:           # no false positive (cited in row C48)
+                assert not any(pinning.CONDITIONS[k](c) for k in ('S1', 'S2', 'S3', 'S4', 'S5')), E
+            seen[want, pinning.S2(c)] += 1
+        counts[name] = seen
+    # keys: (pinned, S2)
+    assert counts == {'random': {(True, True): 4588, (True, False): 3, (False, False): 408},
+                      'family': {(True, False): 1008},
+                      'fitting': {(True, True): 1568, (False, False): 358}}
+
+
 def test_C55_heldout_A_up_to_1e4():
     # held-out set A (seed 2026121401), N = 10^2, 10^3, 10^4; N = 10^5 is in results/pinning.json
     import pinning

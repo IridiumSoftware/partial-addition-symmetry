@@ -640,7 +640,7 @@ As of 30 December 2026. The claim ledger (`claims.md` in the repository) tracks 
 | Random finite sets, dense end (C68) | Part A (Refinement on certified sets); proof in Appendix C | Two ranges of k are not covered: from order (log log N)^(1/4) to order (log N)^7, and 1 ≤ N − k at most of order (log N)^7. The divisibility in the Lemma (least common multiples) is credited to Nair (1982) from memory; the paper was not read, but the proof is given in full. No literature search made for the result |
 | Hasse 1966 (C21, C70) and Tinhofer 1986 | Part A (Finitely generated sets); Part B (Conjecture C50 under Hypothesis H) | Cited through other papers; the originals were not read |
 | Fractional isomorphism for the structure used here | Part B (Conjecture C50 under Hypothesis H) | Known for graphs; carrying it over to the addition triples is not checked |
-| Computations C52, C53 and C55 | Appendix B | Each has a test (for C55 up to N = 10⁴; the values at N = 10⁵ are in `results/pinning.json`); an independent review is pending |
+| Computations C53 and C55 | Appendix B | Each has a test (for C55 up to N = 10⁴; the values at N = 10⁵ are in `results/pinning.json`); an independent review is pending |
 | Distinguishing number and base size of a permutation group | Glossary | To be checked: this literature has not been searched, and no result from it is used. It may already use "cost" of distinguishing in another, precise sense |
 
 ## Appendix A: Examples
@@ -745,7 +745,7 @@ Everything here concerns finite sets or truncations. The results are exact for t
 
 **Held-out set B (claim C53, computation).** Of 4,000 distinct random 4- and 5-element subsets of \[1, 1000\], 3,975 are pinned. Refinement separates every one of these and none of the other 25. S6 certifies 3,936 of the pinned sets, and S8 all 3,975.
 
-**Pairs (claim C52, computation).** The Proposition (when a pair is pinned) agrees with the exact answer on the 1,926 pairs of the fitting set, on 4,999 random pairs from \[1, 10⁴\] and on 1,008 pairs of the form {2^k p²q, 2^k p r²}. On 1,011 of the pinned pairs outside the fitting set condition S2 fails, as for {45, 147}.
+**Pairs (claim C52, computation).** The Proposition (when a pair is pinned) agrees with an exhaustive search for symmetries, which uses neither the Proposition nor refinement, on the 1,926 pairs of the fitting set, on 4,999 distinct random pairs from \[1, 10⁴\], and on all 1,008 pairs {2^k p²q, 2^k p r²} with p, q, r distinct odd primes below 30 and k ∈ {0, 1}. Those 1,008 are all pinned. Condition S2 fails on 1,011 of the pinned pairs outside the fitting set: on all 1,008 of that form, such as {45, 147}, and on 3 of the random pairs.
 
 **Held-out set A: random sets (claim C55, evidence).** For each of the rates p\_n = 1/n², 1/n and n^(−0.75), 30 random sets were truncated at N = 10², 10³, 10⁴ and 10⁵. All 360 truncations are pinned, and S6 certifies each. The number with H\_E = 1, out of 30, is 29 at every N for 1/n², then 28, 24, 19 and 11 for 1/n, and 30 at every N for n^(−0.75). These are results about truncations only. Pinning is not monotone in N (Non-monotonicity), so they settle nothing about the infinite random set of Question 8.
 
