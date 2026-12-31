@@ -257,7 +257,7 @@ These two answer points of Section 6.4 by other means. They are recorded for a s
 
 ## 11. Finite checks: results
 
-`scripts/residue.py`, seed 2026123101, `results/residue.json` (commit c94e59c). Sanity checks of the finite consequences, not evidence for the proofs.
+`scripts/residue.py`, seed 2026123101, `results/residue.json` (commit d84d167). Sanity checks of the finite consequences, not evidence for the proofs.
 
 | Check | Sets | Result |
 | --- | --- | --- |

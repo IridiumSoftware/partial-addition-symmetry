@@ -1,0 +1,52 @@
+{
+ "claims": "C82-C90",
+ "draft": "drafts/2026-12-31-residue-classes.md",
+ "commit": "d84d167b18a25bed9a7bce1743639eb966cf7667",
+ "dirty": false,
+ "note": "sanity checks on finite sets, not evidence for the proof",
+ "parameters": {
+  "seed": 2026123101,
+  "K1 sets": "2- and 3-subsets of [1, 24]; 60 random 4-subsets of [1, 60]",
+  "K2 sets": "{11, 15, 49}; 3-subsets of [1, 20]; 60 random 5-subsets of [1, 40]",
+  "K2 bounds on images": [
+   60,
+   100
+  ]
+ },
+ "K1": {
+  "sets": 2360,
+  "sets with nonidentity phi": 324,
+  "nonidentity": 354,
+  "moved": 1018,
+  "comparisons": 9604,
+  "failures": 0
+ },
+ "K2 and K3, bound 60": {
+  "sets": 1201,
+  "sets without a solution": 13,
+  "solutions": 3198,
+  "full class pairs": 3211,
+  "full class, moved": 109,
+  "full class, sigma(p) < p": 0,
+  "nu_m > phi(m)": 0,
+  "missed class, sigma(p) < p": 1860
+ },
+ "K2 and K3, bound 100": {
+  "sets": 1201,
+  "sets without a solution": 0,
+  "solutions": 6089,
+  "full class pairs": 5789,
+  "full class, moved": 251,
+  "full class, sigma(p) < p": 0,
+  "nu_m > phi(m)": 0,
+  "missed class, sigma(p) < p": 3509
+ },
+ "K4 {11, 15, 49}": {
+  "solutions": 2,
+  "full class pairs": 2,
+  "full class, moved": 1,
+  "full class, sigma(p) < p": 0,
+  "nu_m > phi(m)": 0,
+  "missed class, sigma(p) < p": 1
+ }
+}
