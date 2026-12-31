@@ -1284,7 +1284,7 @@ def test_C44_seeded_sample_and_graph_probe():
     assert len(probe) == 32 and all(f['refinement_eq_orbits'] for f in probe)
 
 
-# --- C48-C55, C75: when is E pinned? (drafts/2026-12-14-pinning.md) ----------------
+# --- C48-C55, C75-C77: when is E pinned? (drafts/2026-12-14-pinning.md) ----------------
 
 def _note_example_truncations():
     import profinite
@@ -1350,16 +1350,16 @@ def test_C49_is_pinned_agrees_with_brute():
     assert seen == {True: 77, False: 3}
 
 
-# The pinned sets that fail S8 (cited in row C50): all 32 of the fitting set, and all 25 of the
+# The pinned sets that fail S8 (rows C77 and C50): all 32 of the fitting set, and all 25 of the
 # seeded sample of C44 beyond the fitting set. On every other pinned set of the samples in row
 # C50, S6 or S8 holds, which proves that refinement separates it (C56)
-C50_FITTING = [
+C77_FITTING = [
     (2, 37, 53), (8, 43, 47), (11, 31, 59), (11, 59, 67), (11, 59, 79), (13, 53, 97), (17, 53, 97),
     (17, 67, 73), (19, 29, 61), (19, 59, 71), (22, 43, 47), (23, 43, 47), (23, 43, 67), (23, 47, 67),
     (23, 47, 79), (26, 31, 59), (29, 34, 41), (29, 41, 61), (29, 41, 97), (31, 56, 59), (31, 59, 71),
     (31, 59, 79), (31, 71, 79), (32, 37, 53), (41, 61, 89), (43, 47, 67), (43, 71, 83), (47, 67, 83),
     (59, 67, 73), (59, 71, 79), (61, 71, 79), (67, 73, 83)]
-C50_SAMPLE = [
+C77_SAMPLE = [
     (3, 7, 37, 71, 101), (5, 12, 47, 54), (5, 17, 41, 53), (5, 41, 73, 181, 193), (6, 28, 30, 52),
     (7, 53, 83, 97), (8, 11, 50, 53), (9, 10, 33, 34), (10, 13, 34, 37), (10, 13, 40, 43),
     (11, 18, 23, 30), (11, 23, 71, 83), (13, 17, 53, 97), (13, 29, 67, 83), (14, 17, 50, 53),
@@ -1382,7 +1382,7 @@ def test_C49_fitting_set_coverage():
     assert cov['gap: pinned, no S1-S6'] == 1916
     assert cov['gap: pinned, not S8'] == 32 and len(f['pinned, not S8']) == 32
     assert [2, 37, 53] in f['pinned, not S8']     # the example in the row and in Appendix B
-    assert f['pinned, not S8'] == [list(E) for E in C50_FITTING]
+    assert f['pinned, not S8'] == [list(E) for E in C77_FITTING]
     assert cov['gap: pinned, not C46d (K1 misses)'] == 0
     assert f['K3 holds'] == [37610, 37610]
     # every set that is not pinned: the witness swaps two elements of E, and at most one
@@ -1416,7 +1416,7 @@ def test_C49_search_without_refinement():
     assert counts == {True: 35020, False: 2590}
 
 
-def test_C50_seeded_sample_of_C44():
+def test_C77_seeded_sample_of_C44():
     # the seeded sample of C44 beyond the fitting set (~8 s): every set is settled by the search of
     # is_pinned with one colour for all of D, and C46d agrees with it. S8 certifies no set that is
     # not pinned, and all but 25 of the pinned ones
@@ -1437,20 +1437,20 @@ def test_C50_seeded_sample_of_C44():
         counts[len(E), pinned] += 1
     assert counts == {(4, True): 22664, (4, False): 308, (5, True): 7975, (5, False): 22}
     assert counts[4, True] + counts[5, True] == 30639
-    assert fail == C50_SAMPLE
+    assert fail == C77_SAMPLE
 
 
-def test_C50_sets_that_still_test_it():
-    # the 57 sets on which C50 is not already proved by C56 (that there are no others in the two
-    # samples: the test above, and test_C49_fitting_set_coverage), as row C50, Part B and
-    # Appendix B describe them. brute.py, which uses no refinement, finds each of them pinned
+def test_C77_pinned_sets_that_fail_S8():
+    # the 57 sets of the two samples on which C50 is not already proved by C56 (that there are no
+    # others: the test above, and test_C49_fitting_set_coverage), as rows C77 and C50, Part B
+    # and Appendix B describe them. brute.py, which uses no refinement, finds each of them pinned
     import nonpinned
     import pinning
-    assert Counter(len(E) for E in C50_FITTING) == {3: 32} and max(map(max, C50_FITTING)) == 97
-    assert Counter(len(E) for E in C50_SAMPLE) == {4: 21, 5: 4} and max(map(max, C50_SAMPLE)) == 193
-    assert (10, 13, 34, 37) in C50_SAMPLE
-    assert len(set(C50_FITTING + C50_SAMPLE)) == 57
-    for E in C50_FITTING + C50_SAMPLE:
+    assert Counter(len(E) for E in C77_FITTING) == {3: 32} and max(map(max, C77_FITTING)) == 97
+    assert Counter(len(E) for E in C77_SAMPLE) == {4: 21, 5: 4} and max(map(max, C77_SAMPLE)) == 193
+    assert (10, 13, 34, 37) in C77_SAMPLE
+    assert len(set(C77_FITTING + C77_SAMPLE)) == 57
+    for E in C77_FITTING + C77_SAMPLE:
         c = pinning.Ctx(E)
         _, G = brute.H(set(E))
         assert all(prod(g[p] ** e for p, e in factorint(a).items()) == a for g in G for a in E), E
