@@ -313,7 +313,7 @@ FOUND = []
 
 
 # list labels, abbreviations, and the letter in "Part B" or "Appendix C"
-LABEL = re.compile(r'\((?:[a-e]|i{1,3})\)|e\.g\.|i\.e\.|(?<=Part )[A-C]\b|(?<=Appendix )[A-C]\b')
+LABEL = re.compile(r'\((?:[a-e]|i{1,3})\)|e\.g\.|i\.e\.|(?<=Part )[A-C]\b|(?<=Appendix )[A-D]\b')
 
 
 def convert(s):
@@ -388,7 +388,9 @@ def plain(xs):
                    plain(x['c']) if x['t'] in ('Emph', 'Strong') else '' for x in xs)
 
 
-BOX = re.compile(r'(Theorem|Lemma|Corollary)\b')
+BOX = re.compile(r'(Theorem|Lemma|Corollary|Proposition|Conjecture|Question)\b')
+# numbers written in the headings of the note: LaTeX sets its own, which are the same
+NUMBER = re.compile(r'(\d+(\.\d+)*\.?|[A-D]\.\d+) +|Appendix [A-D]: ')
 state = {'sec': ''}
 
 
@@ -421,6 +423,16 @@ def para(b):
     return [{'t': b['t'], 'c': inlines(xs)}]
 
 
+def unnumbered(xs):
+    m = NUMBER.match(plain(xs))
+    n = len(m[0]) if m else 0
+    xs = list(xs)
+    while n > 0:  # the number is made of whole words and spaces
+        n -= len(plain(xs[:1]))
+        xs = xs[1:]
+    return xs
+
+
 def blocks(bs):
     out = []
     for b in bs:
@@ -429,8 +441,15 @@ def blocks(bs):
             state['sec'] = plain(b['c'][2])
             if b['c'][0] == 1:
                 continue
-            text = ''.join(x['c'][1] for x in inlines(b['c'][2]) if x['t'] == 'RawInline')
-            mark = re.sub(r'([&%$#_{}])', r'\\\1', plain(b['c'][2]))  # the PDF bookmark is plain text
+            head = plain(b['c'][2])
+            if head.startswith('Appendix A: '):
+                out.append(raw(r'\appendix'))
+            xs = unnumbered(b['c'][2])
+            text = ''.join(x['c'][1] for x in inlines(xs) if x['t'] == 'RawInline')
+            mark = re.sub(r'([&%$#_{}])', r'\\\1', plain(xs))  # the PDF bookmark is plain text
+            if head == 'References':
+                out.append(raw(r'\phantomsection\addcontentsline{toc}{section}{References}\section*{References}'))
+                continue
             out.append(raw(r'\%ssection{\texorpdfstring{%s}{%s}}' % ('sub' * (b['c'][0] - 2), text, mark)))
         elif state['sec'] == 'References':
             out.append(refs(b))
