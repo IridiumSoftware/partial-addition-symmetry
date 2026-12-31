@@ -138,29 +138,19 @@ Two vertices get the same new colour exactly when all of this agrees, so each ro
 
 *Proof.* (⇒) This is the second proved part above, which does not use that E is pinned. (⇐) Assume the classes on primes are the orbits. Since E is pinned, the orbits are the profile classes (Proposition, sets that are not pinned, part (4)). So each colour class K of primes lies in one profile class, and this inclusion is all that is used. Every coloured prime lies in P(E), since the graph’s primes are those dividing an element of D. Let a ∈ E. Since a ∈ D, the profiles record v\_p(a), so v\_p(a) is the same for all p ∈ K; call it e\_K(a). Each K is finite, because P(E) is. Now suppose a, b ∈ E have the same stable colour. By stability they have the same multiset of pairs (colour of p, v\_p) over the primes dividing them. The last round compares the colours of the round before, but the two partitions are the same, so the classes K are too. If e\_K(a) > 0, the pair (K, e\_K(a)) occurs exactly |K| times in the multiset of a, and otherwise not at all; the same holds for b. So e\_K(a) = e\_K(b) for every K, and a = ∏\_K (∏K)^(e\_K(a)) = b. ∎
 
-## Part A: generic rigidity
+## 3. Rigidity
 
-A set E is rigid exactly when it is pinned and the profiles in D separate the primes. This part gives certificates for pinning, shows that refinement is exact on every finite set they certify, and proves rigidity for natural families and for arbitrarily thin sets. That a typical infinite set is rigid is a conjecture, not a theorem (claim C24, Question 8). What is proved for random sets here concerns uniformly random k-element subsets of \[1, N\], for k in two ranges, and pinning and refinement only (claims C67 and C68).
+A set E is rigid exactly when it is pinned and the profiles in D separate the primes. If both hold, Lemma 5 gives G\_E = 1. If G\_E = 1, E is pinned, and Lemma 5 makes every profile class a singleton. This section gives certificates for pinning, and proves rigidity for natural families and for arbitrarily thin sets. That a typical infinite set is rigid is a conjecture, not a theorem (C24, Open questions).
 
-### Certificates for pinned sets
+### 3.1 Certificates for pinned sets
 
-**Proposition (when a pair is pinned).** Let E = {a, b} with a ≠ b. For x ≠ y let T(x, y) be the set of odd primes p with (v\_p(a), v\_p(b)) = (x, y). Then E is not pinned if and only if v\_2(a) = v\_2(b) and |T(x, y)| = |T(y, x)| for all x ≠ y.
+**Proposition (when a pair is pinned; C51).** Let E = {a, b} with a ≠ b. For x ≠ y let T(x, y) be the set of odd primes p with (v\_p(a), v\_p(b)) = (x, y). Then E is not pinned if and only if v\_2(a) = v\_2(b) and |T(x, y)| = |T(y, x)| for all x ≠ y.
 
-*Proof.* Each T(x, y) is finite, because x ≠ y forces p to divide a or b. For φ = φ\_σ we use v\_σ(p)(φ(n)) = v\_p(n), for every prime p and every n ≥ 1 (∗).
+The proof is in Appendix C.1.
 
-Suppose E is not pinned. Then some φ = φ\_σ ∈ G\_E moves an element of E. Since φ(E) = E (Lemma 1) and |E| = 2, φ swaps a and b. By Lemma 3, σ(2) = 2, so (∗) gives v\_2(b) = v\_2(φ(a)) = v\_2(a). Let p ∈ T(x, y). Then σ(p) is odd, and by (∗) v\_σ(p)(b) = v\_p(a) = x and v\_σ(p)(a) = v\_p(b) = y. So σ maps T(x, y) into T(y, x). The inverse φ⁻¹ also lies in G\_E and swaps a and b, so σ⁻¹ maps T(y, x) into T(x, y). Hence the two sets have the same size.
+For example, {45, 75} = {3²·5, 3·5²} is not pinned: (3 5) swaps the two elements and fixes 120 = 2³·3·5 (C78). But {45, 147} = {3²·5, 3·7²} is pinned: 3 lies in T(2, 1), and T(1, 2) is empty.
 
-Conversely, suppose the condition holds. For each unordered pair {x, y} with x ≠ y, choose one bijection T(x, y) → T(y, x). Let σ be this bijection on T(x, y), its inverse on T(y, x), and the identity on every other prime, including 2. The sets T(x, y) are pairwise disjoint, so σ is a well-defined involution. Put φ = φ\_σ.
-
-- *φ swaps a and b.* For every prime p, v\_σ(p)(a) = v\_p(b): if p ∈ T(x, y), then σ(p) ∈ T(y, x) and both sides are y; otherwise σ(p) = p and v\_p(a) = v\_p(b), for p = 2 by hypothesis. By (∗), v\_σ(p)(φ(b)) = v\_p(b) = v\_σ(p)(a) for every p, and σ is onto, so φ(b) = a. As φ is an involution, φ(a) = b.
-- *φ fixes a + b.* By (∗) it is enough that v\_σ(p)(a + b) = v\_p(a + b) for every p. If p ∈ T(x, y), then v\_p(a + b) = min(x, y), because the two exponents differ. Since σ(p) ∈ T(y, x), v\_σ(p)(a + b) is the same number. Every other prime is fixed by σ.
-- *φ is additive on E.* φ(a + b) = a + b = φ(a) + φ(b). Since φ(2) = 2, φ(a + a) = 2φ(a) = φ(a) + φ(a), and likewise for b.
-
-So φ(E) = E and φ is additive on E. By Lemma 1, φ ∈ G\_E, and φ moves a, so E is not pinned. ∎
-
-For example, {45, 75} = {3²·5, 3·5²} is not pinned: (3 5) swaps the two elements and fixes 120 = 2³·3·5. But {45, 147} = {3²·5, 3·7²} is pinned: 3 lies in T(2, 1), and T(1, 2) is empty.
-
-**Proposition (sufficient conditions for pinned E).** Let E be nonempty, and let F₀ be the set of elements of E that are 1 or a power of 2. For a prime p let deg(p) be the number of elements of D that p divides. E is pinned if any one of these holds:
+**Proposition (sufficient conditions for pinned E; S1–S5, C48).** Let E be nonempty, and let F₀ be the set of elements of E that are 1 or a power of 2. For a prime p let deg(p) be the number of elements of D that p divides. E is pinned if any one of these conditions holds. They are called S1 to S5:
 
 1. a ↦ v\_2(a) is injective on E;
 2. a ↦ (v\_2(a), the sorted list of exponents of the odd primes of a) is injective on E;
@@ -176,7 +166,7 @@ For (4), every element of F is reached from F₀ in finitely many steps, so we u
 
 For (5), φ(D) = D, and p divides d exactly when σ(p) divides φ(d), so deg(σ(p)) = deg(p). Hence φ(a) has the same value as a, and φ(a) = a. ∎
 
-The pinning steps in the examples below are instances. The powers of 2 and the even perfect numbers satisfy (1). The sets {1} ∪ {m\_n} of Part B (Profinite products) and {1} ∪ {f\_n} of Appendix C (Profinite products) satisfy (3) with F₀ = {1}, since v\_2(m\_n + 1) = v\_2(f\_n + 1) = n. So do the set of the Proposition (rigid sets can be arbitrarily thin) and that of the Theorem (profinite times Sym(ℕ)), also in Appendix C. The Fibonacci and Lucas numbers satisfy (4), through their recurrences. The instances of (3) and (4) use 1 ∈ E. No condition here is claimed to be necessary: {45, 147} is pinned but fails (2), since both elements are odd with exponents 1 and 2.
+The pinning steps in the examples of this paper are instances. The powers of 2 and the even perfect numbers satisfy (1). The sets {1} ∪ {m\_n} of Part B (Profinite products) and {1} ∪ {f\_n} of Appendix C (Profinite products) satisfy (3) with F₀ = {1}, since v\_2(m\_n + 1) = v\_2(f\_n + 1) = n. So do the set of the Proposition (rigid sets can be arbitrarily thin) and that of the Theorem (profinite times Sym(ℕ)), also in Appendix C. The Fibonacci and Lucas numbers satisfy (4), through their recurrences. The instances of (3) and (4) use 1 ∈ E. No condition here is claimed to be necessary: {45, 147} is pinned but fails (2), since both elements are odd with exponents 1 and 2.
 
 These conditions can be iterated: whatever is known to be fixed helps to fix more. The next Proposition does this for finite nonempty E, with D, F₀ and deg(p) as above. It has three versions, called S6, S7 and S8. These are names of conditions, not symmetric groups. The definitions come first. The word *marked* has the meaning given here only in this Proposition, its proof and the remarks on it, and in the Proposition (the conditions make refinement separate E) below and its proof.
 
@@ -204,31 +194,100 @@ In the last entry of K₇ and K₈, b runs over all of E, marked or not. The ter
 
 *Runs and passing.* A step chooses one rule and marks one or more things that this rule permits from the current state. A run is a sequence of steps from the start. Only elements of E and primes dividing an element of D can be marked in a step. There are finitely many of these, and each step marks something new, so every run is finite. A run is complete if no rule permits anything new from its last state. E *passes* S6, S7 or S8 if, with the keys of that version, some complete run ends with every element of E marked.
 
-**Proposition (iterated conditions for pinned E).** Let E be finite and nonempty. If E passes S6, S7 or S8, then E is pinned (claim C57).
+**Proposition (iterated conditions for pinned E; S6–S8, C57).** Let E be finite and nonempty. If E passes S6, S7 or S8, then E is pinned.
 
-*Proof.* Fix one of the three versions and let φ = φ\_σ ∈ G\_E. We show by induction on the number of steps that in every state (M, F) of every run, σ(q) = q for all q ∈ M and φ(a) = a for all a ∈ F. This proves the Proposition: if E passes, some run ends with F = E, so φ fixes E pointwise. Throughout we use v\_σ(p)(φ(n)) = v\_p(n), for every prime p and every n ≥ 1.
-
-*Start.* By Lemma 3, which needs E to be nonempty, σ(2) = 2. Also φ(1) = 1 and φ(2^k) = 2^k, so φ fixes F₀ pointwise.
-
-*What the induction hypothesis gives.* Assume the statement for the state (M, F).
-
-- (a) *φ permutes what is unmarked.* σ is a permutation of P that fixes M pointwise, so it permutes the unmarked primes. By Lemma 1, φ(E) = E, and φ is injective, so φ is a bijection of E. It fixes F pointwise, so it maps E ∖ F onto itself.
-- (b) *φ preserves deg and membership in E.* By Lemma 1, φ(E) = E and φ is additive on E, so φ(E + E) = E + E and φ(D) = D. A prime p divides d ∈ D exactly when σ(p) divides φ(d). So φ maps the elements of D divisible by p bijectively onto those divisible by σ(p), and deg(σ(p)) = deg(p). For every n ≥ 1, n ∈ E exactly when φ(n) ∈ E, since φ is a bijection of ℕ⁺ with φ(E) = E.
-- (c) *φ preserves the data.* For every n ≥ 1, h\_M(φ(n)) = h\_M(n), g\_M(φ(n)) = g\_M(n) and ε\_M(φ(n)) = ε\_M(n). For q ∈ M, σ(q) = q, so v\_q(φ(n)) = v\_q(n). By (a), σ maps the unmarked primes dividing n bijectively onto the unmarked primes dividing φ(n), and it keeps exponents. By (b) it keeps deg too, so the multisets agree. Membership in E is (b). Here n need not be fixed by φ, and it need not lie in E or D.
-
-*Rule R1, version S6.* Let a ∈ E be unmarked. By (a), φ(a) is an unmarked element of E, so it has a key. By (c), h\_M(φ(a)) = h\_M(a) and g\_M(φ(a)) = g\_M(a). For b ∈ F, φ(b) = b, so φ(a) + b = φ(a) + φ(b) = φ(a + b), and by (c) h\_M(φ(a) + b) = h\_M(a + b). So φ(a) has the same key as a. If no other unmarked element of E has this key, then φ(a) = a.
-
-*Rule R1, versions S7 and S8.* The first three entries of the key agree as before; for S8, use ε\_M in place of h\_M in the second entry. For the last entry, let b be any element of E. It need not be marked, so φ(b) may differ from b. Still φ(a) + φ(b) = φ(a + b), so by (c) the sum φ(a) + φ(b) has the same data as a + b, both for h\_M and for ε\_M. As b runs over E, so does c = φ(b), by (a). So the multiset of the data of φ(a) + c over all c ∈ E equals the multiset of the data of a + b over all b ∈ E. The term b = a corresponds to c = φ(a): 2φ(a) = φ(2a) has the same data as 2a. So φ(a) has the same key as a, and again φ(a) = a if no other unmarked element has this key. Only the multiset is preserved, not the function that sends b to the data of a + b. This is why the last entry is a multiset.
-
-*Rule R2.* Let d ∈ F, or d = a + b with a, b ∈ F. Then φ(d) = d, in the second case because φ(a + b) = φ(a) + φ(b) = a + b. By (a), σ permutes the unmarked primes dividing d, and v\_σ(p)(d) = v\_σ(p)(φ(d)) = v\_p(d). If no other unmarked prime dividing d has the exponent of p, then σ(p) = p.
-
-*Rule R3.* If a = b + c with b, c ∈ F, then φ(a) = φ(b) + φ(c) = b + c = a. If a ∈ E and a + b = c with b, c ∈ F, then c = φ(c) = φ(a) + φ(b) = φ(a) + b, so φ(a) = c − b = a.
-
-*Several marks in one step.* A step may mark several things at once. Each argument above uses only the induction hypothesis for the state (M, F) before the step, never that something else marked in the same step is fixed. So everything marked in the step is fixed, and the statement holds for the next state. ∎
+The proof is in Appendix C.2.
 
 S6 contains the conditions (1)–(5) of the Proposition before it: a finite nonempty E that satisfies one of them passes S6. At the start, the key K₆(a) determines v\_2(a), the sorted list of exponents of the odd primes of a, the family (v\_2(a + b)) for b ∈ F₀, and the multiset in (5). So under (1), (2), (3) or (5), the elements of E ∖ F₀ have pairwise different keys, and one step with R1 marks all of them (if E = F₀, all of E is marked at the start). The two rules in (4) are the two cases of R3, so under (4) R3, applied repeatedly from F₀, marks all of E. In each case, continue until the run is complete; nothing is ever unmarked.
 
 S6, S7 and S8 are not claimed to be necessary for E to be pinned. S7 and S8, and R3 as a separate rule, were added after fitting, that is, after the conditions had been tried on a computed sample of sets. The proof does not depend on how the conditions were found. Nothing is claimed here for infinite E.
+
+**Computation (what each condition captures; C49).** The counts are for the fitting set: the 2- and 3-element subsets of \[1, 60\] and of the odd primes below 100, of which 35,020 are pinned (Appendix B). The sets named in the last column are those of this paper whose pinning step uses the condition.
+
+| Condition | What it uses | What it captures |
+| --- | --- | --- |
+| S1 | v\_2(a) | 11,215 sets; the powers of 2, the even perfect numbers |
+| S2 | adds the odd exponents of a | 25,496 sets |
+| S3 | v\_2(a), and v\_2(a + b) for b ∈ F₀ | 13,722 sets; the constructions of C14, C40, C59 and C69 |
+| S4 | sums and differences inside E, starting from F₀ | 60 sets; the Fibonacci and Lucas numbers |
+| S5 | v\_2(a), and each odd exponent of a with deg(p) | 28,678 sets; random k-element sets for fixed k (C67) |
+| S6 | iterates S1–S5, and also fixes primes | 33,104 sets |
+| S7 | adds the sums of a with every element of E | 34,561 sets |
+| S8 | adds deg(p) and membership in E for the sums | 34,988 sets |
+
+**Example (S6 fails, S7 succeeds).** Let E = {3, 5, 11}. F₀ is empty, and each of 3, 5 and 11 is an odd prime that divides two elements of D. So at the start all three have the same key K₆, no rule permits anything, and S6 fails. The keys of S7 also record the sums with every element of E. These are 6, 8, 14 for 3; 8, 10, 16 for 5; and 14, 16, 22 for 11. Their values of v\_2 are 1, 3, 1, then 3, 1, 4, then 1, 4, 1. So the three keys K₇ are different, one step with R1 marks all of E, and E passes S7.
+
+**Example (S7 fails, S8 succeeds).** Let E = {2, 3, 5}, so F₀ = {2}. The sums with the marked element 2 are 5 for 3 and 7 for 5, both odd primes. The sums with every element of E are 5, 6, 8 for 3 and 7, 8, 10 for 5, and as multisets they give the same data h\_M. Both 3 and 5 divide two elements of D. So 3 and 5 have the same key K₇, R2 and R3 permit nothing, and S7 fails. The keys of S8 also record whether a sum lies in E: 3 + 2 = 5 does, and 5 + 2 = 7 does not. So the keys K₈ are different, one step marks 3 and 5, and E passes S8.
+
+### 3.2 Natural families
+
+The proofs of the results marked *Theorem* without *by transfer* are in Appendix C.3. *By transfer* means that the Theorem (transfer) is applied to a result on additive uniqueness.
+
+| Set E | Result | Status |
+| --- | --- | --- |
+| Fibonacci numbers | G\_E trivial | Theorem (via Lengyel 1995; C11) |
+| Lucas numbers | G\_E trivial | Theorem (via Lengyel 1995; C30) |
+| Odd primes | G\_E trivial | Theorem (via Chen–Chen 2010; C12) |
+| Squares | G\_E trivial | Theorem (C31); also via Chung 1996, by transfer (C13) |
+| Primes | G\_E trivial | Theorem (via Spiro 1992, by transfer; C13) |
+| Triangular numbers | G\_E trivial | Theorem (via Chung–Phong 1999, by transfer; C13) |
+| Primes minus 1 | G\_E trivial | Theorem (via Park 2020, by transfer; C13) |
+| Primes up to N | every prime in reach is fixed, for every N | Theorem (C29); computed for N ≤ 10⁴ (C23) |
+| Squares up to N | every prime in reach is fixed, for every N | Theorem (C31); computed for N ≤ 10⁵ (C23) |
+
+### 3.3 Finitely generated sets
+
+Not every natural set is rigid. A set inside a finitely generated multiplicative monoid never is, and the powers of 2 are the simplest case.
+
+**Theorem (bases theorem, finitely generated sets; C19).** Let S be the multiplicative monoid generated by positive integers b₁, …, b\_k, and let E ⊆ S be nonempty. If p is an odd prime dividing no b\_i, and every b\_i has odd order mod p, then p divides no element of D.
+
+*Proof.* Elements of S are units mod p. If p divided x + y with x, y ∈ S, then −1 ≡ y/x would lie in the subgroup generated by the b\_i. That subgroup has odd order, but −1 has order 2. ∎
+
+**Corollary (infinitely many free primes; via Chebotarev's theorem; C19).** Such primes are plentiful. Every prime p ≡ 3 mod 4 at which each b\_i is a quadratic residue qualifies, since each order then divides the odd number (p − 1)/2. Chebotarev's theorem gives these primes positive density, because Q(√b₁, …, √b\_k) is real and so does not contain i; with K = Q(√b₁, …, √b\_k), Gal(K(i)/Q) ≅ Gal(K/Q) × Z/2, and the primes whose Frobenius is (id, complex conjugation), excluding the finitely many p ∣ b\_i, have density 1/(2\[K:Q\]). By Lemma 4, G\_E contains a copy of Sym(ℕ).
+
+**Corollary (rigidity needs infinitely many primes; via Chebotarev's theorem; C20).** If G\_E is trivial, infinitely many primes divide elements of E. Powers of any integer, and sets like {2^a 3^b}, can never be rigid.
+
+*Proof.* If E = ∅, G\_E = Sym(P). Otherwise, if only finitely many primes divide elements of E, E lies in the monoid they generate, and the bases theorem with Lemma 4 gives G\_E ⊇ Sym(ℕ). ∎
+
+**Computation (free shares; C21).** A computer check matched the predicted free primes exactly, for every prime below 3000 and eight base sets. Below 10⁶, the share of primes left free is 0.292 for powers of 2, close to the density 7/24 (via Hasse 1966, cited through Moree's survey and Pappalardi 2015), and about 1/3 for powers of 3, 5, 6 or 10. For the bases {2, 3}, {2, 3, 5} and {2, 3, 5, 7} it is 0.130, 0.063 and 0.031. For prime bases these shares match the densities given by Pappalardi's (2015) formula: 7/24 for powers of 2, 1/3 for powers of 3 or 5, and 29/224 ≈ 0.129, 121/1920 ≈ 0.063 and 497/15872 ≈ 0.031 for the three base sets.
+
+**Prior work.** The divisibility step is classical in spirit (C26). A prime p not dividing ab divides some a^k + b^k exactly when a/b has even order mod p, and Moree and Sury (2007) compute densities of such primes. Pappalardi (2015) computes, for any finitely generated group of rationals, the density of primes at which the reduction's order is divisible by a given m; m = 2 gives the complement of the free share here. The qualitative part, that infinitely many primes divide no element of D, is also a special case of a known local-global principle: if −1 lay in the reduction of ⟨b₁, …, b\_k⟩ modulo almost every prime, it would lie in ⟨b₁, …, b\_k⟩ itself (Schinzel's theorem on detecting linear dependence in the multiplicative group; see Perucca 2010, Theorem 9 in the arXiv numbering). What appears new is the consequence for G\_E.
+
+**Theorem (powers of 2; C10).** Let E be the set of powers of 2, with or without 1, and let Q′ be the set of odd primes p for which ord\_p(2) is odd. Then G\_E = Sym(Q′), and Q′ is infinite.
+
+*Proof.* Whether or not 1 ∈ E, the odd parts of D are the same. φ fixes 2, hence every 2^k, so E is pinned and Lemma 5 applies; φ must fix every 2^c + 1. An odd prime p divides some 2^c + 1 exactly when ord\_p(2) is even: if 2^c ≡ −1 then the order is even, and if ord\_p(2) = 2c then 2^c ≡ −1. So the free primes are exactly Q′, and reach is P ∖ Q′, of density 17/24 among the primes, the complement of the 7/24 above (this density via Hasse 1966, through Moree's survey and Pappalardi 2015; C70). Q′ is infinite: for p ≡ 7 mod 8, 2 is a quadratic residue, so ord\_p(2) divides the odd number (p − 1)/2, and Dirichlet gives infinitely many such p. If ord\_p(2) = 2c, then v\_p(2^m + 1) > 0 exactly when m is an odd multiple of c, so the profile of p determines c.
+
+Lifting the exponent says that for an odd prime r dividing 2^c + 1 and odd k, v\_r(2^(ck) + 1) = v\_r(2^c + 1) + v\_r(k). Taking k = p raises the valuation for p but not for any other prime r with ord\_r(2) = 2c. So σ(p) = p, and G\_E = Sym(Q′). ∎
+
+The set is exponentially sparse, yet G\_E contains a copy of Sym(ℕ).
+
+The Fibonacci numbers grow exponentially too, yet they are rigid. The difference is covering: every prime divides some Fibonacci number, but not every prime divides some 2^c + 1.
+
+### 3.4 Thin rigid sets
+
+**Proposition (rigid sets can be arbitrarily thin; C59).** Let h: ℕ⁺ → \[1, ∞) be nondecreasing and unbounded. Then there is a set E ⊆ ℕ⁺ with G\_E trivial and |E ∩ \[1, N\]| ≤ h(N) for every N ≥ 1. No finite E has G\_E trivial. So rigidity requires E to be infinite, and no growth rate beyond that.
+
+*Proof.* List the unordered pairs of distinct odd primes as {r\_n, r′\_n}, n ≥ 1. Choose integers 1 < g\_1 < g\_2 < … inductively so that
+
+- (a) g\_n ≡ 2^n − 1 mod 2^(n+1);
+- (b) g\_n ≡ 0 mod r\_n and g\_n ≡ 1 mod r′\_n;
+- (c) h(g\_n) ≥ n + 1.
+
+The moduli 2^(n+1), r\_n and r′\_n are pairwise coprime, so the Chinese remainder theorem gives a residue class satisfying (a) and (b). It contains arbitrarily large integers, and h is nondecreasing and unbounded, so (c) and g\_n > g\_(n−1) can also be met. Let E = {1} ∪ {g\_n : n ≥ 1}.
+
+*E is thin.* If N < g\_1, then |E ∩ \[1, N\]| = 1 ≤ h(N). If g\_n ≤ N < g\_(n+1), then |E ∩ \[1, N\]| = n + 1 ≤ h(g\_n) ≤ h(N).
+
+*E is pinned.* By (a), g\_n + 1 ≡ 2^n mod 2^(n+1), so v\_2(g\_n + 1) = n. Each g\_n is odd and greater than 1, so F₀ = {1}, and a ↦ v\_2(a + 1) is injective on E ∖ F₀. So condition (3) of the Proposition (sufficient conditions for pinned E) holds.
+
+*Profiles separate all primes.* E is pinned, so by Lemma 5 G\_E is the product of Sym(C) over the profile classes C, and it is enough that no two primes share a profile. Two distinct odd primes are {r\_n, r′\_n} for some n. By (b), r\_n divides g\_n ∈ D and r′\_n does not, so their profiles differ. The prime 2 divides 2 = 1 + 1 ∈ D, and no odd prime does. So every class is a singleton, and G\_E is trivial.
+
+*Finite sets.* If E is finite, so is D, and infinitely many primes divide no element of D. By Lemma 4, G\_E contains a copy of Sym(ℕ). ∎
+
+*Remark.* Thinness does not decide rigidity either way. A set of powers of 2 lies in the monoid generated by 2, so by the Corollary (rigidity needs infinitely many primes) it is never rigid. For h as above, E = {2^(k\_n) : n ≥ 1} with k\_1 < k\_2 < … and h(2^(k\_n)) ≥ n is just as thin. No literature search was made for the Proposition.
+
+### 3.5 Random sets
+
+For random sets, what is proved concerns finite sets, and pinning rather than rigidity. A uniformly random k-element subset of \[1, N\] is pinned with probability tending to 1 as N → ∞, for k in two ranges (C67 and C68, the section Refinement on certified sets). For random infinite sets, rigidity is Conjecture C24 (Open questions).
 
 ### Refinement on certified sets
 
@@ -320,88 +379,6 @@ When refinement does separate the elements of E, E is pinned, and the classes on
 The proof of the Proposition is in Appendix C. In outline, the prime r ≤ y divides more elements of E than any larger prime does, so each prime up to y is alone in its class. Then the colour of a ∈ E determines how many b ∈ E satisfy q ∣ a + b, for the largest power q ≤ y of each such prime. That is the number of elements of E in the residue class of −a mod q. These numbers are different for different classes, so the colour determines a mod q for every such q, and the Chinese remainder theorem gives a. The proof does not use S1–S8, and it does not show that E satisfies any of them.
 
 *What is not covered.* For uniformly random k-element subsets of \[1, N\], two ranges of k remain open here. One lies between the two Propositions: k at least of order (log log N)^(1/4), but at most of order (log N)^7. The other is at the top: N − k at least 1, but at most of order (log N)^7. The case k = N, that is, E = \[1, N\], is not open. There κ = 0 and the argument fails, because the residue classes mod q have at most two different sizes. But \[1, N\] satisfies condition (4) of the Proposition (sufficient conditions for pinned E), since 1 ∈ F₀ and each step n + 1 stays in E. So refinement separates its elements, by the Proposition (the conditions make refinement separate E). The explicit bound is also far from sharp: for k = N/2 it is about 204 at N = 10⁵ and about 0.42 at N = 10¹⁰. Like the previous Proposition, this one is about finite sets and does not bear on Conjecture C24.
-
-### Natural families
-
-G\_E is trivial for the Fibonacci numbers (claim C11), the Lucas numbers (C30), the odd primes (C12) and the squares (C31), with proofs below. By transfer from results on additive uniqueness it is also trivial for the primes, the triangular numbers and the primes minus 1, and again for the squares (C13; sources in the table of Appendix A). For the primes and the squares up to N, every prime in reach is already fixed (C29, C31).
-
-**Fibonacci numbers.** φ(1) = 1, and F\_(n+1) = F\_n + F\_(n−1) gives φ(F\_n) = F\_n by induction. Every prime divides some Fibonacci number (2 ∣ F\_3, 5 ∣ F\_5, and p ∣ F\_(p − (5/p)) otherwise), so no prime is free. Primes in one class share a rank of apparition z.
-
-For p ≠ 2, 5, Lengyel's theorem (§3, p. 236) gives v\_p(F\_n) = v\_p(n) + v\_p(F\_z) whenever z ∣ n. Taking n = z forces v\_p(z) = 0, so v\_p(F\_(zk)) = v\_p(F\_z) + v\_p(k), and k = p separates p from any other prime of rank z. The primes 2 and 5 are alone in their rank classes, since F\_3 = 2 and F\_5 = 5. Hence G\_E is trivial. Park's counterexample to additive uniqueness uses F\_31 = 557 · 2417, two primes of rank 31. Complete multiplicativity rules that out: v\_557(F\_(31·557)) = 2 but v\_2417(F\_(31·557)) = 1.
-
-**Lucas numbers.** Let E = {L\_n : n ≥ 0} = {2, 1, 3, 4, 7, 11, …}. φ(1) = 1, φ(2) = 2 by Lemma 3, and L\_(n+1) = L\_n + L\_(n−1) gives φ(L\_n) = L\_n by induction, so E is pinned. The identity L\_(n+1) + L\_(n−1) = 5F\_n puts 5F\_n in D for every n ≥ 1. Every prime divides some Fibonacci number, so no prime is free. The prime 5 is alone in its class, since 5 = L\_0 + L\_2 ∈ D. For p ≠ 5, v\_p(5F\_n) = v\_p(F\_n), so primes in one class share a rank of apparition, and the Fibonacci argument separates them, applied to the elements 5F\_(zk) of D. The prime 2 is alone in its rank class, since F\_3 = 2. Hence G\_E is trivial.
-
-**Odd primes.** By Lemma 1, G\_E ⊆ S\_E. Each φ ∈ S\_E is multiplicative, has φ(3) = σ(3) ≠ 0, and satisfies φ(p) + φ(q) = φ(p + q) for all odd primes p, q. Chen–Chen's Theorem 1 covers exactly the multiplicative f that do not vanish at some odd prime, so φ ∈ {g₁, g₂}, where g₁(n) = n and g₂(n) is 1 for odd n and 2 for even n. Since g₂(1) = g₂(3) = 1, g₂ is not injective, so φ = g₁ = id. The hypothesis matters: f(1) = 1, f(n) = 0 for n > 1 also solves the equation.
-
-**Primes up to N: collapse is immediate.** Let E be the set of primes up to N. Every prime dividing an element of D is fixed by every φ ∈ G\_E; for N ≥ 5, by every φ ∈ S\_E.
-
-*Proof.* Write φ(p) = σ(p). By Lemma 3, σ(2) = 2 when N ≥ 2.
-
-Suppose N ≥ 5. Since 5 = 2 + 3 and 7 = 2 + 5 with 2, 3, 5 ∈ E, φ(5) = σ(3) + 2 and φ(7) = σ(5) + 2 = σ(3) + 4. So σ(3), σ(3) + 2 and σ(3) + 4 are all prime. One of them is divisible by 3, hence equal to 3, and since σ(3) ≥ 2 this forces σ(3) = 3.
-
-Now let 5 ≤ p ≤ N be prime, and assume σ fixes every smaller prime. Write p + 3 = 2^a·m with m odd. Then m ≤ (p + 3)/2 < p, so every prime factor of p + 3 is fixed, and φ(p + 3) = p + 3. Additivity on (p, 3) gives φ(p + 3) = σ(p) + 3, so σ(p) = p.
-
-Let q > N be a prime dividing a + b, with a, b ∈ E. If a + b is even, q divides (a + b)/2 ≤ N, which is impossible. So one summand is 2, and q divides p′ + 2 ≤ N + 2 < 2q. Hence q = p′ + 2, and σ(q) = σ(p′) + 2 = q.
-
-For N < 2, D is empty. For N = 2, D = {2, 4} and only 2 is in reach. For N = 3 or 4 and φ ∈ G\_E, E = {2, 3}; φ(E) = E and σ fixes 2, so it fixes 3. The only other prime in reach is 5 = 2 + 3, and σ(5) = σ(2) + σ(3) = 5. ∎
-
-The bound N ≥ 5 is needed for S\_E. For E = {2, 3}, σ(3) = 5, σ(5) = 7 is additive on every pair.
-
-**Squares up to N: collapse is immediate.** Let E = {1², 2², …, K²} with K ≥ 1. Every prime dividing an element of D is fixed by every φ ∈ S\_E, hence by every φ ∈ G\_E.
-
-*Proof.* First, φ fixes every prime p ≤ K, by induction on p. Lemma 3 gives φ(2) = 2. Let p be odd, and assume φ fixes every smaller prime, hence every n < p. Put x = (p + 1)/2 and y = (p − 1)/2, so 1 ≤ y < x < p and p² + 1 = 2(x² + y²). Additivity on (x², y²) gives φ(x² + y²) = x² + y², so φ(p² + 1) = p² + 1. Additivity on (p², 1) gives φ(p² + 1) = φ(p)² + 1. So φ(p) = p.
-
-Hence φ fixes every n ≤ K, and by additivity every element of D.
-
-Now let q > K be a prime dividing an element of D. It divides no element of E, so q ∣ a² + b² with a, b ≤ K, and q ∤ ab. So −1 is a square mod q. Since q > K ≥ 1, either q = 2, which φ fixes, or q ≡ 1 mod 4. In the second case, q = x² + y² with x, y ≥ 1 by Fermat's two-square theorem. If q = a² + b², then q ∈ D. Otherwise q ≤ (a² + b²)/2 ≤ K², so x, y < √q ≤ K, and again q ∈ D. Either way φ(q) = q. ∎
-
-Let F be the set of all squares. For every K, G\_F ⊆ S\_E (Section 2.4), so G\_F fixes every prime p ≤ K. So G\_F is trivial, without using Chung's theorem.
-
-### Finitely generated sets
-
-Not every natural set is rigid. A set inside a finitely generated multiplicative monoid never is, and the powers of 2 are the simplest case.
-
-**Bases theorem (finitely generated sets never become rigid).** Let S be the multiplicative monoid generated by positive integers b₁, …, b\_k, and let E ⊆ S be nonempty. If p is an odd prime dividing no b\_i, and every b\_i has odd order mod p, then p divides no element of D.
-
-*Proof.* Elements of S are units mod p. If p divided x + y with x, y ∈ S, then −1 ≡ y/x would lie in the subgroup generated by the b\_i. That subgroup has odd order, but −1 has order 2. ∎
-
-Such primes are plentiful. Every prime p ≡ 3 mod 4 at which each b\_i is a quadratic residue qualifies, since each order then divides the odd number (p − 1)/2. Chebotarev's theorem gives these primes positive density, because Q(√b₁, …, √b\_k) is real and so does not contain i; with K = Q(√b₁, …, √b\_k), Gal(K(i)/Q) ≅ Gal(K/Q) × Z/2, and the primes whose Frobenius is (id, complex conjugation), excluding the finitely many p ∣ b\_i, have density 1/(2\[K:Q\]). By Lemma 4, G\_E contains a copy of Sym(ℕ).
-
-**Corollary.** If G\_E is trivial, infinitely many primes divide elements of E. Powers of any integer, and sets like {2^a 3^b}, can never be rigid.
-
-*Proof.* If E = ∅, G\_E = Sym(P). Otherwise, if only finitely many primes divide elements of E, E lies in the monoid they generate, and the bases theorem with Lemma 4 gives G\_E ⊇ Sym(ℕ). ∎
-
-A computer check matched the predicted free primes exactly, for every prime below 3000 and eight base sets. Below 10⁶, the share of primes left free is 0.292 for powers of 2, close to the density 7/24 (Hasse 1966), and about 1/3 for powers of 3, 5, 6 or 10. For the bases {2, 3}, {2, 3, 5} and {2, 3, 5, 7} it is 0.130, 0.063 and 0.031. Each extra base roughly halves the free share but never removes it. For prime bases these shares match the densities given by Pappalardi's (2015) formula: 7/24 for powers of 2, 1/3 for powers of 3 or 5, and 29/224 ≈ 0.129, 121/1920 ≈ 0.063 and 497/15872 ≈ 0.031 for the three base sets.
-
-**Prior work.** The divisibility step is classical in spirit. A prime p not dividing ab divides some a^k + b^k exactly when a/b has even order mod p, and Moree and Sury (2007) compute densities of such primes. Pappalardi (2015) computes, for any finitely generated group of rationals, the density of primes at which the reduction's order is divisible by a given m; m = 2 gives the complement of the free share here. The qualitative part, that infinitely many primes divide no element of D, is also a special case of a known local-global principle: if −1 lay in the reduction of ⟨b₁, …, b\_k⟩ modulo almost every prime, it would lie in ⟨b₁, …, b\_k⟩ itself (Schinzel's theorem on detecting linear dependence in the multiplicative group; see Perucca 2010, Theorem 9 in the arXiv numbering). The argument above is direct and also gives the explicit criterion and a positive density. What appears new is the consequence for G\_E.
-
-**Powers of 2.** Whether or not 1 ∈ E, the odd parts of D are the same. φ fixes 2, hence every 2^k, so E is pinned and Lemma 5 applies; φ must fix every 2^c + 1. An odd prime p divides some 2^c + 1 exactly when ord\_p(2) is even: if 2^c ≡ −1 then the order is even, and if ord\_p(2) = 2c then 2^c ≡ −1. So the free primes are exactly Q′, and reach is P ∖ Q′, of density 17/24 among the primes, the complement of the 7/24 above (Hasse 1966, through Moree's survey and Pappalardi 2015; claim C70). Q′ is infinite: for p ≡ 7 mod 8, 2 is a quadratic residue, so ord\_p(2) divides the odd number (p − 1)/2, and Dirichlet gives infinitely many such p. If ord\_p(2) = 2c, then v\_p(2^m + 1) > 0 exactly when m is an odd multiple of c, so the profile of p determines c.
-
-Lifting the exponent says that for an odd prime r dividing 2^c + 1 and odd k, v\_r(2^(ck) + 1) = v\_r(2^c + 1) + v\_r(k). Taking k = p raises the valuation for p but not for any other prime r with ord\_r(2) = 2c. So σ(p) = p, and G\_E = Sym(Q′). The set is exponentially sparse, yet G\_E contains a copy of Sym(ℕ).
-
-The Fibonacci numbers grow exponentially too, yet they are rigid. The difference is covering: every prime divides some Fibonacci number, but not every prime divides some 2^c + 1.
-
-### Thin rigid sets
-
-**Proposition (rigid sets can be arbitrarily thin).** Let h: ℕ⁺ → \[1, ∞) be nondecreasing and unbounded. Then there is a set E ⊆ ℕ⁺ with G\_E trivial and |E ∩ \[1, N\]| ≤ h(N) for every N ≥ 1. No finite E has G\_E trivial. So rigidity requires E to be infinite, and no growth rate beyond that.
-
-*Proof.* List the unordered pairs of distinct odd primes as {r\_n, r′\_n}, n ≥ 1. Choose integers 1 < g\_1 < g\_2 < … inductively so that
-
-- (a) g\_n ≡ 2^n − 1 mod 2^(n+1);
-- (b) g\_n ≡ 0 mod r\_n and g\_n ≡ 1 mod r′\_n;
-- (c) h(g\_n) ≥ n + 1.
-
-The moduli 2^(n+1), r\_n and r′\_n are pairwise coprime, so the Chinese remainder theorem gives a residue class satisfying (a) and (b). It contains arbitrarily large integers, and h is nondecreasing and unbounded, so (c) and g\_n > g\_(n−1) can also be met. Let E = {1} ∪ {g\_n : n ≥ 1}.
-
-*E is thin.* If N < g\_1, then |E ∩ \[1, N\]| = 1 ≤ h(N). If g\_n ≤ N < g\_(n+1), then |E ∩ \[1, N\]| = n + 1 ≤ h(g\_n) ≤ h(N).
-
-*E is pinned.* By (a), g\_n + 1 ≡ 2^n mod 2^(n+1), so v\_2(g\_n + 1) = n. Each g\_n is odd and greater than 1, so F₀ = {1}, and a ↦ v\_2(a + 1) is injective on E ∖ F₀. So condition (3) of the Proposition (sufficient conditions for pinned E) holds.
-
-*Profiles separate all primes.* E is pinned, so by Lemma 5 G\_E is the product of Sym(C) over the profile classes C, and it is enough that no two primes share a profile. Two distinct odd primes are {r\_n, r′\_n} for some n. By (b), r\_n divides g\_n ∈ D and r′\_n does not, so their profiles differ. The prime 2 divides 2 = 1 + 1 ∈ D, and no odd prime does. So every class is a singleton, and G\_E is trivial.
-
-*Finite sets.* If E is finite, so is D, and infinitely many primes divide no element of D. By Lemma 4, G\_E contains a copy of Sym(ℕ). ∎
-
-*Remark.* The powers of 2 and the Fibonacci numbers both grow exponentially, but only the second set is rigid. By the Proposition, rigidity needs no lower bound on the growth of E beyond E being infinite. Thinness does not decide it either way. A set of powers of 2 lies in the monoid generated by 2, so by the Corollary above it is never rigid. For h as above, E = {2^(k\_n) : n ≥ 1} with k\_1 < k\_2 < … and h(2^(k\_n)) ≥ n is just as thin. What decides rigidity, for every E, is whether E is pinned and whether the profiles in D separate the primes: G\_E is trivial exactly when both hold. If both hold, Lemma 5 gives G\_E = 1. If G\_E = 1, E is pinned, and Lemma 5 makes every profile class a singleton.
 
 ## Part B: universal expressiveness
 
@@ -601,7 +578,7 @@ Julia Robinson asked whether successor and coprimality define all of arithmetic.
 
 The labels Q1 to Q9 are those of earlier versions of this note.
 
-**Q1. Triviality criterion.** Call E covering if every prime divides some element of D. By Lemma 4, a trivial G\_E leaves at most one prime uncovered. Covering does not force G\_E to be trivial, even for pinned E (Proposition, covering does not force triviality, in Appendix C). For pinned E, triviality means that profiles separate every pair of primes; covering only gives each prime a nonzero profile. For which natural families does covering imply separation? Every set inside a finitely generated monoid fails covering (Finitely generated sets). The Fibonacci and Lucas numbers satisfy it (Natural families). For other Lucas sequences, lifting the exponent suggests covering is the whole story.
+**Q1. Triviality criterion.** Call E covering if every prime divides some element of D. By Lemma 4, a trivial G\_E leaves at most one prime uncovered. Covering does not force G\_E to be trivial, even for pinned E (Proposition, covering does not force triviality, in Appendix C). For pinned E, triviality means that profiles separate every pair of primes; covering only gives each prime a nonzero profile. For which natural families does covering imply separation? Every set inside a finitely generated monoid fails covering (Section 3.3). The Fibonacci and Lucas numbers satisfy it (Section 3.2). For other Lucas sequences, lifting the exponent suggests covering is the whole story.
 
 **Q2. Profinite times Sym(ℕ).** Every ∏\_k Sym(C\_k) with finite C\_k of chosen sizes occurs (Theorem, G\_E can be infinite and profinite). The question was whether such an E can also leave infinitely many primes free, giving ∏\_k Sym(C\_k) × Sym(ℕ). Yes, for any prescribed sizes c\_k ≥ 1 (Theorem, profinite times Sym(ℕ), in Appendix C; claim C69). The construction chooses the sets C\_k and the free primes. Whether prescribed classes occur is still open, and belongs to Question 3.
 
@@ -624,7 +601,7 @@ Evidence from 30 random sets per rate, truncated at N = 10² to 10⁶: the share
 
 ### Further directions
 
-**Q5. Rate of collapse.** Let ρ\_E(N) count the primes fixed by all of G\_(E ∩ \[1, N\]). For the primes and the squares, every prime in reach is fixed at every N (Natural families), so the rate is governed by reach; before the proofs this had been computed for the primes up to 10⁴ and the squares up to 10⁵ (claim C23). For the primes, the only prime above N in reach is a twin, such as 31 = 29 + 2 at N = 30. In computations, sparse sets keep a few unpinned primes at the frontier: 29 and 113 from 2¹⁴ + 1 = 5·29·113 for powers of 2, and four primes for Fibonacci numbers at 10⁵. For the powers of 2, the reach of the whole set is P ∖ Q′, the union of the reaches of its truncations, of density 17/24 (Part A, Powers of 2). With 1 ∈ E, as in Appendix D, the reach at N = 2^K consists of 2 and the primes p with ord\_p(2) = 2c, 1 ≤ c ≤ K. Primitive divisors (Bang 1886, Zsigmondy 1892) and the size of 2^c + 1 give K ≤ |P(E ∩ \[1, N\])| ≤ (log 2/2 + o(1)) K²/log K for K ≥ 3, and for 20 ≤ K ≤ 60 the count lies between 0.359 and 0.408 times K log K, with the natural logarithm. For the Fibonacci numbers up to F\_n, Carmichael's theorem (1913) gives a lower bound linear in n, and counting prime factors in D an upper bound O(n³/log n). At the end of the computed range most of reach comes only from the sums F\_i + F\_j with |i − j| odd and at least 5 and both indices at least 3, for which no product formula is known to us: at n = 60, 784 of the 906 primes in reach divide only such sums, while the powers of 2 reach 58 primes at the same N ≈ 1.5 · 10¹². Reach bounds ρ\_E(N) from above, with equality at every N for the primes and the squares, but not at every N for these two sets. Two primes p < q of order 2c with equal valuations in 2^c + 1 enter reach at N = 2^c and are separated only at N = 2^(cp); at N = 2⁶⁰ only 29 of the 99 primes in reach are fixed, and at N = F\_60 only 609 of the 906 (claims C70–C74; statements, proofs and computation in Appendix D). We found no source that settles which end of these bounds is the truth. What is the true order of reach for sparse sets, and how does ρ\_E(N) for random E compare with the primes and the Fibonacci numbers?
+**Q5. Rate of collapse.** Let ρ\_E(N) count the primes fixed by all of G\_(E ∩ \[1, N\]). For the primes and the squares, every prime in reach is fixed at every N (Section 3.2), so the rate is governed by reach; before the proofs this had been computed for the primes up to 10⁴ and the squares up to 10⁵ (claim C23). For the primes, the only prime above N in reach is a twin, such as 31 = 29 + 2 at N = 30. In computations, sparse sets keep a few unpinned primes at the frontier: 29 and 113 from 2¹⁴ + 1 = 5·29·113 for powers of 2, and four primes for Fibonacci numbers at 10⁵. For the powers of 2, the reach of the whole set is P ∖ Q′, the union of the reaches of its truncations, of density 17/24 (Section 3.3, Powers of 2). With 1 ∈ E, as in Appendix D, the reach at N = 2^K consists of 2 and the primes p with ord\_p(2) = 2c, 1 ≤ c ≤ K. Primitive divisors (Bang 1886, Zsigmondy 1892) and the size of 2^c + 1 give K ≤ |P(E ∩ \[1, N\])| ≤ (log 2/2 + o(1)) K²/log K for K ≥ 3, and for 20 ≤ K ≤ 60 the count lies between 0.359 and 0.408 times K log K, with the natural logarithm. For the Fibonacci numbers up to F\_n, Carmichael's theorem (1913) gives a lower bound linear in n, and counting prime factors in D an upper bound O(n³/log n). At the end of the computed range most of reach comes only from the sums F\_i + F\_j with |i − j| odd and at least 5 and both indices at least 3, for which no product formula is known to us: at n = 60, 784 of the 906 primes in reach divide only such sums, while the powers of 2 reach 58 primes at the same N ≈ 1.5 · 10¹². Reach bounds ρ\_E(N) from above, with equality at every N for the primes and the squares, but not at every N for these two sets. Two primes p < q of order 2c with equal valuations in 2^c + 1 enter reach at N = 2^c and are separated only at N = 2^(cp); at N = 2⁶⁰ only 29 of the 99 primes in reach are fixed, and at N = F\_60 only 609 of the 906 (claims C70–C74; statements, proofs and computation in Appendix D). We found no source that settles which end of these bounds is the truth. What is the true order of reach for sparse sets, and how does ρ\_E(N) for random E compare with the primes and the Fibonacci numbers?
 
 **Q6. Definability and decidability.** For E = primes, Fibonacci numbers, or powers of 2, is Th(ℕ, ·, R\_E) decidable? Does it define +? A rigid but decidable case would be a Maurin-type phenomenon inside this family.
 
@@ -661,12 +638,12 @@ As of 30 December 2026. The claim ledger (`claims.md` in the repository) tracks 
 | G\_E is new, and so is reading the bases theorem as a statement about G\_E; the arithmetic behind it is known (C28) | Related work | zbMATH searched (no prior study found); support-problem papers checked; MathSciNet not searched |
 | The theorem that every finite group occurs is new (C18) | Part B (Every finite group as H\_E) | Searched zbMATH, arXiv and the web (not found); MathSciNet not checked |
 | The theorem that every finite group is a whole G\_E is new (C32) | Part B (Every finite group as G\_E) | Searched zbMATH, arXiv and the web (not found); MathSciNet not checked |
-| Rigid sets can be arbitrarily thin (C59) | Part A (Thin rigid sets) | No literature search made |
+| Rigid sets can be arbitrarily thin (C59) | Section 3.4 | No literature search made |
 | Profinite times Sym(ℕ) (C69) | Appendix C; pointer in Part B (Profinite products) | No literature search made |
 | Reach for sparse sets: bounds and profile classes (C72) | Appendix D; Question 5 | No literature search on the rate of reach beyond four web searches, which found no result on the order of the number of primes p with ord\_p(2) ≤ x. Bang 1886, Zsigmondy 1892 and Carmichael 1913 were not read; the statements used were checked in Yabuta 2001, Theorem 1 |
 | Random finite sets (C67) | Part A (Refinement on certified sets) | The constant 66.12 rests on Durkan (2026), an unrefereed preprint whose proof was checked here, and through it on estimates of Rosser and Schoenfeld (1962), not read. The bound with an unspecified constant needs only Hardy and Ramanujan (1917) and Stirling's lower bound (Robbins 1955); both were read in retyped copies, not scans. Prior art: limited search (web and zbMATH, nothing found); MathSciNet not searched |
 | Random finite sets, dense end (C68) | Part A (Refinement on certified sets); proof in Appendix C | Two ranges of k are not covered: from order (log log N)^(1/4) to order (log N)^7, and 1 ≤ N − k at most of order (log N)^7. The divisibility in the Lemma (least common multiples) is credited to Nair (1982) from memory; the paper was not read, but the proof is given in full. No literature search made for the result |
-| Hasse 1966 (C21, C70) and Tinhofer 1986 | Part A (Finitely generated sets); Part B (Conjecture C50 under Hypothesis H) | Cited through other papers; the originals were not read |
+| Hasse 1966 (C21, C70) and Tinhofer 1986 | Section 3.3; Part B (Conjecture C50 under Hypothesis H) | Cited through other papers; the originals were not read |
 | Fractional isomorphism for the structure used here | Part B (Conjecture C50 under Hypothesis H) | Known for graphs; carrying it over to the addition triples is not checked |
 | Distinguishing number and base size of a permutation group | Related work | To be checked: this literature has not been searched, and no result from it is used. It may already use "cost" of distinguishing in another, precise sense |
 
@@ -678,12 +655,12 @@ As of 30 December 2026. The claim ledger (`claims.md` in the repository) tracks 
 | --- | --- | --- |
 | {3, 5} | Z/2 × Sym(P ∖ {2, 3, 5}) | Lemma 4; the swap fixes 8 = 3 + 5 |
 | {1, …, N} | Sym(primes > 2N) | Lemma 4 |
-| Powers of 2 | Sym(Q′), Q′ = odd primes p with ord\_p(2) odd | Lemma 5 plus lifting the exponent (Part A) |
-| Fibonacci numbers | Trivial | Lemma 5 plus Lengyel's valuation formula (Part A, Natural families) |
+| Powers of 2 | Sym(Q′), Q′ = odd primes p with ord\_p(2) odd | Lemma 5 plus lifting the exponent (Section 3.3) |
+| Fibonacci numbers | Trivial | Lemma 5 plus Lengyel's valuation formula (Section 3.2) |
 | Even perfect numbers (any nonempty set) | Product of Sym(C) over profile classes; contains (5 13), so ≠ 1 | Euclid–Euler, Lemmas 4 and 5 (Appendix A.5) |
-| Odd primes | Trivial | Chen–Chen Theorem 1 (Part A) |
+| Odd primes | Trivial | Chen–Chen Theorem 1 (Section 3.2) |
 | Primes; triangular numbers; primes − 1 | Trivial | Transfer from Spiro; Chung–Phong; Park |
-| Squares | Trivial | Transfer: Chung (1996), Corollary: a completely multiplicative solution has f(q) = ±q for q ≡ 3 mod 4, so the only nonnegative one is the identity; also proved in Part A (Squares up to N) |
+| Squares | Trivial | Transfer: Chung (1996), Corollary: a completely multiplicative solution has f(q) = ±q for q ≡ 3 mod 4, so the only nonnegative one is the identity; also proved in Appendix C.3 (Squares up to N) |
 | {1} ∪ {p\_k q\_k} (constructed) | Has a factor (Z/2)^ℕ | Lemma 5 (Part B) |
 | {1} ∪ {f\_n} (constructed) | Exactly ∏\_k Sym(C\_k), e.g. (Z/2)^ℕ: infinite and profinite | Lemma 5 plus separation stages (Part B; proof in Appendix C) |
 | {1} ∪ {f\_n}, with free primes z\_n (constructed) | Exactly ∏\_k Sym(C\_k) × Sym(Λ), Λ = {z\_n} infinite, e.g. (Z/2)^ℕ × Sym(ℕ) | Lemma 5; the separation stages skip pairs with a free prime (Appendix C) |
@@ -770,7 +747,7 @@ E is pinned. Every φ ∈ G\_E fixes 2 (Lemma 3), so it preserves 2-adic valuati
 
 ## Appendix B: Computations
 
-Everything here concerns finite sets or truncations. The results are exact for the sets named, and they prove nothing about other sets. Some are sanity checks for proofs, but not part of them. Of the pinned sets counted below as separated by refinement, only 57 test Conjecture C50, and weakly: the pinned sets that fail S8, 32 in the fitting set and 25 in the seeded sample of claim C44 (claim C77). They have at most 5 elements, none above 193, and none was built to defeat refinement. None is held out either: C50 was read off the fitting set, and the seeded sample had been run before C50 was stated. The others satisfy S6 or S8, which proves the separation (claim C56). Claim C55 is evidence only, about infinite random sets; the exact values quoted with it are claim C75, computation. S1–S8 are the conditions of Certificates for pinned sets.
+Everything here concerns finite sets or truncations. The results are exact for the sets named, and they prove nothing about other sets. Some are sanity checks for proofs, but not part of them. Of the pinned sets counted below as separated by refinement, only 57 test Conjecture C50, and weakly: the pinned sets that fail S8, 32 in the fitting set and 25 in the seeded sample of claim C44 (claim C77). They have at most 5 elements, none above 193, and none was built to defeat refinement. None is held out either: C50 was read off the fitting set, and the seeded sample had been run before C50 was stated. The others satisfy S6 or S8, which proves the separation (claim C56). Claim C55 is evidence only, about infinite random sets; the exact values quoted with it are claim C75, computation. S1–S8 are the conditions of Section 3.1.
 
 **Computation (small sets; C43, C44, C77).** A search over every 2- and 3-element subset of \[1, 60\] and of the odd primes below 100, plus a seeded sample of 4- and 5-element sets (2,920 sets that are not pinned in all), confirmed the Proposition (sets that are not pinned) in every case, and found a product of symmetric groups only for 354 sets, all with |E| ≤ 3. In every set of the search the refinement classes were the orbits. The seeded sample has 30,639 pinned sets with 4 or 5 elements. Refinement separates all of them, and S8 certifies all but 25, for example {10, 13, 34, 37} (claim C77). The examples of claim C43 are in Appendix A.2.
 
@@ -790,9 +767,97 @@ These values are exact for the truncations (claim C75). What they suggest about 
 
 **Conjecture (a product criterion; C47), refuted by C78.** Let E be finite and not pinned. Then H\_E is the product of the groups Sym(O) exactly when three things hold: H\_E acts on E as a Young subgroup of Sym(E); each element of E that H\_E moves has exactly one prime factor that H\_E moves; and each moved prime that divides no element of E lies in a profile class that is an orbit.
 
-This criterion was fitted to the sets with two or three elements in the search over small sets, and it agrees with H\_E on every set of that search. In general it is false. For E = {45, 75}, H\_E = Sym({3, 5}) is a product, but both elements have two moved primes, 3 and 5, so the second condition fails (C78, computation; the swap (3 5) is in Part A (Certificates for pinned sets), after the Proposition (when a pair is pinned)).
+This criterion was fitted to the sets with two or three elements in the search over small sets, and it agrees with H\_E on every set of that search. In general it is false. For E = {45, 75}, H\_E = Sym({3, 5}) is a product, but both elements have two moved primes, 3 and 5, so the second condition fails (C78, computation; the swap (3 5) is in Section 3.1, after the Proposition (when a pair is pinned)).
 
 ## Appendix C: Long proofs
+
+### C.1 When a pair is pinned
+
+This proves the Proposition (when a pair is pinned; C51) of Section 3.1.
+
+*Proof.* Each T(x, y) is finite, because x ≠ y forces p to divide a or b. For φ = φ\_σ we use v\_σ(p)(φ(n)) = v\_p(n), for every prime p and every n ≥ 1 (∗).
+
+Suppose E is not pinned. Then some φ = φ\_σ ∈ G\_E moves an element of E. Since φ(E) = E (Lemma 1) and |E| = 2, φ swaps a and b. By Lemma 3, σ(2) = 2, so (∗) gives v\_2(b) = v\_2(φ(a)) = v\_2(a). Let p ∈ T(x, y). Then σ(p) is odd, and by (∗) v\_σ(p)(b) = v\_p(a) = x and v\_σ(p)(a) = v\_p(b) = y. So σ maps T(x, y) into T(y, x). The inverse φ⁻¹ also lies in G\_E and swaps a and b, so σ⁻¹ maps T(y, x) into T(x, y). Hence the two sets have the same size.
+
+Conversely, suppose the condition holds. For each unordered pair {x, y} with x ≠ y, choose one bijection T(x, y) → T(y, x). Let σ be this bijection on T(x, y), its inverse on T(y, x), and the identity on every other prime, including 2. The sets T(x, y) are pairwise disjoint, so σ is a well-defined involution. Put φ = φ\_σ.
+
+- *φ swaps a and b.* For every prime p, v\_σ(p)(a) = v\_p(b): if p ∈ T(x, y), then σ(p) ∈ T(y, x) and both sides are y; otherwise σ(p) = p and v\_p(a) = v\_p(b), for p = 2 by hypothesis. By (∗), v\_σ(p)(φ(b)) = v\_p(b) = v\_σ(p)(a) for every p, and σ is onto, so φ(b) = a. As φ is an involution, φ(a) = b.
+- *φ fixes a + b.* By (∗) it is enough that v\_σ(p)(a + b) = v\_p(a + b) for every p. If p ∈ T(x, y), then v\_p(a + b) = min(x, y), because the two exponents differ. Since σ(p) ∈ T(y, x), v\_σ(p)(a + b) is the same number. Every other prime is fixed by σ.
+- *φ is additive on E.* φ(a + b) = a + b = φ(a) + φ(b). Since φ(2) = 2, φ(a + a) = 2φ(a) = φ(a) + φ(a), and likewise for b.
+
+So φ(E) = E and φ is additive on E. By Lemma 1, φ ∈ G\_E, and φ moves a, so E is not pinned. ∎
+
+### C.2 Iterated conditions
+
+This proves the Proposition (iterated conditions for pinned E; C57). The statement, and the definitions of states, data, keys, rules and runs, are in Section 3.1.
+
+*Proof.* Fix one of the three versions and let φ = φ\_σ ∈ G\_E. We show by induction on the number of steps that in every state (M, F) of every run, σ(q) = q for all q ∈ M and φ(a) = a for all a ∈ F. This proves the Proposition: if E passes, some run ends with F = E, so φ fixes E pointwise. Throughout we use v\_σ(p)(φ(n)) = v\_p(n), for every prime p and every n ≥ 1.
+
+*Start.* By Lemma 3, which needs E to be nonempty, σ(2) = 2. Also φ(1) = 1 and φ(2^k) = 2^k, so φ fixes F₀ pointwise.
+
+*What the induction hypothesis gives.* Assume the statement for the state (M, F).
+
+- (a) *φ permutes what is unmarked.* σ is a permutation of P that fixes M pointwise, so it permutes the unmarked primes. By Lemma 1, φ(E) = E, and φ is injective, so φ is a bijection of E. It fixes F pointwise, so it maps E ∖ F onto itself.
+- (b) *φ preserves deg and membership in E.* By Lemma 1, φ(E) = E and φ is additive on E, so φ(E + E) = E + E and φ(D) = D. A prime p divides d ∈ D exactly when σ(p) divides φ(d). So φ maps the elements of D divisible by p bijectively onto those divisible by σ(p), and deg(σ(p)) = deg(p). For every n ≥ 1, n ∈ E exactly when φ(n) ∈ E, since φ is a bijection of ℕ⁺ with φ(E) = E.
+- (c) *φ preserves the data.* For every n ≥ 1, h\_M(φ(n)) = h\_M(n), g\_M(φ(n)) = g\_M(n) and ε\_M(φ(n)) = ε\_M(n). For q ∈ M, σ(q) = q, so v\_q(φ(n)) = v\_q(n). By (a), σ maps the unmarked primes dividing n bijectively onto the unmarked primes dividing φ(n), and it keeps exponents. By (b) it keeps deg too, so the multisets agree. Membership in E is (b). Here n need not be fixed by φ, and it need not lie in E or D.
+
+*Rule R1, version S6.* Let a ∈ E be unmarked. By (a), φ(a) is an unmarked element of E, so it has a key. By (c), h\_M(φ(a)) = h\_M(a) and g\_M(φ(a)) = g\_M(a). For b ∈ F, φ(b) = b, so φ(a) + b = φ(a) + φ(b) = φ(a + b), and by (c) h\_M(φ(a) + b) = h\_M(a + b). So φ(a) has the same key as a. If no other unmarked element of E has this key, then φ(a) = a.
+
+*Rule R1, versions S7 and S8.* The first three entries of the key agree as before; for S8, use ε\_M in place of h\_M in the second entry. For the last entry, let b be any element of E. It need not be marked, so φ(b) may differ from b. Still φ(a) + φ(b) = φ(a + b), so by (c) the sum φ(a) + φ(b) has the same data as a + b, both for h\_M and for ε\_M. As b runs over E, so does c = φ(b), by (a). So the multiset of the data of φ(a) + c over all c ∈ E equals the multiset of the data of a + b over all b ∈ E. The term b = a corresponds to c = φ(a): 2φ(a) = φ(2a) has the same data as 2a. So φ(a) has the same key as a, and again φ(a) = a if no other unmarked element has this key. Only the multiset is preserved, not the function that sends b to the data of a + b. This is why the last entry is a multiset.
+
+*Rule R2.* Let d ∈ F, or d = a + b with a, b ∈ F. Then φ(d) = d, in the second case because φ(a + b) = φ(a) + φ(b) = a + b. By (a), σ permutes the unmarked primes dividing d, and v\_σ(p)(d) = v\_σ(p)(φ(d)) = v\_p(d). If no other unmarked prime dividing d has the exponent of p, then σ(p) = p.
+
+*Rule R3.* If a = b + c with b, c ∈ F, then φ(a) = φ(b) + φ(c) = b + c = a. If a ∈ E and a + b = c with b, c ∈ F, then c = φ(c) = φ(a) + φ(b) = φ(a) + b, so φ(a) = c − b = a.
+
+*Several marks in one step.* A step may mark several things at once. Each argument above uses only the induction hypothesis for the state (M, F) before the step, never that something else marked in the same step is fixed. So everything marked in the step is fixed, and the statement holds for the next state. ∎
+
+### C.3 Natural families
+
+The table of results is in Section 3.2.
+
+**Theorem (Fibonacci numbers; via Lengyel 1995; C11).** For the set E of Fibonacci numbers, G\_E is trivial.
+
+*Proof.* φ(1) = 1, and F\_(n+1) = F\_n + F\_(n−1) gives φ(F\_n) = F\_n by induction. Every prime divides some Fibonacci number (2 ∣ F\_3, 5 ∣ F\_5, and p ∣ F\_(p − (5/p)) otherwise), so no prime is free. Primes in one class share a rank of apparition z.
+
+For p ≠ 2, 5, Lengyel's theorem (§3, p. 236) gives v\_p(F\_n) = v\_p(n) + v\_p(F\_z) whenever z ∣ n. Taking n = z forces v\_p(z) = 0, so v\_p(F\_(zk)) = v\_p(F\_z) + v\_p(k), and k = p separates p from any other prime of rank z. The primes 2 and 5 are alone in their rank classes, since F\_3 = 2 and F\_5 = 5. Hence G\_E is trivial. ∎
+
+Park's counterexample to additive uniqueness uses F\_31 = 557 · 2417, two primes of rank 31. Complete multiplicativity rules that out: v\_557(F\_(31·557)) = 2 but v\_2417(F\_(31·557)) = 1.
+
+**Theorem (Lucas numbers; via Lengyel 1995; C30).** Let E = {L\_n : n ≥ 0} = {2, 1, 3, 4, 7, 11, …}. Then G\_E is trivial.
+
+*Proof.* φ(1) = 1, φ(2) = 2 by Lemma 3, and L\_(n+1) = L\_n + L\_(n−1) gives φ(L\_n) = L\_n by induction, so E is pinned. The identity L\_(n+1) + L\_(n−1) = 5F\_n puts 5F\_n in D for every n ≥ 1. Every prime divides some Fibonacci number, so no prime is free. The prime 5 is alone in its class, since 5 = L\_0 + L\_2 ∈ D. For p ≠ 5, v\_p(5F\_n) = v\_p(F\_n), so primes in one class share a rank of apparition, and the Fibonacci argument separates them, applied to the elements 5F\_(zk) of D. The prime 2 is alone in its rank class, since F\_3 = 2. Hence G\_E is trivial. ∎
+
+**Theorem (odd primes; via Chen–Chen 2010; C12).** For the set E of odd primes, G\_E is trivial.
+
+*Proof.* By Lemma 1, G\_E ⊆ S\_E. Each φ ∈ S\_E is multiplicative, has φ(3) = σ(3) ≠ 0, and satisfies φ(p) + φ(q) = φ(p + q) for all odd primes p, q. Chen–Chen's Theorem 1 covers exactly the multiplicative f that do not vanish at some odd prime, so φ ∈ {g₁, g₂}, where g₁(n) = n and g₂(n) is 1 for odd n and 2 for even n. Since g₂(1) = g₂(3) = 1, g₂ is not injective, so φ = g₁ = id. ∎
+
+The hypothesis matters: f(1) = 1, f(n) = 0 for n > 1 also solves the equation.
+
+**Theorem (primes up to N; C29).** Let E be the set of primes up to N. Every prime dividing an element of D is fixed by every φ ∈ G\_E; for N ≥ 5, by every φ ∈ S\_E.
+
+*Proof.* Write φ(p) = σ(p). By Lemma 3, σ(2) = 2 when N ≥ 2.
+
+Suppose N ≥ 5. Since 5 = 2 + 3 and 7 = 2 + 5 with 2, 3, 5 ∈ E, φ(5) = σ(3) + 2 and φ(7) = σ(5) + 2 = σ(3) + 4. So σ(3), σ(3) + 2 and σ(3) + 4 are all prime. One of them is divisible by 3, hence equal to 3, and since σ(3) ≥ 2 this forces σ(3) = 3.
+
+Now let 5 ≤ p ≤ N be prime, and assume σ fixes every smaller prime. Write p + 3 = 2^a·m with m odd. Then m ≤ (p + 3)/2 < p, so every prime factor of p + 3 is fixed, and φ(p + 3) = p + 3. Additivity on (p, 3) gives φ(p + 3) = σ(p) + 3, so σ(p) = p.
+
+Let q > N be a prime dividing a + b, with a, b ∈ E. If a + b is even, q divides (a + b)/2 ≤ N, which is impossible. So one summand is 2, and q divides p′ + 2 ≤ N + 2 < 2q. Hence q = p′ + 2, and σ(q) = σ(p′) + 2 = q.
+
+For N < 2, D is empty. For N = 2, D = {2, 4} and only 2 is in reach. For N = 3 or 4 and φ ∈ G\_E, E = {2, 3}; φ(E) = E and σ fixes 2, so it fixes 3. The only other prime in reach is 5 = 2 + 3, and σ(5) = σ(2) + σ(3) = 5. ∎
+
+The bound N ≥ 5 is needed for S\_E. For E = {2, 3}, σ(3) = 5, σ(5) = 7 is additive on every pair.
+
+**Theorem (squares up to N; C31).** Let E = {1², 2², …, K²} with K ≥ 1. Every prime dividing an element of D is fixed by every φ ∈ S\_E, hence by every φ ∈ G\_E.
+
+*Proof.* First, φ fixes every prime p ≤ K, by induction on p. Lemma 3 gives φ(2) = 2. Let p be odd, and assume φ fixes every smaller prime, hence every n < p. Put x = (p + 1)/2 and y = (p − 1)/2, so 1 ≤ y < x < p and p² + 1 = 2(x² + y²). Additivity on (x², y²) gives φ(x² + y²) = x² + y², so φ(p² + 1) = p² + 1. Additivity on (p², 1) gives φ(p² + 1) = φ(p)² + 1. So φ(p) = p.
+
+Hence φ fixes every n ≤ K, and by additivity every element of D.
+
+Now let q > K be a prime dividing an element of D. It divides no element of E, so q ∣ a² + b² with a, b ≤ K, and q ∤ ab. So −1 is a square mod q. Since q > K ≥ 1, either q = 2, which φ fixes, or q ≡ 1 mod 4. In the second case, q = x² + y² with x, y ≥ 1 by Fermat's two-square theorem. If q = a² + b², then q ∈ D. Otherwise q ≤ (a² + b²)/2 ≤ K², so x, y < √q ≤ K, and again q ∈ D. Either way φ(q) = q. ∎
+
+**Corollary (squares; C31).** For the set F of all squares, G\_F is trivial.
+
+*Proof.* For every K, G\_F ⊆ S\_E (Section 2.4), so G\_F fixes every prime p ≤ K. So G\_F is trivial. ∎ This does not use Chung's theorem.
 
 ### Proof of the Theorem (every finite group is a whole G\_E)
 
@@ -852,7 +917,7 @@ So G\_E ≅ Aut(X) ≅ Γ. ∎
 
 ### Proof of the Proposition (the conditions make refinement separate E)
 
-*Lists read off a stable colour.* The next Lemma and the Proposition show that the conditions of Certificates for pinned sets make refinement separate the elements of E. From here to the end of the paragraph after their proofs, *colour* means stable colour, and a class is a set of all vertices of one colour. A vertex is *alone in its class* if no other vertex has its colour. Every colour refines a starting colour, so a class consists of primes only, of elements of E only, or of elements of D outside E only. By stability, two vertices of the same colour have the same lists, in the following sense:
+*Lists read off a stable colour.* The next Lemma and the Proposition show that the conditions of Section 3.1 make refinement separate the elements of E. From here to the end of the paragraph after their proofs, *colour* means stable colour, and a class is a set of all vertices of one colour. A vertex is *alone in its class* if no other vertex has its colour. Every colour refines a starting colour, so a class consists of primes only, of elements of E only, or of elements of D outside E only. By stability, two vertices of the same colour have the same lists, in the following sense:
 
 - for a prime p, the *divisibility list*: the multiset of pairs (colour of d, v\_p(d)) over the d ∈ D that p divides;
 - for d ∈ D, the *prime list*: the multiset of pairs (colour of p, v\_p(d)) over the primes p dividing d;
@@ -1011,7 +1076,7 @@ So the profile classes are {2}, the sets C\_k, and singletons, and Lemma 5 gives
 
 *Proof.* Apply the Theorem with c\_k = 1 for k > K; no step of its proof assumes c\_k ≥ 2. Each C\_k with k > K is then a singleton class, whose factor Sym(C\_k) is trivial. ∎
 
-K = 0 gives trivial G\_E, which the Fibonacci numbers and the odd primes already give (Natural families). Every finite group is a whole G\_E (Theorem, every finite group is a whole G\_E), so the corollary adds no new abstract groups. What it adds is an elementary proof, without Maynard or Green–Tao, and explicit support: G\_E moves only the c\_1 + … + c\_K primes of C\_1, …, C\_K. The C\_k are chosen by the construction; whether prescribed classes occur is Question 3.
+K = 0 gives trivial G\_E, which the Fibonacci numbers and the odd primes already give (Section 3.2). Every finite group is a whole G\_E (Theorem, every finite group is a whole G\_E), so the corollary adds no new abstract groups. What it adds is an elementary proof, without Maynard or Green–Tao, and explicit support: G\_E moves only the c\_1 + … + c\_K primes of C\_1, …, C\_K. The C\_k are chosen by the construction; whether prescribed classes occur is Question 3.
 
 The construction realizes a specific closed subgroup of Sym(P), with the classes C\_k chosen fresh at each stage. A computed check of the case analysis on truncations of up to 41 terms passes. It tests the case list, not the infinite statement.
 
@@ -1093,9 +1158,9 @@ So P(E) = P ∖ Λ, and Λ is exactly the class of the zero profile. Without thi
 
 ### D.1 Notation and primitive divisors
 
-How fast does the reach of E ∩ \[1, N\] grow with N when E is sparse? This appendix proves elementary bounds for the powers of 2 and the Fibonacci numbers (claim C72) and gives computed values (claims C73 and C74). For a set E′ of positive integers, P(E′) is its reach (Lemma 4), ρ\_E(N) is the number of primes fixed by all of G\_(E ∩ \[1, N\]), ω(d) is the number of distinct prime factors of d, and log is the natural logarithm. Besides Lemmas 3, 4 and 5 and lifting the exponent as in Part A (Powers of 2), the proofs use two theorems on primitive divisors from the literature.
+How fast does the reach of E ∩ \[1, N\] grow with N when E is sparse? This appendix proves elementary bounds for the powers of 2 and the Fibonacci numbers (claim C72) and gives computed values (claims C73 and C74). For a set E′ of positive integers, P(E′) is its reach (Lemma 4), ρ\_E(N) is the number of primes fixed by all of G\_(E ∩ \[1, N\]), ω(d) is the number of distinct prime factors of d, and log is the natural logarithm. Besides Lemmas 3, 4 and 5 and lifting the exponent as in Section 3.3 (Powers of 2), the proofs use two theorems on primitive divisors from the literature.
 
-For the powers of 2, the reach of the whole set is P ∖ Q′, of density 17/24 among the primes (Part A (Finitely generated sets), Powers of 2; C70). Every prime is in reach of the Fibonacci numbers.
+For the powers of 2, the reach of the whole set is P ∖ Q′, of density 17/24 among the primes (Section 3.3, Powers of 2; C70). Every prime is in reach of the Fibonacci numbers.
 
 **Truncations.** *Powers of 2.* Let E = {2^k : k ≥ 0}, with 1 = 2⁰ included, as in the computations. For K ≥ 0 and 2^K ≤ N < 2^(K+1), E ∩ \[1, N\] is E\_K = {1, 2, 4, …, 2^K}. Write r₂(K) = |P(E\_K)| and ρ₂(K) = ρ\_E(2^K), and for m ≥ 1 let ν\_m be the number of primes p with ord\_p(2) = 2m. *Fibonacci numbers.* Let E = {F\_n : n ≥ 1} = {1, 2, 3, 5, 8, …}. For n ≥ 2 and F\_n ≤ N < F\_(n+1), E ∩ \[1, N\] is E\_n = {F\_2, …, F\_n}, which has n − 1 elements. Write r\_F(n) = |P(E\_n)| and ρ\_F(n) = ρ\_E(F\_n). The index K always belongs to the powers of 2, and the index n to the Fibonacci numbers.
 
@@ -1106,7 +1171,7 @@ For the powers of 2, the reach of the whole set is P ∖ Q′, of density 17/24 
 
 We have not read these three papers. Both statements are cases of Carmichael's theorem as stated by Yabuta (2001, Theorem 1): if A > 0 and B ≠ 0 are coprime integers and the roots θ, η of t² − At + B are real and distinct, then u\_n = (θ^n − η^n)/(θ − η) has a primitive divisor for every n ≠ 1, 2, 6, except for n = 12 when A = 1 and B = −1. For (a) take t² − 3t + 2, with roots 2 and 1, so that u\_n = 2^n − 1, and for (b) take t² − t − 1, with roots (1 ± √5)/2, so that u\_n = F\_n.
 
-Since ord\_p(2) is the least m ≥ 1 with p ∣ 2^m − 1, a primitive divisor of 2^n − 1 is exactly a prime p with ord\_p(2) = n. Likewise, let z(p), the rank of apparition (Natural families), be the least k ≥ 1 with p ∣ F\_k. Then a primitive divisor of F\_k is exactly a prime p with z(p) = k. In both cases primitive divisors of different terms are different primes.
+Since ord\_p(2) is the least m ≥ 1 with p ∣ 2^m − 1, a primitive divisor of 2^n − 1 is exactly a prime p with ord\_p(2) = n. Likewise, let z(p), the rank of apparition (Appendix C.3), be the least k ≥ 1 with p ∣ F\_k. Then a primitive divisor of F\_k is exactly a prime p with z(p) = k. In both cases primitive divisors of different terms are different primes.
 
 **Fibonacci and Lucas numbers.** Let α = (1 + √5)/2 and β = (1 − √5)/2, so that αβ = −1, F\_n = (α^n − β^n)/√5, and the Lucas numbers are L\_n = α^n + β^n, for n ≥ 0. For m ≥ k ≥ 0,
 
@@ -1148,17 +1213,17 @@ Asymptotics. Since 0 < log(2^m + 1) − m log 2 ≤ 2^(−m) and log(2m + 1) > 1
 
 *Proof of (5).* Every φ ∈ G\_(E\_K) fixes 1, and it fixes 2 by Lemma 3, so it fixes every 2^k: E\_K is pinned. By Lemma 5, G\_(E\_K) is the product of Sym(C) over the profile classes C, so a prime is fixed by all of G\_(E\_K) exactly when its class has only one element. The primes outside reach have the zero profile, and there are infinitely many of them; a prime in reach has a nonzero profile. So ρ₂(K) is the number of primes in P(E\_K) that are alone in their class, and it remains to find the classes in P(E\_K).
 
-The prime 2 is alone in its class, since 2 ∈ D and every odd prime has valuation 0 at 2. By the proof of (1), every element of D is 2^j or 2^a(2^m + 1) with 1 ≤ m ≤ K, and every 2^m + 1 with 1 ≤ m ≤ K lies in D. For an odd prime p, v\_p(2^j) = 0 and v\_p(2^a(2^m + 1)) = v\_p(2^m + 1). So two odd primes have the same profile exactly when they have the same valuation at 2^m + 1 for every 1 ≤ m ≤ K. Let p be an odd prime in reach, with ord\_p(2) = 2c, so that c ≤ K by (1). Then v\_p(2^m + 1) > 0 exactly when m is an odd multiple of c (Part A, Powers of 2). So c is the least m ≤ K with v\_p(2^m + 1) > 0, and two odd primes with the same profile have the same order. Now let p and q both have order 2c. For m = ck with k odd, lifting the exponent (Part A, Powers of 2) gives v\_p(2^(ck) + 1) = v\_p(2^c + 1) + v\_p(k), and the same for q. So p and q have the same profile exactly when v\_p(2^c + 1) = v\_q(2^c + 1) and v\_p(k) = v\_q(k) for every odd k ≤ K/c. If p ≤ K/c, the odd number k = p gives v\_p(p) = 1 ≠ 0 = v\_q(p), and likewise if q ≤ K/c. If both exceed K/c, then v\_p(k) = v\_q(k) = 0 for every k ≤ K/c. ∎
+The prime 2 is alone in its class, since 2 ∈ D and every odd prime has valuation 0 at 2. By the proof of (1), every element of D is 2^j or 2^a(2^m + 1) with 1 ≤ m ≤ K, and every 2^m + 1 with 1 ≤ m ≤ K lies in D. For an odd prime p, v\_p(2^j) = 0 and v\_p(2^a(2^m + 1)) = v\_p(2^m + 1). So two odd primes have the same profile exactly when they have the same valuation at 2^m + 1 for every 1 ≤ m ≤ K. Let p be an odd prime in reach, with ord\_p(2) = 2c, so that c ≤ K by (1). Then v\_p(2^m + 1) > 0 exactly when m is an odd multiple of c (Section 3.3, Powers of 2). So c is the least m ≤ K with v\_p(2^m + 1) > 0, and two odd primes with the same profile have the same order. Now let p and q both have order 2c. For m = ck with k odd, lifting the exponent (Section 3.3, Powers of 2) gives v\_p(2^(ck) + 1) = v\_p(2^c + 1) + v\_p(k), and the same for q. So p and q have the same profile exactly when v\_p(2^c + 1) = v\_q(2^c + 1) and v\_p(k) = v\_q(k) for every odd k ≤ K/c. If p ≤ K/c, the odd number k = p gives v\_p(p) = 1 ≠ 0 = v\_q(p), and likewise if q ≤ K/c. If both exceed K/c, then v\_p(k) = v\_q(k) = 0 for every k ≤ K/c. ∎
 
 *Proof of (6).* E ∩ \[1, N\] is finite, so its reach is finite. By Lemma 4, G\_(E ∩ \[1, N\]) contains Sym(P ∖ P(E ∩ \[1, N\])), and P ∖ P(E ∩ \[1, N\]) is infinite, so each of its primes is moved by some transposition. So every prime fixed by all of G\_(E ∩ \[1, N\]) is in reach. ∎
 
-*Remarks.* Let p < q be primes of order 2c with v\_p(2^c + 1) = v\_q(2^c + 1). By (1), both enter reach at K = c, that is, at N = 2^c. By (5), they share a class for c ≤ K < cp, and they are separated from K = cp on, at N = 2^(cp). The pair 29, 113 is an example. Since 2¹⁴ + 1 = 5·29·113, 2¹⁴ ≡ −1 modulo 29 and modulo 113, so the order of 2 modulo each divides 28 but not 14. It is therefore 4 or 28, and 2⁴ = 16 is ≢ 1 modulo both, so it is 28. Both valuations are 1, so 29 and 113 share a class from N = 2¹⁴ on, and are separated at N = 2⁴⁰⁶. By (5), a prime p of order 2c is alone in its class once K ≥ cp, in line with G\_E = Sym(Q′) for the whole set (Part A, Powers of 2), which fixes every prime in reach.
+*Remarks.* Let p < q be primes of order 2c with v\_p(2^c + 1) = v\_q(2^c + 1). By (1), both enter reach at K = c, that is, at N = 2^c. By (5), they share a class for c ≤ K < cp, and they are separated from K = cp on, at N = 2^(cp). The pair 29, 113 is an example. Since 2¹⁴ + 1 = 5·29·113, 2¹⁴ ≡ −1 modulo 29 and modulo 113, so the order of 2 modulo each divides 28 but not 14. It is therefore 4 or 28, and 2⁴ = 16 is ≢ 1 modulo both, so it is 28. Both valuations are 1, so 29 and 113 share a class from N = 2¹⁴ on, and are separated at N = 2⁴⁰⁶. By (5), a prime p of order 2c is alone in its class once K ≥ cp, in line with G\_E = Sym(Q′) for the whole set (Section 3.3, Powers of 2), which fixes every prime in reach.
 
-Equality in (6) holds at every N for the primes and the squares, where every prime in reach is fixed (Natural families). For the two sets here it fails in the computed range (Appendix D.3). The bound (4) uses only the size of the elements of D(E\_n), and nothing about how the sums factor.
+Equality in (6) holds at every N for the primes and the squares, where every prime in reach is fixed (Section 3.2). For the two sets here it fails in the computed range (Appendix D.3). The bound (4) uses only the size of the elements of D(E\_n), and nothing about how the sums factor.
 
 ### D.3 Computed values
 
-**Computation (reach for K, n ≤ 60; C74), with evidence for the rate (C73).** `scripts/reach.py` computes the reach and the fixed primes of E\_K = {1, 2, …, 2^K} for K ≤ 60 and of E\_n = {F\_2, …, F\_n} for n ≤ 60, in the notation above, and writes `results/reach.json` with the commit hash. Both truncations are pinned: E\_K by (5) of the Proposition (reach for sparse sets), and E\_n by the induction for the Fibonacci numbers in Natural families, which uses only F\_2, …, F\_n. So the fixed primes are those alone in their profile class (Lemma 5). `pinned.pinned_primes`, which finds moving symmetries directly and does not use Lemma 5, gives the same counts on all 118 truncations with K ≥ 1 and n ≥ 3. The values of claim C74 are these: r₂(60) = 99 and ρ₂(60) = 29; r₂(40) = 58 and ρ₂(40) = 25, where F\_60 ≈ 1.55 · 10¹² lies between 2⁴⁰ and 2⁴¹; r\_F(60) = 906, of which 784 primes divide only generic sums, and ρ\_F(60) = 609. For 20 ≤ K ≤ 60, r₂(K)/(K log K) lies between 0.359 and 0.408. Within the range, ρ₂(K) < r₂(K) exactly for K ≥ 14, and ρ\_F(n) < r\_F(n) exactly for n = 20 and n ≥ 23. The bounds of the Proposition (reach for sparse sets) hold on the whole range; that is a sanity check, not part of their proofs. As evidence about the rate (claim C73) the range is short: r₂(60) = 99 lies much closer to the lower bound 60 than to the upper bound, about 301, but a range this short says nothing certain about the true order.
+**Computation (reach for K, n ≤ 60; C74), with evidence for the rate (C73).** `scripts/reach.py` computes the reach and the fixed primes of E\_K = {1, 2, …, 2^K} for K ≤ 60 and of E\_n = {F\_2, …, F\_n} for n ≤ 60, in the notation above, and writes `results/reach.json` with the commit hash. Both truncations are pinned: E\_K by (5) of the Proposition (reach for sparse sets), and E\_n by the induction for the Fibonacci numbers in Appendix C.3, which uses only F\_2, …, F\_n. So the fixed primes are those alone in their profile class (Lemma 5). `pinned.pinned_primes`, which finds moving symmetries directly and does not use Lemma 5, gives the same counts on all 118 truncations with K ≥ 1 and n ≥ 3. The values of claim C74 are these: r₂(60) = 99 and ρ₂(60) = 29; r₂(40) = 58 and ρ₂(40) = 25, where F\_60 ≈ 1.55 · 10¹² lies between 2⁴⁰ and 2⁴¹; r\_F(60) = 906, of which 784 primes divide only generic sums, and ρ\_F(60) = 609. For 20 ≤ K ≤ 60, r₂(K)/(K log K) lies between 0.359 and 0.408. Within the range, ρ₂(K) < r₂(K) exactly for K ≥ 14, and ρ\_F(n) < r\_F(n) exactly for n = 20 and n ≥ 23. The bounds of the Proposition (reach for sparse sets) hold on the whole range; that is a sanity check, not part of their proofs. As evidence about the rate (claim C73) the range is short: r₂(60) = 99 lies much closer to the lower bound 60 than to the upper bound, about 301, but a range this short says nothing certain about the true order.
 
 At K = 14, the primes 29 and 113, from 2¹⁴ + 1 = 5·29·113, are in reach but not fixed. For the Fibonacci numbers up to 10⁵ there are four such primes.
 
