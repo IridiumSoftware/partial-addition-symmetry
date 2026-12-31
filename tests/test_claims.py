@@ -2431,3 +2431,249 @@ def test_C68_T1_strong_sanity_full():
         stored = json.load(fh)
     assert t1_strong.run(t1_strong.GRID) == stored['rows']
     assert t1_strong.edge_cases() == stored['edge cases']
+
+
+# --- C82-C90: residue classes and rigidity (drafts/2026-12-31-residue-classes.md) ---
+# Sanity checks of finite consequences and of the explicit sets. None is evidence for the proofs,
+# which are about infinite sets. For a finite E a prime can move although every class mod it is
+# met, so no test asserts sigma(p) = p.
+
+def _stored_residue():
+    import json
+    import residue
+    with open(residue.RESULTS) as fh:
+        return json.load(fh)
+
+
+def _sigma_apply(sigma, n):
+    return prod(sigma.get(p, p) ** e for p, e in factorint(n).items())
+
+
+def _nu_classes(R, m):
+    """nu_m from the set R of classes met (Lemma R (c)); exact for an infinite E as well."""
+    star = sum((-c) % m in R for c in R)
+    return star + (star != len(R))
+
+
+def test_C82_counts_agree_on_H_E():
+    # K1: nu_m(E) = nu_phi(m)(E) for every phi in H_E (brute.py), m = p, p^2, p*r
+    import residue
+    s = residue.summary_k1([residue.k1(E) for E in residue.k1_sets()])
+    assert s == _stored_residue()['K1']
+    assert s['failures'] == 0 and s['nonidentity'] == 354 and s['moved'] == 1018
+
+
+def test_C82_truncated_S_E():
+    # K2 and K3 on every 10th set; the full run is the slow test below
+    import residue
+    s = residue.summary_k2([residue.k2(E, residue.BOUND) for E in residue.k2_sets()[::10]])
+    assert s['full class, sigma(p) < p'] == 0 and s['nu_m > phi(m)'] == 0
+    assert s['full class, moved'] > 0 and s['missed class, sigma(p) < p'] > 0      # the check can fail
+    for B in (residue.BOUND, residue.BOUND_2):
+        t = _stored_residue()[f'K2 and K3, bound {B}']
+        assert t['full class, sigma(p) < p'] == 0 and t['nu_m > phi(m)'] == 0
+
+
+@pytest.mark.slow
+def test_C82_truncated_S_E_full():
+    import residue
+    stored = _stored_residue()
+    for B in (residue.BOUND, residue.BOUND_2):
+        assert residue.summary_k2(residue.run_k2(B)) == stored[f'K2 and K3, bound {B}']
+
+
+def test_C82_finite_set_with_all_classes_can_move_the_prime():
+    # K4: {11, 15, 49} meets every class mod 3, and (3 5) is in S_E
+    import residue
+    E = (11, 15, 49)
+    assert residue.meets_every_class(E, 3) and residue.nu(E, 3) == 3
+    sols = wide.search(E, 100, invariant=False)[1]
+    assert {3: 5, 5: 3} in [{p: q for p, q in s.items() if p != q} for s in sols]
+
+
+def test_C82_count_from_classes():
+    # Lemma R (c), on seeded random sets
+    import residue
+    rng = random.Random(2026123102)
+    for _ in range(400):
+        E = rng.sample(range(1, 200), rng.randint(1, 25))
+        for m in (2, 3, 5, 7, 9, 11, 25):
+            R = {a % m for a in E}
+            assert residue.nu(E, m) == _nu_classes(R, m)
+            assert (residue.nu(E, m) == m) == (len(R) == m)
+
+
+def test_C85_few_missed_classes():
+    # s missed classes mod p leave nu_p >= p - 2s + 1, so nu_p > (previous prime) if 2s <= the gap.
+    # Every set of at most 3 missed classes, for p < 40; the bound is attained.
+    from sympy import prevprime
+    for p in primerange(5, 40):
+        for s in (1, 2, 3):
+            low = p
+            for M in combinations(range(p), s):
+                low = min(low, _nu_classes(set(range(p)) - set(M), p))
+            assert low >= p - 2 * s + 1
+            assert low == p - 2 * s + 1 or p < 2 * s + 1
+            if 2 * s <= p - prevprime(p):
+                assert low > prevprime(p)
+
+
+def test_C82_sets_with_nontrivial_G_E_miss_a_class():
+    # Task 2: the classes named in the draft's table, on truncations of the constructions
+    import perfect
+    import profinite
+    assert all(pow(2, k, 5) for k in range(4))                              # C10: 0 mod 5
+    assert perfect.residues_all_exponents(5)[1] == {1, 3}                   # C37: 0 mod 5
+    E, classes, _, _ = profinite.build(31)                                  # C40, C41, C42: -1 mod p
+    big = [p for C in classes[1:] for p in C if p >= 5]
+    assert big and all((a + 1) % p for p in big for a in E)
+
+
+def test_C82_no_prime_can_be_dropped():
+    # E = {n = 1 mod 3q} meets every class mod p for p not in {3, q}; 3 and q divide nothing in D
+    for q in (5, 7, 11, 13):
+        for p in primerange(5, 60):
+            met = {(1 + 3 * q * i) % p for i in range(p)}
+            assert (len(met) == p) == (p != q)
+        assert all(d % 3 and d % q for d in (1, 2))
+
+
+def test_C83_class_sums_of_a_nonincreasing_sequence():
+    # The inequality behind (b): sum over a class >= (1/m) * sum over all n >= r, cut at whole blocks
+    from fractions import Fraction
+    rng = random.Random(2026123103)
+    for _ in range(50):
+        m, blocks = rng.randint(1, 12), 20
+        p = sorted((Fraction(rng.randint(0, 1000), 1000) for _ in range(m * (blocks + 1))), reverse=True)
+        for r in range(1, m + 1):
+            cls = sum(p[r + i * m - 1] for i in range(blocks))
+            assert m * cls >= sum(p[r - 1:r - 1 + m * blocks])
+
+
+def test_C83_condition_is_needed():
+    # p_n supported on n = 1 mod 15: (3 5) fixes every element of D
+    E = range(1, 600, 15)
+    assert all(d % 3 and d % 5 for a in E for b in E for d in (a, a + b))
+
+
+def test_C84_primes_meet_every_class():
+    primes = list(primerange(2, 40000))
+    for p in primerange(5, 200):
+        assert len({l % p for l in primes}) == p                # primes
+        assert len({l % p for l in primes if l > 2}) == p       # odd primes
+        assert len({(l - 1) % p for l in primes}) == p          # primes - 1
+        assert {l for l in primes if l % p == 0} == {p}         # the class 0 is met only by p
+
+
+def _polygonal(s, n):
+    return ((s - 2) * n * n - (s - 4) * n) // 2
+
+
+@pytest.mark.parametrize('s', [3, 5, 6, 7, 8, 9, 10, 11, 12])
+def test_C86_polygonal_numbers(s):
+    # P_s mod p^k has period p^k (p odd), so one period gives the classes of the infinite set.
+    # (i) The step of the proof of Theorem 5: with e = v_p(s - 4), the classes met mod p^K include
+    #     every multiple of p^(2e+1). (ii) Condition (2) of Theorem 4 itself: the smallest k that
+    #     satisfies it. For s = 11, p = 7 (7 divides s - 4) no k <= 7 does; there only the growth of
+    #     nu_(7^k) / 5^k is checked, by a factor near 7/5 per step.
+    import numpy as np
+    def nu(m):
+        n = np.arange(1, m + 1, dtype=np.int64)
+        R = np.zeros(m, bool)
+        R[_polygonal(s, n) % m] = True
+        star = int((R & R[(-np.arange(m)) % m]).sum())
+        return star + (star != int(R.sum()))
+    assert [_polygonal(s, n) for n in (1, 2, 3)] == [1, s, 3 * s - 3]
+    for p in primerange(5, 24):
+        e = 0 if (s - 4) % p else 1
+        K = 2 * e + 3
+        met = {_polygonal(s, n) % p ** K for n in range(1, p ** K + 1)}
+        assert set(range(0, p ** K, p ** (2 * e + 1))) <= met
+    smallest = {5: {7: 1, 12: 1, 9: 2}.get(s, 4), 7: {9: 1, 11: None}.get(s, 6), 11: 3}
+    for p, prev in ((5, 3), (7, 5), (11, 7)):
+        assert next((k for k in range(1, 8) if nu(p ** k) > prev ** k), None) == smallest[p], p
+        if smallest[p] is None:
+            r = [nu(p ** k) / prev ** k for k in range(4, 8)]
+            assert all(1.15 < y / x < 1.45 for x, y in zip(r, r[1:]))
+
+
+def test_C86_families():
+    # The counts quoted in the draft for the families that miss classes
+    for p in primerange(3, 200):
+        tri = _nu_classes({n * (n + 1) // 2 % p for n in range(1, p + 1)}, p)
+        j, i = divmod(p, 8)
+        assert tri == 2 * j + (4 if i == 7 else 2)
+        sq = _nu_classes({n * n % p for n in range(1, p + 1)}, p)
+        assert sq == ((p + 1) // 2 if p % 4 == 1 else 2)
+        d = n_order(2, p)
+        assert _nu_classes({pow(2, k, p) for k in range(d)}, p) == (d if d % 2 == 0 else 1)
+        if p % 4 == 3:
+            assert _nu_classes({n * n % p ** 2 for n in range(1, p ** 2 + 1)}, p ** 2) == 2
+            assert all(q % 4 == 1 for q in factorint((p * p + 1) // 2))
+
+
+def test_C87_Q4_example():
+    # E = {n = 3 mod 45}: (3 5) is additive on E and does not preserve it; every p >= 7 has all classes
+    E = list(range(3, 45 * 60, 45))
+    sigma = {3: 5, 5: 3}
+    phi = {n: _sigma_apply(sigma, n) for n in set(E) | {a + b for a in E for b in E}}
+    assert all(phi[a + b] == phi[a] + phi[b] for a in E for b in E)
+    assert phi[3] == 5 and 5 % 45 != 3
+    for p in primerange(7, 200):
+        assert len({(3 + 45 * i) % p for i in range(p)}) == p
+
+
+def test_C88_density():
+    # The bound: 2|R| = |R u -R| + |R n -R|; and the sets of density near 1/4
+    rng = random.Random(2026123104)
+    for _ in range(300):
+        m = rng.choice((9, 25, 27, 49, 121))
+        R = set(rng.sample(range(m), rng.randint(1, m)))
+        neg = {(-c) % m for c in R}
+        assert 2 * len(R) == len(R | neg) + len(R & neg) <= m + _nu_classes(R, m)
+    for p, q in ((3, 5), (5, 7), (11, 13)):
+        E = [n for n in range(1, p * q + 1) if 1 <= n % p <= (p - 1) // 2 and 1 <= n % q <= (q - 1) // 2]
+        assert 4 * len(E) == (p - 1) * (q - 1)
+        assert all((a + b) % r for r in (p, q) for a in E for b in E + [0])
+
+
+def test_C89_thin_set():
+    # Finite stages: h(N) = log2(N) + 1 and h(N) = log2(log2(N)) + 1
+    from math import log2
+    import residue
+    for N, floor, h in ((60, lambda n: 2 ** n, lambda x: log2(x) + 1),
+                        (11, lambda n: 2 ** 2 ** n, lambda x: log2(log2(x)) + 1)):
+        E, classes = residue.thin(N, floor)
+        assert E == sorted(set(E)) and len(E) == N
+        assert all(a % p == c for a, (p, c) in zip(E, classes))
+        assert all(i <= h(a) for i, a in enumerate(E, 1))
+    E, _ = residue.thin(5 + 7 + 11 + 13, lambda n: 2 ** n)
+    assert all(residue.meets_every_class(E, p) for p in (5, 7, 11, 13))
+
+
+@pytest.mark.parametrize('classes', [[(3, 5)], [(3, 7), (5, 11)], [(5,), (3, 7)], [(3,), (5,), (7,)]])
+def test_C90_prescribed_classes(classes):
+    # Theorem 9 on a truncation: valuations constant on each class over all of D, nu_p = 2 on the
+    # classes and p elsewhere, and exchanging two classes of the same size does not preserve E
+    import residue
+    M = prod(prod(C) for C in classes)
+    A = residue.prescribed(classes, 40 * M * max(prod(C) for C in classes))
+    A = [part[:40] for part in A]
+    E = sorted(set(chain.from_iterable(A)))
+    assert all(len(part) >= 5 for part in A) and len(E) == sum(map(len, A))
+    v = lambda p, n: next(e for e in range(99) if n % p ** (e + 1))
+    for d in set(E) | {a + b for a in E for b in E}:
+        for C in classes:
+            assert len({v(p, d) for p in C}) == 1
+    B = set(chain.from_iterable(classes))
+    for p in B:
+        assert residue.nu(E, p) == 2
+    for p in (q for q in primerange(3, 30) if q not in B):
+        assert residue.nu(E, p) == p
+    for C, C2 in combinations(classes, 2):
+        if len(C) == len(C2):
+            swap = {**dict(zip(C, C2)), **dict(zip(C2, C))}
+            in_E = lambda n: n % M == 1 or any(
+                n % prod(K) ** 2 == prod(K) and n % (M // prod(K)) == 1 for K in classes)
+            assert all(in_E(n) for n in E)
+            assert not all(in_E(_sigma_apply(swap, n)) for n in E)
