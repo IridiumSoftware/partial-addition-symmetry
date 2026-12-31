@@ -99,7 +99,7 @@ Whether ρ splits, so that H\_E is a semidirect product, was checked only in two
 - every Add(Q) is closed in Sym(P), by the argument of Lemma 2;
 - Add(Q) need not be a group, since S\_E need not be one.
 
-Which Galois-closed sets are groups, and how they relate to the groups G\_E, is not answered here (Question 3).
+Which Galois-closed sets are groups, and how they relate to the groups G\_E, is not answered here (Section 6.1).
 
 ### 2.5 Monotonicity and transfer
 
@@ -115,7 +115,7 @@ A set E can realise a group Γ as the whole group G\_E or as its constrained par
 - *Permutation level.* Γ is a permutation group on a countable set Ω, and an injection of Ω into P carries Γ, with its action, to G\_E, or to H\_E, which fixes every prime outside the image. The action is prescribed; the construction may choose the injection. In the *strong form* the injection is given in advance, so a given subgroup of Sym(P) is realised as it stands.
 - *Topological level.* Γ is a topological group, and it is isomorphic to G\_E as a topological group.
 
-The permutation level implies the topological one, if Γ carries the topology of pointwise convergence on Ω, and the topological level implies the abstract one. The theorems of Section 4 do not reach the strong form, which is the subject of Question 3.
+The permutation level implies the topological one, if Γ carries the topology of pointwise convergence on Ω, and the topological level implies the abstract one. The theorems of Section 4 do not reach the strong form, which is the subject of Section 6.4.
 
 ## 3. Rigidity
 
@@ -323,7 +323,7 @@ The proof is in Appendix C.6. It uses only the Chinese remainder theorem and the
 
 *Proof.* Apply the Theorem with c\_k = 1 for k > K; no step of its proof assumes c\_k ≥ 2. Each C\_k with k > K is then a singleton class, whose factor Sym(C\_k) is trivial. ∎
 
-K = 0 gives trivial G\_E, which the Fibonacci numbers and the odd primes already give (Section 3.2). Every finite group is a whole G\_E (Theorem, every finite group is a whole G\_E), so the corollary adds no new abstract groups. What it adds is an elementary proof, without Maynard or Green–Tao, and explicit support: G\_E moves only the c\_1 + … + c\_K primes of C\_1, …, C\_K. The C\_k are chosen by the construction; whether prescribed classes occur is Question 3.
+K = 0 gives trivial G\_E, which the Fibonacci numbers and the odd primes already give (Section 3.2). Every finite group is a whole G\_E (Theorem, every finite group is a whole G\_E), so the corollary adds no new abstract groups. What it adds is an elementary proof, without Maynard or Green–Tao, and explicit support: G\_E moves only the c\_1 + … + c\_K primes of C\_1, …, C\_K. The C\_k are chosen by the construction; whether prescribed classes occur is open (Section 6.4).
 
 **Proposition (covering does not force triviality; C42).** Let E be the set of the Theorem (G\_E can be infinite and profinite), built with c\_k ≥ 2 for some k. Then E is pinned and covering: every prime divides some element of D. Yet G\_E = ∏\_k Sym(C\_k) is nontrivial.
 
@@ -483,6 +483,63 @@ C63 rests on a heuristic for prime patterns, not a theorem. It asks for one prim
 
 The proof is in Appendix C.14. This does not refute C50 unconditionally, and no labelling is exhibited.
 
+## 6. Toward Question Q3
+
+### 6.1 The question
+
+**Question Q3.** Which closed subgroups of Sym(P) occur as G\_E?
+
+Every closed subgroup of Sym(P) is the automorphism group of some structure, so the question is whether partial addition tables are enough. It can be asked at each level of Section 2.6.
+
+- *Abstract level.* Which groups are isomorphic to some G\_E?
+- *Permutation level.* Which permutation groups occur, on primes that a construction may choose? In the strong form: which subgroups of Sym(P) occur as they stand, among the finite ones and among the infinite closed ones?
+- *Topological level.* Which topological groups are isomorphic to some G\_E?
+
+A true dictionary in the style of Galois theory also needs a correspondence. The Galois connection of Section 2.4 is a candidate. Which of its closed sets are groups, and do they match the realisable G\_E?
+
+### 6.2 Necessary conditions
+
+The following is proved for every E.
+
+- G\_E is closed in Sym(P) (Lemma 2; C3).
+- If E is nonempty, G\_E fixes 2 (Lemma 3; C4).
+- G\_E = H\_E × Sym(P ∖ P(E)) (Lemma 4; C5). If E is finite, P ∖ P(E) is infinite. So a G\_E that contains no copy of Sym(ℕ) needs an infinite E.
+- H\_E is an extension of ∏ Sym(C), over the profile classes C in P(E), by the permutation group ρ(H\_E) that it induces on E (Proposition, sets that are not pinned; C45). If E is pinned, ρ is trivial, and G\_E is a product of symmetric groups (Lemma 5; C7).
+
+### 6.3 What is realised
+
+| Level | Group | Result |
+| --- | --- | --- |
+| Abstract, as H\_E with E finite | every finite group | C18, C36 (Section 4.1) |
+| Abstract, as G\_E with E infinite | every finite group | C32 (Section 4.2) |
+| Permutation and topological, as G\_E | every countable product of finite symmetric groups, on disjoint sets of prescribed sizes | C40, C41 (Section 4.3) |
+| Permutation and topological, as G\_E | every such product times Sym(ℕ) | C69 (Section 4.4) |
+| Permutation, strong form | none of these | open |
+
+In the third and fourth rows the construction chooses the primes. In particular (Z/2)^ℕ occurs, on pairs of primes that the construction chooses.
+
+### 6.4 Prescribed partitions
+
+The first concrete case of the strong form is a product of symmetric groups. Prescribe a partition of P ∖ {2}. Is there a set E for which G\_E is the product of the groups Sym(C) over its classes C? The theorems of Section 4.3 and Section 4.4 prescribe the sizes of the classes, not the classes.
+
+*Proved constraints.* We know only those of Section 6.2. No partition of P ∖ {2} is shown here to be impossible.
+
+*An artifact of the construction.* At stage n the construction (Appendix C.6) takes the class C\_n from the primes that divide no earlier element of D. A prescribed finite class may contain a prime that does divide an earlier element of D, and then the step fails. This is a limit of the construction, not a proof that the class cannot occur. Whether another construction avoids it is open.
+
+### 6.5 Extensions
+
+For sets that are not pinned, the question is about extensions. Which extensions of a product ∏ Sym(C) by a permutation group on E occur as H\_E? The cases in this paper are these.
+
+- *Trivial quotient.* If E is pinned, H\_E = ∏ Sym(C).
+- *Trivial kernel.* In the constructions behind C18, C36 and C32, a symmetry is determined by how it permutes E.
+- *Both nontrivial.* For {21, 55}, the kernel Sym{3, 7} × Sym{5, 11} is extended by the swap of 21 and 55, giving the dihedral group of order 8. For {17, 29, 48}, the kernel Sym{5, 13} × Sym{7, 11} is extended by the swap of 17 and 29 (C16 and C43, computation; Appendix A.2).
+
+Whether the extension splits was checked only in two examples (Section 2.3).
+
+### 6.6 A direction: rings of integers
+
+*This is a direction, not a result.* The definition of G\_E can be tried in a ring of integers O\_K. Take the nonzero elements under multiplication, with the addition triples on a set E, and a convention for sums equal to 0. Units then add symmetry, and where elements do not factor uniquely, prime ideals take the place of primes. With full addition the group is the automorphism group of the ring O\_K, which is Gal(K/Q) when K/Q is Galois. None of the results above is claimed in this setting.
+
 ## Related work
 
 The closest literature is on additive uniqueness (AU) sets. It asks a yes-or-no question about functional equations; no paper found studies the group that survives.
@@ -530,12 +587,6 @@ Julia Robinson asked whether successor and coprimality define all of arithmetic.
 The labels Q1 to Q9 are those of earlier versions of this note.
 
 **Q1. Triviality criterion.** Call E covering if every prime divides some element of D. By Lemma 4, a trivial G\_E leaves at most one prime uncovered. Covering does not force G\_E to be trivial, even for pinned E (Proposition, covering does not force triviality, in Section 4.3). For pinned E, triviality means that profiles separate every pair of primes; covering only gives each prime a nonzero profile. For which natural families does covering imply separation? Every set inside a finitely generated monoid fails covering (Section 3.3). The Fibonacci and Lucas numbers satisfy it (Section 3.2). For other Lucas sequences, lifting the exponent suggests covering is the whole story.
-
-**Q2. Profinite times Sym(ℕ).** Every ∏\_k Sym(C\_k) with finite C\_k of chosen sizes occurs (Theorem, G\_E can be infinite and profinite). The question was whether such an E can also leave infinitely many primes free, giving ∏\_k Sym(C\_k) × Sym(ℕ). Yes, for any prescribed sizes c\_k ≥ 1 (Theorem, profinite times Sym(ℕ), in Section 4.4; claim C69). The construction chooses the sets C\_k and the free primes. Whether prescribed classes occur is still open, and belongs to Question 3.
-
-**Q3. A Galois-style dictionary.** Which closed subgroups of Sym(P) occur as G\_E? Every G\_E is closed (Lemma 2) and, for nonempty E, fixes 2 (Lemma 3), and pinned sets give products of symmetric groups (Lemma 5). Every closed subgroup of Sym(P) is the automorphism group of some structure, so the question is whether partial addition tables are enough. Every finite group occurs up to isomorphism, as some H\_E with E finite and as some G\_E with E infinite (Part B). Frucht-type theorems for general semigroups and semirings are classical (Goralčík–Koubek 1985; Sichler–Trnková 1992); the theorem here realizes each finite group inside Sym(P) by a partial addition table. Which finite subgroups of Sym(P) occur, as permutation groups, and which infinite closed ones? The test case is every partition of P ∖ {2}, with the classes prescribed in advance. (Z/2)^ℕ alone occurs, on pairs of primes the construction chooses. For finite classes, the obstruction is that a prescribed class may divide an earlier element of D.
-
-A true dictionary also needs a correspondence. The relation "φ is additive on the pair (a, b)" gives a Galois connection between sets of pairs and sets of automorphisms. Which of its closed sets are groups, and do they match the realizable G\_E?
 
 **Q3, refinement on pinned sets.** Two questions about Conjecture C50 remain.
 
@@ -976,7 +1027,7 @@ So E is pinned and covering, with G\_E = ∏\_k Sym(C\_k), which is nontrivial b
 
 This proves the Theorem (profinite times Sym(ℕ); C69) of Section 4.4.
 
-The proof changes the construction and the proof of the Theorem (G\_E can be infinite and profinite), called the *first construction* and the *first proof* from here on. After each f\_n it chooses one more prime z\_n, which divides no element of D so far, and every later f\_m is ≡ 1 mod z\_n. This keeps z\_n out of D for good. Like the first proof, it uses only the Chinese remainder theorem and the infinitude of primes. The sets C\_k and Λ are chosen by the construction; whether prescribed classes occur is Question 3.
+The proof changes the construction and the proof of the Theorem (G\_E can be infinite and profinite), called the *first construction* and the *first proof* from here on. After each f\_n it chooses one more prime z\_n, which divides no element of D so far, and every later f\_m is ≡ 1 mod z\_n. This keeps z\_n out of D for good. Like the first proof, it uses only the Chinese remainder theorem and the infinitude of primes. The sets C\_k and Λ are chosen by the construction; whether prescribed classes occur is open (Section 6.4).
 
 *Construction.* As in the first construction, fix an enumeration {r\_j, r′\_j}, j ≥ 1, of the unordered pairs of distinct odd primes, and call {r\_j, r′\_j} pair j. Also as there, D\_(<n) = D({1, f\_1, …, f\_(n−1)}) and Δ\_(<n) = C\_1 ∪ … ∪ C\_(n−1). Write Λ\_(<n) = {z\_1, …, z\_(n−1)}. Conditions (A), (B) and (C) are those of the first construction; (L) is new, and step 1, (S) and step 3 are changed or new. From here on, a step or condition is meant as stated below, unless the first construction is named. At stage n ≥ 1:
 
