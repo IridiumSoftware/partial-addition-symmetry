@@ -117,27 +117,6 @@ A set E can realise a group Γ as the whole group G\_E or as its constrained par
 
 The permutation level implies the topological one, if Γ carries the topology of pointwise convergence on Ω, and the topological level implies the abstract one. The theorems of Section 4 do not reach the strong form, which is the subject of Question 3.
 
-### Colour refinement
-
-**Does colour refinement find the orbits?** For finite E, colour refinement on the coloured structure defined next stops at a stable colouring. Its classes on primes always contain whole orbits of H\_E. Are they exactly the orbits, so that the orbits are computable without search even when H\_E is not a product of symmetric groups? Not always. They are in every set of the search over small sets (claim C44, computation), but a set of eight products is a counterexample (claim C60, computation; see Part B, Where refinement fails). So Conjecture C46, which said they always are, is false. Two parts of it are proved and still stand. With the Lemma (refinement on pinned sets) below, they leave exactly one open case for pinned E, Conjecture C50.
-
-*The refinement rule.* The vertices are the primes in P(E) and the elements of D. A prime that is also an element of D gives two different vertices, one of each kind. There is one addition triple (a, b, a + b) for each unordered pair {a, b} from E, with a = b allowed. At the start there are three colours: one for the primes, one for the elements of E and one for the elements of D outside E. In each round, every vertex gets a new colour, which records its old colour and the following data, all in the old colours:
-
-- for a prime p, the multiset of pairs (colour of d, v\_p(d)) over the d ∈ D that p divides;
-- for d ∈ D, the multiset of pairs (colour of p, v\_p(d)) over the primes p dividing d;
-- for d ∈ D, the multiset of pairs (colour of the other summand, colour of the sum) over the triples in which d is a summand, where the triple (d, d, 2d) is listed twice, once for each place of d;
-- for d ∈ D, the multiset of unordered pairs {colour of a, colour of b} over the triples with a + b = d.
-
-Two vertices get the same new colour exactly when all of this agrees, so each round refines the one before. The process stops when a round leaves the number of classes unchanged. The partition is then unchanged too. So two vertices with the same final colour have the same data in terms of the final classes. This is what “by stability” means below.
-
-*Proved: the orbits refine the refinement classes.* Every φ ∈ H\_E preserves the graph. It permutes D and P(E) (Lemma 4), keeps membership in E (Lemma 1), keeps exponent labels, since v\_σ(p)(φ(d)) = v\_p(d), and maps addition triples to addition triples, since φ(a + b) = φ(a) + φ(b). Each round of refinement applies one rule to every vertex, so by induction every round’s colouring is constant on orbits. Each round refines the one before, so the process stops, and each orbit lies in one stable class. The same holds for every φ ∈ G\_E, not only H\_E. By Lemma 4, φ is an element of H\_E times a permutation of P ∖ P(E), and that permutation fixes P(E) and every element of D.
-
-*Proved: if refinement separates the elements of E, it is exact and E is pinned.* Suppose each element of E has its own stable colour. Every φ ∈ G\_E maps E onto E (Lemma 1) and keeps colours, so it fixes each element of E: E is pinned. Elements of D outside E are told apart from E by membership. Two of them have disjoint sets of representing pairs {a, b} ⊆ E, so by stability their colours differ, and D is discrete. By stability again, two primes of one colour have the same multiset of pairs (d, v\_p(d)), that is, the same profile. So refinement classes ⊆ profile classes ⊆ orbits ⊆ refinement classes, the middle step by part (3) of the Proposition (sets that are not pinned). All three partitions of P(E) coincide.
-
-**Lemma (refinement on pinned sets).** Let E be finite, nonempty and pinned. Then refinement separates the elements of E if and only if its classes on primes are the orbits of H\_E on P(E).
-
-*Proof.* (⇒) This is the second proved part above, which does not use that E is pinned. (⇐) Assume the classes on primes are the orbits. Since E is pinned, the orbits are the profile classes (Proposition, sets that are not pinned, part (4)). So each colour class K of primes lies in one profile class, and this inclusion is all that is used. Every coloured prime lies in P(E), since the graph’s primes are those dividing an element of D. Let a ∈ E. Since a ∈ D, the profiles record v\_p(a), so v\_p(a) is the same for all p ∈ K; call it e\_K(a). Each K is finite, because P(E) is. Now suppose a, b ∈ E have the same stable colour. By stability they have the same multiset of pairs (colour of p, v\_p) over the primes dividing them. The last round compares the colours of the round before, but the two partitions are the same, so the classes K are too. If e\_K(a) > 0, the pair (K, e\_K(a)) occurs exactly |K| times in the multiset of a, and otherwise not at all; the same holds for b. So e\_K(a) = e\_K(b) for every K, and a = ∏\_K (∏K)^(e\_K(a)) = b. ∎
-
 ## 3. Rigidity
 
 A set E is rigid exactly when it is pinned and the profiles in D separate the primes. If both hold, Lemma 5 gives G\_E = 1. If G\_E = 1, E is pinned, and Lemma 5 makes every profile class a singleton. This section gives certificates for pinning, and proves rigidity for natural families and for arbitrarily thin sets. That a typical infinite set is rigid is a conjecture, not a theorem (C24, Open questions).
@@ -168,7 +147,7 @@ For (5), φ(D) = D, and p divides d exactly when σ(p) divides φ(d), so deg(σ(
 
 The pinning steps in the examples of this paper are instances. The powers of 2 and the even perfect numbers satisfy (1). The sets {1} ∪ {m\_n} of Appendix C.6 (a profinite factor) and {1} ∪ {f\_n} of Section 4.3 satisfy (3) with F₀ = {1}, since v\_2(m\_n + 1) = v\_2(f\_n + 1) = n. So do the set of the Proposition (rigid sets can be arbitrarily thin) and that of the Theorem (profinite times Sym(ℕ)) (Section 4.4). The Fibonacci and Lucas numbers satisfy (4), through their recurrences. The instances of (3) and (4) use 1 ∈ E. No condition here is claimed to be necessary: {45, 147} is pinned but fails (2), since both elements are odd with exponents 1 and 2.
 
-These conditions can be iterated: whatever is known to be fixed helps to fix more. The next Proposition does this for finite nonempty E, with D, F₀ and deg(p) as above. It has three versions, called S6, S7 and S8. These are names of conditions, not symmetric groups. The definitions come first. The word *marked* has the meaning given here only in this Proposition, its proof and the remarks on it, and in the Proposition (the conditions make refinement separate E) below and its proof.
+These conditions can be iterated: whatever is known to be fixed helps to fix more. The next Proposition does this for finite nonempty E, with D, F₀ and deg(p) as above. It has three versions, called S6, S7 and S8. These are names of conditions, not symmetric groups. The definitions come first. The word *marked* has the meaning given here only in this Proposition, its proof and the remarks on it, and in the Proposition (the conditions make refinement separate E) of Section 5.3 and its proof.
 
 *States.* A state is a pair (M, F), where M is a finite set of primes and F is a subset of E. The primes in M and the elements in F are called *marked*, all other primes and elements of E *unmarked*. The start is the state ({2}, F₀).
 
@@ -287,98 +266,7 @@ The moduli 2^(n+1), r\_n and r′\_n are pairwise coprime, so the Chinese remain
 
 ### 3.5 Random sets
 
-For random sets, what is proved concerns finite sets, and pinning rather than rigidity. A uniformly random k-element subset of \[1, N\] is pinned with probability tending to 1 as N → ∞, for k in two ranges (C67 and C68, the section Refinement on certified sets). For random infinite sets, rigidity is Conjecture C24 (Open questions).
-
-### Refinement on certified sets
-
-Five results. Refinement always isolates the prime 2. It separates the elements of every pinned set with at most two elements. It separates the elements of every certified set, so by the second proved part in Colour refinement it is exact on these sets. A random k-element subset of \[1, N\] is certified with probability tending to 1 as N → ∞, for fixed k. And for (log N)^c ≤ k ≤ N − (log N)^c, with any fixed c > 7, refinement separates such a subset with probability tending to 1, by an argument that does not use the certificates.
-
-**Proposition (refinement isolates 2).** Let E be finite and nonempty. Then 2 ∈ P(E), and no other prime of P(E) has the same stable colour as 2 (claim C54). No element of D has it either, since primes and elements of D start with different colours. So 2 is alone in its class.
-
-This does not follow from Lemma 3. That lemma makes {2} an orbit, but a refinement class can contain several orbits, as the counterexample in Part B shows.
-
-*Proof.* Let n = |E| ≥ 1. For a ∈ E, 2a ∈ D, so 2 ∈ P(E). For a prime p and k ≥ 1, let A\_p(k) be the number of a ∈ E with p^k ∣ a. Let U\_p(k) be the number of unordered pairs {a, b} from E, with a = b allowed, such that p^k ∣ a + b. Suppose an odd prime q ∈ P(E) has the same stable colour as 2.
-
-*Step 1: A and U can be read off the stable colour.* The stable colour of d ∈ D determines whether d ∈ E, since it refines the starting colour. By stability it also determines U(d), the number of unordered pairs {a, b} from E, a = b allowed, with a + b = d, because there is one triple for each such pair. By stability again, the stable colour of a prime p determines the multiset of pairs (colour of d, v\_p(d)) over the d ∈ D that p divides. For k ≥ 1, A\_p(k) is the number of d in this multiset with v\_p(d) ≥ k and d ∈ E, and U\_p(k) is the sum of U(d) over the d in it with v\_p(d) ≥ k. So A\_2(k) = A\_q(k) and U\_2(k) = U\_q(k) for every k ≥ 1.
-
-*Step 2: a common minimum.* Put A\_p(0) = n. The minimum of v\_p over E, which exists because E is nonempty, is the largest k ≥ 0 with A\_p(k) = n. By Step 1 it is the same number m for p = 2 and for p = q. Put k = m + 1, s = A\_2(k) = A\_q(k) and t = n − s. By the choice of m, s < n, so t ≥ 1.
-
-*Step 3: ordered pairs.* Let p be 2 or q, and write a = p^m · a′ for each a ∈ E; the a′ depend on p. Then p ∣ a′ for exactly s elements a, and p^k ∣ a + b exactly when p ∣ a′ + b′. This holds for the s² ordered pairs (a, b) in which p divides both a′ and b′, and fails when p divides exactly one of them. Let T\_p be the number of ordered pairs (a, b) such that p divides neither a′ nor b′ but p ∣ a′ + b′. Then exactly s² + T\_p ordered pairs (a, b) have p^k ∣ a + b. For p = 2, the sum of two odd numbers is even, so T\_2 = t². For p = q, let n\_r be the number of a ∈ E with a′ ≡ r mod q, for each nonzero residue r mod q. These numbers add up to t, and T\_q is the sum of n\_r · n\_(−r) over the nonzero r. Since q is odd, r ≢ −r mod q, so the nonzero residues split into two-element sets {r, −r}. Each of them contributes 2 · n\_r · n\_(−r) ≤ (n\_r + n\_(−r))²/2. The squares of nonnegative numbers with sum t add up to at most t², so T\_q ≤ t²/2.
-
-*Step 4: unordered pairs.* The ordered pairs count each {a, b} with a ≠ b twice and each {a, a} once. So 2U\_p(k) is s² + T\_p plus the number of a ∈ E with p^k ∣ 2a. This last term counts the doubles a + a. For p = 2 it is n, because v\_2(2a) = v\_2(a) + 1 ≥ m + 1 for every a ∈ E. For p = q it is s, because q is odd, so q^k ∣ 2a exactly when q^k ∣ a. Hence
-
-2U\_2(k) = s² + t² + n and 2U\_q(k) = s² + T\_q + s ≤ s² + t²/2 + s.
-
-Since n − s = t, the difference 2U\_2(k) − 2U\_q(k) is at least t²/2 + t > 0. This contradicts Step 1. ∎
-
-The proof uses that q is odd twice: for r ≢ −r in Step 3, and for the doubles in Step 4. It needs the doubles: without them the difference would be t² − T\_q − t, which the bound on T\_q does not make positive when t ≤ 2. It does not separate two odd primes. For these, both sides have only the upper bound of Step 3, and in the counterexample of Part B eight odd primes in two orbits share one class.
-
-**Proposition (refinement separates pinned sets with at most two elements).** Let E be pinned, with one or two elements. Then refinement separates the elements of E (claim C76). So Conjecture C50 holds for |E| ≤ 2, and a counterexample to it has at least three elements.
-
-*Proof.* At the start, the elements of E have one colour, and all other vertices have other colours: the primes, and the elements of D outside E. Each round refines the one before. So an element of E can share its stable colour only with another element of E. If |E| = 1, there is no other element, and we are done.
-
-Let E = {a, b} with a ≠ b, and suppose that a and b have the same stable colour c. We show that E is not pinned. No vertex other than a and b has colour c.
-
-*Step 1: the colour of a prime gives its exponents in a and b, up to order.* By stability, the stable colour of a prime p ∈ P(E) determines the multiset of pairs (colour of d, v\_p(d)) over the d ∈ D that p divides. The pairs in it with first entry c come from a, if p ∣ a, and from b, if p ∣ b. So the colour of p determines the multiset of the positive numbers among v\_p(a) and v\_p(b). Any of the two that is not positive is 0. So the colour of p determines the unordered pair {v\_p(a), v\_p(b)}, in which the two numbers may be equal, and one or both may be 0.
-
-*Step 2: the prime 2.* Let M\_a be the multiset of pairs (colour of p, v\_p(a)) over the primes p dividing a, and define M\_b in the same way from b. By stability, M\_a = M\_b, since a and b have the same stable colour. By the Proposition (refinement isolates 2), no other prime has the colour of 2. So for k ≥ 1, the pair (colour of 2, k) lies in M\_a exactly when v\_2(a) = k, and in M\_b exactly when v\_2(b) = k. Hence v\_2(a) = v\_2(b); if no such pair occurs, both are 0.
-
-*Step 3: one class of odd primes.* For x ≠ y let T(x, y) be the set of odd primes p with (v\_p(a), v\_p(b)) = (x, y), as in the Proposition (when a pair is pinned). The stable classes of primes are finite, because P(E) is, and by the Proposition (refinement isolates 2) each of them except {2} consists of odd primes. Let K be a class of odd primes, and let x > y ≥ 0. Then |K ∩ T(x, y)| = |K ∩ T(y, x)|. By Step 1, all p ∈ K have the same unordered pair {v\_p(a), v\_p(b)}. If it is not {x, y}, both sides are 0. If it is {x, y}, then every p ∈ K lies in T(x, y) or in T(y, x), and in only one of them, since x ≠ y. We count with the larger number x, because y may be 0, and M\_a and M\_b contain nothing for exponent 0. Since x ≥ 1, a prime p ∈ K contributes the pair (colour of K, x) to M\_a exactly when v\_p(a) = x, that is, when p ∈ T(x, y). So this pair occurs exactly |K ∩ T(x, y)| times in M\_a. In the same way it occurs exactly |K ∩ T(y, x)| times in M\_b. As M\_a = M\_b, the two numbers are equal.
-
-*Step 4: all classes.* Let x > y ≥ 0. Every prime in T(x, y) or T(y, x) divides a or b, because x ≥ 1. So it lies in P(E), and in exactly one class of odd primes. There are finitely many such classes, and summing Step 3 over them gives |T(x, y)| = |T(y, x)|. This is symmetric in x and y, so it holds for all x ≠ y. With v\_2(a) = v\_2(b) from Step 2, the Proposition (when a pair is pinned) says that E is not pinned. ∎
-
-**Proposition (the conditions make refinement separate E).** Let E be finite and nonempty. If E satisfies one of the conditions (1)–(5) of the Proposition (sufficient conditions for pinned E), or passes S6, S7 or S8, then refinement separates the elements of E: each of them is alone in its class (claim C56).
-
-The proof is in Appendix C. Here *alone in its class* means that no other vertex has the same stable colour. No converse is claimed: refinement may separate the elements of a set that satisfies none of these conditions.
-
-**Proposition (random finite sets).** There is an absolute constant C with the following property. Let N ≥ 3 and 2 ≤ k ≤ N, and let E be a uniformly random k-element subset of \[1, N\]. Then E satisfies condition (5) of the Proposition (sufficient conditions for pinned E) with probability at least 1 − C·k²/√(log log N) (claim C67). When it does, E is pinned, refinement separates the elements of E, and its classes on primes are the orbits of H\_E. More explicitly, condition (5) fails with probability at most
-
-```latex
-k(k-1)\,\frac{C_0}{\sqrt{\log\log N + 4.096}}, \qquad C_0 = \frac{1.95\, e^{4.096}}{\sqrt{\pi}} \approx 66.12
-```
-
-So the probability that E is pinned and separated tends to 1 as N → ∞ when k is fixed, and also when k grows more slowly than (log log N)^(1/4).
-
-*Proof.* The three consequences of condition (5) are the Proposition (sufficient conditions for pinned E), the Proposition (the conditions make refinement separate E) and the second proved part in Colour refinement. It remains to bound the probability that (5) fails. Write ω(n) for the number of primes dividing n, and ω′(n) for the number of odd primes dividing n.
-
-*Step 1: reduction to ω′.* Suppose that (5) fails. Then two different elements a, b of E have the same multiset of pairs (v\_p(a), deg(p)). This multiset has one entry for each odd prime dividing a, so ω′(a) = ω′(b).
-
-*Step 2: pairs.* Let B\_m be the number of n ≤ N with ω′(n) = m, and let M be the largest B\_m. Each pair {x, y} from \[1, N\] lies in E with probability k(k − 1)/(N(N − 1)). The number of pairs with ω′(x) = ω′(y) is the sum of B\_m(B\_m − 1)/2 over m, which is at most N(M − 1)/2, because the B\_m add up to N. So (5) fails with probability at most (k(k − 1)/2)·(M − 1)/(N − 1), and (M − 1)/(N − 1) ≤ M/N.
-
-*Step 3: from ω′ to ω.* Let A\_m be the number of n ≤ N with ω(n) = m. Since ω′(n) = ω(n) for odd n and ω′(n) = ω(n) − 1 for even n, B\_m ≤ A\_m + A\_(m+1). So M is at most twice the largest A\_m.
-
-*Step 4: the largest A\_m.* Hardy and Ramanujan (1917, Lemma B) proved that there are absolute constants C₁ and C₂ such that, for all N ≥ 2 and m ≥ 1,
-
-```latex
-A_m \le C_1\, \frac{N}{\log N}\, \frac{(\log\log N + C_2)^{m-1}}{(m-1)!}
-```
-
-Their proof allows every sufficiently large C₂, so let C₂ ≥ 1. Durkan (2026, Theorem 1.2, a preprint) gives C₁ = 1.95 and C₂ = 4.096; only the explicit bound uses this. Put L = log log N + C₂, so L ≥ 1 for N ≥ 3, and let w\_j = e^(−L)·L^j/j! for j ≥ 0. Since e^L = e^(C₂)·log N, the bound says A\_m ≤ C₁·e^(C₂)·N·w\_(m−1). We show that w\_j ≤ 1/√(πL) for every j ≥ 0.
-
-- *If j ≥ L/2.* Then j ≥ 1, and j! ≥ √(2πj)·(j/e)^j (Robbins 1955). So w\_j is at most 1/√(2πj) times the exponential of j·(log(L/j) + 1 − L/j). This exponent is at most 0, because log t ≤ t − 1 for t > 0. So w\_j ≤ 1/√(2πj) ≤ 1/√(πL).
-- *If j < L/2.* Since L ≥ 1, there is an integer i ≥ 1 with L/2 ≤ i ≤ L. As w\_(j+1)/w\_j = L/(j + 1) ≥ 1 whenever j + 1 ≤ L, the numbers w\_0, …, w\_i do not decrease. So w\_j ≤ w\_i ≤ 1/√(πL), by the first case.
-
-So A\_m ≤ C₁·e^(C₂)·N/√(πL) for every m ≥ 1. This also bounds A\_0, since A\_0 = 1 ≤ A\_1.
-
-*Step 5: conclusion.* By Steps 2 to 4, (5) fails with probability at most k(k − 1)·C₁·e^(C₂)/√(πL). With Durkan's constants this is the explicit bound. In general L ≥ log log N > 0, so it is at most C·k²/√(log log N) with C = C₁·e^(C₂)/√π. ∎
-
-The proof uses only the number of odd primes dividing each element. It ignores v\_2, the exponents and the numbers deg(p), so the bound is weak. For k = 2 the explicit bound is below 1 only if log log N > 17,483, that is, N > exp(exp(17,483)), so it says nothing about any N within reach of computation. The Proposition is about finite sets, which are never rigid (Lemma 4). It does not bear on Conjecture C24, which is about the rigidity of infinite random sets.
-
-**Proposition (random finite sets, dense end).** Let N ≥ 112 and 1 ≤ k < N, and let E be a uniformly random k-element subset of \[1, N\]. Put κ = k(N − k)/N, let y be the least integer with lcm(1, …, y) ≥ N, and let π(y) be the number of primes up to y. Here log is the natural logarithm. Then y ≤ log₂(3N) + 2, and refinement fails to separate the elements of E with probability at most ε₁ + ε₃ (claim C68), where
-
-```latex
-\varepsilon_1 = (16\log y + 32e^2)\,\frac{y^2(y+1)^2}{k} + N e^{-k/(2y)}, \qquad \varepsilon_3 = \pi(y)\left(\frac{y^{5/2}}{\sqrt{2\kappa}} + \frac{8y^3}{\kappa}\right)
-```
-
-When refinement does separate the elements of E, E is pinned, and the classes on primes are the orbits of H\_E.
-
-**Corollary.** If k = k(N) varies with N so that κ/(log N)^7 → ∞, then the probability that E is pinned and separated tends to 1 as N → ∞. For every fixed c > 7 this holds uniformly in the range (log N)^c ≤ k ≤ N − (log N)^c.
-
-*Proof of the Corollary.* Since y = O(log N) and π(y) ≤ y, ε₃ is at most y^(7/2)/√(2κ) + 8y⁴/κ, which tends to 0. Since k ≥ κ, the first term of ε₁ is O(y⁴ log y/κ), which tends to 0, and k/(2y) grows faster than (log N)⁶, so N·e^(−k/(2y)) tends to 0. For the range, the larger of k and N − k is at least N/2, so κ is at least half the smaller one, that is, k ≥ κ ≥ κ₀ with κ₀ = (log N)^c/2. Since ε₁ decreases in k and ε₃ decreases in κ, ε₁ + ε₃ is at most its value with κ₀ in place of both k and κ. This value does not depend on k, and it tends to 0 by the same estimates, because κ₀/(log N)^7 → ∞. ∎
-
-The proof of the Proposition is in Appendix C. In outline, the prime r ≤ y divides more elements of E than any larger prime does, so each prime up to y is alone in its class. Then the colour of a ∈ E determines how many b ∈ E satisfy q ∣ a + b, for the largest power q ≤ y of each such prime. That is the number of elements of E in the residue class of −a mod q. These numbers are different for different classes, so the colour determines a mod q for every such q, and the Chinese remainder theorem gives a. The proof does not use S1–S8, and it does not show that E satisfies any of them.
-
-*What is not covered.* For uniformly random k-element subsets of \[1, N\], two ranges of k remain open here. One lies between the two Propositions: k at least of order (log log N)^(1/4), but at most of order (log N)^7. The other is at the top: N − k at least 1, but at most of order (log N)^7. The case k = N, that is, E = \[1, N\], is not open. There κ = 0 and the argument fails, because the residue classes mod q have at most two different sizes. But \[1, N\] satisfies condition (4) of the Proposition (sufficient conditions for pinned E), since 1 ∈ F₀ and each step n + 1 stays in E. So refinement separates its elements, by the Proposition (the conditions make refinement separate E). The explicit bound is also far from sharp: for k = N/2 it is about 204 at N = 10⁵ and about 0.42 at N = 10¹⁰. Like the previous Proposition, this one is about finite sets and does not bear on Conjecture C24.
+For random sets, what is proved concerns finite sets, and pinning rather than rigidity. A uniformly random k-element subset of \[1, N\] is pinned with probability tending to 1 as N → ∞, for k in two ranges (C67 and C68, Section 5.4). For random infinite sets, rigidity is Conjecture C24 (Open questions).
 
 ## 4. Realisation
 
@@ -447,13 +335,115 @@ The proof is in Appendix C.6.
 
 The proof is in Appendix C.7. It varies the construction of Section 4.3, and it is elementary too. This E is not covering, by design: no prime of Λ divides an element of D. No literature search was made for this result.
 
-### Where refinement fails
+### Conjecture C50 under Hypothesis H
 
-Refinement classes are unions of orbits (Colour refinement, first proved part). For the next set one class contains two orbits, which refutes Conjecture C46. The Proposition after it explains why.
+A second route is also untested. Steps 1 and 2 of the Theorem (every finite group occurs), applied to a rigid regular graph, also give a finite E with H\_E = 1. The elements of that E are primes q\_s with the same local data. They are separated only through the midpoint relation q\_s + q\_t = 2q\_((s+t)/2), on which refinement may be blind. These elements are not products over edges, so the obstruction from 4-cycles does not apply to them. The primes are beyond the present solver.
 
-*Counterexample.* Let X be the disjoint union of a triangle and a pentagon. Label the triangle with the primes 811, 1231, 1663, and the pentagon, in cyclic order, with 277, 373, 601, 1201, 853. Let E be the set of the eight products p\_u p\_v over the edges uv of X: E = {103321, 224173, 236281, 721801, 998341, 1024453, 1348693, 2047153}. Refinement puts all eight labels in one class. But H\_E has order 60, and the triangle labels and the pentagon labels are two separate orbits (claim C60, computation; H\_E was computed without using colours). That the orbits are separate is also clear by hand. Every φ ∈ H\_E maps E onto E (Lemma 1), so it permutes the primes dividing elements of E, which are the labels. Since p\_u p\_v ∈ E exactly when uv is an edge, φ induces an automorphism of X, and no automorphism maps the triangle to the pentagon. This E is not pinned.
+*Remark (fractional isomorphism).* For graphs, colour refinement is known to be equivalent to fractional isomorphism (Ramana, Scheinerman and Ullman 1994, Theorem 2.2, which credits the equivalence to Tinhofer 1986). That is a statement about pairs of graphs. The remark needs a form for two vertices of one graph: they share a stable colour exactly when some fractional automorphism has a positive entry at that pair. This form follows from Theorem 4.1 of Grohe, Kersting, Mladenov and Selman (2014). By that theorem, every equitable partition gives a fractional automorphism that is positive exactly inside its classes, and the positive entries of any fractional automorphism stay inside the classes of some equitable partition. The stable colouring is the coarsest equitable partition. The refinement used here treats the addition triples as ternary relations, not as vertices of a graph. Carrying either form over to this structure, through the incidence graph with one vertex for each triple, is not checked here. If the form for two vertices carried over, C50 would read: no pinned finite E has a fractional automorphism that mixes two elements of E, that is, one with a positive entry at a pair of different elements of E.
 
-*Why it works: uniform sums.* Let X be a finite simple graph whose vertices v are labelled by distinct odd primes p\_v, and let E = {p\_u p\_v : uv an edge}. Two edges are adjacent if they share exactly one vertex, and disjoint if they share none. Call the labelling *uniform* if there are fixed e, f ≥ 1 such that:
+## 5. Colour refinement
+
+For finite E, colour refinement (1-WL) partitions the primes in reach without a search. This section asks what that partition says about G\_E. Sections 2 to 4 do not use refinement. The procedure runs on a structure with ternary addition triples, not on a plain graph, so results about 1-WL on graphs do not carry over without a check.
+
+### 5.1 Definition
+
+*The refinement rule.* The vertices are the primes in P(E) and the elements of D. A prime that is also an element of D gives two different vertices, one of each kind. There is one addition triple (a, b, a + b) for each unordered pair {a, b} from E, with a = b allowed. At the start there are three colours: one for the primes, one for the elements of E and one for the elements of D outside E. In each round, every vertex gets a new colour, which records its old colour and the following data, all in the old colours:
+
+- for a prime p, the multiset of pairs (colour of d, v\_p(d)) over the d ∈ D that p divides;
+- for d ∈ D, the multiset of pairs (colour of p, v\_p(d)) over the primes p dividing d;
+- for d ∈ D, the multiset of pairs (colour of the other summand, colour of the sum) over the triples in which d is a summand, where the triple (d, d, 2d) is listed twice, once for each place of d;
+- for d ∈ D, the multiset of unordered pairs {colour of a, colour of b} over the triples with a + b = d.
+
+Two vertices get the same new colour exactly when all of this agrees, so each round refines the one before. The process stops when a round leaves the number of classes unchanged. The partition is then unchanged too. So two vertices with the same final colour have the same data in terms of the final classes. This is what “by stability” means below.
+
+### 5.2 Separating, determining, orbit-exact
+
+Three properties of the stable colouring are kept apart. Let E be finite.
+
+- Refinement *separates* E if each element of E gets its own stable colour.
+- Refinement *determines* the group if H\_E is the product of the groups Sym(K) over the stable classes K of primes. With Lemma 4 this gives all of G\_E.
+- Refinement is *orbit-exact* on E if its classes on primes are the orbits of H\_E on P(E).
+
+**Proposition (the orbits refine the refinement classes; C64 (1)).** Let E be finite. Then every orbit of H\_E on P(E) lies in one stable class.
+
+*Proof.* Every φ ∈ H\_E preserves the graph. It permutes D and P(E) (Lemma 4), keeps membership in E (Lemma 1), keeps exponent labels, since v\_σ(p)(φ(d)) = v\_p(d), and maps addition triples to addition triples, since φ(a + b) = φ(a) + φ(b). Each round of refinement applies one rule to every vertex, so by induction every round’s colouring is constant on orbits. Each round refines the one before, so the process stops, and each orbit lies in one stable class. The same holds for every φ ∈ G\_E, not only H\_E. By Lemma 4, φ is an element of H\_E times a permutation of P ∖ P(E), and that permutation fixes P(E) and every element of D. ∎
+
+**Proposition (separation is enough; C64 (2)).** Let E be finite. If refinement separates the elements of E, then it is orbit-exact and E is pinned.
+
+*Proof.* Suppose each element of E has its own stable colour. Every φ ∈ G\_E maps E onto E (Lemma 1) and keeps colours, so it fixes each element of E: E is pinned. Elements of D outside E are told apart from E by membership. Two of them have disjoint sets of representing pairs {a, b} ⊆ E, so by stability their colours differ, and D is discrete. By stability again, two primes of one colour have the same multiset of pairs (d, v\_p(d)), that is, the same profile. So refinement classes ⊆ profile classes ⊆ orbits ⊆ refinement classes, the middle step by part (3) of the Proposition (sets that are not pinned). All three partitions of P(E) coincide. ∎
+
+**Lemma (refinement on pinned sets; C58).** Let E be finite, nonempty and pinned. Then refinement separates the elements of E if and only if its classes on primes are the orbits of H\_E on P(E).
+
+*Proof.* (⇒) This is the Proposition (separation is enough), which does not use that E is pinned. (⇐) Assume the classes on primes are the orbits. Since E is pinned, the orbits are the profile classes (Proposition, sets that are not pinned, part (4)). So each colour class K of primes lies in one profile class, and this inclusion is all that is used. Every coloured prime lies in P(E), since the graph’s primes are those dividing an element of D. Let a ∈ E. Since a ∈ D, the profiles record v\_p(a), so v\_p(a) is the same for all p ∈ K; call it e\_K(a). Each K is finite, because P(E) is. Now suppose a, b ∈ E have the same stable colour. By stability they have the same multiset of pairs (colour of p, v\_p) over the primes dividing them. The last round compares the colours of the round before, but the two partitions are the same, so the classes K are too. If e\_K(a) > 0, the pair (K, e\_K(a)) occurs exactly |K| times in the multiset of a, and otherwise not at all; the same holds for b. So e\_K(a) = e\_K(b) for every K, and a = ∏\_K (∏K)^(e\_K(a)) = b. ∎
+
+**Which implies which.** Let E be finite and nonempty.
+
+- Separating implies determining. If refinement separates E, then E is pinned, and the stable classes are the profile classes, by the proof of the Proposition (separation is enough). For pinned E, H\_E is the product of Sym(C) over the profile classes C in P(E) (Lemma 5).
+- Determining implies orbit-exact, since the orbits of a product of the groups Sym(K) are the classes K.
+- Neither converse holds. For {3, 5}, H\_E = Sym({3, 5}) and refinement determines it, but it does not separate E, since E is not pinned. For {21, 55} and {5, 6, 7}, refinement is orbit-exact, but H\_E is not the product of the symmetric groups on the classes (C43, C44, computation; Appendix A.2).
+- For pinned E the three properties are equivalent, by the Lemma (refinement on pinned sets).
+
+**Conjecture (refinement is always orbit-exact; C46), refuted by C60.** For every finite E, refinement is orbit-exact. This holds for every set in the search over small sets (C44, computation; Appendix B), but a set of eight products is a counterexample (Section 5.5).
+
+### 5.3 Certified sets
+
+A finite nonempty E is *certified* if it satisfies one of the conditions S1–S5 or passes S6, S7 or S8 (Section 3.1). These are names of conditions, not symmetric groups. Refinement separates every certified set, and so it is orbit-exact there. The first step is that it always isolates the prime 2.
+
+**Proposition (refinement isolates 2; C54).** Let E be finite and nonempty. Then 2 ∈ P(E), and no other prime of P(E) has the same stable colour as 2. No element of D has it either, since primes and elements of D start with different colours. So 2 is alone in its class.
+
+This does not follow from Lemma 3. That lemma makes {2} an orbit, but a refinement class can contain several orbits, as the counterexample in Section 5.5 shows.
+
+The proof is in Appendix C.8.
+
+**Proposition (refinement separates pinned sets with at most two elements; C76).** Let E be pinned, with one or two elements. Then refinement separates the elements of E. So Conjecture C50 holds for |E| ≤ 2, and a counterexample to it has at least three elements.
+
+The proof is in Appendix C.9.
+
+**Proposition (the conditions make refinement separate E; C56).** Let E be finite and nonempty. If E satisfies one of the conditions (1)–(5) of the Proposition (sufficient conditions for pinned E), or passes S6, S7 or S8, then refinement separates the elements of E: each of them is alone in its class.
+
+The proof is in Appendix C.10. Here *alone in its class* means that no other vertex has the same stable colour. No converse is claimed: refinement may separate the elements of a set that satisfies none of these conditions.
+
+### 5.4 Random finite sets
+
+**Theorem (random finite sets; via Hardy–Ramanujan 1917; C67).** There is an absolute constant C with the following property. Let N ≥ 3 and 2 ≤ k ≤ N, and let E be a uniformly random k-element subset of \[1, N\]. Then E satisfies condition (5) of the Proposition (sufficient conditions for pinned E) with probability at least 1 − C·k²/√(log log N). When it does, E is pinned, refinement separates the elements of E, and its classes on primes are the orbits of H\_E.
+
+So the probability that E is pinned and separated tends to 1 as N → ∞ when k is fixed, and also when k grows more slowly than (log log N)^(1/4).
+
+The proof is in Appendix C.11. It uses only the number of odd primes dividing each element. It ignores v\_2, the exponents and the numbers deg(p), so the bound is weak.
+
+**Remark (an explicit constant; via Durkan 2026, a preprint).** The proof uses two constants C₁ and C₂ from a bound of Hardy and Ramanujan. Durkan (2026, Theorem 1.2) gives C₁ = 1.95 and C₂ = 4.096. With these, condition (5) fails with probability at most
+
+```latex
+k(k-1)\,\frac{C_0}{\sqrt{\log\log N + 4.096}}, \qquad C_0 = \frac{1.95\, e^{4.096}}{\sqrt{\pi}} \approx 66.12
+```
+
+For k = 2 the explicit bound is below 1 only if log log N > 17,483, that is, N > exp(exp(17,483)), so it says nothing about any N within reach of computation. The constant rests on an unrefereed preprint, whose proof was checked here, and through it on estimates of Rosser and Schoenfeld (1962), which were not read.
+
+**Theorem (random finite sets, dense end; C68).** Let N ≥ 112 and 1 ≤ k < N, and let E be a uniformly random k-element subset of \[1, N\]. Put κ = k(N − k)/N, let y be the least integer with lcm(1, …, y) ≥ N, and let π(y) be the number of primes up to y. Here log is the natural logarithm. Then y ≤ log₂(3N) + 2, and refinement fails to separate the elements of E with probability at most ε₁ + ε₃, where
+
+```latex
+\varepsilon_1 = (16\log y + 32e^2)\,\frac{y^2(y+1)^2}{k} + N e^{-k/(2y)}, \qquad \varepsilon_3 = \pi(y)\left(\frac{y^{5/2}}{\sqrt{2\kappa}} + \frac{8y^3}{\kappa}\right)
+```
+
+When refinement does separate the elements of E, E is pinned, and the classes on primes are the orbits of H\_E.
+
+**Corollary (the range of k; C68).** If k = k(N) varies with N so that κ/(log N)^7 → ∞, then the probability that E is pinned and separated tends to 1 as N → ∞. For every fixed c > 7 this holds uniformly in the range (log N)^c ≤ k ≤ N − (log N)^c.
+
+*Proof of the Corollary.* Since y = O(log N) and π(y) ≤ y, ε₃ is at most y^(7/2)/√(2κ) + 8y⁴/κ, which tends to 0. Since k ≥ κ, the first term of ε₁ is O(y⁴ log y/κ), which tends to 0, and k/(2y) grows faster than (log N)⁶, so N·e^(−k/(2y)) tends to 0. For the range, the larger of k and N − k is at least N/2, so κ is at least half the smaller one, that is, k ≥ κ ≥ κ₀ with κ₀ = (log N)^c/2. Since ε₁ decreases in k and ε₃ decreases in κ, ε₁ + ε₃ is at most its value with κ₀ in place of both k and κ. This value does not depend on k, and it tends to 0 by the same estimates, because κ₀/(log N)^7 → ∞. ∎
+
+The proof of the Theorem is in Appendix C.12. In outline, the prime r ≤ y divides more elements of E than any larger prime does, so each prime up to y is alone in its class. Then the colour of a ∈ E determines how many b ∈ E satisfy q ∣ a + b, for the largest power q ≤ y of each such prime. That is the number of elements of E in the residue class of −a mod q. These numbers are different for different classes, so the colour determines a mod q for every such q, and the Chinese remainder theorem gives a. The proof does not use S1–S8, and it does not show that E satisfies any of them.
+
+*What is not covered.* For uniformly random k-element subsets of \[1, N\], two ranges of k remain open here. One lies between the two Theorems: k at least of order (log log N)^(1/4), but at most of order (log N)^7. The other is at the top: N − k at least 1, but at most of order (log N)^7. The case k = N, that is, E = \[1, N\], is not open. There κ = 0 and the argument fails, because the residue classes mod q have at most two different sizes. But \[1, N\] satisfies condition (4) of the Proposition (sufficient conditions for pinned E), since 1 ∈ F₀ and each step n + 1 stays in E. So refinement separates its elements, by the Proposition (the conditions make refinement separate E). The explicit bound is also far from sharp: for k = N/2 it is about 204 at N = 10⁵ and about 0.42 at N = 10¹⁰.
+
+Both Theorems are about finite sets, which are never rigid (Lemma 4). They do not bear on Conjecture C24, which is about the rigidity of infinite random sets. For the first, a limited search for prior art (web and zbMATH) found nothing; for the second, no search was made. MathSciNet was not searched.
+
+### 5.5 Limits
+
+Refinement classes are unions of orbits. For the next set, one class contains two orbits. The Proposition after it explains why.
+
+**Computation (refinement merges two orbits; C60).** Let X be the disjoint union of a triangle and a pentagon. Label the triangle with the primes 811, 1231, 1663, and the pentagon, in cyclic order, with 277, 373, 601, 1201, 853. Let E be the set of the eight products p\_u p\_v over the edges uv of X: E = {103321, 224173, 236281, 721801, 998341, 1024453, 1348693, 2047153}. Refinement puts all eight labels in one class. But H\_E has order 60, and the triangle labels and the pentagon labels are two separate orbits (H\_E was computed without using colours). That the orbits are separate is also clear by hand. Every φ ∈ H\_E maps E onto E (Lemma 1), so it permutes the primes dividing elements of E, which are the labels. Since p\_u p\_v ∈ E exactly when uv is an edge, φ induces an automorphism of X, and no automorphism maps the triangle to the pentagon. This E is not pinned.
+
+**Uniform sums.** Let X be a finite simple graph whose vertices v are labelled by distinct odd primes p\_v, and let E = {p\_u p\_v : uv an edge}. Two edges are adjacent if they share exactly one vertex, and disjoint if they share none. Call the labelling *uniform* if there are fixed e, f ≥ 1 such that:
 
 - for any two adjacent edges uv and vw, p\_u + p\_w = 2^e · q with q an odd prime;
 - for any two disjoint edges uv and xy, p\_u p\_v + p\_x p\_y = 2^f · q′ with q′ an odd prime;
@@ -461,51 +451,37 @@ Refinement classes are unions of orbits (Colour refinement, first proved part). 
 
 The labelling of the triangle and pentagon is uniform, with e = f = 1.
 
-**Proposition (uniform graph sets).** Let X be a finite simple d-regular graph, d ≥ 2, with two disjoint edges (this excludes only the triangle), and let E come from a uniform labelling of X. Then the stable colouring has exactly eight classes. On D they are E, the doubles 2a, the sums of adjacent edges and the sums of disjoint edges; on primes they are {2}, the labels, the primes q and the primes q′. And H\_E ≅ Aut(X), acting on the labels as Aut(X) acts on the vertices. So if X is not vertex-transitive, the class of labels is a union of two or more orbits.
+**Proposition (uniform graph sets; C62).** *Level: abstract, for H\_E, with the action on the labels.* Let X be a finite simple d-regular graph, d ≥ 2, with two disjoint edges (this excludes only the triangle), and let E come from a uniform labelling of X. Then the stable colouring has exactly eight classes. On D they are E, the doubles 2a, the sums of adjacent edges and the sums of disjoint edges; on primes they are {2}, the labels, the primes q and the primes q′. And H\_E ≅ Aut(X), acting on the labels as Aut(X) acts on the vertices. So if X is not vertex-transitive, the class of labels is a union of two or more orbits.
 
-*Proof.* Two adjacent edges uv and vw give the sum p\_v (p\_u + p\_w) = 2^e · p\_v · q. So each element of E + E is a double 2 · p\_u · p\_v, an adjacent sum 2^e · p\_v · q or a disjoint sum 2^f · q′. By unique factorization, different pairs {a, b} give different sums. All sums are even, so none lies in E.
+The proof is in Appendix C.13.
 
-*At most eight classes.* It is enough that any two vertices in the same one of the eight classes have the same neighbours, counted by class and edge label. An element of E is divisible by two labels, each once. As a summand it is paired with itself, with 2(d − 1) adjacent elements and with |E| − 2d + 1 disjoint ones, and it is not itself a sum. Each sum comes from one pair in E, and its primes are as displayed. The prime 2 is alone in its class. A label divides d elements of E, d doubles and d(d − 1)/2 adjacent sums, each exactly once, and no other element of D. Each q divides one adjacent sum, once, and nothing else, and each q′ divides one disjoint sum, once, and nothing else. The starting colours (E, the rest of D, primes) are unions of the eight classes, so by induction every round has colours that are unions of them.
+**Conjecture (refinement separates pinned sets; C50).** Refinement separates every pinned finite nonempty E.
 
-*At least eight.* In the stable colouring E, the rest of D and the primes have different colours. Labels divide elements of E, and other primes do not. The prime 2 divides several elements of D ∖ E, and each q and q′ divides only one. So 2, the labels and the new primes q, q′ have different colours. Doubles are divisible by two labels, adjacent sums by one and disjoint sums by none, so these three have different colours, and hence so do the q and the q′. No class is empty, since d ≥ 2 and X has two disjoint edges.
+C50 is open. It is proved for |E| ≤ 2 (C76), so a counterexample has at least three elements, and it is false if Hypothesis H holds (see below). By the Lemma (refinement on pinned sets), it says exactly that refinement is orbit-exact on every pinned E. The counterexample above is not pinned, so it does not settle this. The structure theory of Sections 2 to 4 does not depend on C50, and no result in this paper uses it.
 
-*The group.* As in the counterexample, each φ ∈ H\_E permutes the labels and induces an automorphism of X. If it fixes every label, it fixes E and E + E pointwise. It fixes 2 (Lemma 3), so it fixes every q and q′, and it is the identity. So H\_E embeds in Aut(X). Conversely, let τ ∈ Aut(X). Send p\_v to p\_τ(v), send the q or q′ of a pair of edges to that of its image under τ, and fix all other primes. This is a permutation of P, because the new primes are distinct, odd and not labels. It maps E onto E, and it is additive on E by the displayed forms of the sums, so it lies in G\_E (Lemma 1), and in H\_E because it fixes every prime outside P(E). ∎
+No pinned set in the computations of Appendix B is a counterexample (C49, C53, C75 and C77), but the test is weak. Only 57 of these sets test C50 at all. They are small, none was built to defeat refinement, and none is held out. For the others the separation is proved (C56).
 
-### Conjecture C50 under Hypothesis H
+Under C50, pinning would be decided by one refinement run on a structure of size polynomial in |E| and log max E. That is polynomial time given the factorisations of E ∪ (E + E) or a factoring oracle, polynomial in max E for unary input, and polynomial in the binary input length only if factoring is. Pinning of finite E is decidable anyway, by search; what C50 would add is the cost.
 
-*The open case for pinned E.* Conjecture C50: every pinned finite nonempty E is separated by refinement. This is proved for |E| ≤ 2 (Proposition, refinement separates pinned sets with at most two elements; claim C76), so a counterexample has at least three elements. By the Lemma (refinement on pinned sets), C50 says exactly that for pinned E the classes on primes are the orbits. The counterexample above is not pinned, so it does not settle this. Under C50, pinning is decided by one refinement run on a structure of size polynomial in |E| and log max E. That is polynomial time given the factorisations of E ∪ (E + E) or a factoring oracle, polynomial in max E for unary input, and polynomial in the binary input length only if factoring is. Pinning of finite E is decidable anyway, by search; what C50 would add is the cost. No pinned set that refinement fails to separate turned up among 35,020 pinned sets of a fitting sample, 30,639 pinned sets with 4 or 5 elements in the seeded sample of claim C44, 3,975 pinned held-out sets B and 360 pinned truncations of held-out set A (Appendix B; claims C49, C53, C75 and C77, computation). Only 57 of them still test C50: 32 in the fitting sample and 25 in the seeded sample (claim C77). The others pass S8 or, in set A, S6, and for such sets the Proposition (the conditions make refinement separate E) proves the separation (claim C56). And the test is weak. The 57 sets are few and small, with at most 5 elements and none above 193, and none of them was built to defeat refinement. None is held out either: C50 was read off the fitting sample, and the seeded sample had been run before C50 was stated. So there is no held-out evidence for C50, and assuming Hypothesis H it is false (see below).
+**A route to a pinned counterexample.** Suppose X is also asymmetric, meaning that Aut(X) is trivial. By the Proposition (uniform graph sets), H\_E = 1, so E is pinned (Lemma 4), yet all of E has one colour. So a uniform labelling of a single asymmetric regular graph of degree d ≥ 2 would refute C50.
 
-*A route to a pinned counterexample.* Suppose X is also asymmetric, meaning that Aut(X) is trivial. By the Proposition (uniform graph sets), H\_E = 1, so E is pinned (Lemma 4), yet all of E has one colour. So a uniform labelling of a single asymmetric regular graph of degree d ≥ 2 would refute C50. Conjecture C63: every finite d-regular graph, d ≥ 2, without 4-cycles has a uniform labelling. The condition on 4-cycles is necessary (claim C61). If v₁v₂v₃v₄ is a 4-cycle, then {v₁v₂, v₂v₃} and {v₃v₄, v₄v₁} are two different pairs of adjacent edges, and for both the prime q is the odd part of p\_(v₁) + p\_(v₃). So the primes q are not distinct. For a triangle and a 4-cycle, three labellings that are uniform except for these forced coincidences were computed. In each, refinement separates the two components and its classes are the orbits (claim C61, computation).
+**Proposition (4-cycles exclude uniform labellings; C61).** A finite simple graph with a 4-cycle has no uniform labelling.
 
-*Doubt.* C63 rests on a heuristic for prime patterns, not a theorem. It asks for one prime for each pair of edges, all at once. No congruence stands in the way, but uniform labellings are known here only for two triangles and for the triangle with the pentagon. The smallest connected asymmetric cubic graphs without 4-cycles have 14 vertices and 21 edges, and up to isomorphism there are exactly five of them (claim C65, computation). So a uniform labelling of one of them has to satisfy 210 conditions, one for each pair of edges, against 28 for the counterexample; this is beyond the present search. The Frucht graph is not one of them, since it has 4-cycles.
+*Proof.* If v₁v₂v₃v₄ is a 4-cycle, then {v₁v₂, v₂v₃} and {v₃v₄, v₄v₁} are two different pairs of adjacent edges, and for both the prime q is the odd part of p\_(v₁) + p\_(v₃). So the primes q are not distinct. ∎
 
-*Conditional counterexample (Hypothesis H).* Schinzel’s Hypothesis H (Schinzel and Sierpiński 1958, p. 188, with the correction of 1959, which adds the missing word “irreducible”) is an open conjecture. It says the following. Let f₁, …, f\_k be irreducible polynomials in t with integer coefficients and positive leading coefficients, and suppose that no prime divides the product f₁(t) · … · f\_k(t) for every integer t. Then for infinitely many positive integers t, all the f\_i(t) are prime. Assuming H, C50 is false, and so is C46 for pinned E (claim C66, conditional proof). This does not refute C50 unconditionally, and no labelling is exhibited.
+**Computation (a triangle and a 4-cycle; C61).** For a triangle and a 4-cycle, three labellings that are uniform except for these forced coincidences were computed. In each, refinement separates the two components and its classes are the orbits.
 
-*The polynomials.* Let X be one of the five graphs of claim C65, and let M = 4 · ∏ r, the product over the odd primes r ≤ 392. Give each vertex v a linear polynomial p\_v(t) = a\_v t + b\_v with positive integers a\_v ≡ 0 and b\_v ≡ 1 mod M. Consider these 224 polynomials:
+**Conjecture (uniform labellings; C63).** Every finite d-regular graph, d ≥ 2, without 4-cycles has a uniform labelling.
 
-- the 14 vertex polynomials p\_v;
-- the 42 polynomials (p\_w + p\_x)/2, one for each vertex v and each pair {w, x} of its neighbours;
-- the 168 polynomials (p\_u p\_w + p\_x p\_y)/2, one for each pair of disjoint edges uw and xy.
+C63 rests on a heuristic for prime patterns, not a theorem. It asks for one prime for each pair of edges, all at once. No congruence stands in the way, but uniform labellings are known here only for two triangles and for the triangle with the pentagon.
 
-The 42 pairs {w, x} are all different, because X has no 4-cycle. There are 42 + 168 = 210 pairs of edges, and the degrees add up to 14 + 42 + 2 · 168 = 392.
+**Computation (asymmetric cubic graphs; C65).** The smallest connected asymmetric cubic graphs without 4-cycles have 14 vertices and 21 edges, and up to isomorphism there are exactly five of them. So a uniform labelling of one of them has to satisfy 210 conditions, one for each pair of edges, against 28 for the counterexample; this is beyond the present search. The Frucht graph is not one of them, since it has 4-cycles.
 
-*The certificate.* For each of the five graphs, numbers a\_v and b\_v were drawn at random with a fixed seed, and these properties were checked in exact integer arithmetic (claim C66, computation):
+**Hypothesis H.** Schinzel’s Hypothesis H (Schinzel and Sierpiński 1958, p. 188, with the correction of 1959, which adds the missing word “irreducible”) is an open conjecture. It says the following. Let f₁, …, f\_k be irreducible polynomials in t with integer coefficients and positive leading coefficients, and suppose that no prime divides the product f₁(t) · … · f\_k(t) for every integer t. Then for infinitely many positive integers t, all the f\_i(t) are prime.
 
-- (a) every polynomial has integer coefficients with greatest common divisor 1, and a positive leading coefficient;
-- (b) every polynomial is irreducible over the rationals;
-- (c) for every prime r ≤ 392, including 2, every polynomial is ≡ 1 in 𝔽\_r\[t\]: its constant term is ≡ 1 mod r, and its other coefficients are ≡ 0 mod r;
-- (d) the 224 polynomials are pairwise distinct;
-- (e) for every t ≥ 1, all values are greater than 2, and the vertex values are odd and distinct.
+**Theorem (a pinned counterexample; assuming Hypothesis H, with a computed certificate; C66).** Assume H. Then there is a pinned finite E whose elements all have one stable colour. So C50 is false, and C46 fails for this pinned E too.
 
-*Hypothesis H applies.* Let F be the product of the 224 polynomials, and let r be a prime. If r ≤ 392, then F(t) ≡ 1 mod r for every t, by (c). If r > 392, each factor is nonzero in 𝔽\_r\[t\] by (a), so F is nonzero there. Its degree there is at most 392, so it has at most 392 < r roots in 𝔽\_r, and some t has F(t) ≢ 0 mod r. So no prime divides F(t) for every t. With (a) and (b), H gives infinitely many positive integers t for which all 224 values are prime.
-
-*A uniform labelling.* By (d), two of the polynomials differ by a nonzero polynomial of degree at most 2, so they agree for at most two values of t. Leave out these finitely many t. Take any other t ≥ 1 for which all 224 values are prime, and label each vertex v by the prime p\_v(t). The labels are odd and distinct by (e). For adjacent edges wv and vx, p\_w(t) + p\_x(t) = 2q, and for disjoint edges uw and xy, p\_u(t) p\_w(t) + p\_x(t) p\_y(t) = 2q′. Here q and q′ are among the 224 values, so they are prime, and by (e) they are greater than 2, so they are odd. By the choice of t, the 210 primes q and q′ are all distinct, and none is a label. So the labelling is uniform, with e = f = 1.
-
-*Conclusion.* X is a finite simple 3-regular graph with two disjoint edges, no two of its vertices have two common neighbours, and Aut(X) is trivial. Let E be the set of the 21 products of labels over the edges of X. By the Proposition (uniform graph sets), H\_E ≅ Aut(X) is trivial, and all 21 elements of E have one colour. By Lemma 4, every φ ∈ G\_E then only permutes primes outside P(E), so it fixes E pointwise, and E is pinned. So, assuming H, C50 is false. By the Lemma (refinement on pinned sets, claim C58), C46 fails for this pinned E too: the 14 labels form one class, but each is an orbit by itself. The argument also gives C63 for these five graphs, assuming H, and says nothing about other graphs.
-
-A second route is also untested. Steps 1 and 2 of the Theorem (every finite group occurs), applied to a rigid regular graph, also give a finite E with H\_E = 1. The elements of that E are primes q\_s with the same local data. They are separated only through the midpoint relation q\_s + q\_t = 2q\_((s+t)/2), on which refinement may be blind. These elements are not products over edges, so the obstruction from 4-cycles does not apply to them. The primes are beyond the present solver.
-
-*Remark (fractional isomorphism).* For graphs, colour refinement is known to be equivalent to fractional isomorphism (Ramana, Scheinerman and Ullman 1994, Theorem 2.2, which credits the equivalence to Tinhofer 1986). That is a statement about pairs of graphs. The remark needs a form for two vertices of one graph: they share a stable colour exactly when some fractional automorphism has a positive entry at that pair. This form follows from Theorem 4.1 of Grohe, Kersting, Mladenov and Selman (2014). By that theorem, every equitable partition gives a fractional automorphism that is positive exactly inside its classes, and the positive entries of any fractional automorphism stay inside the classes of some equitable partition. The stable colouring is the coarsest equitable partition. The refinement used here treats the addition triples as ternary relations, not as vertices of a graph. Carrying either form over to this structure, through the incidence graph with one vertex for each triple, is not checked here. If the form for two vertices carried over, C50 would read: no pinned finite E has a fractional automorphism that mixes two elements of E, that is, one with a positive entry at a pair of different elements of E.
+The proof is in Appendix C.14. This does not refute C50 unconditionally, and no labelling is exhibited.
 
 ## Related work
 
@@ -524,7 +500,7 @@ There are many further variants: shifted equations f(p + q + n₀), k-fold sums,
 
 Three differences make G\_E a new object rather than a repackaging. The AU literature allows any multiplicative function, not only bijective, completely multiplicative ones. It drops the condition φ(E) = E, so its solution sets are not groups. And it asks only whether the identity is unique. The transfer lemma is the bridge: every AU result gives a trivial G\_E, but not conversely (odd primes, Fibonacci numbers).
 
-**Random structures.** For graphs, it is classical that a simple invariant separates the points of a typical finite structure. Babai, Erdős and Selkow (1980, Theorem 1.2) label almost all graphs canonically, using only the degrees and the adjacencies to a few vertices of highest degree. The two Propositions on random finite sets are analogues, not consequences: there the edges are random, while here only E is random and its structure is fixed by arithmetic. The closer analogue is the one at the dense end, for (log N)^c ≤ k ≤ N − (log N)^c with a fixed c > 7. It too starts from a count, the number of elements of E that a prime divides, which singles out a few vertices, here the small primes. The other elements are then told apart by how they are related to these.
+**Random structures.** For graphs, it is classical that a simple invariant separates the points of a typical finite structure. Babai, Erdős and Selkow (1980, Theorem 1.2) label almost all graphs canonically, using only the degrees and the adjacencies to a few vertices of highest degree. The two Theorems on random finite sets are analogues, not consequences: there the edges are random, while here only E is random and its structure is fixed by arithmetic. The closer analogue is the one at the dense end, for (log N)^c ≤ k ≤ N − (log N)^c with a fixed c > 7. It too starts from a count, the number of elements of E that a prime divides, which singles out a few vertices, here the small primes. The other elements are then told apart by how they are related to these.
 
 **Arithmetic topologies.** The nearest programme outside additive uniqueness asks the same kind of question about topologies on ℕ. The Golomb and Kirch spaces are topologically rigid (Banakh–Spirito–Turek 2021; Banakh–Stelmakh–Turek 2021). [Meng (2026)](https://arxiv.org/abs/2611.37289) interpolates between them with a height function on the primes. When all but finitely many primes have positive height, every self-homeomorphism is completely multiplicative, so it lies in Sym(P) (Proposition 4.19, Corollary 4.20), and the space is in fact rigid (Theorem 4.25). Both programmes switch arithmetic structure on step by step and ask which symmetries survive. They differ in the object (a topology, not the relation R\_E) and in the groups that survive: there, the groups determined so far are products of symmetric groups or trivial; here, every finite group occurs as a whole G\_E.
 
@@ -563,12 +539,12 @@ A true dictionary also needs a correspondence. The relation "φ is additive on t
 
 **Q3, refinement on pinned sets.** Two questions about Conjecture C50 remain.
 
-- (a) Is there an unconditional counterexample to C50? It must have at least three elements (claim C76). The construction in Part B needs one prime condition for each pair of edges, and this is why it needs H. A proof that avoids H needs a new idea, for example sums that are forced to coincide, or that share primes in a uniform way. An explicit labelling found by a larger search would also settle (a), and so might the second route in Part B.
-- (b) Is there a positive statement for typical finite E? No finite E is rigid, so the question is about pinning: does a typical finite E satisfy one of S1–S8, or is it at least separated by refinement? For every finite nonempty E that satisfies one of them, refinement is proved to be exact (claim C56, with the second proved part in Colour refinement). For a random k-element subset of \[1, N\] the answer is yes if k is fixed and N → ∞, or if k grows more slowly than (log log N)^(1/4): S5 alone suffices (Proposition, random finite sets; claim C67). That proof counts odd prime factors and nothing else. Refinement also separates E, with probability tending to 1, if k(N − k)/N grows faster than (log N)^7, for instance if (log N)^c ≤ k ≤ N − (log N)^c for a fixed c > 7 (Proposition, random finite sets, dense end; claim C68). That proof does not show that E satisfies one of S1–S8. Two ranges of k remain open: from order (log log N)^(1/4) to order (log N)^7, and 1 ≤ N − k at most of order (log N)^7. For k = N, E = \[1, N\] satisfies S4. In the first range, one could also use v\_2, the exponents, the numbers deg(p), and the data of the sums that S6–S8 use. C56 does not settle C50. It gives that a pinned E that refinement does not separate must fail S8, and S8 is not necessary for E to be pinned: 32 of the 35,020 pinned sets of the fitting sample fail it (claim C49, computation).
+- (a) Is there an unconditional counterexample to C50? It must have at least three elements (claim C76). The construction in Section 5.5 needs one prime condition for each pair of edges, and this is why it needs H. A proof that avoids H needs a new idea, for example sums that are forced to coincide, or that share primes in a uniform way. An explicit labelling found by a larger search would also settle (a), and so might the second route there.
+- (b) Is there a positive statement for typical finite E? No finite E is rigid, so the question is about pinning: does a typical finite E satisfy one of S1–S8, or is it at least separated by refinement? For every finite nonempty E that satisfies one of them, refinement is proved to be orbit-exact (claim C56, with the Proposition (separation is enough)). For a random k-element subset of \[1, N\] the answer is yes if k is fixed and N → ∞, or if k grows more slowly than (log log N)^(1/4): S5 alone suffices (Theorem, random finite sets; claim C67). That proof counts odd prime factors and nothing else. Refinement also separates E, with probability tending to 1, if k(N − k)/N grows faster than (log N)^7, for instance if (log N)^c ≤ k ≤ N − (log N)^c for a fixed c > 7 (Theorem, random finite sets, dense end; claim C68). That proof does not show that E satisfies one of S1–S8. Two ranges of k remain open: from order (log log N)^(1/4) to order (log N)^7, and 1 ≤ N − k at most of order (log N)^7. For k = N, E = \[1, N\] satisfies S4. In the first range, one could also use v\_2, the exponents, the numbers deg(p), and the data of the sums that S6–S8 use. C56 does not settle C50. It gives that a pinned E that refinement does not separate must fail S8, and S8 is not necessary for E to be pinned: 32 of the 35,020 pinned sets of the fitting sample fail it (claim C49, computation).
 
 **Q4. Group versus equation.** Always G\_E ⊆ S\_E ∩ Aut, and the two can differ: for E = {3}, the right side is the stabilizer of 2, while G\_E also fixes 3. Is there an E with G\_E trivial but S\_E ∩ Aut nontrivial?
 
-**Q8. Random sets.** Put each n in E independently with probability p\_n. If Σ p\_n is finite, E is finite almost surely, and G\_E contains Sym(ℕ) by Lemma 4. Conjecture (claim C24): if Σ p\_n diverges, G\_E is trivial almost surely. That includes p\_n = 1/n, which gives about log x members up to x, as thin as the Fibonacci numbers. Some rigid set exists at every rate, however slow (Proposition, rigid sets can be arbitrarily thin), but it is built by choice and says nothing about a typical set. The two Propositions on random finite sets are not a step towards the conjecture either. They concern a uniformly random k-element subset of \[1, N\], and show that it is pinned with probability tending to 1 as N → ∞, if k grows more slowly than (log log N)^(1/4) (k ≥ 2 fixed included) or if k(N − k)/N grows faster than (log N)^7. Between these ranges, and for 1 ≤ N − k at most of order (log N)^7, nothing is proved here. A finite set is never rigid, and a set can fail to be pinned although a subset of it is pinned (Section 2.5).
+**Q8. Random sets.** Put each n in E independently with probability p\_n. If Σ p\_n is finite, E is finite almost surely, and G\_E contains Sym(ℕ) by Lemma 4. Conjecture (claim C24): if Σ p\_n diverges, G\_E is trivial almost surely. That includes p\_n = 1/n, which gives about log x members up to x, as thin as the Fibonacci numbers. Some rigid set exists at every rate, however slow (Proposition, rigid sets can be arbitrarily thin), but it is built by choice and says nothing about a typical set. The two Theorems on random finite sets are not a step towards the conjecture either. They concern a uniformly random k-element subset of \[1, N\], and show that it is pinned with probability tending to 1 as N → ∞, if k grows more slowly than (log log N)^(1/4) (k ≥ 2 fixed included) or if k(N − k)/N grows faster than (log N)^7. Between these ranges, and for 1 ≤ N − k at most of order (log N)^7, nothing is proved here. A finite set is never rigid, and a set can fail to be pinned although a subset of it is pinned (Section 2.5).
 
 Heuristic: each prime r should divide infinitely many sums a + b, roughly a fraction 1/r of them, and two primes should almost never share a profile. Both steps still need proof, since small elements of E can create early coincidences. The hardest step is pinning. By the Proposition (sets that are not pinned), it is the only step that is not bookkeeping: once E is pinned, Lemma 5 decides rigidity from the profiles.
 
@@ -596,7 +572,7 @@ Beyond number theory, the note offers an exactly computable model of one phenome
 
 **Physics: realizability as an isotropy question** *(precise correspondence).* In Landau theory and Higgs model-building, a given representation can break a symmetry only to its isotropy subgroups, and not every subgroup qualifies. Question 3 asks the same of partial addition tables. Every finite group occurs, as an abstract group, as a constrained part H\_E (Theorem, every finite group occurs). For such a finite E the full residual group is H\_E × Sym(ℕ); for a suitable infinite E, it is exactly the given finite group (Theorem, every finite group is a whole G\_E).
 
-**Chemistry: equivalent atoms and canonical labelling** *(precise correspondence for the graph; for refinement, proved in part, with a computed counterexample).* For finite E, H\_E is the automorphism group, restricted to the primes, of a coloured graph: primes and elements of D as vertices, exponent-labelled edges, the addition triples, and E marked. Tools such as nauty or bliss could therefore push the Question 3 search far past brute force. Colour refinement, which the Morgan algorithm applies to atoms in a molecular graph, gives classes of primes that the orbits of H\_E always refine. They were exactly the orbits in every set of the search over small sets (claim C44, computation), but not for the graph set of a triangle and a pentagon in Part B (claim C60, computation). So refinement alone does not find the equivalent primes, just as it can fail to find the equivalent atoms in a graph; an exact method must also search. Exactness is proved when refinement separates the elements of E. Whether that covers every pinned E is open (Conjecture C50); assuming Hypothesis H, it does not (claim C66). For pinned E the orbits are the profile classes (Lemma 5). There exactness is proved for every finite nonempty E that satisfies one of S1–S8 (claim C56) and for every pinned E with one or two elements (claim C76); for the other pinned sets in the computations it is only observed. The diagonal and dihedral examples do not show refinement failing: their refinement classes are the orbits. What fails there is that H\_E is not the product of the symmetric groups on those classes.
+**Chemistry: equivalent atoms and canonical labelling** *(precise correspondence for the graph; for refinement, proved in part, with a computed counterexample).* For finite E, H\_E is the automorphism group, restricted to the primes, of a coloured graph: primes and elements of D as vertices, exponent-labelled edges, the addition triples, and E marked. Tools such as nauty or bliss could therefore push the Question 3 search far past brute force. Colour refinement, which the Morgan algorithm applies to atoms in a molecular graph, gives classes of primes that the orbits of H\_E always refine. They were exactly the orbits in every set of the search over small sets (claim C44, computation), but not for the graph set of a triangle and a pentagon in Section 5.5 (claim C60, computation). So refinement alone does not find the equivalent primes, just as it can fail to find the equivalent atoms in a graph; an exact method must also search. Exactness is proved when refinement separates the elements of E. Whether that covers every pinned E is open (Conjecture C50); assuming Hypothesis H, it does not (claim C66). For pinned E the orbits are the profile classes (Lemma 5). There exactness is proved for every finite nonempty E that satisfies one of S1–S8 (claim C56) and for every pinned E with one or two elements (claim C76); for the other pinned sets in the computations it is only observed. The diagonal and dihedral examples do not show refinement failing: their refinement classes are the orbits. What fails there is that H\_E is not the product of the symmetric groups on those classes.
 
 **Measurement and sampling: identifiability and aliasing** *(strong analogy).* Lay out primes against elements of D, filled with valuations. For pinned E, G\_E is trivial exactly when all rows differ: a separating design, as in group testing and identifying codes. The powers of 2 are a structured design with a blind spot. Primes where 2 has odd order sit in its null space, much as regular sampling aliases some frequencies. Question 8 is the compressed-sensing lesson in arithmetic form: if Conjecture C24 holds, random designs identify generically, while structured ones can alias. That is why density does not decide the outcome.
 
@@ -616,10 +592,10 @@ As of 30 December 2026. The claim ledger (`claims.md` in the repository) tracks 
 | Rigid sets can be arbitrarily thin (C59) | Section 3.4 | No literature search made |
 | Profinite times Sym(ℕ) (C69) | Section 4.4 | No literature search made |
 | Reach for sparse sets: bounds and profile classes (C72) | Appendix D; Question 5 | No literature search on the rate of reach beyond four web searches, which found no result on the order of the number of primes p with ord\_p(2) ≤ x. Bang 1886, Zsigmondy 1892 and Carmichael 1913 were not read; the statements used were checked in Yabuta 2001, Theorem 1 |
-| Random finite sets (C67) | Part A (Refinement on certified sets) | The constant 66.12 rests on Durkan (2026), an unrefereed preprint whose proof was checked here, and through it on estimates of Rosser and Schoenfeld (1962), not read. The bound with an unspecified constant needs only Hardy and Ramanujan (1917) and Stirling's lower bound (Robbins 1955); both were read in retyped copies, not scans. Prior art: limited search (web and zbMATH, nothing found); MathSciNet not searched |
-| Random finite sets, dense end (C68) | Part A (Refinement on certified sets); proof in Appendix C | Two ranges of k are not covered: from order (log log N)^(1/4) to order (log N)^7, and 1 ≤ N − k at most of order (log N)^7. The divisibility in the Lemma (least common multiples) is credited to Nair (1982) from memory; the paper was not read, but the proof is given in full. No literature search made for the result |
-| Hasse 1966 (C21, C70) and Tinhofer 1986 | Section 3.3; Part B (Conjecture C50 under Hypothesis H) | Cited through other papers; the originals were not read |
-| Fractional isomorphism for the structure used here | Part B (Conjecture C50 under Hypothesis H) | Known for graphs; carrying it over to the addition triples is not checked |
+| Random finite sets (C67) | Section 5.4 | The constant 66.12 rests on Durkan (2026), an unrefereed preprint whose proof was checked here, and through it on estimates of Rosser and Schoenfeld (1962), not read. The bound with an unspecified constant needs only Hardy and Ramanujan (1917) and Stirling's lower bound (Robbins 1955); both were read in retyped copies, not scans. Prior art: limited search (web and zbMATH, nothing found); MathSciNet not searched |
+| Random finite sets, dense end (C68) | Section 5.4; proof in Appendix C.12 | Two ranges of k are not covered: from order (log log N)^(1/4) to order (log N)^7, and 1 ≤ N − k at most of order (log N)^7. The divisibility in the Lemma (least common multiples) is credited to Nair (1982) from memory; the paper was not read, but the proof is given in full. No literature search made for the result |
+| Hasse 1966 (C21, C70) and Tinhofer 1986 | Section 3.3; Related work | Cited through other papers; the originals were not read |
+| Fractional isomorphism for the structure used here | Related work | Known for graphs; carrying it over to the addition triples is not checked |
 | Distinguishing number and base size of a permutation group | Related work | To be checked: this literature has not been searched, and no result from it is used. It may already use "cost" of distinguishing in another, precise sense |
 
 ## Appendix A: Examples
@@ -1060,7 +1036,43 @@ So P(E) = P ∖ Λ, and Λ is exactly the class of the zero profile. Without thi
 
 *Conclusion.* The profile classes are {2}, the sets C\_k, the set Λ, and singletons, and Lemma 5 gives G\_E = ∏\_k Sym(C\_k) × Sym(Λ). In Lemma 4, H\_E = ∏\_k Sym(C\_k), and the second factor is Sym(P ∖ P(E)) = Sym(Λ). Every stage adds a new prime to Λ, so Λ is infinite and Sym(Λ) ≅ Sym(ℕ). The sets C\_k and Λ are disjoint, so Sym(P) induces the product topology on G\_E, and G\_E ≅ ∏\_k S\_(c\_k) × Sym(ℕ) as topological groups. ∎
 
-### Proof of the Proposition (the conditions make refinement separate E)
+### C.8 Refinement isolates 2
+
+This proves the Proposition (refinement isolates 2; C54) of Section 5.3.
+
+*Proof.* Let n = |E| ≥ 1. For a ∈ E, 2a ∈ D, so 2 ∈ P(E). For a prime p and k ≥ 1, let A\_p(k) be the number of a ∈ E with p^k ∣ a. Let U\_p(k) be the number of unordered pairs {a, b} from E, with a = b allowed, such that p^k ∣ a + b. Suppose an odd prime q ∈ P(E) has the same stable colour as 2.
+
+*Step 1: A and U can be read off the stable colour.* The stable colour of d ∈ D determines whether d ∈ E, since it refines the starting colour. By stability it also determines U(d), the number of unordered pairs {a, b} from E, a = b allowed, with a + b = d, because there is one triple for each such pair. By stability again, the stable colour of a prime p determines the multiset of pairs (colour of d, v\_p(d)) over the d ∈ D that p divides. For k ≥ 1, A\_p(k) is the number of d in this multiset with v\_p(d) ≥ k and d ∈ E, and U\_p(k) is the sum of U(d) over the d in it with v\_p(d) ≥ k. So A\_2(k) = A\_q(k) and U\_2(k) = U\_q(k) for every k ≥ 1.
+
+*Step 2: a common minimum.* Put A\_p(0) = n. The minimum of v\_p over E, which exists because E is nonempty, is the largest k ≥ 0 with A\_p(k) = n. By Step 1 it is the same number m for p = 2 and for p = q. Put k = m + 1, s = A\_2(k) = A\_q(k) and t = n − s. By the choice of m, s < n, so t ≥ 1.
+
+*Step 3: ordered pairs.* Let p be 2 or q, and write a = p^m · a′ for each a ∈ E; the a′ depend on p. Then p ∣ a′ for exactly s elements a, and p^k ∣ a + b exactly when p ∣ a′ + b′. This holds for the s² ordered pairs (a, b) in which p divides both a′ and b′, and fails when p divides exactly one of them. Let T\_p be the number of ordered pairs (a, b) such that p divides neither a′ nor b′ but p ∣ a′ + b′. Then exactly s² + T\_p ordered pairs (a, b) have p^k ∣ a + b. For p = 2, the sum of two odd numbers is even, so T\_2 = t². For p = q, let n\_r be the number of a ∈ E with a′ ≡ r mod q, for each nonzero residue r mod q. These numbers add up to t, and T\_q is the sum of n\_r · n\_(−r) over the nonzero r. Since q is odd, r ≢ −r mod q, so the nonzero residues split into two-element sets {r, −r}. Each of them contributes 2 · n\_r · n\_(−r) ≤ (n\_r + n\_(−r))²/2. The squares of nonnegative numbers with sum t add up to at most t², so T\_q ≤ t²/2.
+
+*Step 4: unordered pairs.* The ordered pairs count each {a, b} with a ≠ b twice and each {a, a} once. So 2U\_p(k) is s² + T\_p plus the number of a ∈ E with p^k ∣ 2a. This last term counts the doubles a + a. For p = 2 it is n, because v\_2(2a) = v\_2(a) + 1 ≥ m + 1 for every a ∈ E. For p = q it is s, because q is odd, so q^k ∣ 2a exactly when q^k ∣ a. Hence
+
+2U\_2(k) = s² + t² + n and 2U\_q(k) = s² + T\_q + s ≤ s² + t²/2 + s.
+
+Since n − s = t, the difference 2U\_2(k) − 2U\_q(k) is at least t²/2 + t > 0. This contradicts Step 1. ∎
+
+The proof uses that q is odd twice: for r ≢ −r in Step 3, and for the doubles in Step 4. It needs the doubles: without them the difference would be t² − T\_q − t, which the bound on T\_q does not make positive when t ≤ 2. It does not separate two odd primes. For these, both sides have only the upper bound of Step 3, and in the counterexample of Section 5.5 eight odd primes in two orbits share one class.
+
+### C.9 Pinned sets with at most two elements
+
+This proves the Proposition (refinement separates pinned sets with at most two elements; C76) of Section 5.3.
+
+*Proof.* At the start, the elements of E have one colour, and all other vertices have other colours: the primes, and the elements of D outside E. Each round refines the one before. So an element of E can share its stable colour only with another element of E. If |E| = 1, there is no other element, and we are done.
+
+Let E = {a, b} with a ≠ b, and suppose that a and b have the same stable colour c. We show that E is not pinned. No vertex other than a and b has colour c.
+
+*Step 1: the colour of a prime gives its exponents in a and b, up to order.* By stability, the stable colour of a prime p ∈ P(E) determines the multiset of pairs (colour of d, v\_p(d)) over the d ∈ D that p divides. The pairs in it with first entry c come from a, if p ∣ a, and from b, if p ∣ b. So the colour of p determines the multiset of the positive numbers among v\_p(a) and v\_p(b). Any of the two that is not positive is 0. So the colour of p determines the unordered pair {v\_p(a), v\_p(b)}, in which the two numbers may be equal, and one or both may be 0.
+
+*Step 2: the prime 2.* Let M\_a be the multiset of pairs (colour of p, v\_p(a)) over the primes p dividing a, and define M\_b in the same way from b. By stability, M\_a = M\_b, since a and b have the same stable colour. By the Proposition (refinement isolates 2), no other prime has the colour of 2. So for k ≥ 1, the pair (colour of 2, k) lies in M\_a exactly when v\_2(a) = k, and in M\_b exactly when v\_2(b) = k. Hence v\_2(a) = v\_2(b); if no such pair occurs, both are 0.
+
+*Step 3: one class of odd primes.* For x ≠ y let T(x, y) be the set of odd primes p with (v\_p(a), v\_p(b)) = (x, y), as in the Proposition (when a pair is pinned). The stable classes of primes are finite, because P(E) is, and by the Proposition (refinement isolates 2) each of them except {2} consists of odd primes. Let K be a class of odd primes, and let x > y ≥ 0. Then |K ∩ T(x, y)| = |K ∩ T(y, x)|. By Step 1, all p ∈ K have the same unordered pair {v\_p(a), v\_p(b)}. If it is not {x, y}, both sides are 0. If it is {x, y}, then every p ∈ K lies in T(x, y) or in T(y, x), and in only one of them, since x ≠ y. We count with the larger number x, because y may be 0, and M\_a and M\_b contain nothing for exponent 0. Since x ≥ 1, a prime p ∈ K contributes the pair (colour of K, x) to M\_a exactly when v\_p(a) = x, that is, when p ∈ T(x, y). So this pair occurs exactly |K ∩ T(x, y)| times in M\_a. In the same way it occurs exactly |K ∩ T(y, x)| times in M\_b. As M\_a = M\_b, the two numbers are equal.
+
+*Step 4: all classes.* Let x > y ≥ 0. Every prime in T(x, y) or T(y, x) divides a or b, because x ≥ 1. So it lies in P(E), and in exactly one class of odd primes. There are finitely many such classes, and summing Step 3 over them gives |T(x, y)| = |T(y, x)|. This is symmetric in x and y, so it holds for all x ≠ y. With v\_2(a) = v\_2(b) from Step 2, the Proposition (when a pair is pinned) says that E is not pinned. ∎
+
+### C.10 The conditions make refinement separate E
 
 *Lists read off a stable colour.* The next Lemma and the Proposition show that the conditions of Section 3.1 make refinement separate the elements of E. From here to the end of the paragraph after their proofs, *colour* means stable colour, and a class is a set of all vertices of one colour. A vertex is *alone in its class* if no other vertex has its colour. Every colour refines a starting colour, so a class consists of primes only, of elements of E only, or of elements of D outside E only. By stability, two vertices of the same colour have the same lists, in the following sense:
 
@@ -1090,7 +1102,7 @@ For positive numbers, (b + b′)² ≥ 4 · b · b′, with equality only if b =
 
 *Proof.* These multisets are the summand lists of a and a′ with one copy of (colour of a, colour of 2a) and one copy of (colour of a′, colour of 2a′) removed. The two lists are equal by stability, and the two removed pairs are equal by the Lemma (doubles). ∎
 
-**Proof of the Proposition (the conditions make refinement separate E).** The statement is in Part A (Refinement on certified sets).
+**Proof of the Proposition (the conditions make refinement separate E).** The statement is in Section 5.3.
 
 *Proof.* States, data, keys, rules and runs are those defined before the Proposition (iterated conditions for pinned E). A set that satisfies one of (1)–(5) passes S6, as shown after the proof of that Proposition. So it is enough to treat S6, S7 and S8. Fix one of these versions. We show by induction on the number of steps that in every state (M, F) of every run, every prime in M and every element of F is alone in its class. This proves the Proposition: if E passes, some run ends with F = E. Every marked prime lies in P(E), so it has a colour: 2 ∈ P(E), and R2 only marks primes that divide an element of D.
 
@@ -1118,9 +1130,38 @@ No other unmarked element of E has the key of a, so a′ = a. Hence a is alone.
 
 The proof uses the Proposition (refinement isolates 2) twice: at the start, and in Step 2 of the Lemma (doubles). The proof applies the Lemma, through the Corollary, to S7 and S8, but only S8 needs it, because its key records whether 2a ∈ E. The key of S6 does not involve 2a. In S7, h\_M(2a) is h\_M(a) with v\_2 raised by 1, since 2 ∈ M. So by (a) in the proof the colour of a already determines it, and one copy of it can be removed from the data given by the summand list. The proof does not use claim C57 (that passing S6, S7 or S8 pins E), Conjecture C50, or that E is pinned. No converse is claimed: refinement may separate the elements of a set that satisfies none of these conditions.
 
-### Proof of the Proposition (random finite sets, dense end)
+### C.11 Random finite sets
 
-The statement is in Part A (Refinement on certified sets). Let N, k, E, κ and y be as there, and let r and p always denote primes. For r ≤ y let q\_r be the largest power of r that is at most y. The product of the q\_r is lcm(1, …, y) ≥ N. For q ≥ 2 and a residue j mod q, let X\_q(j) be the number of a ∈ E with a ≡ j mod q. For a prime p, let A\_p = X\_p(0) be the number of a ∈ E that p divides; this is A\_p(1) in the proof of the Proposition (refinement isolates 2). A colour is a stable colour, and \[S\] is 1 if the statement S holds and 0 otherwise. Steps 1 and 3 are about the random set E; Step 2 holds for every finite nonempty E.
+This proves the Theorem (random finite sets; C67) of Section 5.4.
+
+*Proof.* The three consequences of condition (5) are the Proposition (sufficient conditions for pinned E), the Proposition (the conditions make refinement separate E) and the Proposition (separation is enough). It remains to bound the probability that (5) fails. Write ω(n) for the number of primes dividing n, and ω′(n) for the number of odd primes dividing n.
+
+*Step 1: reduction to ω′.* Suppose that (5) fails. Then two different elements a, b of E have the same multiset of pairs (v\_p(a), deg(p)). This multiset has one entry for each odd prime dividing a, so ω′(a) = ω′(b).
+
+*Step 2: pairs.* Let B\_m be the number of n ≤ N with ω′(n) = m, and let M be the largest B\_m. Each pair {x, y} from \[1, N\] lies in E with probability k(k − 1)/(N(N − 1)). The number of pairs with ω′(x) = ω′(y) is the sum of B\_m(B\_m − 1)/2 over m, which is at most N(M − 1)/2, because the B\_m add up to N. So (5) fails with probability at most (k(k − 1)/2)·(M − 1)/(N − 1), and (M − 1)/(N − 1) ≤ M/N.
+
+*Step 3: from ω′ to ω.* Let A\_m be the number of n ≤ N with ω(n) = m. Since ω′(n) = ω(n) for odd n and ω′(n) = ω(n) − 1 for even n, B\_m ≤ A\_m + A\_(m+1). So M is at most twice the largest A\_m.
+
+*Step 4: the largest A\_m.* Hardy and Ramanujan (1917, Lemma B) proved that there are absolute constants C₁ and C₂ such that, for all N ≥ 2 and m ≥ 1,
+
+```latex
+A_m \le C_1\, \frac{N}{\log N}\, \frac{(\log\log N + C_2)^{m-1}}{(m-1)!}
+```
+
+Their proof allows every sufficiently large C₂, so let C₂ ≥ 1. Put L = log log N + C₂, so L ≥ 1 for N ≥ 3, and let w\_j = e^(−L)·L^j/j! for j ≥ 0. Since e^L = e^(C₂)·log N, the bound says A\_m ≤ C₁·e^(C₂)·N·w\_(m−1). We show that w\_j ≤ 1/√(πL) for every j ≥ 0.
+
+- *If j ≥ L/2.* Then j ≥ 1, and j! ≥ √(2πj)·(j/e)^j (Robbins 1955). So w\_j is at most 1/√(2πj) times the exponential of j·(log(L/j) + 1 − L/j). This exponent is at most 0, because log t ≤ t − 1 for t > 0. So w\_j ≤ 1/√(2πj) ≤ 1/√(πL).
+- *If j < L/2.* Since L ≥ 1, there is an integer i ≥ 1 with L/2 ≤ i ≤ L. As w\_(j+1)/w\_j = L/(j + 1) ≥ 1 whenever j + 1 ≤ L, the numbers w\_0, …, w\_i do not decrease. So w\_j ≤ w\_i ≤ 1/√(πL), by the first case.
+
+So A\_m ≤ C₁·e^(C₂)·N/√(πL) for every m ≥ 1. This also bounds A\_0, since A\_0 = 1 ≤ A\_1.
+
+*Step 5: conclusion.* By Steps 2 to 4, (5) fails with probability at most k(k − 1)·C₁·e^(C₂)/√(πL). In general L ≥ log log N > 0, so it is at most C·k²/√(log log N) with C = C₁·e^(C₂)/√π. ∎
+
+### C.12 Random finite sets, dense end
+
+This proves the Theorem (random finite sets, dense end; C68) of Section 5.4.
+
+The statement is in Section 5.4. Let N, k, E, κ and y be as there, and let r and p always denote primes. For r ≤ y let q\_r be the largest power of r that is at most y. The product of the q\_r is lcm(1, …, y) ≥ N. For q ≥ 2 and a residue j mod q, let X\_q(j) be the number of a ∈ E with a ≡ j mod q. For a prime p, let A\_p = X\_p(0) be the number of a ∈ E that p divides; this is A\_p(1) in the proof of the Proposition (refinement isolates 2). A colour is a stable colour, and \[S\] is 1 if the statement S holds and 0 otherwise. Steps 1 and 3 are about the random set E; Step 2 holds for every finite nonempty E.
 
 **Lemma (least common multiples).** For 1 ≤ m ≤ n, m·C(n, m) divides lcm(1, …, n), where C(n, m) is the binomial coefficient. Hence lcm(1, …, 2m) ≥ 4^m/3 for m ≥ 1, and y ≤ log₂(3N) + 2. If N ≥ 112, then N ≥ 2y(y + 1).
 
@@ -1153,7 +1194,7 @@ The three bounds add up to ε₁. Suppose that (i), (ii) and (iii) hold, and let
 
 For d ∈ D, the colour of d determines v\_r(d). By stability it determines the multiset of pairs (colour of p, v\_p(d)) over the primes p dividing d. Since r is alone, v\_r(d) is the exponent in the pair with the colour of r, and it is 0 if there is no such pair.
 
-Now use the rule for summands (Colour refinement). There is one triple (a, b, a + b) for each unordered pair {a, b} from E, a = b allowed, and the triple (a, a, 2a) is listed twice for a. So the list of a has one entry (colour of b, colour of a + b) for each b ∈ E with b ≠ a, and two entries (colour of a, colour of 2a). By stability, the colour of a determines this list. The colour of a sum determines whether q divides it. So the colour of a determines the number S\_q(a) of entries whose sum is divisible by q, and
+Now use the rule for summands (Section 5.1). There is one triple (a, b, a + b) for each unordered pair {a, b} from E, a = b allowed, and the triple (a, a, 2a) is listed twice for a. So the list of a has one entry (colour of b, colour of a + b) for each b ∈ E with b ≠ a, and two entries (colour of a, colour of 2a). By stability, the colour of a determines this list. The colour of a sum determines whether q divides it. So the colour of a determines the number S\_q(a) of entries whose sum is divisible by q, and
 
 S\_q(a) = #{b ∈ E : b ≠ a, q ∣ a + b} + 2·\[q ∣ 2a\] = X\_q(−a mod q) + \[q ∣ 2a\].
 
@@ -1175,9 +1216,47 @@ The last inequality says that 2N² − 17N + 24 ≥ 0, which holds for N ≥ 7. 
 
 There are π(y) moduli q\_r, each at most y, and each has at most q²/2 pairs of residues. So the probability that two of the counts agree for some modulus is at most π(y) times the largest value of (q²/2)·(√(2q/κ) + 16q/κ) for q ≤ y, which is ε₃.
 
-*Step 4: conclusion.* With probability at least 1 − ε₁ − ε₃, both (∗) and the statement of Step 3 hold. Then let a, a′ ∈ E have the same colour. Let r ≤ y and q = q\_r. By Step 1, r is alone in its class. By Step 2, X\_q(−a mod q) = X\_q(−a′ mod q). By Step 3, −a ≡ −a′ mod q. By the Chinese remainder theorem, a ≡ a′ modulo the product of the q\_r, which is lcm(1, …, y) ≥ N. Since |a − a′| < N, a = a′. So refinement separates the elements of E. The remaining claims are the second proved part in Colour refinement. ∎
+*Step 4: conclusion.* With probability at least 1 − ε₁ − ε₃, both (∗) and the statement of Step 3 hold. Then let a, a′ ∈ E have the same colour. Let r ≤ y and q = q\_r. By Step 1, r is alone in its class. By Step 2, X\_q(−a mod q) = X\_q(−a′ mod q). By Step 3, −a ≡ −a′ mod q. By the Chinese remainder theorem, a ≡ a′ modulo the product of the q\_r, which is lcm(1, …, y) ≥ N. Since |a − a′| < N, a = a′. So refinement separates the elements of E. The remaining claims are the Proposition (separation is enough). ∎
 
 The hypothesis k < N is used only in Step 3, where κ > 0. The proof does not use that refinement isolates 2, only Step 1 of the proof of that Proposition; the prime 2 is treated like the others, except for the correction in Step 2. An element 1 ∈ E needs no special treatment. The draft `drafts/2026-12-28-T1-strong.md` in the repository compares this route with two others, one that uses deg(p) in Step 1 and one that uses powers of 2 as moduli, and it describes sanity checks on small N, which are not evidence for the asymptotic statement.
+
+### C.13 Uniform graph sets
+
+This proves the Proposition (uniform graph sets; C62) of Section 5.5.
+
+*Proof.* Two adjacent edges uv and vw give the sum p\_v (p\_u + p\_w) = 2^e · p\_v · q. So each element of E + E is a double 2 · p\_u · p\_v, an adjacent sum 2^e · p\_v · q or a disjoint sum 2^f · q′. By unique factorization, different pairs {a, b} give different sums. All sums are even, so none lies in E.
+
+*At most eight classes.* It is enough that any two vertices in the same one of the eight classes have the same neighbours, counted by class and edge label. An element of E is divisible by two labels, each once. As a summand it is paired with itself, with 2(d − 1) adjacent elements and with |E| − 2d + 1 disjoint ones, and it is not itself a sum. Each sum comes from one pair in E, and its primes are as displayed. The prime 2 is alone in its class. A label divides d elements of E, d doubles and d(d − 1)/2 adjacent sums, each exactly once, and no other element of D. Each q divides one adjacent sum, once, and nothing else, and each q′ divides one disjoint sum, once, and nothing else. The starting colours (E, the rest of D, primes) are unions of the eight classes, so by induction every round has colours that are unions of them.
+
+*At least eight.* In the stable colouring E, the rest of D and the primes have different colours. Labels divide elements of E, and other primes do not. The prime 2 divides several elements of D ∖ E, and each q and q′ divides only one. So 2, the labels and the new primes q, q′ have different colours. Doubles are divisible by two labels, adjacent sums by one and disjoint sums by none, so these three have different colours, and hence so do the q and the q′. No class is empty, since d ≥ 2 and X has two disjoint edges.
+
+*The group.* As in the counterexample of Section 5.5, each φ ∈ H\_E permutes the labels and induces an automorphism of X. If it fixes every label, it fixes E and E + E pointwise. It fixes 2 (Lemma 3), so it fixes every q and q′, and it is the identity. So H\_E embeds in Aut(X). Conversely, let τ ∈ Aut(X). Send p\_v to p\_τ(v), send the q or q′ of a pair of edges to that of its image under τ, and fix all other primes. This is a permutation of P, because the new primes are distinct, odd and not labels. It maps E onto E, and it is additive on E by the displayed forms of the sums, so it lies in G\_E (Lemma 1), and in H\_E because it fixes every prime outside P(E). ∎
+
+### C.14 A pinned counterexample under Hypothesis H
+
+This proves the Theorem (a pinned counterexample; C66) of Section 5.5.
+
+*The polynomials.* Let X be one of the five graphs of claim C65, and let M = 4 · ∏ r, the product over the odd primes r ≤ 392. Give each vertex v a linear polynomial p\_v(t) = a\_v t + b\_v with positive integers a\_v ≡ 0 and b\_v ≡ 1 mod M. Consider these 224 polynomials:
+
+- the 14 vertex polynomials p\_v;
+- the 42 polynomials (p\_w + p\_x)/2, one for each vertex v and each pair {w, x} of its neighbours;
+- the 168 polynomials (p\_u p\_w + p\_x p\_y)/2, one for each pair of disjoint edges uw and xy.
+
+The 42 pairs {w, x} are all different, because X has no 4-cycle. There are 42 + 168 = 210 pairs of edges, and the degrees add up to 14 + 42 + 2 · 168 = 392.
+
+*The certificate.* For each of the five graphs, numbers a\_v and b\_v were drawn at random with a fixed seed, and these properties were checked in exact integer arithmetic (claim C66, computation):
+
+- (a) every polynomial has integer coefficients with greatest common divisor 1, and a positive leading coefficient;
+- (b) every polynomial is irreducible over the rationals;
+- (c) for every prime r ≤ 392, including 2, every polynomial is ≡ 1 in 𝔽\_r\[t\]: its constant term is ≡ 1 mod r, and its other coefficients are ≡ 0 mod r;
+- (d) the 224 polynomials are pairwise distinct;
+- (e) for every t ≥ 1, all values are greater than 2, and the vertex values are odd and distinct.
+
+*Hypothesis H applies.* Let F be the product of the 224 polynomials, and let r be a prime. If r ≤ 392, then F(t) ≡ 1 mod r for every t, by (c). If r > 392, each factor is nonzero in 𝔽\_r\[t\] by (a), so F is nonzero there. Its degree there is at most 392, so it has at most 392 < r roots in 𝔽\_r, and some t has F(t) ≢ 0 mod r. So no prime divides F(t) for every t. With (a) and (b), H gives infinitely many positive integers t for which all 224 values are prime.
+
+*A uniform labelling.* By (d), two of the polynomials differ by a nonzero polynomial of degree at most 2, so they agree for at most two values of t. Leave out these finitely many t. Take any other t ≥ 1 for which all 224 values are prime, and label each vertex v by the prime p\_v(t). The labels are odd and distinct by (e). For adjacent edges wv and vx, p\_w(t) + p\_x(t) = 2q, and for disjoint edges uw and xy, p\_u(t) p\_w(t) + p\_x(t) p\_y(t) = 2q′. Here q and q′ are among the 224 values, so they are prime, and by (e) they are greater than 2, so they are odd. By the choice of t, the 210 primes q and q′ are all distinct, and none is a label. So the labelling is uniform, with e = f = 1.
+
+*Conclusion.* X is a finite simple 3-regular graph with two disjoint edges, no two of its vertices have two common neighbours, and Aut(X) is trivial. Let E be the set of the 21 products of labels over the edges of X. By the Proposition (uniform graph sets), H\_E ≅ Aut(X) is trivial, and all 21 elements of E have one colour. By Lemma 4, every φ ∈ G\_E then only permutes primes outside P(E), so it fixes E pointwise, and E is pinned. So, assuming H, C50 is false. By the Lemma (refinement on pinned sets, C58), C46 fails for this pinned E too: the 14 labels form one class, but each is an orbit by itself. The argument also gives C63 for these five graphs, assuming H, and says nothing about other graphs.
 
 ## Appendix D: Reach for sparse sets
 
