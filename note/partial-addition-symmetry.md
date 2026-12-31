@@ -640,7 +640,7 @@ As of 30 December 2026. The claim ledger (`claims.md` in the repository) tracks 
 | Random finite sets, dense end (C68) | Part A (Refinement on certified sets); proof in Appendix C | Two ranges of k are not covered: from order (log log N)^(1/4) to order (log N)^7, and 1 ≤ N − k at most of order (log N)^7. The divisibility in the Lemma (least common multiples) is credited to Nair (1982) from memory; the paper was not read, but the proof is given in full. No literature search made for the result |
 | Hasse 1966 (C21, C70) and Tinhofer 1986 | Part A (Finitely generated sets); Part B (Conjecture C50 under Hypothesis H) | Cited through other papers; the originals were not read |
 | Fractional isomorphism for the structure used here | Part B (Conjecture C50 under Hypothesis H) | Known for graphs; carrying it over to the addition triples is not checked |
-| Computations C49, C52, C53 and C55 | Appendix B | Each has a test (for C55 up to N = 10⁴; the values at N = 10⁵ are in `results/pinning.json`); an independent review is pending |
+| Computations C52, C53 and C55 | Appendix B | Each has a test (for C55 up to N = 10⁴; the values at N = 10⁵ are in `results/pinning.json`); an independent review is pending |
 | Distinguishing number and base size of a permutation group | Glossary | To be checked: this literature has not been searched, and no result from it is used. It may already use "cost" of distinguishing in another, precise sense |
 
 ## Appendix A: Examples
@@ -741,7 +741,7 @@ Everything here concerns finite sets or truncations. The results are exact for t
 
 **Small sets (claims C43, C44, computation).** A search over every 2- and 3-element subset of \[1, 60\] and of the odd primes below 100, plus a seeded sample of 4- and 5-element sets (2,920 sets that are not pinned in all), confirmed the Proposition (sets that are not pinned) in every case, and found a product of symmetric groups only for 354 sets, all with |E| ≤ 3. In every set of the search the refinement classes were the orbits. The examples of claim C43 are in Appendix A, Diagonal symmetry.
 
-**Fitting set (claim C49, computation).** The exhaustive part of that search has 37,610 sets, of which 35,020 are pinned. S6 certifies 33,104 of the pinned sets, S7 34,561 and S8 34,988, and no set that is not pinned is certified. So 32 pinned sets fail S8, for example {2, 37, 53}. Refinement separates all 35,020. S7 and S8 were added after this sample had been tried.
+**Fitting set (claim C49, computation).** The exhaustive part of that search has 37,610 sets, of which 35,020 are pinned. S6 certifies 33,104 of the pinned sets, S7 34,561 and S8 34,988, and no set that is not pinned is certified. So 32 pinned sets fail S8, for example {2, 37, 53}. Refinement separates all 35,020. S7 and S8 were added after this sample had been tried (recorded under claim C57, not part of the computation).
 
 **Held-out set B (claim C53, computation).** Of 4,000 distinct random 4- and 5-element subsets of \[1, 1000\], 3,975 are pinned. Refinement separates every one of these and none of the other 25. S6 certifies 3,936 of the pinned sets, and S8 all 3,975.
 

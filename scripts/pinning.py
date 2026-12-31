@@ -365,7 +365,7 @@ def fit():
     rows, shapes, misses = [], Counter(), defaultdict(list)
     for E in exhaustive_small():
         c, r = evaluate(E)
-        assert r['solve'] != 'capped'
+        assert isinstance(r['solve'], bool), E      # neither capped nor out of stack: evaluate compared
         r['E'] = list(c.E)
         rows.append(r)
         if not r['pinned']:

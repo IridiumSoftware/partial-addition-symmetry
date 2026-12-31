@@ -1321,20 +1321,37 @@ def test_C48_note_pinning_steps_and_S6(name):
     assert pinning.S6(c) and pinning.C46d(c) and pinning.K3(c)
 
 
+def _C49_one_colour(E):
+    # the context of E with every element of D given the same colour, so that
+    # find_moving gets no help from refinement
+    import pinning
+    c = pinning.Ctx(E)
+    c._col = {('n', d): 0 for d in c.D}
+    assert set(c.col.values()) == {0}         # the replacement is what find_moving will read
+    return c
+
+
 def test_C49_is_pinned_agrees_with_brute():
-    # the new exact decision (search over permutations of E) against brute.py
+    # the exact decision (search over permutations of E) against brute.py, which uses no
+    # refinement. is_pinned returns before searching on each of the 77 pinned sets, because
+    # refinement separates them; so the search is also run with one colour for all of D
     import pinning
     rng = random.Random(2026121404)
+    seen = Counter()
     for _ in range(80):
         E = tuple(sorted(rng.sample(range(1, 70), rng.randint(1, 4))))
         P, G = brute.H(set(E))
         want = all(prod(g[p] ** e for p, e in factorint(a).items()) == a for g in G for a in E)
         assert pinning.is_pinned(E) == want, E
+        assert (pinning.find_moving(_C49_one_colour(E)) is None) == want, E
+        seen[want] += 1
+    assert seen == {True: 77, False: 3}
 
 
 def test_C49_fitting_set_coverage():
     # all 2- and 3-subsets of [1, 60] and of the odd primes below 100 (~10 s);
-    # pinning.evaluate asserts is_pinned == refine.solve on every set
+    # pinning.evaluate asserts is_pinned == refine.solve unless solve was capped or ran
+    # out of stack, and pinning.fit asserts that neither happened on any set
     import pinning
     f = pinning.fit()
     cov = f['coverage']
@@ -1345,9 +1362,11 @@ def test_C49_fitting_set_coverage():
         assert cov[k] == {'certified': n, 'false_positives': 0}, k
     assert cov['gap: pinned, no S1-S6'] == 1916
     assert cov['gap: pinned, not S8'] == 32 and len(f['pinned, not S8']) == 32
+    assert [2, 37, 53] in f['pinned, not S8']     # the example in the row and in Appendix B
     assert cov['gap: pinned, not C46d (K1 misses)'] == 0
     assert f['K3 holds'] == [37610, 37610]
-    # every set that is not pinned: the witness swaps two elements of E; at most one sum edge
+    # every set that is not pinned: the witness swaps two elements of E, and at most one
+    # unordered pair {a, b} from E, a = b allowed, has a + b in E (a 'sum edge')
     shapes = f['not pinned, shapes']
     assert sum(s['count'] for s in shapes) == 2590
     assert all(s['moved'] == 2 and s['sum edges inside E'] <= 1 for s in shapes)
@@ -1357,18 +1376,19 @@ def test_C49_fitting_set_coverage():
 
 
 def test_C49_search_without_refinement():
-    # refinement alone settles every pinned set computed so far (C46d), so find_moving
-    # returned before searching on each of them. Here every element of D gets the same
-    # colour, so the search has to rule out every permutation of E itself; the signature
-    # (v_2, pat) and membership in E still prune
+    # refinement separates every pinned set of the fitting set (C46d), so is_pinned returned
+    # before searching on each of them. Here every element of D gets the same colour, so the
+    # search has to rule out every permutation of E itself; the signature (v_2, pat) and
+    # membership in E still prune. This also carries 'no set that is not pinned satisfies
+    # C46d': in test_C49_fitting_set_coverage that holds by construction, since is_pinned is
+    # true at once when refinement separates E
     import pinning
     counts, mismatches = Counter(), []
     for E in pinning.exhaustive_small():
-        c = pinning.Ctx(E)
-        c._col = {('n', d): 0 for d in c.D}
-        got = pinning.find_moving(c) is None
+        got = pinning.find_moving(_C49_one_colour(E)) is None
         want = pinning.pinned_by_solve(E)
         assert want in (True, False), E       # solve neither capped nor out of stack
+        assert pinning.C46d(pinning.Ctx(E)) == got, E
         counts[got] += 1
         if got != want:
             mismatches.append(E)
@@ -1672,6 +1692,7 @@ def test_C57_marked_are_fixed():
             seen['R3 matters', 'pinned' if pinned else 'not pinned', name] += without_R3 != (Fe, Fp)
             seen['not pinned, marks beyond the start', name] += not pinned and (Fp != {2} or Fe != start)
         assert pinned or not any(passes.values()), E
+        assert pinning.is_pinned(c) == pinned, E      # C49: the exact decision against brute.py
         seen['sets'] += 1
         seen['not pinned'] += not pinned
         seen['S6'] += passes['S6']
