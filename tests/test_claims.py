@@ -1274,8 +1274,8 @@ def test_C44_seeded_sample_and_graph_probe():
         assert stats[k] == 2920, k
     assert stats['young True / Ya&Yb&Yc True'] == 354
     assert stats['young False / Ya&Yb&Yc False'] == 2566
-    # every Young set has |E| <= 3: the 330 sets with |E| in {4, 5} that are not pinned
-    # exercise only the "only if" direction of C47
+    # every Young set here has |E| <= 3: the 330 sets with |E| in {4, 5} that are not pinned
+    # fail both sides of C47 (which C78 refutes, on pairs outside this sample)
     assert sum(v for k, v in stats.items() if k.startswith('young: ')) == 354
     assert not any(k.startswith('young: ') and int(k[-1]) >= 4 for k in stats)
     big = {k: v for k, v in stats.items() if k.startswith('|E| >= 4')}
@@ -1640,7 +1640,8 @@ def test_C78_young_criterion_on_pairs():
     import pinning
     # C47's criterion on the pairs that are not pinned in [1, 300] and among the random pairs of
     # C52 (~2 s). H_E from brute.py, no refinement; Young, Ya, Yb, Yc from young_pairs.py, written
-    # from C47's statement; nonpinned.features, the code behind C44 and C47, must agree on each
+    # from C47's statement; nonpinned.features, the code behind C44 and C47, must agree on each.
+    # The exceptions refute C47
     import young_pairs
     want = {'all pairs in [1, 300]': (
                 4514, {'young True, criterion True': 3422, 'young False, criterion False': 1080,
@@ -1653,6 +1654,11 @@ def test_C78_young_criterion_on_pairs():
                 [[4830, 9870]])}
     samples = young_pairs.samples()
     assert sorted(samples) == sorted(want)
+    # no pair is counted twice, and 358 of the 4,514 lie in C44's exhaustive part, C47's fitting range
+    first, second = ([E for E in samples[name] if not pinning.K2(E)] for name in want)
+    assert len(set(first) | {tuple(sorted(E)) for E in second}) == 4514 + 408
+    fitting = set(combinations(range(1, 61), 2)) | set(combinations(primerange(3, 100), 2))
+    assert len(fitting & set(first)) == 358 and not fitting & {tuple(sorted(E)) for E in second}
     for name, (n, table, exceptions) in want.items():
         r = young_pairs.run(samples[name])
         assert (r['not pinned'], r['table']) == (n, table), name
@@ -1676,6 +1682,7 @@ def test_C78_young_criterion_on_pairs():
     assert x['orbits'] == [[3, 5]] and x['moved primes of each moved element'] == {45: [3, 5], 75: [3, 5]}
     y = young_pairs.criterion((4830, 9870))
     assert (y['order'], y['orbits'], y['profile classes']) == (4, [[5, 7], [23, 47]], [(5, 7)])
+    assert y['moved primes of each moved element'] == {4830: [5, 7, 23], 9870: [5, 7, 47]}
 
 
 # Set A, for each rate and N: the number of the 30 truncations with H_E = 1, then the sums over

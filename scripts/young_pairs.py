@@ -1,11 +1,12 @@
-"""C47 (the Young criterion Ya/Yb/Yc) on pairs outside its fitting range.
+"""C47 (the Young criterion Ya/Yb/Yc) on pairs, most of them outside its fitting range.
+The exceptions found here refute C47 (C78).
 
 C47 says: for finite E that is not pinned, H_E = prod Sym(O) over its orbits O on
 P(E) ("Young") iff (Ya) H_E acts on E as a Young subgroup of Sym(E), (Yb) each
 element of E that H_E moves has exactly one prime factor that H_E moves, and (Yc)
 each moved prime dividing no element of E lies in a profile class that is an orbit.
 It was fitted to the exhaustive part of C44 (2- and 3-subsets of [1, 60] and of the
-odd primes below 100), which has every Young set found so far.
+odd primes below 100), which has every Young set found before this run.
 
 Here, for every pair that is not pinned in two samples:
   - all 2-subsets of [1, 300];

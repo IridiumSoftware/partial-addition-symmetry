@@ -1,6 +1,6 @@
 # C47 against pairs outside its fitting range (discovery notes, 2026-12-30)
 
-Status: discovery draft; row C78 in claims.md, at EVIDENCE by the discovery-session rule (COMPUTED in substance). Not reviewed and not in the note. C47's tier is unchanged until an integration session. Code: `scripts/young_pairs.py`. Output: `results/young_pairs.json` (commit e076bd0, clean tree). Test: `test_C78_young_criterion_on_pairs`.
+Status: discovery notes for row C78 in claims.md. Integrated on 2026-12-30: C47 is refuted by C78, and the note's Q3 (product criterion) says so (reviews/2026-12-30-C47-integration.md). The text below is as written before that; three statements in it are corrected at the end. Code: `scripts/young_pairs.py`. Output: `results/young_pairs.json` (commit e076bd0, clean tree). Test: `test_C78_young_criterion_on_pairs`.
 
 ## How this came about
 
@@ -61,3 +61,11 @@ D = {45, 75, 90, 120, 150}, with 90 = 2·3²·5, 120 = 2³·3·5 and 150 = 2·3�
 - C78: from EVIDENCE to COMPUTED after a claim-reviewer review.
 - The note, Q3 (product criterion): keep C45's exact test and replace the criterion with one sentence saying that a criterion fitted to the small sets is refuted by {45, 75}.
 - Rows that mention C47 (C44, and C47's own evidence description) to be checked.
+
+## Corrections (integration, 2026-12-30)
+
+- "Two samples of pairs that it had never seen", and the title: the first sample is not wholly new to C47. 358 of its 4,514 pairs that are not pinned lie in the fitting range (pairs in [1, 60] and pairs of odd primes below 100), where the criterion holds. The other 4,156, and all 408 random pairs, are new.
+- "Pairs outside [1, 60] were never run through the criterion before": the pairs of odd primes below 100 were, in C44.
+- "Where it could fail", about Yc: on a pair that is not pinned it cannot. H_E fixes a + b, so a moved prime that divides neither a nor b has the same valuations as every prime in its orbit (review, finding 3).
+
+The review also gives a set with four elements for which the other direction, "Ya ∧ Yb ∧ Yc ⇒ product", fails: {143, 1867, 2555, 2671} (finding 1). It was not made a claim in the integration session.
