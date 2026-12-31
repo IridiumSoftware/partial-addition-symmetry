@@ -1,6 +1,8 @@
 """Checks for the COMPUTED claims in claims.md. Claim IDs are in each test name.
 Fast suite: python -m pytest -q -m "not slow"   Full: python -m pytest -q"""
 import random
+import sys
+import threading
 from collections import Counter, defaultdict
 from itertools import chain, combinations, combinations_with_replacement, permutations
 from math import factorial, isqrt, prod
@@ -1540,23 +1542,141 @@ def test_C52_exact_answer_without_refinement():
                       'fitting': {(True, True): 1568, (False, False): 358}}
 
 
-def test_C55_heldout_A_up_to_1e4():
-    # held-out set A (seed 2026121401), N = 10^2, 10^3, 10^4; N = 10^5 is in results/pinning.json
-    import pinning
-    a = pinning.heldout_A(Ns=[100, 1000, 10000])
+# Set A, for each rate and N: the number of the 30 truncations with H_E = 1, then the sums over
+# the 30 truncations of the number of primes < 100 that are fixed, and that are in reach
+# (divided by 25 * 30 = 750, these are the mean shares in row C55 and in Appendix B)
+C55_WANT = {
+    ('1/n^2', 10 ** 2): (29, 65, 67), ('1/n^2', 10 ** 3): (29, 65, 67),
+    ('1/n^2', 10 ** 4): (29, 65, 67), ('1/n^2', 10 ** 5): (29, 65, 67),
+    ('1/n', 10 ** 2): (28, 255, 259), ('1/n', 10 ** 3): (24, 402, 414),
+    ('1/n', 10 ** 4): (19, 478, 498), ('1/n', 10 ** 5): (11, 563, 596),
+    ('n^-0.75', 10 ** 2): (30, 456, 456), ('n^-0.75', 10 ** 3): (30, 689, 689),
+    ('n^-0.75', 10 ** 4): (30, 750, 750), ('n^-0.75', 10 ** 5): (30, 750, 750),
+}
+
+
+def _C55_check(a, Ns):
+    # the output of pinning.heldout_A for these N against the row. heldout_A itself asserts
+    # is_pinned == refine.solve, unless solve was capped or ran out of stack (both excluded
+    # here), and that the primes fixed (pinned.pinned_primes) are those alone in their profile
+    # class (Lemma 5)
+    assert {(v['rate'], v['N']) for v in a.values()} == {k for k in C55_WANT if k[1] in Ns}
+    assert len(a) == 3 * len(Ns)
     for k, v in a.items():
         cov = v['coverage']
-        assert v['pinned share'] == 1.0, k
+        separated, fixed, reach = C55_WANT[v['rate'], v['N']]
+        assert v['samples'] == cov['pinned'] == 30 and v['pinned share'] == 1.0, k
         assert cov['S6']['certified'] == cov['C46d']['certified'] == 30, k
         assert cov['gap: pinned, not C46d (K1 misses)'] == 0 and v['K3 holds'] == 30, k
-        assert v['solve capped'] == 0, k
-    sep = {k: round(v['separated share among pinned'] * 30) for k, v in a.items()}
-    assert [sep[f'1/n, N={N}'] for N in (100, 1000, 10000)] == [28, 24, 19]
-    assert all(sep[f'n^-0.75, N={N}'] == 30 for N in (100, 1000, 10000))
-    c24 = {k: v['C24 measure: mean share of the 25 primes < 100 fixed'] for k, v in a.items()}
-    assert [round(c24[f'1/n, N={N}'], 3) for N in (100, 1000, 10000)] == [0.34, 0.536, 0.637]
-    reach = {k: v['mean share of the 25 primes < 100 in reach (in P(E))'] for k, v in a.items()}
-    assert [round(reach[f'1/n, N={N}'], 3) for N in (100, 1000, 10000)] == [0.345, 0.552, 0.664]
+        assert v['solve capped'] == v['solve recursion limit'] == 0, k
+        assert round(v['separated share among pinned'] * 30, 6) == separated, k
+        assert v['C24 measure: mean share of the 25 primes < 100 fixed'] == pytest.approx(fixed / 750), k
+        assert v['mean share of the 25 primes < 100 in reach (in P(E))'] == pytest.approx(reach / 750), k
+
+
+def _in_large_stack(f):
+    # f() in a thread with a large stack and a raised recursion limit, as in the main block of
+    # pinning.py. An assertion that fails inside a thread does not fail the test, so the result
+    # or the exception is handed back to the caller
+    box = {}
+    def run():
+        try:
+            box['result'] = f()
+        except BaseException as e:
+            box['error'] = e
+    limit, size = sys.getrecursionlimit(), threading.stack_size(1 << 29)
+    try:
+        sys.setrecursionlimit(200000)
+        th = threading.Thread(target=run)
+        th.start(); th.join()
+    finally:
+        sys.setrecursionlimit(limit); threading.stack_size(size)
+    if 'error' in box:
+        raise box['error']
+    return box['result']
+
+
+def test_C55_heldout_A_up_to_1e4():
+    # set A (seed 2026121401), N = 10^2, 10^3, 10^4: 270 of the 360 truncations
+    import pinning
+    Ns = [10 ** 2, 10 ** 3, 10 ** 4]
+    _C55_check(pinning.heldout_A(Ns=Ns), Ns)
+
+
+def test_C55_heldout_A_at_1e5():
+    # the other 90 truncations. refine.solve recurses once per prime of P(E), up to 1,193 here,
+    # so at Python's default recursion limit its comparison would be skipped on some sets
+    import pinning
+    _C55_check(_in_large_stack(lambda: pinning.heldout_A(Ns=[10 ** 5])), [10 ** 5])
+
+
+def _C55_truncations():
+    # (rate, N) -> the 30 truncations of set A, as tuples
+    import pinning
+    return {(rate, N): [tuple(n for n in E if n <= N) for E in sample]
+            for rate, sample in pinning.sample_A().items() for N in (10 ** 2, 10 ** 3, 10 ** 4, 10 ** 5)}
+
+
+def test_C55_sample():
+    # set A is the sample that the row and Appendix B describe: one generator, the rates in
+    # order, 30 sets for each, n = 1, ..., 10^5 put in with probability p_n; and how many of
+    # the 360 truncations are different sets
+    import pinning
+    rng = random.Random(2026121401)
+    rates = {'1/n^2': lambda n: 1 / n ** 2, '1/n': lambda n: 1 / n, 'n^-0.75': lambda n: n ** -0.75}
+    draws = {k: [[n for n in range(1, 10 ** 5 + 1) if rng.random() < p(n)] for _ in range(30)]
+             for k, p in rates.items()}
+    assert pinning.sample_A() == draws and list(draws) == list(pinning.RATES)
+    T = _C55_truncations()
+    assert set(T) == set(C55_WANT) and all(len(v) == 30 for v in T.values())
+    assert all(E[0] == 1 for v in T.values() for E in v)       # p_1 = 1 at every rate
+    assert len({E for v in T.values() for E in v}) == 247
+    # for 1/n^2 no set has an element above 100, so the four values of N give the same 30 sets
+    assert T['1/n^2', 10 ** 2] == T['1/n^2', 10 ** 5]
+    assert len(set(T['1/n^2', 10 ** 2])) == 13 and T['1/n^2', 10 ** 2].count((1,)) == 11
+
+
+def test_C55_exact_answer_without_refinement():
+    # Refinement separates E on every truncation, so is_pinned returned before searching, and
+    # refine.solve tries images only inside the refinement classes. Here nothing uses
+    # refinement (~4 s in all). Each of the 247 different truncations is pinned: S6 certifies it
+    # (claim C57), and the search of is_pinned finds no symmetry that moves an element of E with
+    # one colour for all of D. H_E, the primes fixed and the primes in reach are read from the
+    # profiles, computed here from factorisations alone (Lemmas 4 and 5). brute.py, which uses
+    # none of this, gives the same answers on the 189 different truncations with N <= 10^4
+    # (at N = 10^5 it is too slow on some sets)
+    import pinning
+    small = set(primerange(2, 100))
+    assert len(small) == 25
+    T = _C55_truncations()
+    upto_1e4 = {E for (_, N), v in T.items() if N <= 10 ** 4 for E in v}
+    assert len(upto_1e4) == 189
+    result = {}
+    for E in {E for v in T.values() for E in v}:
+        c = _C49_one_colour(E)
+        assert pinning.S6(c) and pinning.find_moving(c) is None, E
+        prof = defaultdict(set)
+        for d in set(E) | {a + b for a in E for b in E}:
+            for p, e in brute.fac(d).items():
+                prof[p].add((d, e))
+        size = Counter(map(frozenset, prof.values()))
+        fixed = {p for p, v in prof.items() if size[frozenset(v)] == 1}
+        if E in upto_1e4:
+            P, G = brute.H(set(E))
+            assert all(prod(g[p] ** e for p, e in factorint(a).items()) == a for g in G for a in E), E
+            assert set(P) == set(prof) and {p for p in P if all(g[p] == p for g in G)} == fixed, E
+            assert (len(G) == 1) == (len(fixed) == len(prof)), E
+        result[E] = (len(fixed) == len(prof), len(small & fixed), len(small & set(prof)))
+    got = {k: tuple(sum(column) for column in zip(*(result[E] for E in v))) for k, v in T.items()}
+    assert got == C55_WANT
+    # what the row says about the 25 primes: for 1/n, most of those not fixed are out of reach,
+    # the others are in reach and not separated, and the share of the others grows with N;
+    # for n^(-0.75), every prime in reach is fixed
+    split = [(750 - reach, reach - fixed) for (rate, _), (_, fixed, reach) in got.items() if rate == '1/n']
+    assert split == [(491, 4), (336, 12), (252, 20), (154, 33)]
+    assert all(out > unseparated for out, unseparated in split)
+    shares = [unseparated / (out + unseparated) for out, unseparated in split]
+    assert shares == sorted(set(shares))
 
 
 # --- C59: arbitrarily thin E with G_E trivial (drafts/2026-12-22-thin-rigid-sets.md) ---

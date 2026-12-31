@@ -4,8 +4,9 @@ Pinned: every phi in G_E fixes E pointwise. This script
   - decides pinned exactly (is_pinned: a search over permutations of E only,
     cross-checked against refine.solve);
   - evaluates the sufficient conditions S1-S6 and C46d of the inventory
-    (drafts/2026-12-14-pinning.md, pre-registered there before fitting), and
-    S7 and S8, added after fitting (post hoc);
+    (drafts/2026-12-14-pinning.md; pre-registered there before fitting, except
+    rule R3 of S6, added after the first fitting pass), and S7 and S8, added
+    after fitting (post hoc);
   - runs them on the fitting set (the C44 exhaustive range) and on the
     held-out sets A (random truncations, C24's design) and B (random 4- and
     5-subsets of [1, 1000]).
