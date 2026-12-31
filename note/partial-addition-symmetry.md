@@ -20,13 +20,17 @@ This note tracks two thresholds: where symmetry dies, and where decidability die
 
 **A handle on wildness.** Defining addition forces rigidity, but rigidity does not force defining addition: Maurin's structure (ℕ⁺, ·, <\_P) is rigid, yet its theory is decidable, while Robinson's (ℕ, ·, S) is rigid and undecidable. G\_E measures the first threshold exactly. The family (ℕ, ·, R\_E) is therefore a laboratory for asking where the second threshold falls, and why the two come apart.
 
-## Setup and vocabulary
+## 2. Framework
 
-### Definitions
+### 2.1 Definitions
 
 The objects are the groups G\_E, defined as automorphism groups so that they are genuinely groups. Write ℕ⁺ for the positive integers and P for the primes.
 
-Every permutation σ of P extends to a unique completely multiplicative bijection φ\_σ of ℕ⁺, and every automorphism of (ℕ⁺, ·) arises this way: an automorphism fixes 1, maps the irreducible elements, which are exactly the primes, onto the primes, and is determined by those images. So Aut(ℕ⁺, ·) ≅ Sym(P), with the topology of pointwise convergence. For E ⊆ ℕ⁺, the partial addition table on E is the ternary relation
+**Theorem (automorphisms of (ℕ⁺, ·); C1).** Every permutation σ of P extends to a unique completely multiplicative bijection φ\_σ of ℕ⁺, and every automorphism of (ℕ⁺, ·) arises this way: an automorphism fixes 1, maps the irreducible elements, which are exactly the primes, onto the primes, and is determined by those images. So Aut(ℕ⁺, ·) ≅ Sym(P), with the topology of pointwise convergence.
+
+This topology on Sym(P) is used throughout: a basic open set prescribes the values of σ at finitely many primes.
+
+For E ⊆ ℕ⁺, the partial addition table on E is the ternary relation
 
 ```latex
 R_E = \{\, (a,\, b,\, a+b) \;:\; a, b \in E \,\}
@@ -34,55 +38,45 @@ R_E = \{\, (a,\, b,\, a+b) \;:\; a, b \in E \,\}
 
 Define G\_E = Aut(ℕ⁺, ·, R\_E), viewed as a subgroup of Sym(P). Also write S\_E for the set of automorphisms φ satisfying φ(a+b) = φ(a) + φ(b) for all a, b ∈ E.
 
-### Glossary
+### 2.2 Basic lemmas
 
-Some terms are defined where they are first needed; this list collects them, with standard names where there are any.
-
-- **D, P(E), in reach.** D = E ∪ (E + E), and P(E) is the set of primes dividing some element of D (Lemma 4). These primes are *in reach*. E is *covering* if every prime is in reach.
-- **Constrained part.** H\_E, the part of G\_E that fixes every prime outside P(E) (Lemma 4).
-- **Rigid.** E is rigid if G\_E is trivial. In the language of distinguishing group actions: R\_E distinguishes Sym(P), that is, only the identity of Sym(P) preserves R\_E.
-- **Pinned.** E is pinned if every φ ∈ G\_E fixes each element of E (Lemma 5). A rigid set is pinned; a pinned set need not be rigid.
-- **Certified, S1–S8.** S1–S5 are the conditions (1)–(5) of the Proposition (sufficient conditions for pinned E), and S6–S8 are its iterated versions. A finite nonempty E is certified if one of them holds. These are names of conditions, not symmetric groups.
-- **Colour refinement, or 1-WL.** The procedure of the section Colour refinement (`refine.refine` in the repository). It runs on a structure with ternary addition triples, not on a plain graph, so results about 1-WL on graphs do not carry over without a check.
-- **Separates, exact.** Refinement *separates* E if each element of E gets its own stable colour. It is *exact* if its classes on primes are the orbits of H\_E on P(E).
-- **Conjecture C50 (K1).** Refinement separates every pinned finite nonempty E.
-- **Distinguishing cost.** An informal name for the trade-off between the size of E and the symmetry it leaves. Size alone does not decide the symmetry (Thin rigid sets). The term may clash with an existing one (see Open checks).
-
-## Structure
-
-This section holds what both parts use: how G\_E splits, what pinning means, and what colour refinement always gets right. The first three subsections are mostly elementary, and the literature search behind this note did not turn them up. That search did not cover the statements on colour refinement. Most statements were sanity-checked by computer on small cases.
-
-### Basic lemmas
-
-**Lemma 1 (characterization).** For every E, φ ∈ G\_E if and only if φ(E) = E and φ is additive on E. So G\_E = {φ ∈ S\_E : φ(E) = E}; in particular G\_∅ = Sym(P).
+**Lemma 1 (characterization; C2).** For every E, φ ∈ G\_E if and only if φ(E) = E and φ is additive on E. So G\_E = {φ ∈ S\_E : φ(E) = E}; in particular G\_∅ = Sym(P).
 
 *Proof.* E is the set of first coordinates of R\_E, so an automorphism preserves E, and it is additive on E by definition. Conversely, if φ(E) = E and φ is additive on E, write a = φ(a′), b = φ(b′); then φ(a′ + b′) = a + b, so φ⁻¹ is additive on E too. ∎
 
-**Lemma 2.** G\_E is a closed subgroup of Sym(P).
+**Lemma 2 (G\_E is closed; C3).** G\_E is a closed subgroup of Sym(P).
 
 *Proof.* φ\_σ(n) depends only on σ at the primes dividing n. Each condition in Lemma 1 therefore involves finitely many values of σ or σ⁻¹, so G\_E is an intersection of clopen sets. ∎
 
-**Why the relation, not the equation.** The number-theory literature uses the functional equation alone, without φ(E) = E. The sets S\_E need not be closed under composition, so they are not groups in general. They still matter here because G\_F ⊆ S\_E whenever E ⊆ F.
-
-**Lemma 3 (2 is always pinned).** If E is nonempty, every φ ∈ S\_E fixes 2.
+**Lemma 3 (2 is always pinned; C4).** If E is nonempty, every φ ∈ S\_E fixes 2.
 
 *Proof.* Take a ∈ E. Then φ(2)φ(a) = φ(2a) = φ(a + a) = 2φ(a), and φ(a) ≠ 0. ∎
 
-**Lemma 4 (free primes split off).** Let D = E ∪ (E + E), and let P(E) be the primes dividing some element of D. Then G\_E = H\_E × Sym(P ∖ P(E)), where H\_E is the part of G\_E fixing P ∖ P(E) pointwise.
+The next Lemma is the structural backbone of the paper. It splits G\_E into a part that depends on the arithmetic of E and a symmetric group on the remaining primes.
+
+**Lemma 4 (free primes split off; C5).** Let D = E ∪ (E + E), and let P(E) be the primes dividing some element of D. Then G\_E = H\_E × Sym(P ∖ P(E)), where H\_E is the part of G\_E fixing P ∖ P(E) pointwise.
 
 *Proof.* Each φ ∈ G\_E maps D onto D, so σ preserves P(E). Any σ fixing P(E) pointwise fixes D pointwise, so it lies in G\_E. Splitting each σ ∈ G\_E into its two halves gives the product. ∎
 
-So any finite E leaves infinitely many primes free, and G\_E contains a copy of Sym(ℕ). That is why bounded addition goes nowhere. For example, G\_{1,…,N} is exactly Sym(primes > 2N), because additivity forces φ(n) = n for every n ≤ 2N.
+H\_E is the *constrained part* of G\_E. The primes in P(E) are *in reach*, and the others are *free*. E is *covering* if every prime is in reach.
 
-**Lemma 5 (pinned sets give Young subgroups).** Call E *pinned* if every φ ∈ G\_E fixes E pointwise, not merely maps E onto itself. Give each prime p its valuation profile (v\_p(d)) for d ∈ D. If E is pinned, G\_E is the product of Sym(C) over the classes C of primes with equal profiles.
+Any finite E leaves infinitely many primes free, and G\_E contains a copy of Sym(ℕ).
+
+**Theorem (initial segments; C6).** G\_{1,…,N} is exactly Sym(primes > 2N), because additivity forces φ(n) = n for every n ≤ 2N.
+
+**Lemma 5 (pinned sets give Young subgroups; C7).** Call E *pinned* if every φ ∈ G\_E fixes E pointwise, not merely maps E onto itself. Give each prime p its valuation profile (v\_p(d)) for d ∈ D. If E is pinned, G\_E is the product of Sym(C) over the classes C of primes with equal profiles.
 
 *Proof.* If φ ∈ G\_E fixes E pointwise, it fixes E + E too, since φ(a + b) = φ(a) + φ(b) = a + b. And φ\_σ fixes d exactly when v\_σ(p)(d) = v\_p(d) for every p, so σ preserves every profile. Conversely, a σ that preserves every profile fixes D pointwise, so it maps E onto E and is additive on E. ∎
 
 For pinned E this gives a clean trichotomy. G\_E is trivial when profiles separate all primes. It is profinite when every class is finite. Otherwise it contains Sym(C) for an infinite class C.
 
-### Sets that are not pinned
+E is *rigid* if G\_E is trivial. A rigid set is pinned; a pinned set need not be rigid.
 
-**Proposition (sets that are not pinned).** Let ρ: H\_E → Sym(E) restrict φ to E. Write each φ ∈ H\_E as φ\_σ, with σ the identity off P(E) (Lemma 4), and take the profile classes inside P(E). Then:
+### 2.3 Pinning and valuation profiles
+
+Lemma 5 settles pinned sets. For every E, pinned or not, the profile classes give the symmetries that fix E pointwise, and what remains is a permutation group on E.
+
+**Proposition (sets that are not pinned; C45).** Let ρ: H\_E → Sym(E) restrict φ to E. Write each φ ∈ H\_E as φ\_σ, with σ the identity off P(E) (Lemma 4), and take the profile classes inside P(E). Then:
 
 1. ker ρ is the product of Sym(C) over the profile classes C, so H\_E is an extension of this product by the permutation group it induces on E;
 2. if E is finite, |H\_E| = |ρ(H\_E)| · ∏ |C|!;
@@ -95,11 +89,33 @@ When E is pinned, ρ is trivial, and (1) with Lemma 4 gives Lemma 5: P ∖ P(E) 
 
 Whether ρ splits, so that H\_E is a semidirect product, was checked only in two examples: {33, 35}, where (3 5)(7 11) lifts the swap of 33 and 35, and the Z/6 set of the explicit certificates (Appendix A.4).
 
-### Monotonicity and transfer
+### 2.4 Additivity on pairs
 
-**Non-monotonicity.** E ↦ G\_E is not order-reversing. For E = {3}, Lemma 1 forces φ(3) = 3, and the only sum, 6 = 3 + 3, adds nothing beyond Lemma 3; so G\_{3} = Sym(P ∖ {2, 3}). For E = {3, 5}, φ may fix or swap 3 and 5, and the sums 6, 8 and 10 add nothing more, since the swap fixes 8 = 3 + 5. So (3 5) lies in G\_{3,5} but not in G\_{3}, although {3} ⊆ {3, 5}. It does lie in S\_{3}, which drops the condition φ(E) = E; Question 4 is about that gap. On pinned sets, E ↦ G\_E is order-reversing.
+**Why the relation, not the equation.** The number-theory literature uses the functional equation alone, without φ(E) = E. The sets S\_E need not be closed under composition, so they are not groups in general. They still matter here because G\_F ⊆ S\_E whenever E ⊆ F.
 
-**Transfer.** Call E an additive uniqueness (AU) set for a class 𝓕 of functions if the identity is the only f ∈ 𝓕 with f(a + b) = f(a) + f(b) for all a, b ∈ E. If E is AU for a class containing every φ\_σ, then G\_F is trivial for every F ⊇ E, because G\_F ⊆ S\_F ⊆ S\_E = {id}. Only two-term results transfer this way. A k-additive uniqueness result for k ≥ 3 says nothing about R\_E, which records only two-term sums.
+**The Galois connection.** The relation “φ is additive on the pair (a, b)”, that is, φ(a + b) = φ(a) + φ(b), gives a Galois connection between sets of pairs and sets of automorphisms. For a set Q of pairs of positive integers, let Add(Q) be the set of automorphisms of (ℕ⁺, ·) that are additive on every pair in Q. For a set Φ of automorphisms, let Pairs(Φ) be the set of pairs on which every φ ∈ Φ is additive. Then Φ ⊆ Add(Q) if and only if Q ⊆ Pairs(Φ). So both maps reverse inclusion, and their two composites are closure operators. Call the sets of the form Add(Q) *Galois-closed*. The following is immediate:
+
+- S\_E = Add(E × E), so S\_E is Galois-closed, and by Lemma 1 G\_E consists of the φ ∈ S\_E with φ(E) = E;
+- every Add(Q) is closed in Sym(P), by the argument of Lemma 2;
+- Add(Q) need not be a group, since S\_E need not be one.
+
+Which Galois-closed sets are groups, and how they relate to the groups G\_E, is not answered here (Question 3).
+
+### 2.5 Monotonicity and transfer
+
+**Theorem (non-monotonicity; C8).** E ↦ G\_E is not order-reversing. For E = {3}, Lemma 1 forces φ(3) = 3, and the only sum, 6 = 3 + 3, adds nothing beyond Lemma 3; so G\_{3} = Sym(P ∖ {2, 3}). For E = {3, 5}, φ may fix or swap 3 and 5, and the sums 6, 8 and 10 add nothing more, since the swap fixes 8 = 3 + 5. So (3 5) lies in G\_{3,5} but not in G\_{3}, although {3} ⊆ {3, 5}. It does lie in S\_{3}, which drops the condition φ(E) = E; Question 4 is about that gap. On pinned sets, E ↦ G\_E is order-reversing.
+
+**Theorem (transfer; C9).** Call E an additive uniqueness (AU) set for a class 𝓕 of functions if the identity is the only f ∈ 𝓕 with f(a + b) = f(a) + f(b) for all a, b ∈ E. If E is AU for a class containing every φ\_σ, then G\_F is trivial for every F ⊇ E, because G\_F ⊆ S\_F ⊆ S\_E = {id}. Only two-term results transfer this way. A k-additive uniqueness result for k ≥ 3 says nothing about R\_E, which records only two-term sums.
+
+### 2.6 Levels of realisation
+
+A set E can realise a group Γ as the whole group G\_E or as its constrained part H\_E, and it can do so at three levels. Every realisation theorem below names the group and the level.
+
+- *Abstract level.* Γ is isomorphic to G\_E, or to H\_E, as a group.
+- *Permutation level.* Γ is a permutation group on a countable set Ω, and an injection of Ω into P carries Γ, with its action, to G\_E, or to H\_E, which fixes every prime outside the image. The action is prescribed; the construction may choose the injection. In the *strong form* the injection is given in advance, so a given subgroup of Sym(P) is realised as it stands.
+- *Topological level.* Γ is a topological group, and it is isomorphic to G\_E as a topological group.
+
+The permutation level implies the topological one, if Γ carries the topology of pointwise convergence on Ω, and the topological level implies the abstract one. The theorems of Section 4 do not reach the strong form, which is the subject of Question 3.
 
 ### Colour refinement
 
@@ -339,7 +355,7 @@ Hence φ fixes every n ≤ K, and by additivity every element of D.
 
 Now let q > K be a prime dividing an element of D. It divides no element of E, so q ∣ a² + b² with a, b ≤ K, and q ∤ ab. So −1 is a square mod q. Since q > K ≥ 1, either q = 2, which φ fixes, or q ≡ 1 mod 4. In the second case, q = x² + y² with x, y ≥ 1 by Fermat's two-square theorem. If q = a² + b², then q ∈ D. Otherwise q ≤ (a² + b²)/2 ≤ K², so x, y < √q ≤ K, and again q ∈ D. Either way φ(q) = q. ∎
 
-Let F be the set of all squares. For every K, G\_F ⊆ S\_E (Structure, Basic lemmas), so G\_F fixes every prime p ≤ K. So G\_F is trivial, without using Chung's theorem.
+Let F be the set of all squares. For every K, G\_F ⊆ S\_E (Section 2.4), so G\_F fixes every prime p ≤ K. So G\_F is trivial, without using Chung's theorem.
 
 ### Finitely generated sets
 
@@ -600,7 +616,7 @@ A true dictionary also needs a correspondence. The relation "φ is additive on t
 
 **Q4. Group versus equation.** Always G\_E ⊆ S\_E ∩ Aut, and the two can differ: for E = {3}, the right side is the stabilizer of 2, while G\_E also fixes 3. Is there an E with G\_E trivial but S\_E ∩ Aut nontrivial?
 
-**Q8. Random sets.** Put each n in E independently with probability p\_n. If Σ p\_n is finite, E is finite almost surely, and G\_E contains Sym(ℕ) by Lemma 4. Conjecture (claim C24): if Σ p\_n diverges, G\_E is trivial almost surely. That includes p\_n = 1/n, which gives about log x members up to x, as thin as the Fibonacci numbers. Some rigid set exists at every rate, however slow (Proposition, rigid sets can be arbitrarily thin), but it is built by choice and says nothing about a typical set. The two Propositions on random finite sets are not a step towards the conjecture either. They concern a uniformly random k-element subset of \[1, N\], and show that it is pinned with probability tending to 1 as N → ∞, if k grows more slowly than (log log N)^(1/4) (k ≥ 2 fixed included) or if k(N − k)/N grows faster than (log N)^7. Between these ranges, and for 1 ≤ N − k at most of order (log N)^7, nothing is proved here. A finite set is never rigid, and a set can fail to be pinned although a subset of it is pinned (Non-monotonicity).
+**Q8. Random sets.** Put each n in E independently with probability p\_n. If Σ p\_n is finite, E is finite almost surely, and G\_E contains Sym(ℕ) by Lemma 4. Conjecture (claim C24): if Σ p\_n diverges, G\_E is trivial almost surely. That includes p\_n = 1/n, which gives about log x members up to x, as thin as the Fibonacci numbers. Some rigid set exists at every rate, however slow (Proposition, rigid sets can be arbitrarily thin), but it is built by choice and says nothing about a typical set. The two Propositions on random finite sets are not a step towards the conjecture either. They concern a uniformly random k-element subset of \[1, N\], and show that it is pinned with probability tending to 1 as N → ∞, if k grows more slowly than (log log N)^(1/4) (k ≥ 2 fixed included) or if k(N − k)/N grows faster than (log N)^7. Between these ranges, and for 1 ≤ N − k at most of order (log N)^7, nothing is proved here. A finite set is never rigid, and a set can fail to be pinned although a subset of it is pinned (Section 2.5).
 
 Heuristic: each prime r should divide infinitely many sums a + b, roughly a fraction 1/r of them, and two primes should almost never share a profile. Both steps still need proof, since small elements of E can create early coincidences. The hardest step is pinning. By the Proposition (sets that are not pinned), it is the only step that is not bookkeeping: once E is pinned, Lemma 5 decides rigidity from the profiles.
 
@@ -652,7 +668,7 @@ As of 30 December 2026. The claim ledger (`claims.md` in the repository) tracks 
 | Random finite sets, dense end (C68) | Part A (Refinement on certified sets); proof in Appendix C | Two ranges of k are not covered: from order (log log N)^(1/4) to order (log N)^7, and 1 ≤ N − k at most of order (log N)^7. The divisibility in the Lemma (least common multiples) is credited to Nair (1982) from memory; the paper was not read, but the proof is given in full. No literature search made for the result |
 | Hasse 1966 (C21, C70) and Tinhofer 1986 | Part A (Finitely generated sets); Part B (Conjecture C50 under Hypothesis H) | Cited through other papers; the originals were not read |
 | Fractional isomorphism for the structure used here | Part B (Conjecture C50 under Hypothesis H) | Known for graphs; carrying it over to the addition triples is not checked |
-| Distinguishing number and base size of a permutation group | Glossary | To be checked: this literature has not been searched, and no result from it is used. It may already use "cost" of distinguishing in another, precise sense |
+| Distinguishing number and base size of a permutation group | Related work | To be checked: this literature has not been searched, and no result from it is used. It may already use "cost" of distinguishing in another, precise sense |
 
 ## Appendix A: Examples
 
@@ -768,7 +784,7 @@ Everything here concerns finite sets or truncations. The results are exact for t
 
 For the rate 1/n, the mean share of the 25 primes below 100 that are fixed is 0.34, 0.54, 0.64 and 0.75, and the mean share in reach is 0.35, 0.55, 0.66 and 0.79. So at these N most of the small primes that are not fixed are out of reach. The others are in reach but share their profile with another prime; none is held back by pinning. H\_E = 1 asks more: every prime in reach, the large ones too, must be alone in its profile class. A larger N brings new primes into reach, so this count can fall while the share of small fixed primes rises. For n^(−0.75) every prime in reach is fixed at every N, and from N = 10⁴ on all 25 small primes are.
 
-These values are exact for the truncations (claim C75). What they suggest about Conjecture C24 is evidence only (claim C55): pinning is not monotone in N (Non-monotonicity), so they settle nothing about the infinite random set. That the set was held out, that is, not used until the conditions were fixed, is recorded under claim C75 and is not part of the computation.
+These values are exact for the truncations (claim C75). What they suggest about Conjecture C24 is evidence only (claim C55): pinning is not monotone in N (Section 2.5), so they settle nothing about the infinite random set. That the set was held out, that is, not used until the conditions were fixed, is recorded under claim C75 and is not part of the computation.
 
 **When H\_E is a product of symmetric groups.** For finite E, H\_E is the product of the groups Sym(O) over its orbits O on P(E) exactly when |ρ(H\_E)| · ∏ |C|! equals ∏ |O|!, where C runs over the profile classes in P(E). This is part (2) of the Proposition (sets that are not pinned; C45), because H\_E always lies in that product.
 
