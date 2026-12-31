@@ -1397,7 +1397,9 @@ def test_C49_search_without_refinement():
 
 
 def test_C53_heldout_B():
-    # held-out set B (seed 2026121402): random 4- and 5-subsets of [1, 1000]
+    # held-out set B (seed 2026121402): random 4- and 5-subsets of [1, 1000]. That no set that
+    # is not pinned satisfies C46d holds by construction here (is_pinned is true at once when
+    # refinement separates E); test_C53_exact_answer_without_refinement carries it
     import pinning
     b = pinning.heldout_B()
     cov = b['coverage']
@@ -1409,6 +1411,71 @@ def test_C53_heldout_B():
     assert cov['gap: pinned, not C46d (K1 misses)'] == 0 and b['pinned, not C46d'] == []
     assert cov['gap: pinned, no S1-S6'] == 39 and cov['gap: pinned, not S8'] == 0
     assert b['solve capped'] == 0 and b['K3 holds'] == [4000, 4000]
+
+
+def test_C53_sample():
+    # set B is the sample that the row and Appendix B describe: 2,000 draws of 4-subsets of
+    # [1, 1000], then 2,000 of 5-subsets, from one generator, and no draw repeats
+    import pinning
+    rng = random.Random(2026121402)
+    draws = [tuple(sorted(rng.sample(range(1, 1001), k))) for k in (4, 5) for _ in range(2000)]
+    B = pinning.sample_B()
+    assert len(B) == len(set(draws)) == 4000 and set(B) == set(draws)
+
+
+def _C53_some_symmetry_moves(E):
+    # whether a symmetry of E moves an element of E: tries every permutation pi of E except
+    # the identity. pi extends to a symmetry iff psi (pi on E, psi(a + b) = pi(a) + pi(b)) is
+    # a well-defined injective map D -> D that carries the multiset of prime profiles to itself
+    # (drafts/2026-12-14-pinning.md, Method). Uses only factorisations: no colours, no
+    # exponent signature, and nothing from pinning.py or refine.py
+    D = set(E) | {a + b for a in E for b in E}
+    prof = {}
+    for d in D:
+        for p, e in brute.fac(d).items():
+            prof.setdefault(p, []).append((d, e))
+    base = Counter(frozenset(v) for v in prof.values())
+    for image in permutations(E):
+        if image == tuple(E):
+            continue
+        pi = dict(zip(E, image))
+        psi = dict(pi)
+        if any(psi.setdefault(a + b, pi[a] + pi[b]) != pi[a] + pi[b] for a in E for b in E):
+            continue
+        if set(psi.values()) == D and \
+                Counter(frozenset((psi[d], e) for d, e in v) for v in prof.values()) == base:
+            return True
+    return False
+
+
+def test_C53_exact_answer_without_refinement():
+    # is_pinned and refine.solve both prune by refinement colours, and is_pinned also by S2's
+    # key (v_2, pat). On each of the 3,975 pinned sets refinement separates E, so is_pinned
+    # returned before searching. Here every set of B is settled by trying all permutations of
+    # E, with neither (~10 s in all). The search of is_pinned is also run with one colour for
+    # all of D, and brute.py, which does not use the criterion for permutations of E either,
+    # settles the 25 sets that are not pinned and a seeded subsample of 100 pinned ones
+    # (all of B would take it too long)
+    import pinning
+    sets = {True: [], False: []}
+    for E in pinning.sample_B():
+        want = not _C53_some_symmetry_moves(E)
+        c = pinning.Ctx(E)
+        assert pinning.is_pinned(c) == want, E
+        assert (pinning.find_moving(_C49_one_colour(E)) is None) == want, E
+        assert pinning.pinned_by_solve(E) is want, E    # solve neither capped nor out of stack
+        assert pinning.C46d(c) == want, E
+        if not want:               # no false positive (cited in rows C48 and C57)
+            assert not any(cond(c) for cond in pinning.CONDITIONS.values()), E
+        sets[want].append(E)
+    assert Counter(len(E) for E in sets[True]) == {4: 1982, 5: 1993}
+    assert Counter(len(E) for E in sets[False]) == {4: 18, 5: 7}
+    for want, sample in ((False, sets[False]),
+                         (True, random.Random(2026123001).sample(sets[True], 100))):
+        for E in sample:
+            _, G = brute.H(set(E))
+            assert all(prod(g[p] ** e for p, e in factorint(a).items()) == a
+                       for g in G for a in E) == want, E
 
 
 def test_C52_two_element_checks():
