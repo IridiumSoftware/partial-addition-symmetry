@@ -72,7 +72,7 @@ Any finite E leaves infinitely many primes free, and G\_E contains a copy of Sym
 
 *Proof.* If φ ∈ G\_E fixes E pointwise, it fixes E + E too, since φ(a + b) = φ(a) + φ(b) = a + b. And φ\_σ fixes d exactly when v\_σ(p)(d) = v\_p(d) for every p, so σ preserves every profile. Conversely, a σ that preserves every profile fixes D pointwise, so it maps E onto E and is additive on E. ∎
 
-For pinned E this gives a clean trichotomy. G\_E is trivial when profiles separate all primes. It is profinite when every class is finite. Otherwise it contains Sym(C) for an infinite class C.
+For pinned E this gives a clean trichotomy. G\_E is trivial when profiles separate all primes. It is profinite when every class is finite. Otherwise it contains Sym(C) for an infinite class C, which is then the set of free primes (C91, Section 6.2).
 
 E is *rigid* if G\_E is trivial. A rigid set is pinned; a pinned set need not be rigid.
 
@@ -284,7 +284,7 @@ The proofs of the results marked *Theorem* without *by transfer* are in Appendix
 
 The results C84 and C86 come from Section 3.2. They do not replace the theorems of Spiro, Chen and Chen, Chung and Phong, and Park, or that of Kim, Kim, Lee and Park (2021) for s = 5 and 6 (cited from its abstract). These are stronger: they are about all multiplicative functions (for the two sets of primes, those that do not vanish at some prime of the set), not only the bijections φ\_σ. The difference is real. For the odd primes, Chen and Chen find a second solution, which is not injective (Appendix C.3). And the octagonal numbers, s = 8, have S\_E = {id}, but they are not an additive uniqueness set for all multiplicative functions, since the larger set of generalized octagonal numbers is not one (Hasanalizade and Park 2025, cited through Park 2025).
 
-For the squares and the Fibonacci numbers, the count of Section 3.2 gives a second proof, with S\_E = {id} (Remark (three second proofs by the count; C92), Appendix C.3).
+The count of Section 3.2 gives a second proof for the Fibonacci numbers and, together with the prime factors of p² + 1, for the squares, in both cases with S\_E = {id} (Remark (three second proofs by the count), C92, Appendix C.3).
 
 ### 3.4 Finitely generated sets
 
@@ -433,7 +433,7 @@ The proof is in Appendix C.6.
 
 **Theorem (profinite times Sym(ℕ); C69).** *Level: permutation and topological, for G\_E. The sizes are prescribed; the construction chooses the sets C\_k and Λ.* For any sizes c\_1, c\_2, … ≥ 1 there are an infinite pinned set E, disjoint sets C\_k of c\_k odd primes, and an infinite set Λ of odd primes, disjoint from every C\_k, with G\_E = ∏\_k Sym(C\_k) × Sym(Λ), fixing every other prime. With every c\_k = 2, G\_E ≅ (Z/2)^ℕ × Sym(ℕ).
 
-The proof is in Appendix C.7. It varies the construction of Section 4.3, and it is elementary too. This E is not covering, by design: no prime of Λ divides an element of D. That is forced, and a second infinite factor of this kind is impossible (Proposition (at most one infinite class; C91), Section 6.2). No literature search was made for these results.
+The proof is in Appendix C.7. It varies the construction of Section 4.3, and it is elementary too. This E is not covering, by design: no prime of Λ divides an element of D. That is forced, and a second factor Sym(Λ′), for another infinite set Λ′ of primes, is impossible (Proposition (at most one infinite class; C91), Section 6.2). No literature search was made for these results.
 
 ## 5. Colour refinement
 
@@ -583,7 +583,7 @@ The proof is in Appendix C.14. This does not refute C50 unconditionally, and no 
 
 **Question Q3.** Which closed subgroups of Sym(P) occur as G\_E?
 
-Every closed subgroup of Sym(P) is the automorphism group of some structure, so the question is whether partial addition tables are enough. It can be asked at each level of Section 2.6.
+Every closed subgroup of Sym(P) is the automorphism group of some structure, so the question is which of them come from partial addition tables. It can be asked at each level of Section 2.6.
 
 - *Abstract level.* Which groups are isomorphic to some G\_E?
 - *Permutation level.* Which permutation groups occur, on primes that a construction may choose? In the strong form: which subgroups of Sym(P) occur as they stand, among the finite ones and among the infinite closed ones?
@@ -609,7 +609,7 @@ Now suppose that p ∈ C divides a + b with a, b ∈ E. Choose q ∈ C, differen
 
 For the last part, let C be an infinite class. By Lemma 4, every transposition of two primes in P ∖ P(E) lies in G\_E, and G\_E maps each class to itself. So P ∖ P(E) lies in one class. This class contains C, so it is C, and C = P ∖ P(E). In particular there is only one infinite class. ∎
 
-So not every closed subgroup of Sym(P) that fixes 2 is a G\_E. For two disjoint infinite sets C and C′ of odd primes, Sym(C) × Sym(C′), fixing every other prime, is closed and fixes 2, but it is not a G\_E. This is a statement at the permutation level. It does not say whether Sym(ℕ) × Sym(ℕ) is isomorphic to some G\_E.
+So not every closed subgroup of Sym(P) that fixes 2 is a G\_E. For two disjoint infinite sets C and C′ of odd primes, Sym(C) × Sym(C′), fixing every other prime, is closed and fixes 2, but it is not a G\_E. This is a statement at the permutation level. It does not say whether Sym(ℕ) × Sym(ℕ) is isomorphic to some G\_E. No literature search was made for this Proposition.
 
 ### 6.3 What is realised
 
@@ -620,7 +620,7 @@ So not every closed subgroup of Sym(P) that fixes 2 is a G\_E. For two disjoint 
 | Permutation and topological, as G\_E | every countable product of finite symmetric groups, on disjoint sets of prescribed sizes | C40, C41 (Section 4.3) |
 | Permutation and topological, as G\_E | every such product times Sym(ℕ) | C69 (Section 4.4) |
 | Permutation, strong form, as G\_E | every product of symmetric groups on finitely many disjoint finite sets of odd primes | C90 (Section 4.3) |
-| Permutation, strong form, all other cases | some examples, named below; two infinite classes cannot occur (C91, Section 6.2); no general theorem | open |
+| Permutation, strong form, all other cases | some examples, named below; a product of symmetric groups with two infinite classes cannot occur (C91, Section 6.2); no general theorem | open |
 
 In the third and fourth rows the construction chooses the primes. In particular (Z/2)^ℕ occurs, on pairs of primes that the construction chooses. In the fifth row the primes are given. Some other subgroups also occur as they stand, for example Sym(primes > 2N) for every N (C6) and Sym(Q′) (C10).
 
@@ -634,7 +634,7 @@ The first concrete case of the strong form is a product of symmetric groups. Pre
 
 *Proved constraints.* At most one class can be infinite, and it must then be the set of free primes (Proposition (at most one infinite class; C91), Section 6.2). So a partition of P ∖ {2} with two infinite classes does not occur. No other partition is shown here to be impossible.
 
-*A case to try first.* Let B be the union of the classes with more than one element, and suppose that at most one class is infinite and that the sum of 1/p over p ∈ B converges. Is there then such a set E? One plan is to vary the construction of C40 (Appendix C.6): a pinned set E = {1} ∪ {f\_n} with v\_2(f\_n + 1) = n, in which each finite class divides one f\_n, each of its primes exactly once. The f\_n would be ≡ 1 modulo the small primes of B that are already treated, and a sieve would keep the large primes of B out of the f\_n and out of their sums. The sieve is where convergence would be used. This is a plan, not a proof: the sieve step is not written out. The condition is not necessary, since the set of primes > 2N occurs as an infinite class (C6) and the sum of 1/p over it diverges.
+*A case to try first.* Let B be the union of the classes with more than one element, and suppose that at most one class is infinite and that the sum of 1/p over p ∈ B converges. Is there then such a set E? One plan is to vary the construction of C40 (Appendix C.6): a pinned set E = {1} ∪ {f\_n} with v\_2(f\_n + 1) = n, in which each finite class with more than one element divides one f\_n, each of its primes exactly once. The f\_n would be ≡ 1 modulo every other prime of B below a bound chosen at stage n, and a sieve would keep the larger primes of B out of the f\_n and out of their sums. The sieve is where convergence would be used. This is a plan, not a proof: the sieve step is not written out. The condition is not necessary, since the set of primes > 2N occurs as an infinite class (C6) and the sum of 1/p over it diverges.
 
 *Limits of the two constructions.* The set of C90 is defined by congruences modulo the primes in the classes with more than one element, so there can be only finitely many of these primes. The construction of C40 (Appendix C.6) allows infinitely many, but at stage n it takes the class C\_n from the primes that divide no earlier element of D. A prescribed finite class may contain a prime that does divide an earlier element of D, and then the step fails. These are limits of the constructions, not a proof that such classes cannot occur.
 
@@ -675,7 +675,7 @@ Three differences make G\_E a new object rather than a repackaging. The AU liter
 
 This rests on a focused search, not an exhaustive one: zbMATH was searched and no prior study of G\_E was found, and MathSciNet was not searched (C28). The same search did not turn up the reading of the bases theorem as a statement about G\_E (Section 3.4), whose arithmetic is known. Nor did it turn up Lemmas 1 to 5 and the results of Section 2.3 and Section 2.5, which are mostly elementary. It did not cover the statements on colour refinement. Frucht-type theorems for general semigroups and semirings are classical (Goralčík–Koubek 1985; Sichler–Trnková 1992); the theorems of Section 4 realise each finite group inside Sym(P) by a partial addition table. In the language of distinguishing group actions, E is rigid if only the identity of Sym(P) preserves R\_E. The literature on distinguishing numbers and base sizes of permutation groups was not searched, and no result from it is used.
 
-**Residue classes.** For the results of Section 3.2, and what Sections 3.3, 3.5, 3.6 and 4.3 derive from them (C82–C90), the search for earlier work was limited: fourteen web searches on 2026-12-31, without zbMATH and MathSciNet. We call none of these results new. No source was found with the hypothesis that E meets every residue class modulo every prime, and none on random sets. Three lines of work are close.
+**Residue classes.** For the results of Section 3.2, and what Sections 3.3, 3.5, 3.6 and 4.3 derive from them (C82–C90), the search for earlier work was limited: fourteen web searches on 2026-12-31, without zbMATH and MathSciNet. We call none of these results new. The second proofs of C92 were not part of this search. No source was found with the hypothesis that E meets every residue class modulo every prime, and none on random sets. Three lines of work are close.
 
 - *Progressions.* Bujold and Taylor-Daoust (2026, Theorem 1) treat one arithmetic progression, and all multiplicative functions. For φ\_σ, whose values are positive, their character is trivial on the n prime to d, so φ\_σ fixes every prime that does not divide d. For E = {n ≡ 1 mod 15}, and so, by the scaling remark, for E = {n ≡ 3 mod 45}, this seems to give the upper bound S\_E ⊆ {id, φ} in the Proposition (G\_E can be trivial when S\_E is not). We say *seems* because their progression consists of all a + kd with k an integer, negative terms included, while E has only positive terms, and we did not check that their proof needs no others. The paper was read in its arXiv version.
 - *Polygonal numbers.* For all multiplicative functions, the s-gonal numbers are known to be an AU set for s = 3 (Chung and Phong 1999) and for s = 5 and 6 (Kim, Kim, Lee and Park 2021), and they are not one for s = 4 (Chung 1996). The full text of the 2021 paper was not available to us. Its content is cited from its abstract, from Kim and Park (2026) and from the survey of Park (2025), which adds that not much is known about other polygons. The Corollary (s-gonal numbers; C86) covers every s ≥ 3 with s ≠ 4, but only for the bijections φ\_σ.
@@ -967,7 +967,7 @@ Now let q > K be a prime dividing an element of D. It divides no element of E, s
 
 *Proof.* For every K, G\_F ⊆ S\_E (Section 2.4), so G\_F fixes every prime p ≤ K. So G\_F is trivial. ∎ This does not use Chung's theorem.
 
-**Remark (three second proofs by the count; C92).** The Theorem (missed classes; Section 3.2) also gives results on the squares, the powers of 2 and the Fibonacci numbers that are proved in another way in this paper (C31, C10, C11). These second proofs are not shorter, and the last two use the same facts on valuations as the first ones. The proof of that Theorem treats each prime separately: if p ≥ 5 is prime and ν\_(p^k)(E) > (p⁻)^k for some k, then σ(p) ≥ p for every φ\_σ ∈ S\_E. In each case σ(2) = 2 by Lemma 3, and so σ(3) ≥ 3.
+**Remark (three second proofs by the count; the third via Lengyel 1995; C92).** The count behind the Theorem (missed classes; Section 3.2) also gives results on the squares, the powers of 2 and the Fibonacci numbers that are proved in another way in this paper (C31, C10, C11). These second proofs are not shorter, and the last two use the same facts on valuations as the first ones. The proof of that Theorem treats each prime separately: if p ≥ 5 is prime and ν\_(p^k)(E) > (p⁻)^k for some k, then σ(p) ≥ p for every φ\_σ ∈ S\_E. In each case σ(2) = 2 by Lemma 3, and so σ(3) ≥ 3.
 
 *Squares: S\_E = {id}.* Let φ\_σ ∈ S\_E. If p ≡ 1 mod 4, −1 is a square in Z\_p. So the closure of E in Z\_p, which is the set of all squares in Z\_p, is symmetric. It contains the class of 1 mod p, so it has positive measure, and σ(p) ≥ p by part (2) of the Proposition (two ways to meet the condition). If p ≡ 3 mod 4, −1 is not a square mod p, so p^k divides a² + b² only if it divides both a² and b². So ν\_(p^k)(E) = 2 for every k, and the count gives nothing. But p² + 1 ≡ 2 mod 4, and −1 is a square modulo every prime q dividing p² + 1. So p² + 1 is 2 times a product of primes q ≡ 1 mod 4. They satisfy σ(q) ≥ q, hence φ\_σ(p² + 1) ≥ p² + 1. Since 1 and p² are in E, φ\_σ(p² + 1) = σ(p)² + 1. So σ(p) ≥ p. Now σ(p) ≥ p for every prime p, and σ = id by Lemma I.
 

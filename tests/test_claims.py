@@ -2434,7 +2434,7 @@ def test_C68_T1_strong_sanity_full():
     assert t1_strong.edge_cases() == stored['edge cases']
 
 
-# --- C82-C90: residue classes and rigidity (drafts/2026-12-31-residue-classes.md) ---
+# --- C82-C90 and C92: residue classes and rigidity (drafts/2026-12-31-residue-classes.md) ---
 # Lemma R (a)-(c) and Theorems 1 to 9 are numbered as in the draft; in the note they are
 # Lemma R (1)-(3) and named results in Sections 3.2, 3.3, 3.5, 3.6 and 4.3.
 # Sanity checks of finite consequences and of the explicit sets. None is evidence for the proofs,
@@ -2640,7 +2640,8 @@ def test_C86_families():
 
 
 def test_C92_second_proofs_by_the_count():
-    # The finite facts behind the Remark in Appendix C.3, modulo p^k, k <= 3
+    # The finite facts behind the Remark in Appendix C.3, modulo p^k <= 30000, k <= 3.
+    # The inequality of C85 for large k is proved there, not tested here.
     def v(n, p):
         k = 0
         while n % p == 0:
