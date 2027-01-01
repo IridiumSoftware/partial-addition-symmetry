@@ -1,6 +1,8 @@
 """Finite stages of an arbitrarily thin set E with G_E trivial (claim C59).
 
-Draft proof: drafts/2026-12-22-thin-rigid-sets.md.
+This is the first construction for C59. Its proof is in
+drafts/2026-12-22-thin-rigid-sets.md; the note now uses that of C89
+(residue.thin).
 
 E = {1} u {f_1 < f_2 < ...}; {p_n, q_n} is the n-th pair of distinct odd primes.
   (a) f_n = 2^n - 1 mod 2^(n+1)          -> v_2(f_n + 1) = n, so E is pinned

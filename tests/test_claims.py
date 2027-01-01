@@ -2435,6 +2435,8 @@ def test_C68_T1_strong_sanity_full():
 
 
 # --- C82-C90: residue classes and rigidity (drafts/2026-12-31-residue-classes.md) ---
+# Lemma R (a)-(c) and Theorems 1 to 9 are numbered as in the draft; in the note they are
+# Lemma R (1)-(3) and named results in Sections 3.2, 3.3, 3.5, 3.6 and 4.3.
 # Sanity checks of finite consequences and of the explicit sets. None is evidence for the proofs,
 # which are about infinite sets. For a finite E a prime can move although every class mod it is
 # met, so no test asserts sigma(p) = p.

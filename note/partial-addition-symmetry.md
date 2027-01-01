@@ -10,9 +10,9 @@ Each of the two operations on the positive integers is simple by itself. Additio
 
 There are three groups of results.
 
-**Rigidity.** G\_E is trivial exactly when E is pinned and the valuations separate the primes. Eight conditions, S1 to S8, each force a finite nonempty E to be pinned (C48, C57). A different argument, a count of residue classes, gives rigidity directly: if E meets every residue class modulo every prime p ≥ 5, then G\_F is trivial for every F ⊇ E (C82). It follows that a random infinite set is almost surely rigid, if each n is in E independently with probability p\_n, where p\_n is nonincreasing and Σ p\_n diverges (C24, C83). G\_E is trivial for the primes, the odd primes and the primes minus 1 (C84), the squares (C31), the triangular numbers and, for every s ≠ 4, the s-gonal numbers (C86), and the Fibonacci and Lucas numbers (C11, C30). For some of these sets, results on additive uniqueness from the literature say more, since they are about all multiplicative functions (C12, C13). G\_E is never trivial for a set inside a finitely generated multiplicative monoid, such as the powers of 2 (C19, C20). No finite E is rigid, but rigid sets can be arbitrarily thin (C89), and every set of upper density above 1/2 is rigid (C88).
+**Rigidity.** G\_E is trivial exactly when E is pinned and the valuations separate the primes. Eight conditions, S1 to S8, each force a finite nonempty E to be pinned (C48, C57). A different argument, a count of residue classes, gives rigidity directly: if E meets every residue class modulo every prime p ≥ 5, then G\_F is trivial for every F ⊇ E (C82). It follows that a random infinite set is almost surely rigid, if each n is in E independently with probability p\_n, where p\_n is nonincreasing and Σ p\_n diverges (C24, C83). G\_E is trivial for the primes, the odd primes and the primes minus 1 (C84), the squares (C31), the triangular numbers and, for every s ≥ 3 with s ≠ 4, the s-gonal numbers (C86), and the Fibonacci and Lucas numbers (C11, C30). For some of these sets, results on additive uniqueness from the literature say more, since they are about all multiplicative functions (C12, C13). G\_E is never trivial for a set inside a finitely generated multiplicative monoid, such as the powers of 2 (C19, C20). No finite E is rigid, but rigid sets can be arbitrarily thin (C89), and every set of upper density above 1/2 is rigid (C88).
 
-**Realisation.** Every finite group is, up to isomorphism, H\_E for some finite set E of primes (C18, C36), and G\_E for some infinite E (C32). Every countable product of finite symmetric groups of prescribed sizes occurs as G\_E, with its action, on primes that the construction chooses (C40, C41). So does every such product times Sym(ℕ) (C69). If there are only finitely many factors, the sets of primes can be prescribed too (C90). A set can reach every prime and still have a nontrivial G\_E (C42).
+**Realisation.** Every finite group is, up to isomorphism, H\_E for some finite set E of primes (C18, C36), and G\_E for some infinite E (C32). Every countable product of finite symmetric groups of prescribed sizes occurs as G\_E, with its action, on primes that the construction chooses (C40, C41). So does every such product times Sym(ℕ) (C69). If there are only finitely many factors, all of them finite, the sets can be any given disjoint finite sets of odd primes (C90). A set can reach every prime and still have a nontrivial G\_E (C42).
 
 **Refinement.** For finite E, colour refinement separates the elements of every set that satisfies one of S1 to S8 (C56), and then it determines G\_E (C7, C64). A random k-element subset of \[1, N\] is pinned and separated with probability tending to 1 as N → ∞, for fixed k (C67) and for (log N)^c ≤ k ≤ N − (log N)^c with any fixed c > 7 (C68). Refinement can also fail. For one explicit set of eight products, which is not pinned, it merges two orbits (C60, computation), and the reason is general (C62).
 
@@ -127,7 +127,7 @@ The permutation level implies the topological one, if Γ carries the topology of
 
 ## 3. Rigidity
 
-A set E is rigid exactly when it is pinned and the profiles in D separate the primes. If both hold, Lemma 5 gives G\_E = 1. If G\_E = 1, E is pinned, and Lemma 5 makes every profile class a singleton. Section 3.1 gives certificates for pinning. Section 3.2 gives a sufficient condition for rigidity that needs neither pinning nor profiles: E meets every residue class modulo every prime p ≥ 5. The later sections apply it to natural families, to thin and dense sets, and to random infinite sets, next to results proved in other ways. Section 3.4 shows that finitely generated sets are never rigid.
+A set E is rigid exactly when it is pinned and the profiles in D separate the primes. If both hold, Lemma 5 gives G\_E = 1. If G\_E = 1, E is pinned, and Lemma 5 makes every profile class a singleton. Section 3.1 gives certificates for pinning. Section 3.2 gives a sufficient condition for rigidity that needs neither pinning nor profiles: E meets every residue class modulo every prime p ≥ 5. The later sections apply this condition, or the counting argument behind it, to natural families, to thin and dense sets, and to random infinite sets, next to results proved in other ways. Section 3.4 shows that finitely generated sets are never rigid.
 
 ### 3.1 Certificates for pinned sets
 
@@ -153,7 +153,7 @@ For (4), every element of F is reached from F₀ in finitely many steps, so we u
 
 For (5), φ(D) = D, and p divides d exactly when σ(p) divides φ(d), so deg(σ(p)) = deg(p). Hence φ(a) has the same value as a, and φ(a) = a. ∎
 
-The pinning steps in the following examples are instances. The powers of 2 and the even perfect numbers satisfy (1). The sets {1} ∪ {m\_n} of Appendix C.6 (a profinite factor) and {1} ∪ {f\_n} of the same section (the Theorem of Section 4.3) satisfy (3) with F₀ = {1}, since v\_2(m\_n + 1) = v\_2(f\_n + 1) = n. So does the set of the Theorem (profinite times Sym(ℕ)) (Section 4.4). The Fibonacci and Lucas numbers satisfy (4), through their recurrences. The instances of (3) and (4) use 1 ∈ E. No condition here is claimed to be necessary: {45, 147} is pinned but fails (2), since both elements are odd with exponents 1 and 2.
+The pinning steps in the following examples are instances. The powers of 2 and the even perfect numbers satisfy (1). The sets {1} ∪ {m\_n} of Appendix C.6 (a profinite factor) and {1} ∪ {f\_n} of the same section (the Theorem (G\_E can be infinite and profinite) of Section 4.3) satisfy (3) with F₀ = {1}, since v\_2(m\_n + 1) = v\_2(f\_n + 1) = n. So does the set of the Theorem (profinite times Sym(ℕ)) (Section 4.4). The Fibonacci and Lucas numbers satisfy (4), through their recurrences. The instances of (3) and (4) use 1 ∈ E. No condition here is claimed to be necessary: {45, 147} is pinned but fails (2), since both elements are odd with exponents 1 and 2.
 
 These conditions can be iterated: whatever is known to be fixed helps to fix more. The next Proposition does this for finite nonempty E, with D, F₀ and deg(p) as above. It has three versions, called S6, S7 and S8. These are names of conditions, not symmetric groups. The definitions come first. The word *marked* has the meaning given here only in this Proposition, its proof and the remarks on it, and in the Proposition (the conditions make refinement separate E) of Section 5.3 and its proof.
 
@@ -248,7 +248,7 @@ The Lemma uses that σ is onto. The map that sends each prime to the next one is
 
 The reason is scaling. For c ≥ 1 let c·E = {c·a : a ∈ E}. Then S\_(c·E) = S\_E, since φ(c·a + c·b) = φ(c)·φ(a + b) and φ(c) ≠ 0. But the condition φ(E) = E does not survive scaling.
 
-**Missed classes.** The converse of the first Theorem is false: the squares are rigid (C31), and modulo an odd prime p they meet only (p + 1)/2 classes. Counting modulo prime powers allows missed classes.
+**Missed classes.** The converse of the first Theorem is false: the triangular numbers have S\_E = {id} (C86, Section 3.3), and modulo an odd prime p they meet only (p + 1)/2 classes. Counting modulo prime powers allows missed classes.
 
 **Theorem (missed classes; C85).** For a prime p ≥ 5 let p⁻ be the prime before p. Suppose that for every prime p ≥ 5 there is a k ≥ 1 with ν\_(p^k)(E) > (p⁻)^k. Then S\_E = {id}.
 
@@ -282,7 +282,7 @@ The proofs of the results marked *Theorem* without *by transfer* are in Appendix
 | Primes up to N | every prime in reach is fixed, for every N | Theorem (C29); computed for N ≤ 10⁴ (C23) |
 | Squares up to N | every prime in reach is fixed, for every N | Theorem (C31); computed for N ≤ 10⁵ (C23) |
 
-The results C84 and C86 come from Section 3.2. They do not replace the theorems of Spiro, Chen and Chen, Chung and Phong, and Park, which are stronger: those are about all multiplicative functions (for the two sets of primes, those that do not vanish at some prime of the set), not only the bijections φ\_σ. The difference is real. For the odd primes, Chen and Chen find a second solution, which is not injective (Appendix C.3). And the octagonal numbers, s = 8, have S\_E = {id}, but they are not an additive uniqueness set for all multiplicative functions, since the larger set of generalized octagonal numbers is not one (Hasanalizade and Park 2025, cited through Park 2025).
+The results C84 and C86 come from Section 3.2. They do not replace the theorems of Spiro, Chen and Chen, Chung and Phong, and Park, or that of Kim, Kim, Lee and Park (2021) for s = 5 and 6 (cited from its abstract). These are stronger: they are about all multiplicative functions (for the two sets of primes, those that do not vanish at some prime of the set), not only the bijections φ\_σ. The difference is real. For the odd primes, Chen and Chen find a second solution, which is not injective (Appendix C.3). And the octagonal numbers, s = 8, have S\_E = {id}, but they are not an additive uniqueness set for all multiplicative functions, since the larger set of generalized octagonal numbers is not one (Hasanalizade and Park 2025, cited through Park 2025).
 
 ### 3.4 Finitely generated sets
 
@@ -619,7 +619,7 @@ The first concrete case of the strong form is a product of symmetric groups. Pre
 
 *What is open.* The question is not answered here for the other partitions with infinitely many classes of more than one element, or with an infinite class. For these, the theorems of Section 4.3 and Section 4.4 prescribe the sizes of finite classes, with at most one infinite class besides, but not the classes.
 
-*Proved constraints.* We know only those of Section 6.2. No partition of P ∖ {2} is shown here to be impossible.
+*Proved constraints.* Proved in this note are only those of Section 6.2. No partition of P ∖ {2} is shown here to be impossible.
 
 *Limits of the two constructions.* The set of C90 is defined by congruences modulo the primes in the classes with more than one element, so there can be only finitely many of these primes. The construction of C40 (Appendix C.6) allows infinitely many, but at stage n it takes the class C\_n from the primes that divide no earlier element of D. A prescribed finite class may contain a prime that does divide an earlier element of D, and then the step fails. These are limits of the constructions, not a proof that such classes cannot occur.
 
@@ -663,7 +663,7 @@ This rests on a focused search, not an exhaustive one: zbMATH was searched and n
 **Residue classes.** The results of Section 3.2, and what Sections 3.3, 3.5, 3.6 and 4.3 derive from them (C82–C90), rest on a limited search: fourteen web searches on 2026-12-31, without zbMATH and MathSciNet. We call none of them new. No source was found with the hypothesis that E meets every residue class modulo every prime, and none on random sets. Three lines of work are close.
 
 - *Progressions.* Bujold and Taylor-Daoust (2026, Theorem 1) treat one arithmetic progression, and all multiplicative functions. For φ\_σ, whose values are positive, their character is trivial on the n prime to d, so φ\_σ fixes every prime that does not divide d. For E = {n ≡ 1 mod 15}, and so, by the scaling remark, for E = {n ≡ 3 mod 45}, this seems to give the upper bound S\_E ⊆ {id, φ} in the Proposition (G\_E can be trivial when S\_E is not). We say *seems* because their progression consists of all a + kd with k an integer, negative terms included, while E has only positive terms, and we did not check that their proof needs no others. The paper was read in its arXiv version.
-- *Polygonal numbers.* For all multiplicative functions, the s-gonal numbers are known to be an AU set for s = 3 (Chung and Phong 1999) and for s = 5 and 6 (Kim, Kim, Lee and Park 2021), and they are not one for s = 4 (Chung 1996). The full text of the 2021 paper was not available to us. Its content is cited from its abstract, from Kim and Park (2026) and from the survey of Park (2025), which adds that not much is known about other polygons. The Corollary (s-gonal numbers; C86) covers every s ≠ 4, but only for the bijections φ\_σ.
+- *Polygonal numbers.* For all multiplicative functions, the s-gonal numbers are known to be an AU set for s = 3 (Chung and Phong 1999) and for s = 5 and 6 (Kim, Kim, Lee and Park 2021), and they are not one for s = 4 (Chung 1996). The full text of the 2021 paper was not available to us. Its content is cited from its abstract, from Kim and Park (2026) and from the survey of Park (2025), which adds that not much is known about other polygons. The Corollary (s-gonal numbers; C86) covers every s ≥ 3 with s ≠ 4, but only for the bijections φ\_σ.
 - *Pairs of sets.* Kim and Park (2026) prove uniqueness when a and b come from two different sets, the squares and the triangular numbers. Indlekofer and Phong (2006) treat the pair {n² + k} and {m² + 1}, for fixed k. Here a and b come from one set.
 
 The 2021 paper should be read, and zbMATH and MathSciNet searched, before anything is said about novelty.
@@ -699,7 +699,7 @@ The mirror image is addition plus a little multiplicative information. [Bateman,
 
 ### 7.3 Open questions
 
-Question Q3 is the subject of Section 6, and Q6 is in Section 7.2. Question Q4, whether S\_E = {id} whenever G\_E is trivial, has the answer no (C87, Section 3.2).
+Question Q3 is the subject of Section 6, and Q6 is in Section 7.2. Question Q4, whether G\_E can be trivial when S\_E ≠ {id}, has the answer yes (C87, Section 3.2).
 
 **An unconditional counterexample to C50.** Is there a pinned finite E that refinement does not separate, without assuming Hypothesis H? It must have at least three elements (C76), and it must fail S8 (C56). That is possible for a pinned set: 32 of the 35,020 pinned sets of the fitting set fail S8 (C49, computation). The construction in Section 5.5 needs one prime condition for each pair of edges, and this is why it needs H. A proof that avoids H needs a new idea, for example sums that are forced to coincide, or that share primes in a uniform way. An explicit labelling found by a larger search would also settle the question.
 
@@ -726,7 +726,7 @@ The table collects results stated elsewhere, where their status is given: {3, 5}
 | Even perfect numbers (any nonempty set) | Product of Sym(C) over profile classes; contains (5 13), so ≠ 1 | Euclid–Euler, Lemmas 4 and 5 (Appendix A.5) |
 | Odd primes | Trivial | They meet every class modulo every prime p ≥ 5, by Dirichlet's theorem (Section 3.3); also Chen–Chen Theorem 1 |
 | Primes; primes − 1 | Trivial | The same; also transfer from Spiro and Park |
-| Triangular numbers; s-gonal numbers, s ≠ 4 | Trivial | Counting classes modulo prime powers (Section 3.3); for the triangular numbers also transfer from Chung–Phong |
+| Triangular numbers; s-gonal numbers, s ≥ 3 with s ≠ 4 | Trivial | Counting classes modulo prime powers (Section 3.3); for the triangular numbers also transfer from Chung–Phong |
 | n ≡ 3 mod 45 | Trivial, but S\_E = {id, φ}, φ given by (3 5) | Residue classes; φ maps 3 to 5, which is not in E (Section 3.2) |
 | Squares | Trivial | Transfer: Chung (1996), Corollary: a completely multiplicative solution has f(q) = ±q for q ≡ 3 mod 4, so the only nonnegative one is the identity; also proved in Appendix C.3 (Squares up to N) |
 | {1} ∪ {p\_k q\_k} (constructed) | Has a factor (Z/2)^ℕ | Lemma 5 (Appendix C.6) |
@@ -914,7 +914,7 @@ The hypothesis matters: f(1) = 1, f(n) = 0 for n > 1 also solves the equation.
 
 **Theorem (values of a polynomial; C86).** Let f be a polynomial with rational coefficients that maps the integers n ≥ n₀ into ℕ⁺, and let E = {f(n) : n ≥ n₀}. If f has a simple root in Z\_p for every prime p ≥ 5, then S\_E = {id}, so G\_E is trivial.
 
-*Proof.* Let p ≥ 5 be prime, r ∈ Z\_p a simple root of f, and v = v\_p(f′(r)). This is finite, and it may be negative, since p may divide denominators of coefficients of f. Write f(r + x) = c\_1 x + c\_2 x² + … + c\_d x^d, a finite sum with p-adic coefficients and c\_1 = f′(r). For x ≠ y in p^j Z\_p, f(r + x) − f(r + y) = (x − y)(c\_1 + ε), where ε is the sum of the terms c\_i (x^i − y^i)/(x − y), i ≥ 2. The quotient (x^i − y^i)/(x − y) has valuation at least (i − 1)j, so v\_p(ε) > v if j is large. Fix such a j, also with j + v ≥ 0. Then v\_p(f(r + x) − f(r + y)) = v\_p(x − y) + v for all x ≠ y in p^j Z\_p.
+*Proof.* Let p ≥ 5 be prime, r ∈ Z\_p a simple root of f, and v = v\_p(f′(r)). This is finite, and it may be negative, since p may divide denominators of coefficients of f. Write f(r + x) = c\_1 x + c\_2 x² + … + c\_d x^d, a finite sum with p-adic coefficients and c\_1 = f′(r). For x ≠ y in p^j Z\_p, f(r + x) − f(r + y) = (x − y)(c\_1 + ε), where ε is the sum of the terms c\_i (x^i − y^i)/(x − y), i ≥ 2. The quotient (x^i − y^i)/(x − y) has valuation at least (i − 1)j, so v\_p(ε) > v if j is large. Fix such a j ≥ 0, also with j + v ≥ 0. Then v\_p(f(r + x) − f(r + y)) = v\_p(x − y) + v for all x ≠ y in p^j Z\_p.
 
 *The image of r + p^j Z\_p under f is p^(j+v) Z\_p.* It is contained in this set, by the case y = 0. Let L > j + v. Take representatives x of the p^(L−v−j) classes of p^j Z\_p mod p^(L−v). Their values f(r + x) are pairwise different mod p^L, and they lie in p^(j+v) Z\_p, which has p^(L−j−v) classes mod p^L. So every class occurs. As this holds for every L, the image is dense in p^(j+v) Z\_p, and it is compact, so it is the whole set.
 
@@ -1137,7 +1137,7 @@ Suppose that i ≠ j. Since a = m\_i·u lies in A\_i, u ≡ 1 mod m\_i and m\_i�
 
 This proves the Theorem (profinite times Sym(ℕ); C69) of Section 4.4.
 
-The proof changes the construction and the proof of the Theorem (G\_E can be infinite and profinite), called the *first construction* and the *first proof* from here on. After each f\_n it chooses one more prime z\_n, which divides no element of D so far, and every later f\_m is ≡ 1 mod z\_n. This keeps z\_n out of D for good. Like the first proof, it uses only the Chinese remainder theorem and the infinitude of primes. The sets C\_k and Λ are chosen by the construction. For prescribed classes see Section 6.4; with infinitely many classes of more than one element, or an infinite class, they are open.
+The proof changes the construction and the proof of the Theorem (G\_E can be infinite and profinite), called the *first construction* and the *first proof* from here on. After each f\_n it chooses one more prime z\_n, which divides no element of D so far, and every later f\_m is ≡ 1 mod z\_n. This keeps z\_n out of D for good. Like the first proof, it uses only the Chinese remainder theorem and the infinitude of primes. The sets C\_k and Λ are chosen by the construction. For prescribed classes, and what is open about them, see Section 6.4.
 
 *Construction.* As in the first construction, fix an enumeration {r\_j, r′\_j}, j ≥ 1, of the unordered pairs of distinct odd primes, and call {r\_j, r′\_j} pair j. Also as there, D\_(<n) = D({1, f\_1, …, f\_(n−1)}) and Δ\_(<n) = C\_1 ∪ … ∪ C\_(n−1). Write Λ\_(<n) = {z\_1, …, z\_(n−1)}. Conditions (A), (B) and (C) are those of the first construction; (L) is new, and step 1, (S) and step 3 are changed or new. From here on, a step or condition is meant as stated below, unless the first construction is named. At stage n ≥ 1:
 
