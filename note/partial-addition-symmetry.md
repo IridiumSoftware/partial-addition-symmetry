@@ -18,7 +18,7 @@ There are three groups of results.
 
 **The main limitations.** Question Q3, the next paragraph, is open. Whether refinement separates every pinned finite set is Conjecture C50. It is proved for at most two elements (C76), open in general, and false under Schinzel's Hypothesis H (C66). The structure theory does not depend on it. For random infinite sets, the exact condition on the p\_n for rigidity is not known (Section 7.3).
 
-**Where this leads.** The endpoint of the paper is Question Q3: which closed subgroups of Sym(P) occur as G\_E? Section 6 collects the necessary conditions that are proved, what is realised and at which level, and two problems to attack first: products of symmetric groups with prescribed classes, when infinitely many classes have more than one element or a class is infinite, and extensions.
+**Where this leads.** The endpoint of the paper is Question Q3: which closed subgroups of Sym(P) occur as G\_E? Section 6 collects the necessary conditions that are proved, what is realised and at which level, and two problems to attack first: products of symmetric groups with prescribed classes, when infinitely many classes have more than one element or one class is infinite (two cannot be; C91), and extensions.
 
 **Status labels.** Every displayed result says in its heading how firmly it is known. A theorem, proposition, lemma or corollary with no addition is proved here. *Via* a reference means that it rests on the cited literature. *Assuming Hypothesis H* means that it is conditional. A *computation* is exact and concerns the finite sets or the finite range that it names. *Evidence* is numerical support for a statement about infinite sets, never a proof of it. A *conjecture* is open, unless it is marked as refuted. The labels C1, C2, … refer to the claim ledger, `claims.md` in the repository, which records the check behind each claim.
 
@@ -284,6 +284,8 @@ The proofs of the results marked *Theorem* without *by transfer* are in Appendix
 
 The results C84 and C86 come from Section 3.2. They do not replace the theorems of Spiro, Chen and Chen, Chung and Phong, and Park, or that of Kim, Kim, Lee and Park (2021) for s = 5 and 6 (cited from its abstract). These are stronger: they are about all multiplicative functions (for the two sets of primes, those that do not vanish at some prime of the set), not only the bijections φ\_σ. The difference is real. For the odd primes, Chen and Chen find a second solution, which is not injective (Appendix C.3). And the octagonal numbers, s = 8, have S\_E = {id}, but they are not an additive uniqueness set for all multiplicative functions, since the larger set of generalized octagonal numbers is not one (Hasanalizade and Park 2025, cited through Park 2025).
 
+For the squares and the Fibonacci numbers, the count of Section 3.2 gives a second proof, with S\_E = {id} (Remark (three second proofs by the count; C92), Appendix C.3).
+
 ### 3.4 Finitely generated sets
 
 Not every natural set is rigid. A set inside a finitely generated multiplicative monoid never is, and the powers of 2 are the simplest case.
@@ -308,7 +310,7 @@ Not every natural set is rigid. A set inside a finitely generated multiplicative
 
 Lifting the exponent says that for an odd prime r dividing 2^c + 1 and odd k, v\_r(2^(ck) + 1) = v\_r(2^c + 1) + v\_r(k). Taking k = p raises the valuation for p but not for any other prime r with ord\_r(2) = 2c. So σ(p) = p, and G\_E = Sym(Q′). ∎
 
-The set is exponentially sparse, yet G\_E contains a copy of Sym(ℕ).
+The set is exponentially sparse, yet G\_E contains a copy of Sym(ℕ). A second proof of G\_E = Sym(Q′), by the count of Section 3.2, is in Appendix C.3 (C92).
 
 The Fibonacci numbers grow exponentially too, yet they are rigid. The difference is covering: every prime divides some Fibonacci number, but not every prime divides some 2^c + 1.
 
@@ -431,7 +433,7 @@ The proof is in Appendix C.6.
 
 **Theorem (profinite times Sym(ℕ); C69).** *Level: permutation and topological, for G\_E. The sizes are prescribed; the construction chooses the sets C\_k and Λ.* For any sizes c\_1, c\_2, … ≥ 1 there are an infinite pinned set E, disjoint sets C\_k of c\_k odd primes, and an infinite set Λ of odd primes, disjoint from every C\_k, with G\_E = ∏\_k Sym(C\_k) × Sym(Λ), fixing every other prime. With every c\_k = 2, G\_E ≅ (Z/2)^ℕ × Sym(ℕ).
 
-The proof is in Appendix C.7. It varies the construction of Section 4.3, and it is elementary too. This E is not covering, by design: no prime of Λ divides an element of D. No literature search was made for this result.
+The proof is in Appendix C.7. It varies the construction of Section 4.3, and it is elementary too. This E is not covering, by design: no prime of Λ divides an element of D. That is forced, and a second infinite factor of this kind is impossible (Proposition (at most one infinite class; C91), Section 6.2). No literature search was made for these results.
 
 ## 5. Colour refinement
 
@@ -597,6 +599,17 @@ The following is proved for every E.
 - If E is nonempty, G\_E fixes 2 (Lemma 3; C4).
 - G\_E = H\_E × Sym(P ∖ P(E)) (Lemma 4; C5). If E is finite, P ∖ P(E) is infinite. So a G\_E that contains no copy of Sym(ℕ) needs an infinite E.
 - H\_E is an extension of ∏ Sym(C), over the profile classes C in P(E), by the permutation group ρ(H\_E) that it induces on E (Proposition, sets that are not pinned; C45). If E is pinned, ρ is trivial, and G\_E is a product of symmetric groups (Lemma 5; C7).
+- If G\_E contains Sym(C) for an infinite set C of primes, all primes of C are free (the next Proposition; C91).
+
+**Proposition (at most one infinite class; C91).** Let C be an infinite set of primes with Sym(C) ⊆ G\_E. Then no prime of C divides an element of D, so C ⊆ P ∖ P(E). In particular, suppose that G\_E is the product of the groups Sym(C\_i) over the classes C\_i of a partition of P. Then at most one class is infinite, and an infinite class is equal to P ∖ P(E).
+
+*Proof.* We first show that no prime of C divides an element of E. Suppose that p ∈ C divides a ∈ E, and write a = p^e·n with e ≥ 1 and p ∤ n. Only finitely many primes divide a, so there are two different primes q, r ∈ C that do not divide a. The transpositions (p q) and (p r) lie in G\_E, so q^e·n and r^e·n are in E (Lemma 1). Let s = q^e·n + r^e·n. Then s ∈ D, and q ∤ s, since q divides the first term but not the second. Choose t ∈ C, different from q and r, with t ∤ a and t ∤ s. The transposition (q t) lies in G\_E. Let φ be the automorphism that it defines. Then φ(s) = s, since neither q nor t divides s. But φ is additive on E, so φ(s) = t^e·n + r^e·n ≠ s, a contradiction.
+
+Now suppose that p ∈ C divides a + b with a, b ∈ E. Choose q ∈ C, different from p, that does not divide a + b. No prime of C divides a or b, so the transposition (p q) fixes a and b, and by additivity it fixes a + b. But it replaces the factor p of a + b by q, a contradiction. So C ⊆ P ∖ P(E).
+
+For the last part, let C be an infinite class. By Lemma 4, every transposition of two primes in P ∖ P(E) lies in G\_E, and G\_E maps each class to itself. So P ∖ P(E) lies in one class. This class contains C, so it is C, and C = P ∖ P(E). In particular there is only one infinite class. ∎
+
+So not every closed subgroup of Sym(P) that fixes 2 is a G\_E. For two disjoint infinite sets C and C′ of odd primes, Sym(C) × Sym(C′), fixing every other prime, is closed and fixes 2, but it is not a G\_E. This is a statement at the permutation level. It does not say whether Sym(ℕ) × Sym(ℕ) is isomorphic to some G\_E.
 
 ### 6.3 What is realised
 
@@ -607,7 +620,7 @@ The following is proved for every E.
 | Permutation and topological, as G\_E | every countable product of finite symmetric groups, on disjoint sets of prescribed sizes | C40, C41 (Section 4.3) |
 | Permutation and topological, as G\_E | every such product times Sym(ℕ) | C69 (Section 4.4) |
 | Permutation, strong form, as G\_E | every product of symmetric groups on finitely many disjoint finite sets of odd primes | C90 (Section 4.3) |
-| Permutation, strong form, all other cases | some examples, named below; no general theorem | open |
+| Permutation, strong form, all other cases | some examples, named below; two infinite classes cannot occur (C91, Section 6.2); no general theorem | open |
 
 In the third and fourth rows the construction chooses the primes. In particular (Z/2)^ℕ occurs, on pairs of primes that the construction chooses. In the fifth row the primes are given. Some other subgroups also occur as they stand, for example Sym(primes > 2N) for every N (C6) and Sym(Q′) (C10).
 
@@ -617,9 +630,11 @@ The first concrete case of the strong form is a product of symmetric groups. Pre
 
 *What is proved.* The answer is yes if only finitely many classes have more than one element and these are finite (Theorem, finitely many prescribed classes; C90, Section 4.3). It is also yes for some partitions with an infinite class: Q′ and singletons (C10), the set of primes > 2N and singletons (C6), or {3, 5} and P ∖ {2, 3, 5} (Appendix A.1).
 
-*What is open.* In general, the question is not answered here for partitions with infinitely many classes of more than one element, or with an infinite class. For these, the theorems of Section 4.3 and Section 4.4 prescribe the sizes of finite classes, with at most one infinite class besides, but not the classes.
+*What is open.* In general, the question is not answered here for partitions with infinitely many classes of more than one element, or with exactly one infinite class. For these, the theorems of Section 4.3 and Section 4.4 prescribe the sizes of finite classes, with at most one infinite class besides, but not the classes.
 
-*Proved constraints.* Proved in this note are only those of Section 6.2. No partition of P ∖ {2} is shown here to be impossible.
+*Proved constraints.* At most one class can be infinite, and it must then be the set of free primes (Proposition (at most one infinite class; C91), Section 6.2). So a partition of P ∖ {2} with two infinite classes does not occur. No other partition is shown here to be impossible.
+
+*A case to try first.* Let B be the union of the classes with more than one element, and suppose that at most one class is infinite and that the sum of 1/p over p ∈ B converges. Is there then such a set E? One plan is to vary the construction of C40 (Appendix C.6): a pinned set E = {1} ∪ {f\_n} with v\_2(f\_n + 1) = n, in which each finite class divides one f\_n, each of its primes exactly once. The f\_n would be ≡ 1 modulo the small primes of B that are already treated, and a sieve would keep the large primes of B out of the f\_n and out of their sums. The sieve is where convergence would be used. This is a plan, not a proof: the sieve step is not written out. The condition is not necessary, since the set of primes > 2N occurs as an infinite class (C6) and the sum of 1/p over it diverges.
 
 *Limits of the two constructions.* The set of C90 is defined by congruences modulo the primes in the classes with more than one element, so there can be only finitely many of these primes. The construction of C40 (Appendix C.6) allows infinitely many, but at stage n it takes the class C\_n from the primes that divide no earlier element of D. A prescribed finite class may contain a prime that does divide an earlier element of D, and then the step fails. These are limits of the constructions, not a proof that such classes cannot occur.
 
@@ -951,6 +966,14 @@ Now let q > K be a prime dividing an element of D. It divides no element of E, s
 **Corollary (squares; C31).** For the set F of all squares, G\_F is trivial.
 
 *Proof.* For every K, G\_F ⊆ S\_E (Section 2.4), so G\_F fixes every prime p ≤ K. So G\_F is trivial. ∎ This does not use Chung's theorem.
+
+**Remark (three second proofs by the count; C92).** The Theorem (missed classes; Section 3.2) also gives results on the squares, the powers of 2 and the Fibonacci numbers that are proved in another way in this paper (C31, C10, C11). These second proofs are not shorter, and the last two use the same facts on valuations as the first ones. The proof of that Theorem treats each prime separately: if p ≥ 5 is prime and ν\_(p^k)(E) > (p⁻)^k for some k, then σ(p) ≥ p for every φ\_σ ∈ S\_E. In each case σ(2) = 2 by Lemma 3, and so σ(3) ≥ 3.
+
+*Squares: S\_E = {id}.* Let φ\_σ ∈ S\_E. If p ≡ 1 mod 4, −1 is a square in Z\_p. So the closure of E in Z\_p, which is the set of all squares in Z\_p, is symmetric. It contains the class of 1 mod p, so it has positive measure, and σ(p) ≥ p by part (2) of the Proposition (two ways to meet the condition). If p ≡ 3 mod 4, −1 is not a square mod p, so p^k divides a² + b² only if it divides both a² and b². So ν\_(p^k)(E) = 2 for every k, and the count gives nothing. But p² + 1 ≡ 2 mod 4, and −1 is a square modulo every prime q dividing p² + 1. So p² + 1 is 2 times a product of primes q ≡ 1 mod 4. They satisfy σ(q) ≥ q, hence φ\_σ(p² + 1) ≥ p² + 1. Since 1 and p² are in E, φ\_σ(p² + 1) = σ(p)² + 1. So σ(p) ≥ p. Now σ(p) ≥ p for every prime p, and σ = id by Lemma I.
+
+*Powers of 2, with or without 1: G\_E = Sym(Q′).* Let p be an odd prime, and d = ord\_p(2). Suppose first that d is even. Then the order of 2 mod p^k is even for every k. The group of units mod p^k is cyclic, and −1 is its only element of order 2, so −1 is a power of 2 mod p^k. Hence R′\_(p^k)(E) = R\_(p^k)(E), and ν\_(p^k)(E) is the order of 2 mod p^k. By lifting the exponent this is d·p^(k−w) for k ≥ w, where w = v\_p(2^d − 1). For p ≥ 5 it is larger than (p⁻)^k when k is large, so σ(p) ≥ p for every φ\_σ ∈ S\_E. For k = 1, ν\_p(E) = d ≥ 2. Suppose now that d is odd, that is, p ∈ Q′. Then −1 is not a power of 2 mod p, so p divides no element of D, and ν\_p(E) = 1. Let φ\_σ ∈ G\_E. By part (2) of Lemma R, ν\_(σ(p))(E) = ν\_p(E) for every odd p, so σ(Q′) = Q′. Let τ be equal to σ outside Q′ and to the identity on Q′. This is a permutation of P with τ(p) ≥ p for every p, so τ = id by Lemma I. So G\_E ⊆ Sym(Q′), and Lemma 4 gives equality.
+
+*Fibonacci numbers: S\_E = {id}.* For p = 5, the numbers 5, 1, 2, 3 and 34 in E meet every class mod 5, so ν\_5(E) = 5. Let p ≥ 7 be prime with rank of apparition z, and let e = v\_p(F\_z). Extend F\_n to all integers n; then F\_(−n) = −F\_n for even n. Modulo p^k the sequence F\_n is periodic in n, so for even n ≥ 1 the class of −F\_n contains an element of E, and the class of F\_n lies in R′\_(p^k)(E). Consider the numbers F\_(4z·s), 1 ≤ s ≤ p^(k−e), for k ≥ e. For even h, F\_(m+h) − F\_(m−h) = F\_h·L\_m. With m = 2z(s + t) and h = 2z(s − t), this gives F\_(4z·s) − F\_(4z·t) = F\_(2z(s−t))·L\_(2z(s+t)). The second factor is prime to p, since L\_m² = 5F\_m² + 4 for even m, and p divides F\_m when z ∣ m. By Lengyel's theorem, as in the proof of C11, the first factor has valuation e + v\_p(s − t). For s ≠ t this is less than k. So these p^(k−e) numbers are pairwise different mod p^k, and ν\_(p^k)(E) ≥ p^(k−e), which is larger than (p⁻)^k when k is large. So the Theorem (missed classes) applies, and S\_E = {id}. ∎
 
 ### C.4 Every finite group as H\_E: second proof
 

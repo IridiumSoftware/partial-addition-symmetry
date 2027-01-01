@@ -2639,6 +2639,61 @@ def test_C86_families():
             assert all(q % 4 == 1 for q in factorint((p * p + 1) // 2))
 
 
+def test_C92_second_proofs_by_the_count():
+    # The finite facts behind the Remark in Appendix C.3, modulo p^k, k <= 3
+    def v(n, p):
+        k = 0
+        while n % p == 0:
+            n, k = n // p, k + 1
+        return k
+
+    def fib(n, m):
+        # (F_n, F_(n+1)) mod m by doubling
+        if n == 0:
+            return 0, 1 % m
+        a, b = fib(n // 2, m)
+        c, d = a * (2 * b - a) % m, (a * a + b * b) % m
+        return (d, (c + d) % m) if n % 2 else (c, d)
+
+    F, L = [0, 1], [2, 1]
+    for _ in range(200):
+        F.append(F[-1] + F[-2])
+        L.append(L[-1] + L[-2])
+    assert all(F[m + h] - F[m - h] == F[h] * L[m] for m in range(2, 100, 2) for h in range(2, m + 1, 2))
+    assert {n % 5 for n in (5, 1, 2, 3, 34)} == set(range(5)) and {5, 1, 2, 3, 34} <= set(F)
+    for p in primerange(3, 60):
+        d = n_order(2, p)
+        w = v(2 ** d - 1, p)
+        z = next(n for n in range(1, 200) if F[n] % p == 0)
+        e = v(F[z], p)
+        for k in (1, 2, 3):
+            m = p ** k
+            if m > 30000:
+                continue
+            squares = {n * n % m for n in range(1, m + 1)}
+            if p % 4 == 3:
+                assert _nu_classes(squares, m) == 2
+            else:
+                assert {-c % m for c in squares} == squares
+            order = n_order(2, m)
+            assert order == d * p ** max(0, k - w)
+            assert _nu_classes({pow(2, n, m) for n in range(order)}, m) == (order if d % 2 == 0 else 1)
+            if p >= 7 and k >= e:
+                classes, pair = set(), (1, 1)
+                while True:
+                    classes.add(pair[0])
+                    pair = pair[1], sum(pair) % m
+                    if pair == (1, 1):
+                        break
+                values = {fib(4 * z * s, m)[0] for s in range(1, p ** (k - e) + 1)}
+                assert len(values) == p ** (k - e) and all(-c % m in classes for c in values)
+                assert _nu_classes(classes, m) >= p ** (k - e)
+    for p in primerange(3, 2000):
+        if p % 4 == 3:
+            f = factorint(p * p + 1)
+            assert f.pop(2) == 1 and all(q % 4 == 1 for q in f)
+
+
 def test_C87_Q4_example():
     # E = {n = 3 mod 45}: (3 5) is additive on E and does not preserve it; every p >= 7 has all classes
     E = list(range(3, 45 * 60, 45))
