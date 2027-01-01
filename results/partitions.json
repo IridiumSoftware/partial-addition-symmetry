@@ -1,7 +1,7 @@
 {
  "claims": "C93-C96; a finite step for C91",
  "draft": "drafts/2026-12-31-prescribed-partitions.md",
- "commit": "c348fa318234b95ac066df67c18b6a4156d8450c",
+ "commit": "bc468de417017f7228242b04a8dfd9becd3a9cc4",
  "dirty": false,
  "note": "sanity checks on finite sets, not evidence for the proofs",
  "parameters": {
@@ -25,7 +25,7 @@
    45,
    105
   ],
-  "P4": "first 60 elements; 60 random permutations of the primes up to 19 for each set"
+  "P4": "first 60 elements; 60 random permutations of the primes up to 19 for each set, and 5 more from Sym(B) if B has more than one element"
  },
  "P1, P2": {
   "sets": 2590,

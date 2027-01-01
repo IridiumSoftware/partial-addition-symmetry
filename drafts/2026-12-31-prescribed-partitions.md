@@ -255,7 +255,7 @@ So C91 is not the only obstruction. No partition into finite classes only is sho
 
 ## 7. Finite checks: results
 
-`scripts/partitions.py`, seeds 2026123111 to 2026123113, `results/partitions.json` (written at commit c348fa3). Sanity checks of finite consequences, not evidence for the proofs.
+`scripts/partitions.py`, seeds 2026123111 to 2026123113, `results/partitions.json` (first written at commit c348fa3; written again at bc468de, where only the description of the parameters changed, with the same numbers). Sanity checks of finite consequences, not evidence for the proofs.
 
 | Check | Sets | Result |
 | --- | --- | --- |
