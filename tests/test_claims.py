@@ -358,7 +358,7 @@ def test_C30_lucas_identity_and_pinning():
         assert set(pin) == set(P), N
 
 
-# --- C23: collapse within reach is immediate (Section 3.2), regression at small N ----
+# --- C23: collapse within reach is immediate (Section 3.3), regression at small N ----
 
 @pytest.mark.parametrize('N', [2, 3, 4, 10, 30, 100, 300, 1000])
 def test_C23_primes_every_prime_in_reach_is_pinned(N):
