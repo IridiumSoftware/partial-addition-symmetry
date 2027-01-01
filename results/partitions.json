@@ -1,0 +1,124 @@
+{
+ "claims": "C93-C96; a finite step for C91",
+ "draft": "drafts/2026-12-31-prescribed-partitions.md",
+ "commit": "c348fa318234b95ac066df67c18b6a4156d8450c",
+ "dirty": false,
+ "note": "sanity checks on finite sets, not evidence for the proofs",
+ "parameters": {
+  "seeds": [
+   2026123111,
+   2026123112,
+   2026123113
+  ],
+  "moduli": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   8,
+   9,
+   12,
+   15,
+   21,
+   30,
+   45,
+   105
+  ],
+  "P4": "first 60 elements; 60 random permutations of the primes up to 19 for each set"
+ },
+ "P1, P2": {
+  "sets": 2590,
+  "split": 2590,
+  "K and Q nontrivial": 379,
+  "P2 cases": 1764,
+  "P2 failures": 0,
+  "P2 sets with a case": 575,
+  "orders": {
+   "|K| = 1, |Q| = 2": 2181,
+   "|K| = 1, |Q| = 6": 30,
+   "|K| = 2, |Q| = 2": 317,
+   "|K| = 4, |Q| = 2": 62
+  },
+  "brute sample": 200,
+  "brute failures": 0,
+  "control Z/4 splits": false
+ },
+ "P3": {
+  "x": 200,
+  "nontrivial H": 130,
+  "failures": 0,
+  "x, wide.search": 60,
+  "nontrivial H, wide.search": 11,
+  "failures, wide.search": 0
+ },
+ "P4": {
+  "truncations": {
+   "progressions, gcd 1": 124,
+   "odd q | m divides an element of D": 0,
+   "classes: pairs (progression, p)": 1720,
+   "classes: one missed": 0,
+   "shape: pairs (progression, p)": 868,
+   "shape: failures": 0
+  },
+  "permutations, integers": {
+   "sets": 260,
+   "sigma": 16400,
+   "in S_E": 1089,
+   "in G_E": 1064,
+   "mismatch": 0
+  },
+  "permutations, primes": {
+   "sets": 124,
+   "sigma": 7940,
+   "in S_E": 726,
+   "in G_E": 726,
+   "mismatch": 0
+  },
+  "progression and further numbers": {
+   "c_j: sigma": 1440,
+   "c_j: in G_E": 409,
+   "c_j: mismatch": 0,
+   "one number: sigma": 1440,
+   "one number: in G_E": 406,
+   "one number: mismatch": 0
+  },
+  "{1 mod 1155} u {1695}": {
+   "sigma": 240,
+   "in G_E": 45,
+   "mismatch": 0
+  },
+  "{1 mod 15} u {51, 85}, t_1 = t_2 = 17": {
+   "sigma": 240,
+   "in G_E": 75,
+   "mismatch": 0
+  }
+ },
+ "P5": {
+  "S": [
+   2,
+   11,
+   59,
+   163,
+   331,
+   619
+  ],
+  "N": 1000000000000,
+  "S-numbers, solutions a < b": [
+   3924,
+   0
+  ],
+  "control, 3 added: [2, 11, 59, 3, 163, 331]": [
+   15507,
+   196935
+  ],
+  "control, 2 and p = 3 mod 8: [2, 11, 19, 43, 59, 67]": [
+   10079,
+   37508
+  ],
+  "control, 2 and p = 3 mod 4, p > 3: [2, 7, 11, 19, 23, 31]": [
+   23493,
+   282074
+  ]
+ }
+}
