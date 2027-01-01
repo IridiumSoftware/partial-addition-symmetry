@@ -54,3 +54,245 @@ Limited search, to be recorded with its queries: additive uniqueness on arithmet
 ### Rows
 
 C94 (item 1), C95 (item 4), and one more for extension 3 if it survives, all CONJECTURE, "proof in draft, review pending". No row for items 2 and 3, which are C91 and C93. No existing row is changed.
+
+---
+
+*Everything below was added after the pre-registration was committed (47d3b38).*
+
+## Notation
+
+D = E ∪ (E + E). P(E) is the set of primes dividing an element of D. φ = φ_σ is the automorphism of (ℕ⁺, ·) given by the permutation σ of P. S_E is the set of φ that are additive on E, and G_E = {φ ∈ S_E : φ(E) = E} (Lemma 1). H_E is the part of G_E that fixes P ∖ P(E) pointwise, and G_E = H_E × Sym(P ∖ P(E)) (Lemma 4). The profile of p is (v_p(d))_(d ∈ D). For a set S of primes, R(S) is the set of integers n ≥ 1 all of whose prime factors lie in S; 1 ∈ R(S).
+
+## 1. H_E is a split extension (C94)
+
+If E = ∅, then D = ∅, P(E) = ∅ and H_E = 1, and everything below is trivial. Let E ≠ ∅.
+
+**Lemma A.** Let 𝒞 be the set of profile classes inside P(E).
+
+1. Every C ∈ 𝒞 is finite.
+2. Every φ_σ ∈ H_E maps every C ∈ 𝒞 onto some C′ ∈ 𝒞, and |C| = |C′|.
+
+*Proof.* (1) Let p ∈ C. Since p ∈ P(E), there is d ∈ D with v_p(d) > 0. All primes of C have the same valuation at d, so all of them divide d. (2) φ(E) = E and φ is additive on E, so φ(E + E) = E + E, and φ maps D onto D. For every prime p and every d, v_σ(p)(φ(d)) = v_p(d). So p and q have equal profiles if and only if v_σ(p)(φ(d)) = v_σ(q)(φ(d)) for all d ∈ D, and since φ(d) runs over D, if and only if σ(p) and σ(q) have equal profiles. Also σ(P(E)) = P(E). So σ maps classes in P(E) onto classes in P(E). It is injective, so the sizes agree. ∎
+
+The class of the zero profile is P ∖ P(E). It can be infinite, and it plays no part here: elements of H_E fix it pointwise.
+
+**Theorem 1 (C94).** Let K = ∏_(C ∈ 𝒞) Sym(C), and let T be the set of permutations τ of P that are the identity off P(E), map every C ∈ 𝒞 onto some C′ ∈ 𝒞, and are increasing on every C ∈ 𝒞 (for the order of the integers). Let Q = H_E ∩ T. Then H_E = K ⋊ Q.
+
+Moreover Q acts on K by permuting the factors, and faithfully on the set 𝒞; the restriction ρ: H_E → Sym(E) has kernel K and maps Q isomorphically onto ρ(H_E). All of this holds for topological groups too: H_E is homeomorphic to K × Q, K is compact, and ρ maps Q homeomorphically onto ρ(H_E), which is closed in Sym(E).
+
+*Proof.* Let N be the set of permutations of P that are the identity off P(E) and map every class in 𝒞 onto a class in 𝒞. N is a group, if we ask the same of the inverse; for a permutation of P(E) that maps classes onto classes this is automatic, since the images of the classes are classes that partition P(E). T is a subgroup of N, since a composite, or an inverse, of increasing bijections between finite sets of integers is increasing. K is the set of ν ∈ N that map every class to itself, so it is normal in N.
+
+*N = K ⋊ T.* An increasing bijection of a finite set of integers onto itself is the identity, so K ∩ T = 1. Given ν ∈ N, let τ be, on each C ∈ 𝒞, the increasing bijection of C onto ν(C). It exists because C and ν(C) are finite and have the same number of elements. Since ν permutes 𝒞, τ is a permutation, τ ∈ T, and κ = ντ⁻¹ maps every class to itself. So ν = κτ with κ ∈ K and τ ∈ T.
+
+*The same for H_E.* By Lemma A, H_E ⊆ N. By C45 (1), K = ker ρ ⊆ H_E. So if h = κτ ∈ H_E, then τ = κ⁻¹h ∈ H_E ∩ T = Q. Hence H_E = KQ, with K normal and K ∩ Q = 1.
+
+*The action.* For τ ∈ Q, τ Sym(C) τ⁻¹ = Sym(τ(C)). An element of Q that maps every C ∈ 𝒞 to itself lies in K ∩ T = 1, so Q acts faithfully on 𝒞. Since ker ρ = K, ρ is injective on Q, and ρ(Q) = ρ(KQ) = ρ(H_E).
+
+*Topology.* K is compact as a product of finite groups, and its product topology is the one of Sym(P). H_E is closed in Sym(P), by Lemma 2 and since fixing the primes outside P(E) is a closed condition; T is closed, and so is Q. In h = κτ, τ on a class C depends only on h on the finite set C, and κ = hτ⁻¹. So h ↦ (κ, τ) is continuous, and so is the multiplication map back. ρ is continuous, since φ(a) depends on σ only at the primes dividing a.
+
+It remains to see that the inverse of ρ restricted to Q is continuous. For homomorphisms of topological groups this can be checked at the identity: for every p ∈ P(E) we want a finite F ⊆ E such that every φ_τ with τ ∈ Q that fixes F pointwise has τ(p) = p. Let C be the class of p and let d ∈ D with p ∣ d. For every prime q ∣ d outside C choose d_q ∈ D with v_q(d_q) ≠ v_p(d_q). Each of these finitely many elements of D is an element of E or a sum of two; let F be the set of all elements of E used. If φ_τ fixes F pointwise, it fixes d and every d_q, by additivity. So v_τ(p)(d) = v_p(d) > 0 and v_τ(p)(d_q) = v_p(d_q) for every q. So τ(p) divides d and is none of the q, and therefore τ(p) ∈ C. Since τ maps classes onto classes, τ(C) = C, and since τ is increasing on C, τ(p) = p.
+
+So ρ(H_E) = ρ(Q) is homeomorphic, as a group, to a closed subgroup of Sym(P), which is a Polish group. A subgroup of a Polish group that is itself Polish is closed (standard). So ρ(H_E) is closed in Sym(E). ∎
+
+*What was attacked.* (a) Infinitely many classes: no step uses finiteness of 𝒞, and K is then an infinite product, which is the group C45 (1) gives. (b) The choice of the order is arbitrary: any total order on each class does. Another choice gives another complement. (c) The examples: for {5, 6, 7} all classes in P(E) have one element, K = 1 and Q = H_E = Z/2, which moves the classes {5}, {7}, {11}, {13}. For {21, 55} the classes with more than one element are {3, 7} and {5, 11}, K = (Z/2)², Q = ⟨(3 5)(7 11)⟩, and H_E is the wreath product Z/2 ≀ Z/2, dihedral of order 8. (d) The sentence "Each profile class is finite" is false for the class of the zero profile, so the restriction to P(E) is needed. If P ∖ P(E) is finite or infinite, G_E = (K × Sym(P ∖ P(E))) ⋊ Q all the same, with Q acting trivially on the second factor, by Lemma 4.
+
+**What this says about Section 6.5.** Let c(C) = |C| for C ∈ 𝒞. T is isomorphic to the group of permutations of 𝒞 that preserve c, as a topological group. So Q is a closed subgroup of it, and H_E, as a permutation group on P(E), is determined up to relabelling by three things: the countable set 𝒞, the closed permutation group Q on 𝒞, and the function c, constant on the orbits of Q. It is the preimage of Q in ∏_n (Sym(n) ≀ Sym(𝒞_n)), where 𝒞_n is the set of classes with n elements. So the question "which extensions of ∏ Sym(C) by a permutation group occur as H_E" becomes: *which triples (𝒞, Q, c) occur?* No extension that does not split occurs.
+
+**Corollary 1 (groups that force a trivial kernel; part of C94).** If H_E is isomorphic to Z/4 or to the quaternion group Q_8, then K = 1: no two primes in reach have the same profile. More generally, let H_E have exactly one element of order 2. Then K = 1, or |K| = 2 and Q has no element of order 2, and then H_E ≅ Z/2 × Q.
+
+*Proof.* Suppose K ≠ 1. As a nontrivial product of symmetric groups, K contains a transposition. A product with two different transpositions has more than one element of order 2, so exactly one class has more than one element, it has two, and |K| = 2. Since K ∩ Q = 1, Q has no element of order 2. A normal subgroup of order 2 is central, so H_E ≅ Z/2 × Q. For Z/4 and Q_8, Q would be a group of order 2 or 4 without an element of order 2, which is impossible. ∎
+
+The set {147, 207, 2527, 10051} with H_E ≅ Z/4 and the Z/6 set of Appendix A.4, with |K| = 2 and Q ≅ Z/3, are of these two kinds (C43).
+
+## 2. Infinite symmetric factors (C91; no new row)
+
+The statement is C91, at PROOF and in Section 6.2, for the hypothesis Sym(C) ⊆ G_E. Two things are added here.
+
+**A second proof.** The sketch brought to this session differs from the note's proof in one step and is a little shorter. Suppose that C is infinite, every transposition of C lies in G_E, and p ∈ C divides an element of D.
+
+(a) *Suppose p ∣ a and p ∤ b with a, b ∈ E.* Then p ∤ a + b. Choose q ∈ C, q ≠ p, that divides none of a, b, a + b. The φ of (p q) fixes b and a + b, but not a. So φ(a + b) = a + b ≠ φ(a) + φ(b). (b) *Suppose p divides no element of E.* Then p ∣ a + b for some a, b ∈ E. With q as before, φ fixes a and b but not a + b. So every p ∈ C that divides an element of D divides every element of E. G_E maps P(E) onto itself (proof of Lemma 4) and is transitive on C, so then every p ∈ C divides every element of E. But E ≠ ∅, and no positive integer has infinitely many prime factors. ∎
+
+**Can the hypothesis be weakened?** Write p ~ q if p = q or (p q) ∈ G_E. This is an equivalence relation, because (p r) = (p q)(q r)(p q) for different p, q, r. The proof needs, for each p ∈ C and each finite set B of primes, one q ∈ C ∖ B with p ~ q. That already says that the class of p is infinite. So in this form C91 reads: *for every E, pinned or not, at most one class of ~ is infinite, and it is P ∖ P(E).* (If P ∖ P(E) is not empty, it is a class of ~: its transpositions lie in G_E by Lemma 4, and no element of G_E moves a prime out of P ∖ P(E).) For an infinite set C the following are equivalent, since G_E is closed: Sym(C) ⊆ G_E; every transposition of C is in G_E; the transpositions of C in G_E form a connected graph on C; every 3-cycle of C is in G_E. For the last one, every finite partial injection of C extends to an even permutation of C with finite support, so the finitary alternating group is dense in Sym(C). So these are reformulations, not weaker hypotheses.
+
+What is *not* covered: an infinite orbit of G_E on P(E) without transpositions. By Theorem 1 such an orbit comes from an infinite orbit of Q on 𝒞. Whether it exists is open here.
+
+**The other two levels.** C91 does not say whether some G_E is isomorphic to Sym(ℕ) × Sym(ℕ), and that is open here. It can be narrowed down. *If G_E ≅ Sym(ℕ) × Sym(ℕ) as an abstract group, then E is not pinned, and K = 1.* Proof, using the theorem of Schreier and Ulam that every nontrivial normal subgroup of S = Sym(ℕ) contains the finitary alternating group A, which is infinite and simple. K is normal in G_E and residually finite. Let 1 ≠ N be a normal subgroup of S × S, and let (g, h) ∈ N with g ≠ 1, say. Since S has trivial centre, some x ∈ S has [g, x] ≠ 1, and ([g, x], 1) ∈ N. So N ∩ (S × 1) is a nontrivial normal subgroup of S × 1, and N contains a copy of A. So N is not residually finite, and K = 1. If E were pinned, G_E = K × Sym(P ∖ P(E)) would be Sym(P ∖ P(E)), which has at most four normal subgroups, while S × S has more. ∎ This remark is not part of any row.
+
+## 3. Sets with one element (C93; no new row)
+
+**Theorem 2.** Let x ≥ 1 and E = {x}. Then P(E) is the set of primes dividing 2x, and
+
+G_E = Sym(P ∖ P(E)) × ∏_(e ≥ 1) Sym({p odd : v_p(x) = e}), fixing 2.
+
+*Proof.* D = {x, 2x}. By Lemma 1, φ_σ ∈ G_E if and only if φ(x) = x and φ(2x) = 2φ(x). Since φ(2x) = φ(2)φ(x), the second condition says σ(2) = 2. And φ_σ(x) = x if and only if v_σ(p)(x) = v_p(x) for every prime p. So G_E is the group of all σ with σ(2) = 2 that map each of the sets {p odd : v_p(x) = e}, e ≥ 0, onto itself. For e = 0 this set is P ∖ P(E). ∎
+
+*What was attacked.* x = 1: P(E) = {2}, and G_E = Sym(P ∖ {2}). x even: v_2(x) does not matter, since 2 is fixed. In the form in which the statement was brought to the session, the product runs over all e; it must leave out e = 0, or the free primes are counted twice. The proof uses neither Lemma 5 nor that E is pinned.
+
+**Corollary 2 (this is C93).** Let P ∖ {2} be partitioned into finitely many finite classes C_1, …, C_K, K ≥ 0, and one infinite class Λ. For x = ∏_j (∏ C_j)^j, G_{x} = Sym(C_1) × … × Sym(C_K) × Sym(Λ).
+
+*Proof.* The odd primes with v_p(x) = j ≥ 1 are those of C_j, and the odd primes with v_p(x) = 0 are those of Λ. ∎
+
+**Corollary 3.** If E is finite, nonempty and pinned, then G_E = G_{x} for some x. *Proof.* By Lemma 5, G_E is the product over the profile classes. P(E) is finite, 2 is alone in its class (Lemma 3; G_E contains every transposition inside a class), and P ∖ P(E) is an infinite class. Apply Corollary 2. ∎ So among the groups of pinned finite sets nothing is gained by taking more than one element.
+
+## 4. Arithmetic progressions (C95)
+
+**Theorem 3.** Let a, m ≥ 1, g = gcd(a, m), E = {n ≥ 1 : n ≡ a mod m}, and let B be the set of odd primes dividing m/g. Then
+
+S_E = Sym(B) and G_E = {σ ∈ Sym(B) : φ_σ(g) = g} = ∏_(e ≥ 0) Sym({p ∈ B : v_p(g) = e}),
+
+fixing every other prime. In particular S_E = G_E = Sym(B) if a is prime to m.
+
+*Proof.* **Step 1: g = 1, Sym(B) ⊆ G_E.** Let q ∈ B. Elements of E are ≡ a mod q and sums of two are ≡ 2a mod q. Both are ≢ 0, since q is odd and does not divide a. So no prime of B divides an element of D, and every σ ∈ Sym(B) fixes D pointwise. By Lemma 1, φ_σ ∈ G_E.
+
+**Step 2: g = 1, S_E ⊆ Sym(B).** Let φ_σ ∈ S_E. Then σ(2) = 2 by Lemma 3. Let x be the largest element of B ∪ {2}. For a prime p > x, m is invertible mod p, so E meets every class mod p. By the Theorem (large primes; C82), σ fixes every prime p > x. So let p ≤ x be an odd prime that does not divide m. We look for r, s ≥ 1 such that
+
+(i) pr ≡ a and s ≡ a mod m, (ii) pr + s ≡ 2 mod 4, (iii) no prime ≤ x divides r, s or t = (pr + s)/2.
+
+Given these, all prime factors of r, s and t are fixed by σ, and pr, s ∈ E. So 2t = φ(2t) = φ(pr + s) = φ(p)r + s, and 2t = pr + s. Hence σ(p) = φ(p) = p.
+
+Such r and s exist by the Chinese remainder theorem, with one condition for each prime q ≤ x.
+
+- q odd, q ∣ m, with q^k the exact power in m: r ≡ p⁻¹a and s ≡ a mod q^k. Both are units mod q, and pr + s ≡ 2a is one too.
+- q odd, q ∤ m, q ≠ p: r ≡ p⁻¹ and s ≡ 1 mod q. Then pr + s ≡ 2.
+- q = p: r ≡ 1 and s ≡ 1 mod p. Then pr + s ≡ 1.
+- q = 2, and 4 ∣ m, with 2^k the exact power in m: r ≡ p⁻¹a and s ≡ a mod 2^k. Here a is odd, so r and s are odd, and pr + s ≡ 2a ≡ 2 mod 4.
+- q = 2, and 4 ∤ m: r ≡ p⁻¹ and s ≡ 1 mod 4. Then r and s are odd and pr + s ≡ 2 mod 4. If m is even, a is odd, and pr ≡ s ≡ 1 ≡ a mod 2.
+
+Every prime dividing m is ≤ x, so the conditions include (i). In (iii), t is odd by (ii), and for odd q it is a unit mod q because pr + s is.
+
+So σ fixes 2 and every prime outside B, that is, σ ∈ Sym(B).
+
+**Step 3: any g.** Let E′ = {n ≥ 1 : n ≡ a/g mod m/g}. Then E = g·E′, and a/g is prime to m/g. By the scaling remark of Section 3.2, S_E = S_E′, which is Sym(B) by Steps 1 and 2. An element φ_σ of Sym(B) fixes E′ pointwise, by Step 1. So φ(E) = φ(g)·E′, and φ(E) = E if and only if φ(g)·E′ = g·E′. The greatest common divisor of E′ is 1, since it divides m/g and a/g. Comparing greatest common divisors, φ(E) = E if and only if φ(g) = g. By Lemma 1 this describes G_E. Finally, for σ ∈ Sym(B), φ_σ(g) = g if and only if σ preserves v_p(g) on B. ∎
+
+*What was attacked.* p = 3 with 3 ∤ m is in the second and third bullets with no change: pr + s ≡ 2 or 1 mod 3. The class 0 mod p is not used in Step 2. m = 1 and m = 2^k give B = ∅ and a trivial group; there x = 2, and the large-primes Theorem does everything. a ≡ 0 mod m gives g = m, B = ∅. The prime 2 is always fixed, also for even m. C87 is the case a = 3, m = 45: g = 3, B = {3, 5}, v_3(3) ≠ v_5(3), so G_E is trivial. The example of C82, m = 3q, and the second example of C83 have the groups they should.
+
+*Relation to the sketch.* The sketch used, for G_E only, the graph Γ_p on E with a ~ b iff p ∣ a + b: φ maps Γ_p onto Γ_σ(p), and for odd p ∤ m it has (p − 1)/2 infinite complete bipartite components and one infinite clique with loops, while for p ∈ B it has no edge. That is right and proves G_E = Sym(B). It is the count of Lemma R (2) in another form: ν_p(E) = p for the first kind of prime and ν_p(E) = 1 for the second. Step 2 replaces it because it gives S_E too.
+
+**Theorem 4 (primes in a progression; uses Dirichlet's theorem).** Let a be prime to m and let E be the set of primes ≡ a mod m. Then S_E = G_E = Sym(B), where B is the set of odd primes dividing m.
+
+*Proof.* *Sym(B) ⊆ G_E:* a prime r ∈ E is divisible by q ∈ B only if r = q, and then q ∣ a, which is excluded. Sums are ≡ 2a ≢ 0 mod q. Conclude as in Step 1.
+
+*S_E ⊆ Sym(B):* let φ_σ ∈ S_E; σ(2) = 2. Let p be an odd prime not dividing m. By Dirichlet's theorem E meets every nonzero class mod p. So R′_p(E) contains all of them, and ν_p(E) ≥ p − 1 by Lemma R (3). By Lemma R (1), σ(p) ≥ p − 1. If σ(p) = p − 1, this is an even prime, so σ(p) = 2 = σ(2), which is impossible. So σ(p) ≥ p. With x the largest element of B ∪ {2}, Lemma I shows that σ fixes every prime p > x.
+
+Let p ≤ x be an odd prime not dividing m. We look for primes r, s > x with r ≡ s ≡ a mod m such that r + s = 2pt and no prime ≤ x divides t. Conditions: for q ∣ m odd, r ≡ s ≡ a mod q^k; for odd q ≤ x with q ∤ m and q ≠ p, r ≡ s ≡ 1 mod q; for p, r ≡ 1 and s ≡ p − 1 mod p²; for 2, r ≡ s ≡ a mod 2^k if 4 ∣ m, and r ≡ s ≡ 1 mod 4 if not. All these classes are units, so by Dirichlet's theorem there are primes r, s > x in them. Then r + s is ≡ 2a, 2, p and 2 modulo q, q, p² and 4, so t is an integer prime to every prime ≤ x. As before, 2pt = r + s = φ(r + s) = 2φ(p)t, so σ(p) = p. ∎
+
+For m = 1 and m = 2 this is C84 for the primes and for the odd primes.
+
+**Theorem 5 (a progression and further numbers).** Let M ≥ 1, let B be the set of odd primes dividing M, and A = {n ≥ 1 : n ≡ 1 mod M}. Let X ⊆ ℕ⁺ be any set such that c ≢ −1 mod q for all c ∈ X and q ∈ B. Then E = A ∪ X is pinned, and S_E = G_E is the product of the Sym(C) over the classes C of primes of B with equal (v_q(d)), d ∈ X ∪ (X + X), fixing every other prime.
+
+*Proof.* Let φ_σ ∈ S_E. Since A ⊆ E, φ_σ ∈ S_A = Sym(B) by Theorem 3, and φ fixes every integer that has no prime factor in B. Let c ∈ X. Since 1 ∈ A, φ(c + 1) = φ(c) + 1. No prime of B divides c + 1, so φ(c + 1) = c + 1, and φ(c) = c. So φ fixes X, and it fixes A. Hence φ(E) = E, φ ∈ G_E, and E is pinned. By Lemma 5, or its proof, σ preserves every valuation on D. Conversely let σ ∈ Sym(B) preserve v_q(d) for all d ∈ X ∪ (X + X). It fixes these d. The elements of A, A + A and A + X are ≡ 1, 2 and c + 1 mod q, so no q ∈ B divides them, and σ fixes them too. So φ_σ fixes D pointwise, and φ_σ ∈ G_E. ∎
+
+**Corollary 4 (a second construction for C90).** Let C_1, …, C_K, K ≥ 0, be disjoint nonempty finite sets of odd primes, M the product of all their primes, and x = ∏_j (∏ C_j)^j. Then E = {n ≥ 1 : n ≡ 1 mod M} ∪ {x} has S_E = G_E = Sym(C_1) × … × Sym(C_K), fixing every other prime.
+
+*Proof.* Every q ∈ B divides x, so x ≢ −1 mod q. The valuations at x and 2x are j and j for q ∈ C_j. Apply Theorem 5. ∎
+
+The groups are those of C90, and nothing new is claimed about which partitions occur. What is added: one residue class and one number are enough, and S_E is the same group. Compare Corollary 2: {x} alone gives ∏ Sym(C_j) × Sym(Λ), and the progression removes the factor Sym(Λ).
+
+*The construction brought to the session.* E = A ∪ {c_1, …, c_k}, c_j = (∏ C_j)·t_j with t_j prime to M and c_j ≡ 1 modulo every prime of M outside C_j. Here c_j ≢ −1 mod q for every q ∈ B, c_i + c_j ≡ 1 mod q for q ∈ C_i, i ≠ j, and c_i + c_j ≡ 2 if q is in neither. So by Theorem 5, S_E = G_E = ∏ Sym(C_j) × Sym(F), as expected. F may be empty, and then there is no such factor. It was asked whether the t_j are needed.
+
+- *That they are different is not needed.* The sketch used it for φ(c_j) = c_j, but this follows from φ(c_j + 1) = c_j + 1. For example, {n ≡ 1 mod 15} ∪ {51, 85} with t_1 = t_2 = 17: the swap (3 5) exchanges 51 and 85 and maps E onto E, but it is not additive, since it fixes 52 = 51 + 1.
+- *Some condition on c_j modulo the other primes is needed.* With c_1 = 21, c_2 = 5 and M = 105, 5 + 1 = 6 is in D, so 3 and 7 have different profiles and (3 7) ∉ G_E, although {3, 7} should be a class.
+
+The example {n ≡ 1 mod 1155} ∪ {1695}: 1695 = 3·5·113, and 1695 ≡ 1 mod 7 and mod 11. By Theorem 5, S_E = G_E = Sym{3, 5} × Sym{7, 11}. The primes 7 and 11 divide no element of D.
+
+## 5. An infinite class can be impossible (C96)
+
+C91 allows a partition of P ∖ {2} with one infinite class Λ, and says that then Λ = P ∖ P(E). This section shows that some Λ with infinite complement are impossible all the same. Two classes of cases were known to occur: Λ cofinite (C6, C93) and some Λ with infinite complement, such as Q′ (C10) and those that C69 constructs.
+
+**The set S.** Let S = {2} ∪ {s_1 < s_2 < …}, where each s_i is a prime, s_i > 3, s_i ≡ 3 mod 8, and
+
+(s_j / s_i) = (s_j / 3) for all j < i (Legendre symbols).
+
+Such an infinite sequence exists. Given s_1, …, s_(i−1), quadratic reciprocity for two primes ≡ 3 mod 4 gives (s_j / s_i) = −(s_i / s_j). So the condition at j asks that s_i lie in certain nonzero classes mod s_j, and there is at least one. Together with s_i ≡ 3 mod 8 this is solvable by the Chinese remainder theorem, and by Dirichlet's theorem there are infinitely many primes of this kind; take one that is larger than s_(i−1). For example, S can begin 2, 11, 59, 163, 331, 619.
+
+**Lemma B.** If a, b and a + b all lie in R(S), then a = b.
+
+*Proof.* Divide a, b and a + b by gcd(a, b). The quotients are in R(S), so we may assume gcd(a, b) = 1. Then a, b and c = a + b are pairwise coprime. If abc is a power of 2, at least two of a, b, c are 1, and since c ≥ 2, a = b = 1. Suppose not, and let s = s_i be the largest odd prime dividing abc. It divides exactly one of a, b, c. Call this one z and the other two x and y, so that z = ±(x − εy) with ε = −1 if z = c, and ε = 1 if z = a or z = b. All prime factors of x and y lie in {2, s_1, …, s_(i−1)}.
+
+Let χ(n) = (n / 3), for n prime to 3: it is 1 if n ≡ 1 mod 3 and −1 if n ≡ 2. Then (n / s) = χ(n) for n = 2, since s ≡ 3 mod 8 and (2 / 3) = −1; for n = −1, since s ≡ 3 mod 4 and (−1 / 3) = −1; and for n = s_j, j < i, by the choice of S. Both sides are multiplicative in n, so (x / s) = χ(x) and (εy / s) = χ(εy). Since s ∣ x − εy, (x / s) = (εy / s). So χ(x) = χ(εy), which means x ≡ εy mod 3. So 3 ∣ z. But z ∈ R(S) and 3 ∉ S, a contradiction. ∎
+
+**Theorem 6 (C96).** Let S be as above, let S′ ⊆ S be any infinite subset, and Λ = P ∖ S′.
+
+1. If P(E) ⊆ S′, then E has at most one element.
+2. If Sym(Λ) ⊆ G_E, then E has at most one element. So G_E is Sym(P) or one of the groups of Theorem 2.
+3. If 2 ∈ S′, no partition of P ∖ {2} that has Λ as a class is realised: there is no E for which G_E is the product of the Sym(C) over its classes. In particular, Sym(Λ), fixing every other prime, is a closed subgroup of Sym(P) that fixes 2, with only one infinite class, and it is not a G_E.
+
+*Proof.* (1) If a, b ∈ E, then a, b and a + b lie in D, so in R(S′) ⊆ R(S), and a = b by Lemma B. (2) Λ is infinite: it contains every prime ≡ 1 mod 4. By C91, no prime of Λ divides an element of D, so P(E) ⊆ S′, and (1) applies. If E = ∅, G_E = Sym(P); otherwise Theorem 2 applies. (3) Suppose G_E = ∏ Sym(C). Then Sym(Λ) ⊆ G_E, and E has at most one element by (2). By C91 (last part), Λ = P ∖ P(E). But P(E) is finite, while P ∖ Λ = S′ is infinite. For the last sentence, take the partition into Λ and singletons; Sym(Λ) is closed, being the pointwise stabiliser of S′. ∎
+
+*What was attacked.* The prime 2 must be in S for the use in (3), since 2 ∈ P(E) for every E ≠ ∅, and it is handled by s ≡ 3 mod 8. Both signs are needed: s can divide a + b or a difference; −1 is a nonresidue mod s and mod 3, so the same argument covers both. Powers of 2 alone do give solutions, 2^k + 2^k = 2^(k+1), and they have a = b. The Lemma is about R(S) for the whole infinite S, not about finite parts; it is used for pairs, so the proof sees only finitely many primes at a time.
+
+*Is it in conflict with the plan in Section 6.4?* No. The plan assumes that Σ 1/p converges over the union of the classes with more than one element. Here Λ contains every prime ≡ 1 mod 4, so the sum diverges.
+
+*Level.* This is about the permutation level in the strong form. As abstract or topological groups, Sym(Λ) ≅ Sym(ℕ) is a G_E, for example for E = ∅.
+
+**What is known, and what is added.** That such a Λ exists follows from a theorem of Tijdeman (1973, Theorem 7), which answers a question of Wintner: for 0 < ϑ < 1 there is an infinite sequence of primes such that the integers n_1 < n_2 < … composed of these primes have n_(i+1) − n_i > n_i^(1−ϑ). His proof starts the sequence with the prime 3. If it is started with 2, which seems to need only ≥ in place of > at n_i = 1, the gaps tend to infinity for a set of primes that contains 2. Then an infinite E with P(E) ⊆ S′ is impossible: for different a, b ∈ E, the integers e + a and e + b, e ∈ E, are all composed of these primes and differ by |a − b|. So P(E) is finite, and (3) follows. The proof uses Baker's method. What the construction here adds is that it is elementary, apart from Dirichlet's theorem, and that it excludes two different elements, not only infinitely many. No source for Lemma B was found, in a limited search (Section 8). Nothing is called new.
+
+**A necessary condition.** In general, if Λ is an infinite class of a realised partition, then R(P ∖ Λ) contains a set E together with E + E, such that every prime outside Λ divides an element of E or E + E. If P ∖ Λ is infinite, E is infinite. Which sets Λ allow this is open. Győry, Hajdu and Sárközy (2021) study a related question, when R(S) is, up to finitely many elements, a sum A + B with |A|, |B| ≥ 2. Their Theorem 2.1 says that it is not, if S has fewer than (log log x)/51 elements up to x, for large x. That does not exclude an infinite E with E + E ⊆ R(S), since E can be much thinner than R(S).
+
+## 6. Consequences for Section 6 of the note
+
+Partitions of P ∖ {2}, and the question whether some G_E is the product of the Sym(C) over the classes (strong form):
+
+| Partition | Answer | Where |
+| --- | --- | --- |
+| finitely many classes with more than one element, all finite | realised, also as S_E; one residue class and one number are enough | C90; C95 (Corollary 4) |
+| one infinite class with finite complement (so finitely many other classes, all finite) | realised, by one element | C93 (Corollary 2) |
+| one infinite class Λ with infinite complement | depends on Λ: realised for Λ = Q′ with singletons (C10); impossible for the Λ of Theorem 6, whatever the other classes are | C10, C96 |
+| two or more infinite classes | impossible | C91 |
+| infinitely many classes with more than one element, all finite | open; prescribed sizes are possible (C40) | |
+
+So C91 is not the only obstruction. No partition into finite classes only is shown to be impossible.
+
+*Still open.* (a) Infinitely many finite classes with more than one element. (b) For which Λ with infinite complement is the partition into Λ and singletons realised, and with which finite classes besides. (c) Permutation groups on given primes that are not products of symmetric groups; by Theorem 1 they are of the form K ⋊ Q. (d) Which triples (𝒞, Q, c) occur (Section 1). (e) Whether Sym(ℕ) × Sym(ℕ) is isomorphic to some G_E; E would not be pinned (Section 2).
+
+## 7. Finite checks: results
+
+`scripts/partitions.py`, seeds 2026123111 to 2026123113, `results/partitions.json` (written at commit c348fa3). Sanity checks of finite consequences, not evidence for the proofs.
+
+| Check | Sets | Result |
+| --- | --- | --- |
+| P1 | the 2,590 sets of C44's exhaustive range that are not pinned | T ∩ H_E is a complement to K for all of them. On 2,211 of them K = 1 and the check is empty; on 379 both K and Q are nontrivial (\|K\| = 2 or 4, \|Q\| = 2). 200 of the sets, seeded, also with H_E from `brute.H`: no failure. Control: Z/4 with its subgroup of order 2 fails the check, as it should |
+| P2 | the same sets | 1,764 cases (a, b, p, q) in 575 sets, no failure |
+| P3 | 200 random x with `brute.H`, x ≤ 60 with `wide.search` | no failure; the group is not trivial for 130 and for 11 of them |
+| P4, truncations | 124 progressions with gcd(a, m) = 1 | no odd q ∣ m divides an element of D; every class met in 1,720 pairs (progression, p); Γ_p as described in 868 pairs, p < 20 |
+| P4, permutations | 260 progressions (any a), 124 sets of primes; first 60 elements; 24,340 random permutations of the primes up to 19 | additive on the truncation if and only if in the predicted S_E, and also φ(E) ⊆ E if and only if in the predicted G_E: no mismatch. 1,815 of the permutations are in S_E |
+| P4, further numbers | six families of classes, with the c_j and with the one number x; {1695}; {51, 85} | no mismatch |
+| P5 | S = {2, 11, 59, 163, 331, 619}, the 3,924 integers up to 10^12 in R(S) | no a + b = c with a ≠ b. Controls of the same size: 37,508, 196,935 and 282,074 solutions |
+
+*Worth of the checks.* P1 has power only on the 379 sets, and there only for \|Q\| = 2. The examples of C43 add \|Q\| = 3 with \|K\| = 2 (the Z/6 set). P2 is a check of one step for finite E, where C91 itself is trivial. In P4 the permutation check is the one with power: a wrong prediction for S_E would show as a mismatch, as long as it concerns primes up to 19.
+
+*Deviations from the pre-registration.* None in the sets, seeds or criteria. Added: the test of the congruences in Step 2 of Theorem 3, the examples with equal t_j and with c_2 = 5, and the check of Corollary 1 on the examples of C43.
+
+## 8. Literature
+
+Searched on 2026-12-31: seven web searches, with these queries.
+
+1. normalizer of Young subgroup in symmetric group splits semidirect product complement permuting blocks of equal size wreath product
+2. Bujold Taylor-Daoust "Playing with additivity conditions in multiplicative functions" arithmetic progression additive multiplicative function Dirichlet character
+3. infinite set of primes multiplicative semigroup generated contains no solutions a+b=c S-unit equation infinitely many primes sum-free multiplicative semigroup of integers Legendre symbol construction
+4. "Young subgroup" normalizer "N_{S_n}" isomorphic product of wreath products "S_i \wr S_{m_i}" semidirect product normalizer quotient complement
+5. set of primes P such that integers composed of primes in P have no solution a+b=c "composed of primes" infinite set of primes no two sum Erdős problem multiplicative semigroup sum-free
+6. multiplicative functions additive on arithmetic progression primes in arithmetic progression "additive uniqueness" f(p+q)=f(p)+f(q) p, q ≡ a mod m completely multiplicative
+7. "normalizer" "Young subgroup" "S_\lambda" "\prod" "S_i \wr S_{m_i}" OR "wreath" symmetric group representation theory "N(S_\lambda)" "semidirect" James Kerber partition multiplicities
+
+From query 3 the papers of Győry, Hajdu and Sárközy were followed by hand, and from there Tijdeman 1973.
+
+Not searched: zbMATH, MathSciNet. This is a limited search, and **nothing here is called new on this basis**.
+
+- *Theorem 1.* The group theory is standard: the group of permutations that permute the blocks of a partition is a product of wreath products. For blocks of equal size the Encyclopedia of Mathematics, "Wreath product", states that the normaliser of S_m × … × S_m in S_nm is S_m ≀ S_n. No source was found for blocks of several sizes, or for a stated complement; the short proof is in Section 1. What is specific to H_E is that it contains K and permutes the classes.
+- *Theorem 3.* C. Bujold, I. Taylor-Daoust, arXiv:2607.22363v1 (read in the arXiv HTML version by a reading agent): Theorem 1 (d odd) and Theorem 2 (d even) describe all multiplicative f: ℤ → ℂ with f(a) ≠ 0 that are additive on a progression a mod d, for a, d > 1 coprime. For φ_σ, with positive values, and not constant on the n prime to d, the character is trivial. So for gcd(a, m) = 1 their result would give S_E ⊆ Sym(B), the main part of Theorem 3. But their progression is {a + kd : k ∈ ℤ}, and according to the reading agent the proofs of their lemmas use negative terms. For a set of positive integers, the result would have to be adapted. Theorem 3 does not use it. For gcd(a, m) = 1 it should be presented as close to known. The form of G_E for gcd(a, m) > 1 is not in that paper, as far as the report says.
+- *Theorem 4.* For m = 1 and m = 2, C84 and its sources. Nothing was found for the primes in other progressions.
+- *Theorem 6.* R. Tijdeman, *On integers with many small prime factors*, Compositio Math. 26 (1973), 319–330, Theorem 7 and its proof (read in the scan at Numdam). K. Győry, L. Hajdu, A. Sárközy, *On additive and multiplicative decompositions of sets of integers composed from a given set of primes, I*, manuscript of 24 May 2021 from the site of the Debrecen institute (read; where it appeared was not checked), which has the remark that an infinite set of primes with a totally a-primitive R(P) follows from Tijdeman's theorem (their Theorem B). See Section 5 for what these give.
+
+## 9. Summary
+
+| Item | Holds? | Row |
+| --- | --- | --- |
+| 1, split extensions | yes, as topological groups too | C94 |
+| 2, infinite symmetric factors are free | yes; already C91; a second proof and equivalent hypotheses here | none (C91) |
+| 3, one-element sets | yes, with the product over e ≥ 1; the consequence for partitions is C93 | none (C93) |
+| 4 (a), progressions | yes, with S_E = G_E, for every a and m, and for primes in a progression | C95 |
+| 4 (b), a progression and further numbers | yes; different t_j are not needed; one number is enough. The groups are those of C90 | C95 |
+| Extension: an infinite class can be impossible | yes; the existence also follows from Tijdeman 1973 | C96 |
+
+"Yes" means: a proof is written in this draft. No row is above CONJECTURE.

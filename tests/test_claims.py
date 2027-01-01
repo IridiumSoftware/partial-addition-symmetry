@@ -2760,3 +2760,144 @@ def test_C90_prescribed_classes(classes):
                 n % prod(K) ** 2 == prod(K) and n % (M // prod(K)) == 1 for K in classes)
             assert all(in_E(n) for n in E)
             assert not all(in_E(_sigma_apply(swap, n)) for n in E)
+
+
+# --- C93-C96: split extensions, one element, progressions, an impossible infinite class
+# (drafts/2026-12-31-prescribed-partitions.md) --------------------------------------------
+# Sanity checks of finite consequences. None is evidence for the proofs.
+
+def _stored_partitions():
+    import json
+    import partitions
+    with open(partitions.RESULTS) as fh:
+        return json.load(fh)
+
+
+def test_C94_complement_of_the_kernel_exhaustive():
+    # every set that is not pinned in C44's exhaustive range: T n H_E is a complement to K, where T =
+    # the maps that are increasing on every profile class; on 200 sets H_E also from brute.py
+    import partitions
+    r = partitions.run_p1_p2()
+    assert r == _stored_partitions()['P1, P2']
+    assert r['split'] == r['sets'] == 2590 and r['brute failures'] == 0
+    assert r['K and Q nontrivial'] == 379        # on the others the statement is empty
+    assert r['control Z/4 splits'] is False      # the check can fail
+    # C91, the finite step of the second proof: (p q) in H_E, p | a, p does not divide b => q | a b (a + b)
+    assert r['P2 failures'] == 0 and r['P2 cases'] == 1764
+
+
+@pytest.mark.parametrize('E', sorted(C43_TABLE))
+def test_C94_table_of_C43(E):
+    # the same on the examples of C43; Corollary 1: one involution forces |K| <= 2, and K = 1 for Z/4
+    import nonpinned
+    import partitions
+    r = solve(E)
+    s = partitions.split_check(r['P'], r['H'], nonpinned.profile_classes(E))
+    assert partitions.is_split(s, len(r['H'])), E
+    involutions = sum(order(g) == 2 for g in r['H'])
+    if involutions == 1:
+        assert s['K'] == 1 or (s['K'] == 2 and s['Q'] % 2 == 1), E
+    if C43_TABLE[E][1] == 'Z/4':
+        assert involutions == 1 and s['K'] == 1
+    if C43_TABLE[E][1] == 'Z/6':
+        assert involutions == 1 and (s['K'], s['Q']) == (2, 3)
+
+
+def test_C93_one_element_sets():
+    # H_{x} = prod_e Sym{odd p : v_p(x) = e}: 200 random x with brute.py, x <= 60 with wide.py
+    import partitions
+    r = partitions.run_p3()
+    assert r == _stored_partitions()['P3']
+    assert r['failures'] == r['failures, wide.search'] == 0 and r['nontrivial H'] == 130
+    x = 3 * 5 * 7 ** 2 * 11 ** 2 * 13 ** 3
+    P, want = partitions.predicted_one_element(x)
+    assert P == [2, 3, 5, 7, 11, 13] and len(want) == 4 == len(brute.H({x})[1])
+    for classes in ([(3, 5)], [(3, 7), (5, 11)], [(5,), (3, 7)], [(3, 5, 7), (11, 13)]):
+        _, want = partitions.predicted_one_element(partitions.one_number(classes))
+        assert len(want) == prod(factorial(len(C)) for C in classes)
+
+
+def test_C95_progressions():
+    # Theorems 3 to 5 on truncations. The check with power: for random permutations sigma of the primes
+    # up to 19, phi_sigma is additive on the first 60 elements iff sigma is in the predicted group
+    import partitions
+    r = partitions.run_p4()
+    assert r == _stored_partitions()['P4']
+    t = r['truncations']
+    assert t['progressions, gcd 1'] == 124
+    assert t['odd q | m divides an element of D'] == t['classes: one missed'] == t['shape: failures'] == 0
+    for k in ('permutations, integers', 'permutations, primes'):
+        assert r[k]['mismatch'] == 0 and 0 < r[k]['in S_E'] < r[k]['sigma']
+    assert r['permutations, integers']['in G_E'] < r['permutations, integers']['in S_E']     # gcd(a, m) > 1
+    f = r['progression and further numbers']
+    assert f['c_j: mismatch'] == f['one number: mismatch'] == 0
+    assert r['{1 mod 1155} u {1695}']['mismatch'] == 0
+
+
+def test_C95_proof_step_2():
+    # the r and s of Step 2, built by the congruences of the proof: pr and s in E, and no prime <= x
+    # divides r, s or t = (pr + s)/2
+    from sympy import totient
+    from sympy.ntheory.modular import crt
+    import partitions
+    cases = expected = 0
+    for m in partitions.MODULI + (7, 10, 11, 14, 20, 26, 28, 33, 44, 52, 63, 76, 77, 121):
+        B = partitions.odd_primes_of(m)
+        x = max(B, default=2)
+        expected += int(totient(m)) * sum(1 for p in primerange(3, x + 1) if m % p)
+        for a in range(1, m + 1):
+            if factorint(m).keys() & factorint(a).keys():
+                continue
+            for p in primerange(3, x + 1):
+                if m % p == 0:
+                    continue
+                mods, rr, ss = [], [], []
+                for q in primerange(2, x + 1):
+                    k = factorint(m).get(q, 0)
+                    M = q ** k if k and (q > 2 or k > 1) else (4 if q == 2 else q)
+                    c = a if k and (q > 2 or k > 1) else 1
+                    mods.append(M)
+                    rr.append(1 if q == p else pow(p, -1, M) * c % M)
+                    ss.append(c % M)
+                r, s = (int(crt(mods, v)[0]) or prod(mods) for v in (rr, ss))
+                assert (p * r - a) % m == 0 and (s - a) % m == 0 and (p * r + s) % 4 == 2
+                t = (p * r + s) // 2
+                assert all(n % q for n in (r, s, t) for q in primerange(2, x + 1))
+                cases += 1
+    assert cases == expected > 500
+
+
+def test_C95_examples():
+    import partitions
+    # 1695 = 3 * 5 * 113; 3 and 5 divide exactly 1695 and 3390, and 7 and 11 divide nothing
+    E = partitions.progression(1, 1155, 200) + [1695]
+    D = {a + b for a in E for b in E + [0]}
+    assert partitions.second_construction([(3, 5), (7, 11)])[0] == 1695 == 3 * 5 * 113
+    for p in (3, 5):
+        assert {d for d in D if d % p == 0} == {1695, 3390}
+    assert all(d % p for d in D for p in (7, 11))
+    # equal cofactors t_1 = t_2 = 17: the swap (3 5) maps E onto E, but it is not additive
+    A = partitions.progression(1, 15, 60)
+    swap = {3: 5, 5: 3}
+    E = A + [51, 85]
+    assert {_sigma_apply(swap, n) for n in E} == set(E) and not partitions.additive(swap, E)
+    # a number = -1 modulo a prime of another class can split that class: 5 + 1 = 6 separates 3 and 7
+    A = partitions.progression(1, 105, 60)
+    assert partitions.additive({3: 7, 7: 3}, A + [21])
+    assert not partitions.additive({3: 7, 7: 3}, A + [21, 5])
+
+
+def test_C96_no_sum_of_two_different_S_numbers():
+    # Lemma B up to 10^9 for the first primes of S; the full range 10^12 is in results/partitions.json
+    import partitions
+    from sympy import jacobi_symbol
+    S = partitions.no_sum_primes(6)
+    assert S == [2, 11, 59, 163, 331, 619] == _stored_partitions()['P5']['S']
+    for i, s in enumerate(S[1:], 1):
+        assert isprime(s) and s % 8 == 3 and jacobi_symbol(2, s) == -1 == jacobi_symbol(-1, s)
+        assert all(jacobi_symbol(t, s) == (1 if t % 3 == 1 else -1) for t in S[:i])
+    count, solutions = partitions.sum_solutions(S, 10 ** 9)
+    assert count > 1000 and solutions == 0
+    # controls: other primes = 3 mod 8, and S with 3 added, have solutions
+    assert partitions.sum_solutions([2, 11, 19, 43, 59, 67], 10 ** 6)[1] > 100
+    assert partitions.sum_solutions([2, 3, 11, 59], 10 ** 6)[1] > 100
