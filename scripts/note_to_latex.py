@@ -24,7 +24,7 @@ SYM = {'φ': r'\varphi ', 'τ': r'\tau ', 'σ': r'\sigma ', 'π': r'\pi ', 'ρ':
 OPS = {'+': '+', '−': '-', '·': r'\cdot ', '×': r'\times ', '=': '=', '≠': r'\ne ', '≤': r'\le ',
        '≥': r'\ge ', '<': '<', '>': '>', '≡': r'\equiv ', '≢': r'\not\equiv ', '∈': r'\in ', '∉': r'\notin ', '⊆': r'\subseteq ',
        '⊇': r'\supseteq ', '∪': r'\cup ', '∩': r'\cap ', '∖': r'\setminus ', '→': r'\to ', '↦': r'\mapsto ',
-       '↔': r'\leftrightarrow ', '≅': r'\cong ', '≈': r'\approx ', '∣': r'\mid ', '∤': r'\nmid ', '/': '/', '±': r'\pm ', '≫': r'\gg '}
+       '↔': r'\leftrightarrow ', '≅': r'\cong ', '≈': r'\approx ', '∣': r'\mid ', '∤': r'\nmid ', '/': '/', '±': r'\pm ', '≫': r'\gg ', '⋊': r'\rtimes '}
 PREFIX = '−±≈≡≢=≤≥<>∈≅≫'
 LONE = {'·': r'\cdot', '+': '+', '<': '<', '⊥': r'\perp'}
 NAMES = {'Sym', 'Aut', 'gcd', 'max', 'ord', 'log', 'id', 'Th', 'Gal', 'mod', 'exp', 'min', 'deg', 'lcm', 'SU'}
@@ -254,7 +254,7 @@ class Math:
                     if d == '(' and ',' in inner and base in ('r',):
                         sub = inner.replace(',\\ ', ',')
                 elif m:
-                    w = 'σ' if base == SYM['φ'] else m[0]
+                    w = m[0][0] if base == SYM['φ'] else m[0]  # φ_σ(n) is the value at n
                     self.i += len(w)
                     sub = ''.join('_{%s}' % SUB[x] if x in SUB else SYM.get(x, x) for x in w)
                 else:

@@ -2764,7 +2764,10 @@ def test_C90_prescribed_classes(classes):
 
 # --- C93-C96: split extensions, one element, progressions, an impossible infinite class
 # (drafts/2026-12-31-prescribed-partitions.md) --------------------------------------------
-# Sanity checks of finite consequences. None is evidence for the proofs.
+# In the note the results have names: C94 is the Theorem (H_E is a semidirect product), Section 2.3 and
+# Appendix C.15, and the Corollary (groups with one element of order 2), Section 6.5; C93 the Theorem
+# (sets with one element), Section 4.4; C95 is in Sections 3.2 and 4.3 and Appendix C.3; C96 in Section
+# 6.2 and Appendix C.16. Sanity checks of finite consequences. None is evidence for the proofs.
 
 def _stored_partitions():
     import json
@@ -2782,13 +2785,15 @@ def test_C94_complement_of_the_kernel_exhaustive():
     assert r['split'] == r['sets'] == 2590 and r['brute failures'] == 0
     assert r['K and Q nontrivial'] == 379        # on the others the statement is empty
     assert r['control Z/4 splits'] is False      # the check can fail
-    # C91, the finite step of the second proof: (p q) in H_E, p | a, p does not divide b => q | a b (a + b)
+    # C91, the finite step of a second proof (Section 2 of the draft, not in the note):
+    # (p q) in H_E, p | a, p does not divide b => q | a b (a + b)
     assert r['P2 failures'] == 0 and r['P2 cases'] == 1764
 
 
 @pytest.mark.parametrize('E', sorted(C43_TABLE))
 def test_C94_table_of_C43(E):
-    # the same on the examples of C43; Corollary 1: one involution forces |K| <= 2, and K = 1 for Z/4
+    # the same on the examples of C43; Corollary (groups with one element of order 2): one involution
+    # forces |K| <= 2, and K = 1 for Z/4
     import nonpinned
     import partitions
     r = solve(E)
@@ -2818,8 +2823,10 @@ def test_C93_one_element_sets():
 
 
 def test_C95_progressions():
-    # Theorems 3 to 5 on truncations. The check with power: for random permutations sigma of the primes
-    # up to 19, phi_sigma is additive on the first 60 elements iff sigma is in the predicted group
+    # Section 3.2 (arithmetic progressions), Appendix C.3 (primes in an arithmetic progression) and
+    # Section 4.3 (one residue class and further numbers), on truncations. The check with power: for
+    # random permutations sigma of the primes up to 19, phi_sigma is additive on the first 60 elements
+    # iff sigma is in the predicted group
     import partitions
     r = partitions.run_p4()
     assert r == _stored_partitions()['P4']
@@ -2835,8 +2842,9 @@ def test_C95_progressions():
 
 
 def test_C95_proof_step_2():
-    # the r and s of Step 2, built by the congruences of the proof: pr and s in E, and no prime <= x
-    # divides r, s or t = (pr + s)/2
+    # Step 2 of the longer proof of S_E <= Sym(B), which is only in the draft (Section 4, Theorem 3).
+    # The note has a shorter proof without these congruences, so this test checks nothing in the note.
+    # The r and s of that step: pr and s in E, and no prime <= x divides r, s or t = (pr + s)/2
     from sympy import totient
     from sympy.ntheory.modular import crt
     import partitions
@@ -2888,7 +2896,8 @@ def test_C95_examples():
 
 
 def test_C96_no_sum_of_two_different_S_numbers():
-    # Lemma B up to 10^9 for the first primes of S; the full range 10^12 is in results/partitions.json
+    # Lemma (sums of integers composed of S), Appendix C.16, up to 10^9 for the first primes of S;
+    # the full range 10^12 is in results/partitions.json
     import partitions
     from sympy import jacobi_symbol
     S = partitions.no_sum_primes(6)
@@ -2898,7 +2907,8 @@ def test_C96_no_sum_of_two_different_S_numbers():
         assert all(jacobi_symbol(t, s) == (1 if t % 3 == 1 else -1) for t in S[:i])
     count, solutions = partitions.sum_solutions(S, 10 ** 9)
     assert count > 1000 and solutions == 0
-    # the reviewer's set: 2 and primes = 13 mod 24, each a square modulo the smaller ones
+    # a second set (Section 5 of the draft, not in the note): 2 and primes = 13 mod 24, each a square
+    # modulo the smaller ones
     S2 = [2, 13]
     while len(S2) < 6:
         S2.append(next(p for p in range(S2[-1] + 24, 10 ** 6, 24)
