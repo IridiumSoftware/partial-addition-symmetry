@@ -30,7 +30,7 @@ LONE = {'·': r'\cdot', '+': '+', '<': '<', '⊥': r'\perp'}
 NAMES = {'Sym', 'Aut', 'gcd', 'max', 'ord', 'log', 'id', 'Th', 'Gal', 'mod', 'exp', 'min', 'deg', 'lcm', 'SU'}
 TEXNAMES = {'max', 'log', 'gcd', 'exp', 'min', 'deg'}  # the others need \operatorname
 PRODUCTS = {'dm', 'ck', 'zk', 'ab', 'Wn', 'dg', 'dx', 'Bz', 'Bxz', 'ij', 'uv', 'pq', 'uw', 'xy', 'wv', 'vx', 'vw', 'hu', 'hv', 'ekM', 'ek', 'kM',
-            'sN', 'ps', 'ey'}
+            'sN', 'ps', 'ey', 'KQ'}
 SUP = dict(zip('⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻', '0123456789+-'))
 SUB = dict(zip('₀₁₂₃₄₅₆₇₈₉ᵢⱼ₊', '0123456789ij+'))
 CLOSE = {'(': ')', '{': '}', '[': ']', '⟨': '⟩'}

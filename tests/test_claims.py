@@ -2818,6 +2818,7 @@ def test_C93_one_element_sets():
     P, want = partitions.predicted_one_element(x)
     assert P == [2, 3, 5, 7, 11, 13] and len(want) == 4 == len(brute.H({x})[1])
     for classes in ([(3, 5)], [(3, 7), (5, 11)], [(5,), (3, 7)], [(3, 5, 7), (11, 13)]):
+        # only the order of the predicted group for the number of a partition; H_E is not computed here
         _, want = partitions.predicted_one_element(partitions.one_number(classes))
         assert len(want) == prod(factorial(len(C)) for C in classes)
 
