@@ -4,7 +4,7 @@ Dec 3, 2026 · @Aaron
 
 ## 1. Introduction
 
-Each of the two operations on the positive integers is simple by itself. Addition has no symmetry. Multiplication has a large symmetry group: every permutation of the set P of primes extends to an automorphism of (ℕ⁺, ·), and there are no others. Together the two operations are rigid. This paper studies the region between. Allow addition only on a set E of positive integers, through the table R\_E of all triples (a, b, a + b) with a, b ∈ E, and let G\_E be the group of prime permutations that preserve this table. With no addition it is Sym(P), and with full addition it is trivial.
+Each of the two operations on the positive integers is simple by itself. Addition has no symmetry. Multiplication has a large symmetry group: every permutation of the set P of primes extends to an automorphism of (ℕ⁺, ·), the positive integers under multiplication, and there are no others. Together the two operations are rigid. This paper studies the region between. Allow addition only on a set E of positive integers, through the table R\_E of all triples (a, b, a + b) with a, b ∈ E, and let G\_E be the group of prime permutations that preserve this table. With no addition it is Sym(P), and with full addition it is trivial.
 
 **The framework.** G\_E is a closed subgroup of Sym(P) (C3). It is the direct product of a *constrained part* H\_E and the symmetric group on the *free primes*, those that divide no element of E ∪ (E + E) (C5). Call E *pinned* if no symmetry moves an element of E. For pinned E, the valuations of the elements of E ∪ (E + E) determine G\_E, and it is a product of symmetric groups (C7). In general, H\_E is an extension of such a product by the permutation group that it induces on E (C45), and this extension always splits: H\_E is a semidirect product (C94).
 
@@ -16,13 +16,13 @@ There are three groups of results.
 
 **Refinement.** For finite E, colour refinement separates the elements of every set that satisfies one of S1 to S8 (C56), and then it determines G\_E (C7, C64). A random k-element subset of \[1, N\] is pinned and separated with probability tending to 1 as N → ∞, for fixed k (C67) and for (log N)^c ≤ k ≤ N − (log N)^c with any fixed c > 7 (C68). Refinement can also fail. For one explicit set of eight products, which is not pinned, it merges two orbits (C60, computation), and the reason is general (C62).
 
-**The main limitations.** Question Q3, the next paragraph, is open. Whether refinement separates every pinned finite set is Conjecture C50. It is proved for at most two elements (C76), open in general, and false under Schinzel's Hypothesis H (C66). The structure theory does not depend on it. For random infinite sets, the exact condition on the p\_n for rigidity is not known (Section 7.3).
+**The main limitations.** Which closed subgroups of Sym(P) occur as G\_E is open; see the next paragraph. Whether refinement separates every pinned finite set is Conjecture C50. It is proved for at most two elements (C76), open in general, and false under Schinzel's Hypothesis H (C66). The structure theory does not depend on it. For random infinite sets, the exact condition on the p\_n for rigidity is not known (Section 7.3).
 
-**Where this leads.** The endpoint of the paper is Question Q3: which closed subgroups of Sym(P) occur as G\_E? Section 6 collects the necessary conditions that are proved, what is realised and at which level, and two problems to attack first: products of symmetric groups with prescribed classes, when infinitely many classes have more than one element, or when one class is infinite and infinitely many odd primes lie outside it (two infinite classes are impossible; C91); and the semidirect products H\_E, where the question is which permutation groups can act on the classes.
+**Where this leads.** The endpoint of the paper is the *realisation question*: which closed subgroups of Sym(P) occur as G\_E? Section 6 collects the necessary conditions that are proved, what is realised and at which level, and two problems to attack first: products of symmetric groups with prescribed classes, when infinitely many classes have more than one element, or when one class is infinite and infinitely many odd primes lie outside it (two infinite classes are impossible; C91); and the semidirect products H\_E, where the question is which permutation groups can act on the classes.
 
 **Status labels.** Every displayed result says in its heading how firmly it is known. A theorem, proposition, lemma or corollary with no addition is proved here. *Via* a reference means that it rests on the cited literature. *Assuming Hypothesis H* means that it is conditional. A *computation* is exact and concerns the finite sets or the finite range that it names. *Evidence* is numerical support for a statement about infinite sets, never a proof of it. A *conjecture* is open, unless it is marked as refuted. The labels C1, C2, … refer to the claim ledger, `claims.md` in the repository, which records the check behind each claim.
 
-**Roadmap.** Section 2 sets up the framework and three levels of realisation. Section 3 is about rigidity, Section 4 about realisation, and Section 5 about colour refinement. Section 6 states the interface to Question Q3, and Section 7 has related work, a direction in logic, and open questions. Appendix A contains examples, Appendix B computations, Appendix C long proofs, and Appendix D the rate of reach for two sparse sets.
+**Roadmap.** Section 2 sets up the framework and three levels of realisation. Section 3 is about rigidity, Section 4 about realisation, and Section 5 about colour refinement. Section 6 is about the realisation question, and Section 7 has related work, a direction in logic, and open questions. Appendix A contains examples, Appendix B computations, Appendix C long proofs, and Appendix D the rate of reach for two sparse sets.
 
 ## 2. Framework
 
@@ -108,7 +108,7 @@ The extension in (1) always splits. To see this, order every profile class by th
 
 *The same for H\_E.* By part (1) of the Proposition, K ⊆ H\_E. So if κτ ∈ H\_E with κ ∈ K and τ ∈ T, then τ ∈ H\_E ∩ T = Q. Hence H\_E = KQ, and (1) follows. An element of Q that maps every class onto itself lies in K ∩ T = 1, which gives (2). Since ker ρ = K, ρ is injective on Q, and ρ(Q) = ρ(KQ) = ρ(H\_E), which is (3). Part (4) is proved in Appendix C.15. ∎
 
-The order on the classes is a choice, and another choice can give another complement Q. For {33, 35}, K = Sym{3, 11} × Sym{5, 7}, and Q is generated by (3 5)(7 11), which swaps 33 and 35. Section 6.5 says what the Theorem means for Question Q3.
+The order on the classes is a choice, and another choice can give another complement Q. For {33, 35}, K = Sym{3, 11} × Sym{5, 7}, and Q is generated by (3 5)(7 11), which swaps 33 and 35. Section 6.5 says what the Theorem means for the realisation question (Section 6.1).
 
 ### 2.4 Additivity on pairs
 
@@ -631,11 +631,11 @@ C63 rests on a heuristic for prime patterns, not a theorem. It asks for one prim
 
 The proof is in Appendix C.14. This does not refute C50 unconditionally, and no labelling is exhibited.
 
-## 6. Toward Question Q3
+## 6. The realisation question
 
 ### 6.1 The question
 
-**Question Q3.** Which closed subgroups of Sym(P) occur as G\_E?
+**The realisation question.** Which closed subgroups of Sym(P) occur as G\_E?
 
 Every closed subgroup of Sym(P) is the automorphism group of some structure, so the question is which of them come from partial addition tables. It can be asked at each level of Section 2.6.
 
@@ -771,7 +771,7 @@ Rigidity is a weaker threshold than defining addition. Any expansion of (ℕ, ·
 
 *Proof.* Maurin's structure is rigid, since an order-automorphism of the primes is the identity. It cannot define +, because its theory is decidable and arithmetic's is not. ∎
 
-So a trivial G\_E is necessary for (ℕ, ·, R\_E) to define addition. The Theorem shows that rigidity is not sufficient for expansions of (ℕ, ·) in general. It does not decide the case of the structures (ℕ, ·, R\_E), because Maurin's structure is not given as one of them. Question Q6 asks about that case.
+So a trivial G\_E is necessary for (ℕ, ·, R\_E) to define addition. The Theorem shows that rigidity is not sufficient for expansions of (ℕ, ·) in general. It does not decide the case of the structures (ℕ, ·, R\_E), because Maurin's structure is not given as one of them. The question at the end of this section asks about that case.
 
 | Structure | Automorphisms | Defines +? | Theory | Source |
 | --- | --- | --- | --- | --- |
@@ -782,11 +782,11 @@ So a trivial G\_E is necessary for (ℕ, ·, R\_E) to define addition. The Theor
 
 The mirror image is addition plus a little multiplicative information. [Bateman, Jockusch and Woods (1993)](https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/decidability-and-undecidability-of-theories-with-a-predicate-for-the-primes/58C09C04699689A1CFA6FB750600F298) showed that (ℕ, +, P) defines multiplication, assuming Dickson's conjecture. A [November 2026 preprint by Nieuwveld](https://arxiv.org/abs/2611.32977) proves its theory undecidable unconditionally, without defining multiplication.
 
-**Q6. Definability and decidability.** For E = primes, Fibonacci numbers, or powers of 2, is Th(ℕ, ·, R\_E) decidable? Does it define +? A rigid but decidable case would be a Maurin-type phenomenon inside this family.
+**Definability and decidability.** For E = primes, Fibonacci numbers, or powers of 2, is Th(ℕ, ·, R\_E) decidable? Does it define +? A rigid but decidable case would be a Maurin-type phenomenon inside this family.
 
 ### 7.3 Open questions
 
-Question Q3 is the subject of Section 6, and Q6 is in Section 7.2. Question Q4, whether G\_E can be trivial when S\_E ≠ {id}, has the answer yes (C87, Section 3.2).
+The realisation question is the subject of Section 6. The question on definability and decidability is at the end of Section 7.2.
 
 **An unconditional counterexample to C50.** Is there a pinned finite E that refinement does not separate, without assuming Hypothesis H? It must have at least three elements (C76), and it must fail S8 (C56). That is possible for a pinned set: 32 of the 35,020 pinned sets of the fitting set fail S8 (C49, computation). The construction in Section 5.5 needs one prime condition for each pair of edges, and this is why it needs H. A proof that avoids H needs a new idea, for example sums that are forced to coincide, or that share primes in a uniform way. An explicit labelling found by a larger search would also settle the question.
 
@@ -796,7 +796,7 @@ A second route is also untested. Steps 1 and 2 of the Theorem (every finite grou
 
 **The condition on p\_n.** Put each n in E independently with probability p\_n. For which sequences p\_n is E rigid almost surely? And for which is S\_E = {id} almost surely? The Theorem (random infinite sets are rigid; Section 3.6) gives sufficient conditions. Divergence of Σ p\_n is necessary but not sufficient, and divergence on every residue class modulo every prime q ≥ 5 is sufficient but not necessary (Section 3.6).
 
-**Q1. Triviality criterion.** Call E covering if every prime divides some element of D. By Lemma 4, a trivial G\_E leaves at most one prime uncovered. Covering does not force G\_E to be trivial, even for pinned E (Proposition, covering does not force triviality, in Section 4.3). For pinned E, triviality means that profiles separate every pair of primes; covering only gives each prime a nonzero profile. For which natural families does covering imply separation? Every set inside a finitely generated monoid fails covering (Section 3.4). The Fibonacci and Lucas numbers satisfy it (Appendix C.3). For other Lucas sequences, lifting the exponent suggests covering is the whole story.
+**Triviality criterion.** Call E covering if every prime divides some element of D. By Lemma 4, a trivial G\_E leaves at most one prime uncovered. Covering does not force G\_E to be trivial, even for pinned E (Proposition, covering does not force triviality, in Section 4.3). For pinned E, triviality means that profiles separate every pair of primes; covering only gives each prime a nonzero profile. For which natural families does covering imply separation? Every set inside a finitely generated monoid fails covering (Section 3.4). The Fibonacci and Lucas numbers satisfy it (Appendix C.3). For other Lucas sequences, lifting the exponent suggests covering is the whole story.
 
 ## Appendix A: Examples
 
