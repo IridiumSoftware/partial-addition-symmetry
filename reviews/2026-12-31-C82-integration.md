@@ -221,3 +221,103 @@ All twelve findings accepted.
 10. *3.3.* Kim, Kim, Lee and Park (2021) added for s = 5 and 6, cited from the abstract.
 11. *s-gonal numbers.* "s ≥ 3 with s ≠ 4" in Section 1, Section 7.1 and Appendix A.1.
 12. *Comments.* `scripts/thin.py` and the header of the tests for C82–C90 corrected. The labels Q5 and Q8 in `scripts/exp_rate.py` are older than this session and were left.
+
+---
+
+*Second report of the same agent, on the fixes, saved verbatim.*
+
+# Re-read of the fixes (C82–C90, C24)
+
+Read at commit b80ebe2, the head of `integrate-C82` in `/Users/aarongreen/partial-addition-symmetry`. I re-read the changed places in `note/partial-addition-symmetry.md` ("note"), `claims.md`, `scripts/thin.py` and the test section for C82–C90, and the Disposition. I ran nothing and cannot see diffs.
+
+**Result.**
+- All twelve findings are closed in substance, and no fix introduces an error into a proof.
+- One sentence in 6.4 and one in row C90 are still too broad (point A). The sentence in 6.4 is older, and I missed it in the first report. The one in row C90 is the wording I proposed, so that mistake is mine.
+- I agree to raising C82–C90 and C24 to PROOF, with small completions of the "uses" lists (Section 4). Point A does not affect any proof or tier, but should be fixed in the same commit.
+
+## 1. The twelve findings
+
+| # | Place | Closed | New wording |
+| --- | --- | --- | --- |
+| 1 | Section 1, line 15 | yes | "all of them finite" excludes the factor Sym(ℕ), and "odd primes" excludes 2. This is what C90 proves |
+| 2 | C.7, line 1140; row C90 | C.7 yes; row in part | C.7 is correct. The row still says too much (point A) |
+| 3 | 6.4, line 622 | yes | True, and no conflict with Section 10 of the draft, which the note neither claims nor denies |
+| 4 | 7.3, line 702 | yes | "whether G\_E can be trivial when S\_E ≠ {id}, has the answer yes" agrees with row C87, the draft and 2.5 |
+| 5 | Section 3, line 130 | yes | "this condition, or the counting argument behind it" covers C86 and C88 |
+| 6 | C.3, line 917 | yes | See Section 2 |
+| 7 | Row C82, Check | yes | "685 cases (E, p)" and "in 210 of them" match `residue.k5` and `results/residue.json`; the control is counted only in cases that could fail |
+| 8 | 3.2, line 251; row C82 | yes | See Section 2 |
+| 9 | 3.1, line 156 | yes | The Theorem is named; no ambiguity is left |
+| 10 | 3.3, line 285 | yes | The 2021 paper is limited to s = 5 and 6 and marked as cited from its abstract, as in the literature review |
+| 11 | Lines 13, 666, 729 | yes | "s ≥ 3 with s ≠ 4" in all three |
+| 12 | `scripts/thin.py`; test header | yes | Both are correct. The header's list of sections matches where Theorems 1 to 9 are in the note |
+
+**A. Statement too broad. 6.4, line 620, and row C90, Status.**
+- *Sentences.* 6.4: "The question is not answered here for the other partitions with infinitely many classes of more than one element, or with an infinite class." Row C90: "Other partitions with infinitely many nontrivial classes, or with an infinite class: not answered in the note, apart from C6 and C10."
+- *Why.* The note answers at least one more. For E = {3, 5}, G\_E = Sym({3, 5}) × Sym(P ∖ {2, 3, 5}) (Section 2.5 and the first row of A.1). That is the partition {3, 5}, P ∖ {2, 3, 5} of P ∖ {2}. It has an infinite class and is neither of the "two kinds" named in 6.4.
+- *Fix in 6.4.* In *What is proved*: "It is also yes for some partitions with an infinite class: Q′ and singletons (C10), the primes > 2N and singletons (C6), or {3, 5} and P ∖ {2, 3, 5} (Section 2.5)." In *What is open*: "In general, the question is not answered here for partitions with …".
+- *Fix in the row.* "Partitions with infinitely many nontrivial classes, or with an infinite class: not answered in general; examples with an infinite class are in C6, C8 and C10."
+
+## 2. The two points asked about
+
+**The triangular numbers as the example for "no converse": correct.**
+- 8·n(n + 1)/2 + 1 = (2n + 1)². For an odd prime p, 8 is invertible and 2n + 1 runs over all classes. So the classes met correspond one to one to the squares mod p, 0 included, and there are (p + 1)/2 of them.
+- For p = 3 the values are 1, 0, 0, so two classes, as the formula says. For every p ≥ 5, (p + 1)/2 < p, so the hypothesis of the first Theorem fails at every p ≥ 5, while S\_E = {id} by C86.
+
+**No circularity.** The order of proof is:
+1. Lemma 3, Lemma R and Lemma I.
+2. The Theorem (missed classes) and the Proposition (two ways to meet the condition), C85. They use only step 1.
+3. The Theorem (values of a polynomial) and its Corollary, C86. They use only step 2.
+4. The remark "the converse is false". It uses step 3, and nothing uses the remark.
+
+In the ledger the rows do point at each other: C82 cites C86 for "no converse", and C86 rests on C85 and C82. That is a cycle between rows, not between proofs. The tier of C82 should say which clause uses C86 (Section 4).
+
+**The proof of C86 is complete with j ≥ 0.** I went through it again:
+- There are finitely many terms c\_i, so (i − 1)j + v\_p(c\_i) > v for all i ≥ 2 once j is large, also when c\_i has negative valuation. If f is linear, ε = 0.
+- j ≥ 0 gives r + p^j Z\_p ⊆ Z\_p, and j + v ≥ 0 gives p^(j+v) Z\_p ⊆ Z\_p. For L > j + v, L − v > j ≥ 0, so "mod p^(L−v)" makes sense.
+- f is continuous on Z\_p and the integers n ≥ n₀ are dense, so f(Z\_p) lies in the closure of E. That closure contains p^(j+v) Z\_p, and C85 (2) applies.
+- My example f(n) = 5n at p = 5 now has j ≥ 0. With j = 0 it gives 5Z\_5, which is the closure of E.
+
+## 3. The Disposition
+
+It describes what was done, with these remarks:
+- *Item 2* is accurate, but the row's wording needs point A.
+- *Item 4* quotes the note's earlier question. I cannot see the old text. The quotation agrees with the draft's wording of Q4.
+- *Item 8.* Row C82 was changed accordingly, and no reference to C31 is left in it.
+- *Item 12* does not mention that `scripts/residue.py` keeps "Theorem 6 (C89)" and "Theorem 9 (C90)". That is harmless, since the claim IDs are given and its docstring names the draft. Leaving Q5 and Q8 is stated.
+
+## 4. The proposed tiers
+
+I agree with PROOF for all ten rows. The lists should name everything the row's statement uses:
+
+| Row | Proposed | Verdict | Suggested wording |
+| --- | --- | --- | --- |
+| C82 | uses Lemmas 3, 4 | incomplete: Lemma 1 is used in Lemma R (2) and in G\_F ⊆ S\_F, and C86 for the last clause | PROOF (uses Lemmas 1, 3, 4; for "no converse" only, C86, whose proof does not use that clause) |
+| C85 | uses C82 | correct; can be more exact | PROOF (uses Lemmas R and I of C82, Lemma 3) |
+| C86 | uses C85 | correct | as proposed |
+| C87 | uses C82 | incomplete: the proof cites Lemmas 1 and 3 | PROOF (uses C82, Lemmas 1, 3) |
+| C88 | uses C82, Lemma 4 | correct | as proposed |
+| C89 | uses C82 | correct | as proposed |
+| C90 | uses C82, Lemmas 1, 3 | correct | as proposed |
+| C84 | uses Dirichlet's theorem; C82 | correct | as proposed |
+| C83 | uses the second Borel–Cantelli lemma; C82 | correct for (a) to (c); the counterexamples in the row also use C10 and Lemmas 3, 4 | add "; for the counterexamples, C10 and Lemmas 3, 4" |
+| C24 | the same | correct for the theorem; the row's counterexample is C10 | add "; for the counterexample, C10" |
+| C12 | PROOF (uses Dirichlet's theorem, via C84); also PROOF from LITERATURE (Chen–Chen) | honest | as proposed |
+| C13 | PROOF (C84, which uses Dirichlet's theorem; C86; C31); also LITERATURE via transfer | honest for "G\_E trivial", which is all the row claims | as proposed |
+| C55 | stays EVIDENCE | right: its numbers support no statement about infinite sets, and C24 does not use them | unchanged |
+| C59 | stays PROOF | right, if C89 is raised in the same commit, since its first sentence rests on C89 in the note | unchanged |
+
+When the tiers are set, the Status cells of the ten rows must drop "review of the note version pending, tier unchanged until then" and cite this review. "Human read pending" stays.
+
+## What I could not check
+
+- I ran no tests. I cannot confirm from a diff that only the four named files changed.
+- I did not re-read the unchanged parts of the note, apart from those needed for the points above.
+- The literature statements were compared only with the repository's own review.
+
+## Second disposition (added by the session, not part of the report)
+
+- *Point A.* Accepted. Section 6.4 and row C90 changed as proposed, except that {3, 5} is cited from Appendix A.1, which states the whole group; Section 2.5 and row C8 state only that it contains (3 5).
+- *Tiers.* Set with the completed lists: C82–C90 and C24 to PROOF; C12 and C13 as in the table. C55 and C59 unchanged.
+- *Section 7.1.* One sentence of this session said that the results rest on a limited search. It is the statement about earlier work that does. Reworded.
+- These last changes of wording were not read again by the agent.
