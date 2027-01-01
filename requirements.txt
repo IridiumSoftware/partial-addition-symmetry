@@ -1,3 +1,15 @@
+# Python 3.12 or later. Versions are pinned so that the computations can be repeated.
 sympy==1.14.0
-numpy==2.5.3
-pytest==9.1.1
+numpy==2.6.0
+pytest==9.2.0
+
+# Optional: scripts/counts.py uses primecountpy for prime counts above 10^10.
+# Without it, the script falls back to sympy and skips those counts.
+# primecountpy==0.2.1
+
+# Not Python packages, so pip cannot install them. Two tests need them, and are
+# skipped without them:
+#   GAP, with its smallgrp package   test_C16_C17_gap_cross_check
+#   nauty (geng, countg, pickg)      test_C65_minimality_nauty
+#     macOS:  brew install gap nauty
+#     Ubuntu: sudo apt-get install gap nauty
