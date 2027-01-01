@@ -171,3 +171,100 @@ No finding is about a proof. All seven are accepted and fixed.
 7. Row C93: for the four families, the row now says that only the order of the predicted group is checked. The test has a comment that says the same; it is not changed otherwise.
 
 From the remark on the tests: row C94 now says that no test touches the topological statements or the case Q_8.
+
+---
+
+*Second report of the same agent, after a re-read of the fixes at commit ec69ba8. Saved verbatim up to the next line.*
+
+# Re-read of the fixes (C93, C94, C95, C96), commit ec69ba8
+
+I read the current text of the named passages in `/Users/aarongreen/partial-addition-symmetry/note/partial-addition-symmetry.md`, rows C93 to C96 in `/Users/aarongreen/partial-addition-symmetry/claims.md`, the C93–C96 tests in `/Users/aarongreen/partial-addition-symmetry/tests/test_claims.py`, and the disposition in `/Users/aarongreen/partial-addition-symmetry/reviews/2026-12-31-C94-integration.md`. I also read again the proofs in Section 2.3, Section 6.2, Section 6.5, Appendix C.15 and Appendix C.16. The branch file points to ec69ba8. I ran nothing.
+
+## Result
+
+- All seven findings are resolved, and every new sentence is correct.
+- The Tijdeman argument reaches a true conclusion, but leaves two short steps unstated (finding 1 below, wording). My own proposed text in the first report left them out too.
+- No fix introduced an error or a contradiction.
+- No finding on a proof of C93, C94, C95 or C96 is open.
+- I agree with PROOF for all four rows, with the tiers as you give them.
+
+## 1. Finding by finding
+
+| First report | Place | Resolved? | New text correct? |
+| --- | --- | --- | --- |
+| 1, kernel of Z/4 and "such groups" | note, line 712 | Yes | Yes. The Corollary proves it for Z/4, and {21, 55} no longer contradicts it |
+| 2, Tijdeman | note, line 753; row C96 | Yes | Yes; see below and finding 1 |
+| 3, search of C28 | note, line 746 | Yes | Yes. The search report is dated 2026-12-06; C45 and C94 are later. This now agrees with lines 748 and 754 |
+| 4, Q closed on the set of classes | note, line 707 | Yes | Yes. Q is closed in Sym(P), so in T. T is homeomorphic to the group of size-preserving permutations, and that group is closed in the symmetric group on the set of classes |
+| 5, "two kinds" and "another choice" | note, lines 707 and 111 | Yes | Yes. E is pinned exactly when ρ is trivial, that is, when Q = 1 |
+| 6, row C94 | claims.md | Yes | Yes. T is described as in the note, and the added sentence states what Section 6.5 proves |
+| 7, row C93 and its test | claims.md; `test_C93_one_element_sets` | Yes | Yes. Row and comment both say that no H_E is computed for the four families |
+
+The added remark in row C94, that no test touches the topological statements or Q_8, is also right.
+
+**The Tijdeman argument, step by step (line 753).**
+
+1. *Hypothesis.* The construction works for a sequence that starts with 2, with the inequality for all large i. This is stated as not checked. It no longer fails at n_1 = 1, n_2 = 2.
+2. *The gaps tend to infinity.* Correct, since n_i^(1−θ) → ∞.
+3. *No infinite E has all its primes in reach in S.* Correct. For different a, b ∈ E, the integers e + a and e + b lie in E + E, so they are composed of primes in S. They differ by |a − b| and are arbitrarily large, which contradicts step 2.
+4. *Λ, the complement of S, is infinite.* True, but no reason is given. If only finitely many primes were missing from S, every n ≡ 1 modulo their product would be composed of primes in S, and the gaps would be bounded.
+5. *Λ is a class of no realised partition.* True, but the link to step 3 is not stated. By C91, a realised partition with Λ as a class has Λ = P ∖ P(E). So P(E) = S is infinite, hence E is infinite, and step 3 excludes this.
+6. *Only the second statement of the Theorem would follow, not the first.* Correct.
+
+So the implication holds. Steps 4 and 5 need one clause each to be complete as written.
+
+## 2. New errors or contradictions
+
+None found.
+
+- Line 707 agrees with Appendix C.15, with row C94 and with Section 6.2.
+- Line 746 agrees with row C28, which does not mention Section 2.3.
+- The condition in row C96 is the same as in line 753.
+- The letter S in line 753 is a hypothetical set, not the set S of Appendix C.16. The text introduces it as "an infinite set S of primes that contains 2", so this is not an error.
+
+## Remaining findings
+
+**1. C96, line 753. Two steps not stated (wording; does not affect C96 or its tier).**
+- Sentence: "This would give an infinite set Λ, the complement of S, that is a class of no realised partition, which is the second statement of the Theorem (an infinite class can be impossible; C96)."
+- Reason: the sentence before it excludes only infinite sets E. Why a realised partition needs an infinite E, and why Λ is infinite, is left to the reader.
+- Fix: "The complement Λ of S is infinite, since otherwise the gaps would be bounded. If Λ were a class of a realised partition, P(E) would be S (C91), and E would be infinite. So Λ would be a class of no realised partition, which is the second statement of the Theorem (an infinite class can be impossible; C96)."
+
+This can be done with the tier change or after it. If you use the text above without changes, I see no need for another re-read.
+
+## 3. Open findings on proofs
+
+None, for C93, C94, C95 or C96.
+
+## 4. Tiers
+
+I agree with raising the four rows from CONJECTURE to PROOF, each with "human read pending":
+
+- C93: PROOF (uses Lemma 1)
+- C94: PROOF (uses C45 (1), Lemmas 1, 2, 4)
+- C95: PROOF (uses Lemmas 1, 3, 4 and the scaling remark of Section 3.2; Lemma 5 for {n ≡ 1 mod M} ∪ X; C82 (Lemmas R and I) and Dirichlet's theorem for the primes only)
+- C96: PROOF (uses C91, quadratic reciprocity, Dirichlet's theorem)
+
+At ec69ba8 the rows still read CONJECTURE, so I have not seen the change itself. When it is made:
+
+- The Status column of all four rows must lose "review of the note version pending, tier unchanged until then" and name this review.
+- The Check column mentions only the review of the draft. The review of the note version should be added there or in Status.
+- The project rule asks for the reason in the commit message.
+
+My agreement is a reviewer's judgement on the proofs. It is not the human read, which stays pending.
+
+## Correction to my first report
+
+In Stage 1, S8, I wrote "then k = 1 mod-4-wise". It should read: "then k = 1, by reduction mod 4, since all odd primes of the set are ≡ 1 mod 4". The argument is unchanged.
+
+## Not checked
+
+- I ran no test. The only change I saw in the test file is a comment, but I could not compare the file with its earlier state.
+- I could not see the diff between 5d6c596 and ec69ba8. I read the passages you named and those listed at the top, not the whole note again.
+- Tijdeman 1973 was not read. I judged only the logic of what the note says about it.
+
+---
+
+## Second disposition (added by the session, not part of the report)
+
+- *Finding 1 (Section 7.1, Tijdeman).* Accepted, with the proposed text unchanged. It was not read again, as the report allows.
+- *Tiers.* C93 to C96 are raised to PROOF in the next commit, with the wordings above. In each row the Status column names this review, and the Check column names the review of the note version next to that of the draft.
