@@ -220,7 +220,7 @@ class Math:
                 raise Fail
             self.i += len(w)
             self.vars += 1
-            if w == 'Z' and self.peek() == '/' or w == 'Q' and (self.peek() == '(' or s[:self.i].endswith('K/Q') or s[:self.i].endswith('(i)/Q') or s == 'K:Q' or s[:self.i].endswith('extension of Q')):
+            if w == 'Z' and (self.peek() == '/' or s.startswith('_p', self.i)) or w == 'Q' and (self.peek() == '(' or s[:self.i].endswith('K/Q') or s[:self.i].endswith('(i)/Q') or s == 'K:Q' or s[:self.i].endswith('extension of Q')):
                 w = r'\mathbb{%s}' % w
             return self.post(w)
         raise Fail

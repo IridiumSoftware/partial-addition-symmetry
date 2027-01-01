@@ -1917,7 +1917,8 @@ def test_C75_exact_answer_without_refinement():
     assert shares == sorted(set(shares))
 
 
-# --- C59: arbitrarily thin E with G_E trivial (drafts/2026-12-22-thin-rigid-sets.md) ---
+# --- C59, first construction: arbitrarily thin E with G_E trivial (drafts/2026-12-22-thin-rigid-sets.md).
+# The note now proves C59 by the construction of C89, see test_C89_thin_set. ---
 
 @pytest.mark.parametrize('floor, h', [
     (lambda n: 2 ** (3 * n), lambda x: 1 + (x.bit_length() - 1) // 3),

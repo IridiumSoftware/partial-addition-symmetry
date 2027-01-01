@@ -2,6 +2,8 @@
 
 Claim C59 (PROOF: in the note since 2026-12-22, as the Proposition (rigid sets can be arbitrarily thin) in First observations, with the proposed Remark below; the density facts are not in the note). Reviewed: reviews/2026-12-22-proof-C59.md (proof sound; six gaps in the surrounding text and the row, all fixed). Finite-stage checks: `test_C59_finite_stages`, `test_C59_truncation_separates_processed_primes`.
 
+*Update 2026-12-31 (integration of C82–C90):* the note now proves the first sentence of the claim by the shorter construction of C89, with S_E = {id}. The construction below is no longer in the note. The question at the end of this draft has a partial answer, C88.
+
 ## Claim
 
 Let h: ℕ⁺ → [1, ∞) be nondecreasing and unbounded. Then there is a set E ⊆ ℕ⁺ with G_E trivial and |E ∩ [1, N]| ≤ h(N) for every N ≥ 1. No finite E has G_E trivial. So rigidity requires E to be infinite, and no growth rate beyond that.

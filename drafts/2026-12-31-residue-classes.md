@@ -4,6 +4,8 @@ Status: pre-registration. Claims from C82 on (CONJECTURE). Discovery session: th
 
 *Status update, added after the pre-registration section was committed (03e80f9; this paragraph is the only change above the notation):* the proofs, checks and extensions are below, as rows C82–C90, all CONJECTURE. A claim-reviewer review (reviews/2026-12-31-proof-C82-C90.md) derived Theorem 1 independently from the note's definitions and found Theorems 1–9 sound. Its nine findings concern one check without power and the text; all are fixed. The fixes have not been re-read by the reviewer. No human read yet.
 
+*Update 2026-12-31 (integration):* Sections 1 to 9 are in the note: 3.2 (Theorems 1, 1′, 4 and 8), 3.3 and Appendix C.3 (Theorems 3 and 5), 3.5 (Theorems 6 and 7), 3.6 (Theorem 2), 4.3 and Appendix C.6 (Theorem 9). The note writes R′_m for R*_m. What the count gives for the squares, the powers of 2 and the Fibonacci numbers (Section 5) and Section 10 are not in the note. Where this draft and the note differ, the note is current. Literature: reviews/2026-12-31-literature-C82-C90.md.
+
 ## Pre-registration
 
 This section is not edited after its commit. Later sections may only add to it.
