@@ -372,7 +372,8 @@ def main():
     data = {'claims': 'C93-C96; a finite step for C91', 'draft': 'drafts/2026-12-31-prescribed-partitions.md',
             'commit': commit, 'dirty': dirty, 'note': 'sanity checks on finite sets, not evidence for the proofs',
             'parameters': {'seeds': [SEED, SEED + 1, SEED + 2], 'moduli': MODULI,
-                           'P4': 'first 60 elements; 60 random permutations of the primes up to 19 for each set'}}
+                           'P4': 'first 60 elements; 60 random permutations of the primes up to 19 for each set, '
+                                 'and 5 more from Sym(B) if B has more than one element'}}
     for name, f in (('P1, P2', run_p1_p2), ('P3', run_p3), ('P4', run_p4), ('P5', run_p5)):
         t0 = time.time()
         data[name] = f()

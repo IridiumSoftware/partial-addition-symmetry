@@ -2898,6 +2898,13 @@ def test_C96_no_sum_of_two_different_S_numbers():
         assert all(jacobi_symbol(t, s) == (1 if t % 3 == 1 else -1) for t in S[:i])
     count, solutions = partitions.sum_solutions(S, 10 ** 9)
     assert count > 1000 and solutions == 0
+    # the reviewer's set: 2 and primes = 13 mod 24, each a square modulo the smaller ones
+    S2 = [2, 13]
+    while len(S2) < 6:
+        S2.append(next(p for p in range(S2[-1] + 24, 10 ** 6, 24)
+                       if isprime(p) and all(jacobi_symbol(p, s) == 1 for s in S2[1:])))
+    assert all(jacobi_symbol(t, s) == (-1 if t == 2 else 1) for i, s in enumerate(S2) for t in S2[:i])
+    assert partitions.sum_solutions(S2, 10 ** 9)[1] == 0
     # controls: other primes = 3 mod 8, and S with 3 added, have solutions
     assert partitions.sum_solutions([2, 11, 19, 43, 59, 67], 10 ** 6)[1] > 100
     assert partitions.sum_solutions([2, 3, 11, 59], 10 ** 6)[1] > 100
