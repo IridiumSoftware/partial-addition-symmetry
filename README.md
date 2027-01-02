@@ -34,7 +34,7 @@ Let P be the set of primes, and let R_E be the table of all sums a + b = c with 
 | `drafts/` | Working drafts and plans, kept as a record; the note is the current version |
 | `reviews/` | Claim review records, one file per review session |
 | `.github/workflows/` | CI: the full test suite, with GAP and nauty, and the Lean build |
-| `.claude/` | Claude Code settings: a Stop hook that runs the fast tests, and a read-only claim reviewer |
+| `.claude/` | Claude Code settings: a Stop hook that runs the fast tests when the code, the tests or the results have changed, and a read-only claim reviewer |
 
 ## Setup
 
