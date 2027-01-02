@@ -19,7 +19,7 @@ Let P be the set of primes, and let R_E be the table of all sums a + b = c with 
 
 **The main open question** is which closed subgroups of Sym(P) occur as G_E. Section 6 of the note collects what is known.
 
-**Status.** This is work in progress. The basic lemmas (Lemmas 1–5 of the note) are machine-checked in Lean. Most of the other proofs have been reviewed by an AI agent, with the reports in `reviews/`, but no human read of them is recorded yet. The literature search so far is limited. `claims.md` says for each claim whether it is proved, computed, supported by numerical evidence, taken from the literature, or conjectured.
+**Status.** This is work in progress. The basic lemmas (Lemmas 1–5 of the note) and the main rigidity theorem of Section 3.2, on sets that meet every residue class, are machine-checked in Lean. Most of the other proofs have been reviewed by an AI agent, with the reports in `reviews/`, but no human read of them is recorded yet. The literature search so far is limited. `claims.md` says for each claim whether it is proved, computed, supported by numerical evidence, taken from the literature, or conjectured.
 
 ## Layout
 
@@ -27,7 +27,7 @@ Let P be the set of primes, and let R_E be the table of all sums a + b = c with 
 | --- | --- |
 | `note/` | The research note, `partial-addition-symmetry.md` (its source is this file) |
 | `claims.md` | Every claim, its tier (how firmly it is known), and the check behind it |
-| `lean/` | Lean formalisation of Lemmas 1–5; see `lean/README.md` |
+| `lean/` | Lean formalisation of Lemmas 1–5 and the counting theorems of Section 3.2; see `lean/README.md` |
 | `scripts/` | Solvers and experiment scripts; see `scripts/README.md` |
 | `tests/test_claims.py` | Checks for the COMPUTED claims, named by claim ID |
 | `results/` | Experiment outputs (generated, never hand-edited) |

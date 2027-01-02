@@ -2,3 +2,4 @@ import PartialAddition.Basic
 import PartialAddition.Primes
 import PartialAddition.Structure
 import PartialAddition.Closed
+import PartialAddition.Residues

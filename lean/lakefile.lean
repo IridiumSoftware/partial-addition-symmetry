@@ -1,8 +1,8 @@
 import Lake
 open Lake DSL
 
-/-! Lean formalisation of Lemmas 1–5 of the note (partial addition and
-multiplicative symmetry). Build: `lake exe cache get` (first time), then `lake build`. -/
+/-! Lean formalisation of Lemmas 1–5 and claim C82 of the note (partial addition
+and multiplicative symmetry). Build: `lake exe cache get` (first time), then `lake build`. -/
 
 package partial_addition where
   leanOptions := #[⟨`autoImplicit, false⟩, ⟨`relaxedAutoImplicit, false⟩]
